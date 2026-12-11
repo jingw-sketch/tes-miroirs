@@ -1,1 +1,1 @@
-window.MIROIRS_SUIVI_URL='';/* adresse du script Google Apps Script de Jing */
+window.MIROIRS_SUIVI_URL='https://script.google.com/macros/s/AKfycbwjxedJuKElFvKrJIry9UPFgmk4804s2hyiVMFTRZPrsnO09olYqg8E2VMuFmlmKRer8w/exec';/* adresse du script Google Apps Script de Jing (tableau « Tes miroirs, suivi ») */
