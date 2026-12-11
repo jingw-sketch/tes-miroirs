@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tes biorythmes</title>
+<meta name="claude:search" content="Outil de biorythmes calculé à partir de la seule date de naissance : cycles physique (23 jours), émotionnel (28 jours) et intellectuel (33 jours). Météo intérieure du jour, courbe du mois avec jours charnières, lecture du jour en lettre chaleureuse et rituel (énergie, intention, action, question du soir) qui nourrit le conseil du jour. Carnet du soir pour vérifier soi-même si la météo ressemble à la journée. Croisements avec le conseil du jour Wu Xing, la numérologie (jour personnel), le Big Five, l’attachement et l’ennéagramme. Rappel honnête : la recherche ne valide pas les biorythmes ; présentés comme un rituel de réflexion.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE chaleureux et honnête : une amie qui lit la météo avec toi, sans jamais prédire ; le jargon et les chiffres restent dans les « Pourquoi ? »
+   IDEA trois vagues qui passent en toi à leur rythme : le corps (23 j), le cœur (28 j), l'esprit (33 j) ; un prétexte pour s'écouter, pas une loi
+   PICTURE au résultat, un bandeau nuit avec trois jauges centrées sur zéro ; puis la courbe du mois, trois vagues et les jours charnières sur la ligne
+   COLOUR corps rouge braise, cœur vert d'eau, esprit violet (validés pour daltonisme) + traits plein / tirets / pointillés
+   LAYOUT accueil : texte et date puis aperçu ; résultat : bandeau, lettre, rituel, courbe, carnet du soir, croisements, pourquoi, mentions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1317);--ink:light-dark(#18202a,#e8ecf0);--mut:light-dark(#596474,#a2acb8);--card:light-dark(#f6f7f9,#171d24);--line:light-dark(#e1e4e9,#2a323c);
+--P:light-dark(#d1452c,#e8664a);--E:light-dark(#008f80,#2fb3a8);--I:light-dark(#5b4fd0,#8c82f0);--acc:light-dark(#4b4fc4,#a3a6ff);
+--night:light-dark(#1d2340,#151a33);--nink:#f3f4fb;--nP:#ef7a5f;--nE:#3cc2b6;--nI:#a49bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}.nar{max-width:720px;margin:0 auto}
+.muted{color:var(--mut)}.small{font-size:14px}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;opacity:.9}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.res button:focus-visible{outline-color:var(--nink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}label small{font-weight:400;color:var(--mut)}
+/* accueil */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center}
+.lead{font:500 clamp(20px,2.3vw,24px)/1.4 Literata,Georgia,serif;margin:16px 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mut);margin-bottom:20px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px;margin-bottom:16px}
+#ferr{color:#c0392b;margin:8px 0 0;font-size:15px}
+.honest{border-inline-start:4px solid var(--acc);padding:4px 0 4px 16px;margin:20px 0 0;font-size:15px;color:var(--mut);max-width:60ch}
+.waves3{display:grid;gap:10px}
+.wv{border-radius:16px;padding:16px 18px;background:color-mix(in srgb,var(--c) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 28%,transparent);display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:center}
+.wv b{display:block;font:700 13px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.wv h3{font-size:20px;margin:4px 0 2px}.wv p{font-size:14px;margin:0;color:var(--mut)}
+.wv svg{width:110px;height:44px;display:block}
+/* résultat */
+.res{background:var(--night);color:var(--nink)}
+.res .muted{color:color-mix(in srgb,var(--nink) 72%,transparent)}
+.rgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.dnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.dnav button{background:color-mix(in srgb,var(--nink) 10%,transparent);color:inherit;border:1px solid color-mix(in srgb,var(--nink) 30%,transparent);border-radius:999px;min-height:44px;min-width:44px;padding:0 14px;font:inherit;cursor:pointer}
+.dnav input{width:auto;background:transparent;color:inherit;border-color:color-mix(in srgb,var(--nink) 30%,transparent);color-scheme:dark}
+.big{font:600 clamp(34px,5vw,50px)/1.08 Literata,Georgia,serif;margin:6px 0 10px}
+.img{font:italic 500 18px/1.45 Literata,Georgia,serif;margin-bottom:16px}
+.crit{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--nink) 14%,transparent);margin-bottom:14px}
+.crit i{width:10px;height:10px;border-radius:50%;border:2px solid var(--nink)}
+.g{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--nink) 16%,transparent)}
+.g:last-of-type{border-bottom:0}
+.gh{display:flex;justify-content:space-between;gap:10px;font-size:15px;flex-wrap:wrap}
+.gh b{font-weight:700}.gh span{opacity:.85}
+.gt{position:relative;height:14px;border-radius:7px;background:color-mix(in srgb,var(--nink) 13%,transparent);margin:8px 0 4px}
+.gt .mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:color-mix(in srgb,var(--nink) 50%,transparent)}
+.gt .fill{position:absolute;top:2px;bottom:2px;border-radius:5px;background:var(--c)}
+.gt .dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--c);border:3px solid var(--night)}
+.ge{display:flex;justify-content:space-between;font-size:12px;opacity:.7}
+details.why{border-top:1px solid var(--line);margin-top:8px}
+details.why>summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.why>div{padding:0 0 14px;font-size:15px}
+.res details.why{border-color:color-mix(in srgb,var(--nink) 20%,transparent)}
+.letter{font:500 clamp(18px,1.9vw,20px)/1.6 Literata,Georgia,serif}
+.letter p{margin-bottom:16px}
+.letter h3{margin-top:22px}
+.rit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 18px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.box .k{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.box .v{font:600 22px/1.25 Literata,Georgia,serif;margin:4px 0 6px}
+.box p{font-size:15px;margin:0}
+.qq{font:italic 500 clamp(21px,2.4vw,26px)/1.4 Literata,Georgia,serif;text-align:center;margin:26px auto 10px;max-width:620px}
+.sec{border-top:1px solid var(--line)}
+/* courbe */
+.mnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.mnav button{min-height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;padding:0 14px}
+.mnav h3{margin:0;text-transform:capitalize;min-width:9ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend svg{width:28px;height:10px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.ax text{font:12px Figtree,sans-serif;fill:var(--mut)}
+.ax line{stroke:var(--line)}
+.zero{stroke:var(--mut);stroke-width:1.2}
+.ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ln.P{stroke:var(--P)}.ln.E{stroke:var(--E);stroke-dasharray:7 5}.ln.I{stroke:var(--I);stroke-dasharray:2 5}
+.cd{stroke:var(--bg);stroke-width:2}
+.cd.P{fill:var(--P)}.cd.E{fill:var(--E)}.cd.I{fill:var(--I)}
+.today{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.sel{fill:color-mix(in srgb,var(--ink) 7%,transparent)}
+.xh{stroke:var(--ink);stroke-width:1;opacity:.5}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 8px 24px -12px rgba(0,0,0,.35);min-width:170px;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+.tip div{display:flex;justify-content:space-between;gap:12px}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+.cl{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.cl li{display:flex;gap:10px;align-items:baseline}
+.cl button{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;min-height:32px;text-transform:capitalize}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+/* carnet */
+.jr{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.jr button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.jr button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* croisements */
+.xr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.xr h3{font-size:19px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.vd{font:700 12px Figtree,sans-serif;padding:2px 10px;border-radius:999px;white-space:nowrap;background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.xr p{margin:0 0 8px}
+.xr a{color:var(--acc)}
+.foot{font-size:14px;color:var(--mut)}
+.lnk{background:none;border:0;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:0;min-height:32px}
+@media(max-width:860px){.hero,.rgrid{grid-template-columns:minmax(0,1fr)}.xr{grid-template-columns:minmax(0,1fr)}.rit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}.wv{grid-template-columns:minmax(0,1fr)}.wv svg{display:none}}
+@media(forced-colors:active){.gt .fill,.gt .dot,.cd{forced-color-adjust:none}}
+</style></head><body>
+<main>
+
+<section id="vIntro" class="band"><div class="in hero">
+ <div>
+  <h1>Tes biorythmes</h1>
+  <p class="lead">Trois vagues lentes, une pour ton corps, une pour ton cœur, une pour ton esprit. Il suffit de ta date de naissance pour les dessiner, et d’une minute chaque matin pour te demander comment tu vas vraiment.</p>
+  <div class="facts"><span>Ta date de naissance suffit</span><span>Une lecture par jour</span><span>Tout reste sur ton appareil</span></div>
+  <form id="bf" novalidate>
+   <div class="fgrid">
+    <label>Ton prénom <small>facultatif</small><input id="nm" autocomplete="given-name" placeholder="Ton prénom"></label>
+    <label>Ta date de naissance<input id="bd" type="date" min="1900-01-01" required></label>
+   </div>
+   <div class="acts"><button class="btn" id="go" type="submit">Voir ma météo du jour</button></div>
+   <p id="ferr" role="alert" hidden></p>
+   <p class="small muted" id="bfrom" hidden></p>
+  </form>
+  <p class="honest">Un mot honnête avant de commencer : les biorythmes ne sont pas validés par la recherche. On te les propose comme un rituel, un prétexte doux pour t’écouter, pas comme une prévision. Tu trouveras tout le détail dans « Pourquoi ? », plus bas.</p>
+ </div>
+ <div class="waves3" id="waves"></div>
+</div></section>
+
+<div id="vRes" hidden>
+<section class="band res"><div class="in rgrid">
+ <div>
+  <div class="dnav"><button type="button" id="dPrev" aria-label="Jour précédent">‹</button><input type="date" id="dPick" aria-label="Choisir le jour"><button type="button" id="dNext" aria-label="Jour suivant">›</button><button type="button" id="dToday">Aujourd’hui</button></div>
+  <p class="muted" id="rhi"></p>
+  <p class="big" id="big"></p>
+  <div id="critTag"></div>
+  <p class="img" id="rimg"></p>
+  <div class="acts"><button class="btn ghost" id="edit" type="button">Changer de date de naissance</button></div>
+ </div>
+ <div>
+  <h3 style="font-size:17px;font-family:Figtree,sans-serif;font-weight:600;margin-bottom:4px">Tes trois vagues ce jour-là</h3>
+  <div id="gauges"></div>
+  <details class="why"><summary>Pourquoi ces jauges ?</summary><div id="whyG"></div></details>
+ </div>
+</div></section>
+
+<section class="band"><div class="nar">
+ <div class="letter" id="letter"></div>
+ <h2 style="margin-top:28px">Ton rituel du jour</h2>
+ <div class="rit" id="ritual"></div>
+ <p class="small muted">C’est cette lecture que le <a href="#xconseil" style="color:var(--acc)">conseil du jour</a> pourra reprendre : une énergie, une intention, une action, et une question pour le soir.</p>
+ <p class="qq" id="eveq"></p>
+</div></section>
+
+<section class="band sec"><div class="in">
+ <h2>Ta courbe du mois</h2>
+ <p class="muted" style="max-width:62ch">Au-dessus de la ligne, la vague te porte ; en dessous, elle te laisse récupérer. Les petits ronds sur la ligne marquent les jours charnières. Touche un jour pour lire sa météo.</p>
+ <div class="mnav"><button type="button" id="mPrev" aria-label="Mois précédent">‹</button><h3 id="mTitle"></h3><button type="button" id="mNext" aria-label="Mois suivant">›</button></div>
+ <div class="legend" id="legend"></div>
+ <div class="chart" id="chart"><div class="tip" id="tip" hidden></div></div>
+ <h3 style="margin-top:22px;font-size:19px">Tes jours charnières ce mois-ci</h3>
+ <ul class="cl" id="critList"></ul>
+ <details class="why"><summary>Voir les chiffres du mois en tableau</summary><div id="tbl" style="overflow-x:auto"></div></details>
+ <details class="why"><summary>Pourquoi des « jours charnières » ?</summary><div><p>Dans la théorie des biorythmes, le jour où une vague traverse la ligne du milieu (elle passe du haut vers le bas, ou l’inverse) s’appelle un « jour critique ». On préfère dire <b>jour charnière</b> : rien de grave ne s’y passe, c’est juste un moment de bascule. La tradition y conseille un peu plus d’attention à soi.</p><p>Comment on le compte (<b>notre choix</b>) : on marque le jour qui contient le passage par zéro. Pour la vague de 23 jours, le passage tombe parfois entre deux jours (11,5 jours après le précédent) ; on retient alors le jour où la vague est la plus proche de zéro. Quand deux vagues basculent le même jour, on parle de jour double.</p></div></details>
+</div></section>
+
+<section class="band sec"><div class="nar">
+ <h2>Ton carnet du soir</h2>
+ <p>La meilleure façon de savoir ce que valent les biorythmes pour toi, c’est de vérifier. Chaque soir, dis simplement si la météo du jour t’a ressemblé. Au fil des semaines, tu verras toi-même si elle tombe juste plus souvent que le hasard.</p>
+ <p class="small muted" id="jday"></p>
+ <div class="jr" id="jr"><button type="button" data-v="1" aria-pressed="false">Ça m’a ressemblé</button><button type="button" data-v="0.5" aria-pressed="false">À moitié</button><button type="button" data-v="0" aria-pressed="false">Pas du tout</button></div>
+ <p id="jsum"></p>
+ <details class="why"><summary>Pourquoi ce carnet ?</summary><div><p>Quand une lecture tombe juste, on s’en souvient ; quand elle tombe à côté, on l’oublie. Les psychologues appellent ça le <b>biais de confirmation</b>. Noter chaque soir, même les jours où rien ne colle, protège de ce biais. Tes notes restent sur ton appareil.</p><p>Repère simple (<b>notre choix</b>) : on compte « ça m’a ressemblé » pour 1, « à moitié » pour 0,5. Si la météo n’a aucun lien avec tes journées, tu devrais tourner autour de la moitié. Il faut au moins une trentaine de soirs pour que ce repère veuille dire quelque chose.</p></div></details>
+</div></section>
+
+<section class="band sec"><div class="nar">
+ <h2>Ce que tes autres outils ajoutent</h2>
+ <p class="muted">Chaque lien ci-dessous est <b>un choix de notre part</b> : aucune recherche ne relie les biorythmes aux autres méthodes. On les rapproche pour que ta journée se lise d’un seul regard.</p>
+ <div id="cross"></div>
+ <details class="why"><summary>Pourquoi ces croisements ?</summary><div id="whyX"></div></details>
+</div></section>
+
+<section class="band sec"><div class="nar">
+ <h2>Pourquoi des biorythmes, si la science dit non ?</h2>
+ <details class="why" open><summary>D’où viennent les biorythmes</summary><div>
+  <p>L’idée naît à la fin du XIXe siècle. Le médecin berlinois Wilhelm Fliess, ami de Freud, et le psychologue viennois Hermann Swoboda pensaient avoir repéré deux cycles fixes de 23 et 28 jours. Un troisième, de 33 jours, est ajouté dans les années 1920 par l’enseignant autrichien Alfred Teltscher. La mode explose dans les années 1970, avec des calculatrices et des livres grand public.</p>
+  <p>Le principe : chaque cycle démarre au jour de ta naissance et suit une sinusoïde parfaite, sans jamais varier, toute ta vie.</p></div></details>
+ <details class="why" open><summary>Ce que dit la recherche</summary><div>
+  <p>Elle ne valide pas les biorythmes. En 1998, le psychologue Terence Hines a passé en revue 134 études : celles qui étaient bien menées ne trouvent aucun lien entre ces cycles et la forme, l’humeur, les performances ou les accidents. Les rares résultats positifs venaient d’études aux méthodes fragiles.</p>
+  <p>Ton corps a bien de vrais rythmes, mais ils sont différents : le rythme circadien (environ 24 heures, sommeil et vigilance), le cycle menstruel, les saisons. Eux varient d’une personne à l’autre et d’un mois à l’autre, ce que les biorythmes ne font jamais.</p></div></details>
+ <details class="why" open><summary>Alors pourquoi on te les propose</summary><div>
+  <p>Comme un rituel. Trois vagues simples donnent un point de départ pour se poser une vraie question chaque matin : comment va mon corps, mon cœur, ma tête ? Ce qui compte, c’est la réponse que tu te donnes, pas la courbe. Si un jour la courbe dit « en haut » et que tu te sens au fond, c’est toi qui as raison.</p>
+  <p>Ne prends jamais une décision importante, médicale ou de sécurité sur la foi d’un biorythme.</p></div></details>
+ <p class="foot" style="margin-top:18px">Calcul : jours écoulés depuis ta naissance (jour de naissance = jour 0), valeur = sinus(2π × jours / période), affichée de −100 à +100. Tes données restent sur ton appareil. Sources : T. Hines, « Comprehensive review of biorhythm theory », <i>Psychological Reports</i>, 1998.</p>
+</div></section>
+</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const KEY='biorythmes-v1';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+
+/* ===== cycles ===== */
+const CY=[
+ {k:'P',n:'Ton corps',lab:'Physique',per:23,c:'var(--P)',nc:'var(--nP)',dash:'',sub:'énergie, endurance, élan',card:'Ta force, ton endurance, ton envie de bouger.'},
+ {k:'E',n:'Ton cœur',lab:'Émotionnel',per:28,c:'var(--E)',nc:'var(--nE)',dash:'7 5',sub:'humeur, liens, sensibilité',card:'Ton humeur, ta sensibilité, ton envie de lien.'},
+ {k:'I',n:'Ton esprit',lab:'Intellectuel',per:33,c:'var(--I)',nc:'var(--nI)',dash:'2 5',sub:'clarté, concentration, décisions',card:'Ta clarté, ta concentration, ta mémoire.'}];
+/* dates en jours UTC pour éviter les sauts d'heure */
+const dnum=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+const todayStr=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const val=(t,p)=>Math.sin(2*Math.PI*t/p);
+/* jour charnière : le jour qui contient le passage par zéro (notre choix pour les demi-périodes non entières) */
+function isCrit(t,p){const h=p/2,ph=((t%h)+h)%h;return ph<0.5||ph>=h-0.5}
+function stateOf(t,p){const v=val(t,p),nx=val(t+1,p);if(isCrit(t,p))return 'ch';if(v>=0.5)return 'haut';if(v<=-0.5)return 'bas';return nx>v?'montee':'descente'}
+const STN={ch:'jour charnière',haut:'en haut',bas:'au repos',montee:'en montée',descente:'en descente'};
+const fmtD=(s,o)=>new Date(s+'T12:00:00').toLocaleDateString('fr-FR',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+/* ===== textes ===== */
+const TX={
+P:{haut:'Ton corps a de la réserve. C’est un bon jour pour bouger, marcher plus loin, t’attaquer à ce qui demande de l’endurance.',
+   montee:'Ton énergie physique remonte doucement. Tu peux reprendre le mouvement, sans forcer : la vague fait le reste.',
+   descente:'Ton corps commence à ralentir. Garde ton élan pour l’essentiel, et laisse le superflu pour un autre jour.',
+   bas:'Ton corps est en phase de recharge. Le repos n’est pas de la paresse : c’est lui qui prépare la prochaine montée.',
+   ch:'Ta vague physique change de sens aujourd’hui. Écoute la fatigue si elle vient, et ne te surcharge pas.'},
+E:{haut:'Ton cœur est ouvert. Les échanges coulent mieux : c’est un bon moment pour un appel, un mot tendre, une conversation que tu repoussais.',
+   montee:'Ta météo intérieure s’éclaircit. Laisse venir ce qui te fait du bien, même les petites choses.',
+   descente:'Ta sensibilité se tourne vers l’intérieur. Tu as peut-être moins envie de monde, et c’est d’accord.',
+   bas:'Tu es peut-être plus à fleur de peau. Ce n’est pas le jour des grandes discussions : sois tendre avec toi-même.',
+   ch:'Ta vague émotionnelle bascule. Si une émotion monte plus fort que prévu, accueille-la sans en faire une vérité.'},
+I:{haut:'Ton esprit est vif. C’est le moment d’écrire, d’apprendre, de démêler ce qui t’embrouillait.',
+   montee:'Ta clarté revient. Commence par une tâche simple, puis monte d’un cran.',
+   descente:'Ta concentration s’émousse un peu. Finis ce qui est commencé plutôt que d’ouvrir un nouveau chantier.',
+   bas:'Ton esprit a besoin de jachère. Les idées mûrissent aussi quand on ne les pousse pas.',
+   ch:'Ta vague intellectuelle change de sens. Relis-toi deux fois et, si tu peux, garde les grandes décisions pour demain.'}};
+const INT={P:{hi:'Bouger',lo:'Me reposer',ch:'Ménager mon corps'},E:{hi:'Me relier',lo:'Me protéger avec douceur',ch:'Accueillir sans juger'},I:{hi:'Clarifier',lo:'Laisser mûrir',ch:'Prendre mon temps'}};
+const ACT={P:{hi:'Vingt minutes de marche rapide, ou le sport que tu repousses.',lo:'Couche-toi trente minutes plus tôt ce soir.',ch:'Avant chaque effort, trois respirations lentes.'},
+ E:{hi:'Envoie un message sincère à quelqu’un qui compte pour toi.',lo:'Écris trois lignes sur ce que tu ressens, sans te juger.',ch:'Quand une émotion monte, nomme-la tout bas avant de répondre.'},
+ I:{hi:'Bloque une heure sans notifications pour ta tâche la plus exigeante.',lo:'Vide ta tête sur une liste plutôt que de tout porter.',ch:'Relis-toi avant d’envoyer, et repousse une décision si tu peux.'}};
+
+function reading(t){
+ const C=CY.map(c=>({...c,v:val(t,c.per),st:stateOf(t,c.per)}));
+ const m=C.reduce((a,c)=>a+c.v,0)/3;
+ const ch=C.filter(c=>c.st==='ch');
+ const hi=C.slice().sort((a,b)=>b.v-a.v)[0],lo=C.slice().sort((a,b)=>a.v-b.v)[0];
+ let energie,eimg;
+ if(m>0.45){energie='Pleine';eimg='Une journée où la marée te porte.'}
+ else if(m>0.12){energie='Claire';eimg='Un ciel dégagé, avec quelques nuages qui passent.'}
+ else if(m>-0.12){energie='Mêlée';eimg='Un temps changeant : une part de toi avance, une autre se repose.'}
+ else if(m>-0.45){energie='Douce';eimg='Une journée en demi-teinte, faite pour aller à ton rythme.'}
+ else {energie='Au repos';eimg='Une marée basse : le moment de recharger plutôt que de pousser.'}
+ let intention,action,focus;
+ if(ch.length){focus=ch[0];intention=INT[focus.k].ch;action=ACT[focus.k].ch}
+ else if(hi.v>=0.5){focus=hi;intention=INT[hi.k].hi;action=ACT[hi.k].hi}
+ else if(lo.v<=-0.5){focus=lo;intention=INT[lo.k].lo;action=ACT[lo.k].lo}
+ else{focus=C.slice().sort((a,b)=>(val(t+1,b.per)-b.v)-(val(t+1,a.per)-a.v))[0];const up=val(t+1,focus.per)>focus.v;intention=up?INT[focus.k].hi:INT[focus.k].lo;action=up?ACT[focus.k].hi:ACT[focus.k].lo}
+ const care=(lo.v<=-0.5&&lo.k!==focus.k)?lo:null;
+ return {C,m,ch,hi,lo,energie,eimg,intention,action,focus,care}}
+
+/* ===== données de naissance ===== */
+let S={nm:'',bd:'',journal:{}},day=todayStr(),mon=day.slice(0,7);
+{const s=LS(KEY);if(s&&typeof s==='object')S={...S,...s,journal:s.journal||{}}}
+let bfrom='';
+if(!S.bd){for(const [k,f,lab] of [['wx-naissance-v1','date','ton conseil du jour'],['numero-v1','bd','ton thème numérologique'],['theme-occidental-v1','bd','ton thème astral'],['big-five-naissance-v1','bd','ton test des 5 grands traits'],['attachement-naissance-v1','bd','ton test d’attachement'],['enneagramme-naissance-v1','bd','ton test des 9 visages'],['langages-amour-naissance-v1','bd','ton test des langages de l’amour'],['seize-profils-naissance-v1','bd','ton test 16 profils'],['disc-elans-naissance-v1','bd','ton test des 4 élans'],['profil-croise-v1','bd','ton profil croisé']]){const b=LS(k);if(b&&/^\d{4}-\d{2}-\d{2}$/.test(b[f]||'')){S.bd=b[f];bfrom=lab;break}}}
+if(!S.nm){for(const [k,f] of [['big-five-v1','nm'],['attachement-v1','nm'],['enneagramme-v1','nm'],['langages-amour-v1','nm'],['seize-profils-v1','nm'],['disc-elans-v1','nm'],['numero-v1','fn'],['theme-occidental-v1','fn']]){const a=LS(k);if(a&&a[f]){S.nm=String(a[f]).trim().split(/\s+/)[0];break}}}
+const first=s=>(s||'').trim().split(/\s+/)[0]||'';
+
+function save(){try{let res=null;if(S.bd){const t=dnum(todayStr())-dnum(S.bd),R=reading(t);
+  res={date:todayStr(),P:Math.round(R.C[0].v*100),E:Math.round(R.C[1].v*100),I:Math.round(R.C[2].v*100),states:Object.fromEntries(R.C.map(c=>[c.k,c.st])),crit:R.ch.map(c=>c.k),energie:R.energie,intention:R.intention,action:R.action,question:eveQ(R)}}
+ localStorage.setItem(KEY,JSON.stringify({...S,res}))}catch(e){}}
+
+/* ===== accueil ===== */
+function miniWave(c){let d='';for(let i=0;i<=60;i++){const x=i/60*110,y=22-18*Math.sin(2*Math.PI*i/60*(33/c.per)*1.4);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ return `<svg viewBox="0 0 110 44" aria-hidden="true"><line x1="0" y1="22" x2="110" y2="22" stroke="currentColor" stroke-opacity=".25"/><path d="${d}" fill="none" stroke="${c.c}" stroke-width="2.4" stroke-linecap="round" ${c.dash?`stroke-dasharray="${c.dash}"`:''}/></svg>`}
+$('waves').innerHTML=CY.map(c=>`<div class="wv" style="--c:${c.c}"><div><b>${c.lab} · ${c.per} jours</b><h3>${c.n}</h3><p>${c.card}</p></div>${miniWave(c)}</div>`).join('');
+function intro(){$('nm').value=S.nm||'';$('bd').value=S.bd||'';$('bd').max=todayStr();
+ $('bfrom').hidden=!bfrom;if(bfrom)$('bfrom').textContent=`Date reprise de ${bfrom}. Tu peux la changer.`;
+ $('vIntro').hidden=false;$('vRes').hidden=true}
+$('bf').addEventListener('submit',e=>{e.preventDefault();const bd=$('bd').value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){$('ferr').textContent='Indique ta date de naissance pour dessiner tes vagues.';$('ferr').hidden=false;return}
+ if(dnum(bd)>dnum(todayStr())){$('ferr').textContent='Cette date est dans le futur. Vérifie l’année ?';$('ferr').hidden=false;return}
+ $('ferr').hidden=true;S.nm=$('nm').value.trim();S.bd=bd;day=todayStr();mon=day.slice(0,7);save();showRes();window.scrollTo({top:0,behavior:'auto'})});
+$('edit').onclick=()=>{intro();window.scrollTo({top:0,behavior:'auto'})};
+
+/* ===== résultat ===== */
+function eveQ(R){const f=R.focus.k;
+ return {P:'Ce soir, demande-toi : qu’est-ce que ton corps t’a dit aujourd’hui, et l’as-tu écouté ?',E:'Ce soir, demande-toi : quel moment de la journée t’a le plus touché·e, et pourquoi ?',I:'Ce soir, demande-toi : quelle idée t’a semblé plus claire qu’hier ?'}[f]}
+function gauge(c,dark){const v=Math.round(c.v*100),w=Math.abs(v)/2,l=v>=0?50:50-w;
+ return `<div class="g" style="--c:${dark?c.nc:c.c}"><div class="gh"><b>${c.n}</b><span>${STN[c.st]} · ${v>0?'+':''}${v}</span></div>
+  <div class="gt" role="img" aria-label="${c.n} : ${STN[c.st]}, ${v} sur une échelle de moins 100 à plus 100"><span class="fill" style="left:${l}%;width:${w}%"></span><span class="mid"></span><span class="dot" style="left:${50+v/2}%"></span></div>
+  <div class="ge"><span>repos −100</span><span>0</span><span>+100 élan</span></div></div>`}
+function showRes(){$('vIntro').hidden=true;$('vRes').hidden=false;render()}
+function render(){
+ const t=dnum(day)-dnum(S.bd),R=reading(t),nm=first(S.nm),isToday=day===todayStr();
+ $('dPick').value=day;$('dPick').min=S.bd;
+ $('rhi').textContent=(nm?nm+', ':'')+(isToday?'ta météo intérieure d’aujourd’hui':'ta météo intérieure du '+fmtD(day,{weekday:'long',day:'numeric',month:'long'}))+(isToday?` · ${fmtD(day,{weekday:'long',day:'numeric',month:'long'})}`:'');
+ $('big').textContent='Énergie '+R.energie.toLowerCase();
+ $('rimg').textContent=R.eimg;
+ $('critTag').innerHTML=R.ch.length?`<span class="crit"><i></i>${R.ch.length>1?'Jour charnière double':'Jour charnière'} : ${R.ch.map(c=>c.n.toLowerCase()).join(' et ')}</span>`:'';
+ $('gauges').innerHTML=R.C.map(c=>gauge(c,true)).join('');
+ $('whyG').innerHTML=`<p>Tu es né·e il y a <b>${t.toLocaleString('fr-FR')} jours</b>. Chaque vague repart de zéro le jour de ta naissance et refait un tour complet tous les 23, 28 ou 33 jours. Aujourd’hui, ton corps en est au jour ${((t%23)+23)%23+1} sur 23, ton cœur au jour ${((t%28)+28)%28+1} sur 28, ton esprit au jour ${((t%33)+33)%33+1} sur 33.</p>
+  <p>La valeur va de −100 (creux) à +100 (sommet). Les mots sont <b>notre choix</b> : « en haut » au-dessus de +50, « au repos » sous −50, « en montée » ou « en descente » entre les deux selon le sens de la vague le lendemain, « jour charnière » le jour où elle traverse zéro. L’énergie du jour est la moyenne des trois : pleine au-dessus de +45, claire au-dessus de +12, mêlée autour de zéro, douce jusqu’à −45, au repos en dessous. Moyenne ici : ${Math.round(R.m*100)}.</p>`;
+ /* lettre */
+ const P=[`<p>${esc(nm?nm+',':'Toi,')}</p>`,
+  `<p>${isToday?'Voici comment les trois vagues passent en toi aujourd’hui.':'Voici comment les trois vagues passent en toi ce jour-là.'} Prends-les comme une météo : elle ne décide de rien, elle t’invite juste à regarder le ciel avant de sortir.</p>`];
+ const order=R.ch.length?[...R.ch,...R.C.filter(c=>c.st!=='ch')]:R.C.slice().sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+ order.forEach(c=>P.push(`<h3>${esc(c.n)}, ${STN[c.st]}</h3><p>${esc(TX[c.k][c.st])}</p>`));
+ if(R.ch.length>1)P.push(`<p>Deux vagues basculent le même jour. Dans la tradition des biorythmes, c’est le jour où l’on se ménage le plus. Pour nous, c’est surtout une belle occasion de ralentir un peu, sans inquiétude.</p>`);
+ else if(R.C.every(c=>c.v>=0.3))P.push(`<p>Les trois vagues sont hautes en même temps : c’est rare, profite-en pour ce qui te tient à cœur.</p>`);
+ else if(R.C.every(c=>c.v<=-0.3))P.push(`<p>Les trois vagues sont basses en même temps. Ce n’est pas un mauvais jour, c’est un jour pour toi : moins de « il faut », plus de « j’ai besoin de ».</p>`);
+ P.push(`<p>Et surtout : si tu te sens autrement que la courbe, c’est toi qui as raison. Ce que tu ressens vaut plus que n’importe quel calcul.</p>`);
+ $('letter').innerHTML=P.join('');
+ $('ritual').innerHTML=`<div class="box"><div class="k">Énergie</div><div class="v">${esc(R.energie)}</div><p>${esc(R.eimg)}</p></div>
+  <div class="box"><div class="k">Intention</div><div class="v">${esc(R.intention)}</div><p>Guidée par ${esc(R.focus.n.toLowerCase())}, ${STN[R.focus.st]}.</p></div>
+  <div class="box"><div class="k">Action</div><div class="v" style="font-size:18px">${esc(R.action)}</div>${R.care?`<p>Et ménage ${esc(R.care.n.toLowerCase())}, au repos aujourd’hui.</p>`:''}</div>`;
+ $('eveq').textContent=eveQ(R);
+ if(day.slice(0,7)!==mon)mon=day.slice(0,7);
+ chart();journal();cross(t,R);
+}
+const shift=n=>{const d=dnum(day)+n;if(d<dnum(S.bd))return;day=dstr(d);render()};
+$('dPrev').onclick=()=>shift(-1);$('dNext').onclick=()=>shift(1);
+$('dToday').onclick=()=>{day=todayStr();render()};
+$('dPick').onchange=e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)&&dnum(e.target.value)>=dnum(S.bd)){day=e.target.value;render()}};
+
+/* ===== courbe du mois ===== */
+$('legend').innerHTML=CY.map(c=>`<span><svg viewBox="0 0 28 10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="${c.c}" stroke-width="2.4" stroke-linecap="round" ${c.dash?`stroke-dasharray="${c.dash}"`:''}/></svg>${c.n} (${c.per} j)</span>`).join('')+`<span><svg viewBox="0 0 28 10" aria-hidden="true"><line x1="14" y1="0" x2="14" y2="10" stroke="currentColor" stroke-dasharray="3 3"/></svg>Aujourd’hui</span><span><svg viewBox="0 0 28 10" aria-hidden="true"><circle cx="14" cy="5" r="4" fill="currentColor"/></svg>Jour charnière</span>`;
+const W=900,H=320,PL=44,PR=16,PT=18,PB=34;
+function monthDays(){const [y,m]=mon.split('-').map(Number);const n=new Date(Date.UTC(y,m,0)).getUTCDate();return {y,m,n,d0:dnum(`${mon}-01`)}}
+function chart(){
+ const {y,m,n,d0}=monthDays(),b=dnum(S.bd);
+ $('mTitle').textContent=new Date(Date.UTC(y,m-1,15)).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
+ const X=i=>PL+(W-PL-PR)*(i/(n-1)),Y=v=>PT+(H-PT-PB)*(1-v)/2;
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe des trois biorythmes pour ${esc($('mTitle').textContent)}. Le tableau sous la courbe donne les mêmes chiffres."><g class="ax">`;
+ [-100,-50,0,50,100].forEach(v=>{g+=`<line x1="${PL}" x2="${W-PR}" y1="${Y(v/100)}" y2="${Y(v/100)}" ${v?'stroke-opacity=".6"':''}/><text x="${PL-8}" y="${Y(v/100)+4}" text-anchor="end">${v>0?'+':''}${v}</text>`});
+ for(let i=0;i<n;i++){if(i===0||(i+1)%5===0)g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${i+1}</text>`}
+ g+=`</g><line class="zero" x1="${PL}" x2="${W-PR}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+ const si=dnum(day)-d0;if(si>=0&&si<n)g+=`<rect class="sel" x="${X(si)-(W-PL-PR)/(n-1)/2}" y="${PT}" width="${(W-PL-PR)/(n-1)}" height="${H-PT-PB}"/>`;
+ const ti=dnum(todayStr())-d0;if(ti>=0&&ti<n)g+=`<line class="today" x1="${X(ti)}" x2="${X(ti)}" y1="${PT-6}" y2="${H-PB}"/>`;
+ CY.forEach(c=>{let d='';const steps=(n-1)*4;for(let s=0;s<=steps;s++){const i=s/4,t=d0+i-b;if(t<0)continue;d+=(d?'L':'M')+X(i).toFixed(1)+' '+Y(val(t,c.per)).toFixed(1)}g+=`<path class="ln ${c.k}" d="${d}"/>`});
+ const crits=[];CY.forEach((c,ci)=>{for(let i=0;i<n;i++){const t=d0+i-b;if(t>=0&&isCrit(t,c.per)){crits.push({i,c});g+=`<circle class="cd ${c.k}" cx="${X(i)}" cy="${Y(0)}" r="6"/>`}}});
+ g+=`<line class="xh" id="xh" x1="0" x2="0" y1="${PT}" y2="${H-PB}" visibility="hidden"/><rect id="hit" x="${PL}" y="0" width="${W-PL-PR}" height="${H}" fill="transparent" style="cursor:pointer"/></svg>`;
+ const box=$('chart');box.querySelectorAll('svg').forEach(s=>s.remove());box.insertAdjacentHTML('afterbegin',g);
+ const svg=box.querySelector('svg'),tip=$('tip'),xh=svg.querySelector('#xh');
+ const idxAt=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;return Math.max(0,Math.min(n-1,Math.round((px-PL)/(W-PL-PR)*(n-1))))};
+ const hit=svg.querySelector('#hit');
+ hit.addEventListener('pointermove',ev=>{const i=idxAt(ev),t=d0+i-b;if(t<0){tip.hidden=true;xh.setAttribute('visibility','hidden');return}
+  xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('visibility','visible');
+  const ds=dstr(d0+i);tip.innerHTML=`<b>${fmtD(ds,{weekday:'short',day:'numeric',month:'short'})}</b>`+CY.map(c=>{const v=Math.round(val(t,c.per)*100);return`<div><span><i style="--c:${c.c}"></i>${c.n}</span><span>${v>0?'+':''}${v}${isCrit(t,c.per)?' ●':''}</span></div>`}).join('');
+  tip.hidden=false;const r=svg.getBoundingClientRect(),bx=box.getBoundingClientRect(),px=X(i)*r.width/W+(r.left-bx.left);
+  tip.style.left=(px+12+tip.offsetWidth>bx.width?Math.max(0,px-12-tip.offsetWidth):px+12)+'px';tip.style.top='8px'});
+ hit.addEventListener('pointerleave',()=>{tip.hidden=true;xh.setAttribute('visibility','hidden')});
+ hit.addEventListener('click',ev=>{const i=idxAt(ev);if(d0+i>=b){day=dstr(d0+i);render();window.scrollTo({top:0,behavior:RM})}});
+ /* liste et tableau */
+ const byDay={};crits.forEach(({i,c})=>{(byDay[i]=byDay[i]||[]).push(c)});
+ const ks=Object.keys(byDay).map(Number).sort((a,b)=>a-b);
+ $('critList').innerHTML=ks.length?ks.map(i=>`<li><button type="button" data-d="${dstr(d0+i)}">${fmtD(dstr(d0+i),{weekday:'long',day:'numeric'})}</button><span>${byDay[i].map(c=>c.n.toLowerCase()).join(' et ')}${byDay[i].length>1?' · jour double':''}</span></li>`).join(''):'<li class="muted">Aucun ce mois-ci.</li>';
+ $('critList').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{day=bt.dataset.d;render();window.scrollTo({top:0,behavior:RM})});
+ let tb='<table><thead><tr><th>Jour</th>'+CY.map(c=>`<th>${c.n}</th>`).join('')+'</tr></thead><tbody>';
+ for(let i=0;i<n;i++){const t=d0+i-b;if(t<0)continue;tb+=`<tr><td>${fmtD(dstr(d0+i),{weekday:'short',day:'numeric'})}</td>`+CY.map(c=>{const v=Math.round(val(t,c.per)*100);return`<td>${v>0?'+':''}${v}${isCrit(t,c.per)?' (charnière)':''}</td>`}).join('')+'</tr>'}
+ $('tbl').innerHTML=tb+'</tbody></table>';
+}
+const mshift=k=>{let {y,m}=monthDays();m+=k;if(m<1){m=12;y--}if(m>12){m=1;y++}const nm=`${y}-${String(m).padStart(2,'0')}`;if(dnum(nm+'-01')+31<dnum(S.bd))return;mon=nm;chart()};
+$('mPrev').onclick=()=>mshift(-1);$('mNext').onclick=()=>mshift(1);
+
+/* ===== carnet du soir ===== */
+function journal(){const v=S.journal[day];
+ $('jday').textContent=`Pour le ${fmtD(day,{weekday:'long',day:'numeric',month:'long'})} :`;
+ $('jr').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(v!==undefined&&+b.dataset.v===v)));
+ const vals=Object.values(S.journal),n=vals.length,sum=vals.reduce((a,x)=>a+x,0);
+ $('jsum').innerHTML=!n?'<span class="muted">Pas encore de note. Reviens ce soir.</span>'
+  :`Sur ${n} soir${n>1?'s':''} noté${n>1?'s':''}, la météo t’a ressemblé ${Math.round(100*sum/n)} % du temps.${n<30?` <span class="muted">C’est encore trop tôt pour conclure : il faut une trentaine de soirs.</span>`:sum/n>0.65?' C’est plus que le hasard : ce rituel semble te parler.':sum/n<0.4?' C’est moins que le hasard : fie-toi d’abord à ce que tu ressens.':' C’est à peu près le hasard : la courbe ne dit pas grand-chose de tes journées, mais la question du matin, elle, peut garder sa valeur.'}`}
+$('jr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;if(S.journal[day]===v)delete S.journal[day];else S.journal[day]=v;save();journal()});
+
+/* ===== croisements ===== */
+const EL=['le Bois','le Feu','la Terre','le Métal','l’Eau'];
+const ELI=['la croissance, ce qui pousse','l’expansion, ce qui rayonne','le centre, ce qui stabilise','le tri, ce qui se resserre','le repos, ce qui se ressource'];
+/* phase de la journée en 5 temps, accordée aux 5 phases (notre choix) */
+const phaseEl=R=>R.ch.length?2:R.m>0.45?1:R.m>0.12?0:R.m>-0.12?2:R.m>-0.45?3:4;
+const red=n=>{while(n>9)n=String(n).split('').reduce((a,d)=>a+ +d,0);return n};
+const PD={1:'un jour pour commencer, oser un premier pas',2:'un jour pour coopérer, écouter, patienter',3:'un jour pour t’exprimer, créer, alléger',4:'un jour pour ranger, construire, aller au bout',5:'un jour pour bouger, changer d’air, accueillir l’imprévu',6:'un jour pour prendre soin, des autres et de toi',7:'un jour pour te retirer un peu, réfléchir, comprendre',8:'un jour pour agir avec force, décider, t’organiser',9:'un jour pour clore, pardonner, faire de la place'};
+const ENN=['la boussole','le foyer','la flèche','la note bleue','la lanterne','la vigie','le cerf-volant','le rempart','la rivière'];
+const STRESS=[3,7,8,1,6,2,0,4,5];
+const ENNLOW=['Les jours bas, tu pourrais devenir plus dur·e avec toi et broyer du noir. Autorise-toi un « assez bien ».',
+ 'Les jours bas, tu pourrais en vouloir aux autres de ne pas voir tout ce que tu donnes. Dis-le simplement, avant que ça déborde.',
+ 'Les jours bas, tu pourrais te figer ou tout remettre à plus tard. Une seule tâche suffit aujourd’hui.',
+ 'Les jours bas, tu pourrais chercher à te rendre indispensable pour te sentir exister. Ta valeur ne dépend pas de ça.',
+ 'Les jours bas, tu pourrais t’éparpiller pour fuir ce qui pèse. Une chose à la fois.',
+ 'Les jours bas, tu pourrais te jeter dans le faire pour calmer l’inquiétude. Respire avant d’agir.',
+ 'Les jours bas, tu pourrais devenir critique et rigide. Garde une place pour le jeu.',
+ 'Les jours bas, tu pourrais te couper de tout et ruminer seul·e. Un signe à un proche suffit.',
+ 'Les jours bas, tu pourrais t’inquiéter de tout et douter de toi. Reviens à ton corps : marche, respire.'];
+function readEnn(){const s=LS('enneagramme-v1');
+ if(s&&Array.isArray(s.ans)&&s.ans.length===54&&s.ans.every(x=>x!==null)){const raw=Array(9).fill(0);let j=0;for(let r=0;r<6;r++)for(let k=0;k<9;k++){raw[(k*4+r*2)%9]+=s.ans[j++]}let t=0;raw.forEach((x,i)=>{if(x>raw[t])t=i});return t}return null}
+function cross(t,R){
+ const out=[],dd=dnum(day),jdn=dd+2440588,di=((jdn+49)%60+60)%60,stem=di%10,de=Math.floor(stem/2),pe=phaseEl(R);
+ const [Y,M,D]=day.split('-').map(Number),[,bm,bdd]=S.bd.split('-').map(Number);
+ const py=red(red(bdd)+red(bm)+red(Y)),pm=red(py+M),pday=red(pm+D);
+ const E=R.C[1],P=R.C[0];
+ /* conseil du jour */
+ out.push(`<div class="xr" id="xconseil"><div><h3>Conseil du jour Wu Xing <span class="vd">lien de notre choix</span></h3></div><div>
+  <p>Ce jour-là porte ${EL[de]} (${ELI[de]}). Ta météo des biorythmes ressemble plutôt à ${EL[pe]} : ${ELI[pe]}. ${de===pe?'Les deux disent la même chose : laisse-toi porter par ce mouvement.':[(pe+1)%5,(pe+4)%5].includes(de)?'Ils sont voisins sur la roue des cinq phases : l’un prépare l’autre, ta journée a une direction douce.':'Ils tirent dans des sens différents : garde l’action du conseil du jour, mais à ton rythme d’aujourd’hui.'}</p>
+  <p class="small muted">Dans le conseil du jour, ta lecture des biorythmes vient compléter la couleur, le chiffre et l’organe : <b>énergie ${esc(R.energie.toLowerCase())}</b>, intention « ${esc(R.intention)} ».</p></div></div>`);
+ /* numérologie */
+ out.push(`<div class="xr"><div><h3>Numérologie : ton jour personnel <span class="vd">lien de notre choix</span></h3></div><div>
+  <p>C’est ton jour personnel <b>${pday}</b> : ${PD[pday]}. ${[1,3,5,8].includes(pday)?(R.m>0.12?'Il va dans le sens de ta météo : un jour pour avancer.':'Ta météo est plus calme que lui : avance, mais par petits pas.'):[2,4,6].includes(pday)?'Un jour plutôt posé, qui s’accorde avec n’importe quelle météo.':(R.m<-0.12?'Il rejoint ta météo : un jour pour te retirer un peu.':'Ta météo est plus vive que lui : garde un moment calme dans la journée.')}</p>
+  <p class="small muted">Calculé avec ta date de naissance et celle du jour (année personnelle comptée au 1er janvier, comme dans ton outil de numérologie).</p></div></div>`);
+ /* Big Five */
+ const bf=LS('big-five-v1'),b5=bf&&bf.res&&typeof bf.res.N==='number'?bf.res:null;
+ out.push(`<div class="xr"><div><h3>Tes 5 grands traits <span class="vd">lien de notre choix</span></h3></div><div>${b5?
+  `<p>${b5.N>=60?`Ta sensibilité est plutôt marquée (${b5.N}/100). ${E.v<0||E.st==='ch'?'Avec ton cœur '+STN[E.st]+' aujourd’hui, une petite contrariété pourrait peser plus que d’habitude : ce n’est pas toi qui exagères, c’est le terrain qui est sensible.':'Les jours où ton cœur est haut comme aujourd’hui sont précieux : note ce qui te fait du bien, tu pourras y revenir les jours plus gris.'}`
+   :b5.N<=40?`Ta sensibilité est plutôt calme (${b5.N}/100) : même les jours où ton cœur est bas, tu as souvent de la marge. Pense quand même à t’écouter.`
+   :`Ta sensibilité est moyenne (${b5.N}/100) : ta météo émotionnelle se ressentira sans te submerger.`}</p>
+  <p>${b5.E<=40?`Ton énergie sociale est plutôt tournée vers l’intérieur : ${E.v>=0.5?'même un jour de cœur ouvert, une seule vraie conversation vaut mieux que dix.':'les jours calmes, la solitude te recharge vraiment.'}`:b5.E>=60?`Ton énergie sociale est vive : ${P.v<=-0.5?'avec ton corps au repos, préfère un café à deux plutôt qu’une soirée.':'aujourd’hui, partager ton élan avec d’autres te fera du bien.'}`:'Ton énergie sociale est équilibrée : suis ton envie du jour.'}</p>`
+  :`<p class="muted">Passe le test « Tes 5 grands traits » sur cet appareil : on te dira comment ta sensibilité et ton énergie sociale colorent ta météo.</p>`}</div></div>`);
+ /* attachement */
+ const at=LS('attachement-v1'),st=at&&at.res&&typeof at.res.style==='number'?at.res.style:null;
+ const ATT=['le port','la veilleuse','l’île','la marée'];
+ const ATTX=['Tu sais demander du soutien quand ça tangue : c’est ta force, même les jours où ton cœur est bas.','Les jours où ton cœur est bas ou bascule, un silence peut sembler un rejet. Attends demain avant de l’interpréter, ou demande simplement.','Les jours où ton cœur est bas, ton réflexe sera peut-être de te replier. Un petit signe à quelqu’un de proche suffit à garder le lien.','Les jours où ton cœur est bas, tu peux avoir envie de te rapprocher et de fuir à la fois. C’est normal : choisis une seule personne de confiance.'];
+ out.push(`<div class="xr"><div><h3>Ta façon de t’attacher <span class="vd">lien de notre choix</span></h3></div><div>${st!==null?
+  `<p>Ton style ressemble à <b>${ATT[st]}</b>. ${E.v<=0||E.st==='ch'?ATTX[st]:'Aujourd’hui, ton cœur est plutôt haut : un bon jour pour nourrir un lien qui compte.'}</p>`
+  :`<p class="muted">Passe le test « Ta façon de t’attacher » sur cet appareil : on reliera ta vague émotionnelle à ta façon d’aimer.</p>`}</div></div>`);
+ /* ennéagramme */
+ const en=readEnn();
+ out.push(`<div class="xr"><div><h3>Tes 9 visages <span class="vd">lien de notre choix</span></h3></div><div>${en!==null?
+  `<p>Ton visage principal est <b>${ENN[en]}</b>. ${R.m<=-0.12||R.ch.length?ENNLOW[en]+` (C’est ta flèche de stress, vers ${ENN[STRESS[en]]}.)`:'Les jours où tes vagues te portent, comme aujourd’hui, c’est le bon moment pour aller vers ta flèche de croissance.'}</p>`
+  :`<p class="muted">Passe le test « Tes 9 visages » sur cet appareil : on te dira comment ton type réagit les jours bas.</p>`}</div></div>`);
+ $('cross').innerHTML=out.join('');
+ $('whyX').innerHTML=`<p>Les biorythmes ne reposent sur aucune donnée solide, et aucun des liens ci-dessus n’a été étudié. Ce sont des rapprochements de sens que nous avons faits, pour que tes outils se parlent :</p>
+  <ul><li><b>Conseil du jour</b> : on range ta météo en cinq temps (pleine = Feu, claire = Bois, mêlée ou charnière = Terre, douce = Métal, au repos = Eau) et on la compare à l’élément du jour (tronc céleste du jour, ${['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'][stem]} aujourd’hui). Ce rangement est le nôtre.</li>
+  <li><b>Numérologie</b> : jour personnel = année personnelle (jour et mois de naissance + année en cours) + mois + jour, réduits à un chiffre. Les maîtres nombres ne sont pas gardés ici, pour rester simple.</li>
+  <li><b>Big Five</b> : on relie la vague émotionnelle à ta sensibilité et la vague physique à ton énergie sociale. La sensibilité (névrosisme) est vraiment liée aux variations d’humeur dans la recherche, mais pas aux biorythmes.</li>
+  <li><b>Attachement</b> : on relie la vague émotionnelle aux réflexes de ton style quand on se sent moins bien.</li>
+  <li><b>Ennéagramme</b> : les jours bas ou charnières, on te montre ta flèche de stress (directions de Riso et Hudson).</li></ul>
+  <p>Chaque outil lit ses résultats sur cet appareil. Si tu as passé un test ailleurs, refais-le ici pour que le lien apparaisse.</p>`;
+}
+
+/* ===== départ ===== */
+if(S.bd&&LS(KEY)&&LS(KEY).bd){showRes()}else intro();
+save();
+</script>
+</body></html>

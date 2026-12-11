@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ton Human Design</title>
+<meta name="claude:search" content="Outil de Human Design en français : à partir de la date, de l’heure et du lieu de naissance, il calcule le type, la stratégie, l’autorité, le profil, les centres, les canaux et les portes. Le résultat prend la forme d’une lettre chaleureuse et d’une carte d’énergie dessinée comme neuf bassins reliés par des rivières, avec des croisements vers l’astrologie et les tests de personnalité. Aussi appelé bodygraph ou carte de conception humaine.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE chaleureux et intime : une lettre d'amie, jamais un verdict ; le jargon et les chiffres restent dans les « Pourquoi ? »
+   IDEA une carte d'énergie comme un réseau d'eau : neuf bassins (les centres) reliés par des rivières (les canaux) ; les types portent des noms d'eau
+   PICTURE au résultat, un bandeau nuit avec la carte dessinée à droite : bassins pleins (fixes) ou en pointillés (ouverts), rivières claires (conscient) ou corail (inconscient)
+   COLOUR nuit bleu profond, or pour les centres fixes, blanc pour le conscient, corail pour l'inconscient (toujours légendés)
+   LAYOUT accueil : titre et formulaire ; résultat : bandeau, lettre, centres, canaux et portes, croisements, mentions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1317);--ink:light-dark(#18202a,#e8ecf0);--mut:light-dark(#596474,#a2acb8);--card:light-dark(#f6f7f9,#171d24);--line:light-dark(#e1e4e9,#2a323c);
+--acc:light-dark(#4b4fc4,#a3a6ff);--gold:#f2c46d;--cor:#ff8a70;--wh:#f3f4fb;--night:light-dark(#1d2340,#151a33);--nink:#f3f4fb;
+--astro:light-dark(#3557d6,#8fa6ff);--num:light-dark(#1d8a5b,#6fd3a0);--bazi:light-dark(#d1452c,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}.nar{max-width:720px;margin:0 auto}
+.muted{color:var(--mut)}.small{font-size:14px}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;align-content:start}label small{font-weight:400;color:var(--mut)}
+.lead{font:500 clamp(20px,2.3vw,24px)/1.4 Literata,Georgia,serif;margin:16px 0 20px;max-width:760px}
+.cf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;background:var(--card);border-radius:14px;padding:18px 20px;margin:18px 0 0}
+.cf .full{grid-column:1/-1}
+#manual{display:none;grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}#manual.on{display:grid}
+.lnk{background:none;border:0;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:0;min-height:32px;justify-self:start}
+#err{color:#c0392b;margin:0}#err:empty{display:none}
+/* résultat */
+.res{background:var(--night);color:var(--nink)}
+.res .muted{color:color-mix(in srgb,var(--nink) 72%,transparent)}
+.rgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center}
+.big{font:600 clamp(44px,6.8vw,70px)/1.02 Literata,Georgia,serif;margin:8px 0 6px}
+.img{font:italic 500 19px/1.45 Literata,Georgia,serif;margin-bottom:18px}
+.kv{display:grid;gap:0;margin:0 0 16px}
+.kv div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--nink) 18%,transparent)}
+.kv dt{font-size:14px;opacity:.75}.kv dd{margin:0;font:600 18px/1.3 Literata,Georgia,serif}
+.note{background:color-mix(in srgb,var(--nink) 10%,transparent);border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 14px}
+.who{font-size:15px}
+.fig{position:relative;aspect-ratio:400/600;max-height:78vh;margin:0 auto;width:100%;max-width:440px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;justify-content:center;margin-top:10px}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.leg i{display:inline-block;width:22px;height:6px;border-radius:3px;background:var(--c)}
+.leg i.ctr{width:14px;height:14px;border-radius:50%}
+.leg i.open{background:transparent;border:2px dashed var(--nink)}
+.res details.why{border-color:color-mix(in srgb,var(--nink) 20%,transparent)}
+details.why{border-top:1px solid var(--line);margin-top:8px}
+details.why>summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.why>div{padding:0 0 14px;font-size:15px}
+.letter{font:500 clamp(18px,1.9vw,20px)/1.6 Literata,Georgia,serif}
+.letter p{margin-bottom:16px}.letter h3{font-size:20px;margin:26px 0 6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:26px 0}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin-bottom:8px}.box h3{font-size:19px}
+.cs{border-inline-start:4px solid var(--gold);padding:6px 0 6px 18px;margin:0 0 26px;font-size:17px}
+.qq{font:italic 500 clamp(22px,2.6vw,28px)/1.35 Literata,Georgia,serif;text-align:center;margin:34px auto 10px;max-width:620px}
+.sec{border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:16px 0}
+.cc{border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.cc.def{background:color-mix(in srgb,var(--gold) 16%,var(--bg));border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.cc.open{border-style:dashed}
+.cc h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cc h3 span{font:600 13px Figtree,sans-serif;color:var(--mut)}
+.cc .q{font-style:italic;font-family:Literata,Georgia,serif;font-size:15px;margin:0}
+.chl{display:grid;gap:0;margin:12px 0 18px}
+.chr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}
+.chr .num{font:600 22px Literata,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chr h3{font-size:18px;margin-bottom:2px}
+.side{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.side.p{background:var(--ink);color:var(--bg)}.side.d{background:color-mix(in srgb,var(--cor) 30%,transparent);color:light-dark(#9a3420,#ffb4a3)}.side.b{background:linear-gradient(90deg,var(--ink) 50%,color-mix(in srgb,var(--cor) 60%,var(--bg)) 50%);color:var(--bg)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;margin:10px 0;padding:0;list-style:none}
+.ggrid li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ggrid b{font:600 18px Literata,Georgia,serif;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mut)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:14px 0}
+.xc{background:var(--card);border-radius:14px;padding:16px 18px}
+.xc h3{font-size:19px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.xc.off h3{color:var(--mut)}
+.vd{font:700 13px Figtree,sans-serif;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.vd.c{background:color-mix(in srgb,var(--num) 18%,transparent);color:var(--num)}
+.vd.d{background:color-mix(in srgb,var(--bazi) 16%,transparent);color:var(--bazi)}
+.vd.n,.vd.p{background:color-mix(in srgb,var(--mut) 16%,transparent);color:var(--mut)}
+.vd.f{background:color-mix(in srgb,var(--astro) 16%,transparent);color:var(--astro)}
+.xq{font-family:Literata,Georgia,serif;font-style:italic}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}.fig{max-width:400px}}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.chr{grid-template-columns:minmax(0,1fr)}.kv div{grid-template-columns:90px minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:2 10;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}}
+</style><script src="lieu.js"></script>
+</head><body>
+<main>
+<section class="band"><div class="in">
+ <h1>Ton Human Design</h1>
+ <p class="lead">Une carte de ton énergie, dessinée à partir du ciel de ta naissance : comment tu avances le mieux, comment tu décides, et ce que tu captes des autres sans t’en rendre compte.</p>
+ <form class="cf" id="f" novalidate autocomplete="off">
+  <label>Ton prénom<input id="fn" autocomplete="given-name" placeholder="Ton prénom"></label>
+  <label>Date de naissance<input type="date" id="bd" min="1900-01-01" max="2100-12-31"></label>
+  <label>Heure <small>la plus précise possible</small><input type="time" id="bt"></label>
+  <label>Lieu de naissance<input id="pl" list="cities" placeholder="Paris, Lyon, Montréal…"></label>
+  <button type="button" class="lnk full" id="other">Saisir les coordonnées à la main</button>
+  <div id="manual"><label>Latitude <small>ex. 48,85</small><input id="lat" inputmode="decimal"></label><label>Longitude <small>ex. 2,35 (est positif)</small><input id="lon" inputmode="decimal"></label><label>Fuseau horaire <small>ex. Europe/Paris</small><input id="tz" list="tzs"></label></div>
+  <p id="err" class="full" role="alert"></p>
+  <div class="acts full"><button class="btn" type="submit">Dessiner ma carte</button><span class="small muted" id="from"></span></div>
+ </form>
+ <datalist id="cities"></datalist><datalist id="tzs"></datalist>
+</div></section>
+
+<section class="band res" id="res"><div class="in rgrid">
+ <div>
+  <p class="who muted" id="who"></p>
+  <p class="big" id="big"></p>
+  <p class="img" id="img"></p>
+  <dl class="kv" id="kv"></dl>
+  <p class="note" id="tnote" hidden></p>
+  <details class="why"><summary>Pourquoi ces mots ?</summary><div id="whyT"></div></details>
+ </div>
+ <div>
+  <div class="fig" id="fig"><svg id="bg" viewBox="0 0 400 600" role="img" aria-label="Ta carte d’énergie : neuf centres reliés par des canaux"></svg></div>
+  <div class="leg"><span><i class="ctr" style="--c:var(--gold)"></i>Centre fixe</span><span><i class="ctr open"></i>Centre ouvert</span><span><i style="--c:var(--wh)"></i>Conscient</span><span><i style="--c:var(--cor)"></i>Inconscient</span></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="nar">
+ <div class="letter" id="letter"></div>
+ <div class="two"><div class="box"><h3>Tes forces</h3><ul id="forces"></ul></div><div class="box"><h3>Tes pièges</h3><ul id="pieges"></ul></div></div>
+ <p class="cs" id="conseil"></p>
+ <p class="qq" id="qq"></p>
+</div></section>
+
+<section class="band sec"><div class="in">
+ <h2>Tes neuf centres</h2>
+ <p class="muted" style="max-width:70ch">Un centre fixe est une énergie constante, que tu offres aux autres. Un centre ouvert est un endroit où tu reçois et amplifies l’énergie des autres : c’est là que tu apprends le plus, et que tu peux le plus te perdre.</p>
+ <div class="cgrid" id="centers"></div>
+</div></section>
+
+<section class="band sec"><div class="in">
+ <h2>Tes canaux et tes portes</h2>
+ <p class="muted" style="max-width:70ch" id="chintro"></p>
+ <div class="chl" id="chans"></div>
+ <h3>Tes portes</h3>
+ <p class="muted small" style="max-width:70ch">Chaque planète tombe dans une des 64 portes. Une porte seule est une tendance qui cherche son complément : tu la sens surtout au contact de quelqu’un qui a la porte d’en face.</p>
+ <ul class="ggrid" id="gates"></ul>
+ <details class="why"><summary>Pourquoi ces portes ? Le détail du calcul</summary><div id="whyC"></div></details>
+</div></section>
+
+<section class="band sec"><div class="in">
+ <h2>Avec tes autres outils</h2>
+ <p class="muted" style="max-width:70ch">Ta carte part du ciel, tes tests partent de ce que tu vis. Quand les deux se rejoignent, c’est un repère de plus ; quand ils divergent, c’est une question à te poser, pas une erreur.</p>
+ <div class="xgrid" id="xout"></div>
+ <details class="why"><summary>Pourquoi ces croisements ?</summary><div id="whyX"></div></details>
+</div></section>
+</main>
+<footer class="band sec"><div class="in foot">
+ <p><b>Réflexion personnelle, ni thérapie ni diagnostic.</b> Le Human Design est un système créé en 1987 par Alan Robert Krakower, dit Ra Uru Hu. Il mêle astrologie, Yi Jing, kabbale et chakras. Cet outil est indépendant : il n’est pas affilié à Jovian Archive ni aux organisations officielles du Human Design. Le dessin de la carte, ses noms (la source, le torrent, la vague, le passeur, le lac…) et tous les textes sont les nôtres.</p>
+ <p>Le Human Design n’a aucune validation scientifique : lis-le comme un miroir, pas comme une vérité sur toi. Tes données restent dans ton navigateur.</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+// Moteur Human Design (partagé page + tests)
+function makeHD(A){
+const norm=x=>((x%360)+360)%360, R=Math.PI/180;
+const WHEEL=[41,19,13,49,30,55,37,63,22,36,25,17,21,51,42,3,27,24,2,23,8,20,16,35,45,12,15,52,39,53,62,56,31,33,7,4,29,59,40,64,47,6,46,18,48,57,32,50,28,44,1,43,14,34,9,5,26,11,10,58,38,54,61,60];
+const START=302; // porte 41 commence à 2° Verseau
+function gateOf(lon){const x=norm(lon-START);const i=Math.floor(x/5.625);const r=x-i*5.625;return {gate:WHEEL[i],line:Math.floor(r/0.9375)+1,lon:norm(lon)}}
+function sunLon(t){return A.SunPosition(t).elon}
+function trueNode(t){const tt=A.MakeTime(t);const st=A.GeoMoonState(tt);const rot=A.Rotation_EQJ_ECT(tt);
+  const p=A.RotateVector(rot,new A.Vector(st.x,st.y,st.z,tt)),v=A.RotateVector(rot,new A.Vector(st.vx,st.vy,st.vz,tt));
+  const hx=p.y*v.z-p.z*v.y,hy=p.z*v.x-p.x*v.z;return norm(Math.atan2(hx,-hy)/R)}
+function meanNode(t){const tt=A.MakeTime(t);const T=tt.tt/36525;return norm(125.0445479-1934.1362891*T+0.0020754*T*T+T*T*T/467441)}
+function lon(key,t){
+  if(key==='Sun')return sunLon(t);
+  if(key==='Earth')return norm(sunLon(t)+180);
+  if(key==='Moon')return A.EclipticGeoMoon(t).lon;
+  if(key==='NorthNode')return trueNode(t);
+  if(key==='SouthNode')return norm(trueNode(t)+180);
+  return A.Ecliptic(A.GeoVector(A.Body[key],t,true)).elon;
+}
+const KEYS=['Sun','Earth','NorthNode','SouthNode','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
+function designDate(date){const target=norm(sunLon(date)-88);let t=new Date(date.getTime()-88.6*864e5);
+  for(let i=0;i<30;i++){let d=norm(sunLon(t)-target);if(d>180)d-=360;if(Math.abs(d)<1e-7)break;t=new Date(t.getTime()-d/0.9856*864e5)}return t}
+function activations(t){return KEYS.map(k=>({key:k,...gateOf(lon(k,t))}))}
+const CENTERS=['head','ajna','throat','g','heart','spleen','sp','sacral','root'];
+const GC={head:[64,61,63],ajna:[47,24,4,17,43,11],throat:[62,23,56,35,12,45,33,8,31,20,16],g:[7,1,13,25,46,2,15,10],heart:[21,40,26,51],spleen:[48,57,44,50,32,28,18],sp:[6,37,22,36,30,55,49],sacral:[5,14,29,59,9,3,42,27,34],root:[53,60,52,19,39,41,58,38,54]};
+const G2C={};for(const c in GC)for(const g of GC[c])G2C[g]=c;
+const CHANNELS=[[1,8],[2,14],[3,60],[4,63],[5,15],[6,59],[7,31],[9,52],[10,20],[10,34],[10,57],[11,56],[12,22],[13,33],[16,48],[17,62],[18,58],[19,49],[20,34],[20,57],[21,45],[23,43],[24,61],[25,51],[26,44],[27,50],[28,38],[29,46],[30,41],[32,54],[34,57],[35,36],[37,40],[39,55],[42,53],[47,64]];
+const MOTORS=['sacral','sp','heart','root'];
+function analyse(pers,des){
+  const gates=new Map();for(const a of pers){gates.set(a.gate,(gates.get(a.gate)||0)|1)}for(const a of des){gates.set(a.gate,(gates.get(a.gate)||0)|2)}
+  const chans=CHANNELS.filter(([a,b])=>gates.has(a)&&gates.has(b));
+  const defined=new Set();chans.forEach(([a,b])=>{defined.add(G2C[a]);defined.add(G2C[b])});
+  const adj={};CENTERS.forEach(c=>adj[c]=new Set());chans.forEach(([a,b])=>{adj[G2C[a]].add(G2C[b]);adj[G2C[b]].add(G2C[a])});
+  const reach=(from)=>{const s=new Set([from]),q=[from];while(q.length){const c=q.shift();for(const n of adj[c])if(!s.has(n)){s.add(n);q.push(n)}}return s};
+  const motorToThroat=defined.has('throat')&&MOTORS.some(m=>defined.has(m)&&reach('throat').has(m));
+  let type;
+  if(defined.size===0)type='reflector';
+  else if(defined.has('sacral'))type=motorToThroat?'mg':'generator';
+  else type=motorToThroat?'manifestor':'projector';
+  let auth;
+  if(type==='reflector')auth='lunar';
+  else if(defined.has('sp'))auth='emotional';
+  else if(defined.has('sacral'))auth='sacral';
+  else if(defined.has('spleen'))auth='splenic';
+  else if(defined.has('heart'))auth=adj.heart.has('throat')?'ego-manifested':'ego-projected';
+  else if(defined.has('g'))auth='self';
+  else auth='mental';
+  // définition : nombre d'îlots
+  const seen=new Set();let parts=0;for(const c of CENTERS){if(defined.has(c)&&!seen.has(c)){parts++;for(const x of reach(c))seen.add(x)}}
+  const profile=[pers[0].line,des[0].line];
+  return {gates,chans,defined,type,auth,parts,profile,motorToThroat};
+}
+function chart(date){const dd=designDate(date);const pers=activations(date),des=activations(dd);return {date,designDate:dd,pers,des,...analyse(pers,des)}}
+return {chart,gateOf,lon,designDate,activations,analyse,KEYS,CENTERS,GC,G2C,CHANNELS,WHEEL,trueNode,meanNode,norm};
+}
+if(typeof module!=='undefined')module.exports=makeHD;
+const CITIES=[
+['Paris',48.857,2.352,'Europe/Paris'],['Marseille',43.296,5.370,'Europe/Paris'],['Lyon',45.764,4.836,'Europe/Paris'],['Toulouse',43.605,1.444,'Europe/Paris'],['Nice',43.710,7.262,'Europe/Paris'],['Nantes',47.218,-1.554,'Europe/Paris'],['Strasbourg',48.573,7.752,'Europe/Paris'],['Montpellier',43.611,3.877,'Europe/Paris'],['Bordeaux',44.838,-0.579,'Europe/Paris'],['Lille',50.629,3.057,'Europe/Paris'],['Rennes',48.117,-1.678,'Europe/Paris'],['Reims',49.258,4.032,'Europe/Paris'],['Le Havre',49.494,0.108,'Europe/Paris'],['Saint-Étienne',45.440,4.387,'Europe/Paris'],['Toulon',43.124,5.928,'Europe/Paris'],['Grenoble',45.188,5.724,'Europe/Paris'],['Dijon',47.322,5.041,'Europe/Paris'],['Angers',47.478,-0.563,'Europe/Paris'],['Nîmes',43.837,4.360,'Europe/Paris'],['Clermont-Ferrand',45.778,3.087,'Europe/Paris'],['Limoges',45.834,1.261,'Europe/Paris'],['Tours',47.394,0.685,'Europe/Paris'],['Amiens',49.894,2.296,'Europe/Paris'],['Metz',49.120,6.176,'Europe/Paris'],['Besançon',47.238,6.024,'Europe/Paris'],['Perpignan',42.699,2.895,'Europe/Paris'],['Orléans',47.903,1.909,'Europe/Paris'],['Rouen',49.443,1.099,'Europe/Paris'],['Caen',49.183,-0.371,'Europe/Paris'],['Nancy',48.692,6.184,'Europe/Paris'],['Brest',48.390,-4.486,'Europe/Paris'],['Pau',43.295,-0.371,'Europe/Paris'],['Avignon',43.949,4.806,'Europe/Paris'],['Poitiers',46.580,0.340,'Europe/Paris'],['La Rochelle',46.160,-1.151,'Europe/Paris'],['Ajaccio',41.919,8.739,'Europe/Paris'],['Bastia',42.697,9.451,'Europe/Paris'],
+['Fort-de-France',14.617,-61.059,'America/Martinique'],['Pointe-à-Pitre',16.241,-61.533,'America/Guadeloupe'],['Saint-Denis (La Réunion)',-20.882,55.450,'Indian/Reunion'],['Cayenne',4.922,-52.313,'America/Cayenne'],['Nouméa',-22.276,166.458,'Pacific/Noumea'],['Papeete',-17.535,-149.570,'Pacific/Tahiti'],['Mamoudzou',-12.781,45.228,'Indian/Mayotte'],
+['Bruxelles',50.850,4.352,'Europe/Brussels'],['Liège',50.633,5.567,'Europe/Brussels'],['Namur',50.467,4.867,'Europe/Brussels'],['Charleroi',50.411,4.444,'Europe/Brussels'],['Genève',46.204,6.143,'Europe/Zurich'],['Lausanne',46.520,6.633,'Europe/Zurich'],['Zurich',47.377,8.541,'Europe/Zurich'],['Luxembourg',49.612,6.130,'Europe/Luxembourg'],['Monaco',43.738,7.424,'Europe/Monaco'],
+['Montréal',45.502,-73.567,'America/Toronto'],['Québec',46.813,-71.208,'America/Toronto'],['Ottawa',45.421,-75.697,'America/Toronto'],['Toronto',43.653,-79.383,'America/Toronto'],['Vancouver',49.283,-123.121,'America/Vancouver'],
+['Casablanca',33.573,-7.590,'Africa/Casablanca'],['Rabat',34.020,-6.842,'Africa/Casablanca'],['Marrakech',31.629,-7.981,'Africa/Casablanca'],['Alger',36.754,3.059,'Africa/Algiers'],['Oran',35.697,-0.633,'Africa/Algiers'],['Tunis',36.806,10.182,'Africa/Tunis'],['Dakar',14.716,-17.467,'Africa/Dakar'],['Abidjan',5.360,-4.008,'Africa/Abidjan'],['Bamako',12.639,-8.003,'Africa/Bamako'],['Kinshasa',-4.441,15.266,'Africa/Kinshasa'],['Douala',4.051,9.768,'Africa/Douala'],['Yaoundé',3.848,11.502,'Africa/Douala'],['Antananarivo',-18.879,47.508,'Indian/Antananarivo'],['Beyrouth',33.894,35.502,'Asia/Beirut'],
+['Pékin',39.904,116.407,'Asia/Shanghai'],['Shanghai',31.230,121.474,'Asia/Shanghai'],['Canton (Guangzhou)',23.129,113.264,'Asia/Shanghai'],['Wenzhou',27.994,120.699,'Asia/Shanghai'],['Hong Kong',22.320,114.169,'Asia/Hong_Kong'],['Taipei',25.033,121.565,'Asia/Taipei'],['Tokyo',35.676,139.650,'Asia/Tokyo'],['Séoul',37.566,126.978,'Asia/Seoul'],['Hanoï',21.028,105.854,'Asia/Bangkok'],['Hô Chi Minh-Ville',10.823,106.630,'Asia/Ho_Chi_Minh'],['Phnom Penh',11.556,104.928,'Asia/Phnom_Penh'],['Bangkok',13.756,100.502,'Asia/Bangkok'],['Singapour',1.352,103.820,'Asia/Singapore'],['Mumbai',19.076,72.878,'Asia/Kolkata'],
+['Londres',51.507,-0.128,'Europe/London'],['Berlin',52.520,13.405,'Europe/Berlin'],['Madrid',40.417,-3.704,'Europe/Madrid'],['Barcelone',41.385,2.173,'Europe/Madrid'],['Rome',41.903,12.496,'Europe/Rome'],['Milan',45.464,9.190,'Europe/Rome'],['Lisbonne',38.722,-9.139,'Europe/Lisbon'],['Amsterdam',52.368,4.904,'Europe/Amsterdam'],['New York',40.713,-74.006,'America/New_York'],['Los Angeles',34.052,-118.244,'America/Los_Angeles'],['Mexico',19.433,-99.133,'America/Mexico_City'],['São Paulo',-23.551,-46.633,'America/Sao_Paulo'],['Buenos Aires',-34.604,-58.382,'America/Argentina/Buenos_Aires'],['Sydney',-33.869,151.209,'Australia/Sydney']];
+const TYPES={
+generator:{n:'La source',off:'Générateur (Generator)',img:'Une source qui coule fort quand quelque chose l’appelle à couler.',strat:'Répondre',sig:'la satisfaction',ns:'la frustration',
+ p:'Tu as une énergie de fond, stable et généreuse, qui peut tenir longtemps quand elle sert quelque chose que tu aimes. Ton défi n’est pas de manquer d’énergie : c’est de la donner à ce qui ne t’appelle pas. Tu as peut-être déjà connu cette fatigue particulière, celle d’une journée entière passée à faire des choses auxquelles tu n’avais jamais vraiment dit oui.',
+ st:'Plutôt que de forcer les portes, laisse la vie venir à toi : une proposition, une question, une rencontre, une idée qui passe. Puis écoute ce que ton corps répond. Un vrai oui te met en mouvement sans effort ; un non se sent aussi, comme un repli.',
+ fo:['Une endurance rare pour ce qui te passionne','La capacité à maîtriser un savoir-faire en profondeur','Une présence rassurante, qui donne envie de construire avec toi'],
+ pi:['Dire oui par politesse, puis t’épuiser','Lancer des choses par la tête, sans élan du corps','Croire que la frustration veut dire que tu t’es trompé·e de vie, alors qu’elle signale souvent un palier'],
+ cs:'Cette semaine, avant chaque oui, attends une seconde et demande-toi : est-ce que mon corps s’allume, ou est-ce que je m’oblige ?'},
+mg:{n:'Le torrent',off:'Générateur manifestant (Manifesting Generator)',img:'De l’eau vive qui saute les étapes et trouve ses propres raccourcis.',strat:'Répondre, puis prévenir',sig:'la satisfaction',ns:'la frustration et la colère',
+ p:'Tu as l’énergie durable de la source et la vitesse de l’élan. Tu mènes plusieurs choses de front, tu sautes des étapes, puis tu reviens parfois en arrière pour celles que tu as oubliées. Ce n’est pas de la dispersion : c’est ta manière d’aller vite vers ce qui compte. On t’a peut-être dit qu’il fallait choisir une seule voie ; ta carte suggère plutôt que tu as le droit d’en essayer plusieurs.',
+ st:'Comme la source, tu avances le mieux en répondant à ce qui se présente, plutôt qu’en forçant. Et parce que tu vas vite, prévenir les personnes concernées avant de foncer t’évite bien des résistances : un simple « je pars là-dessus » suffit.',
+ fo:['Une rapidité qui étonne','Le talent de mener plusieurs projets à la fois','Le flair pour trouver le chemin le plus court'],
+ pi:['Partir avant d’avoir vraiment senti le oui','Oublier de prévenir, puis s’étonner que les autres résistent','Se juger « éparpillé·e » au lieu de reconnaître son rythme'],
+ cs:'La prochaine fois que tu changes de cap, dis-le à voix haute à une personne concernée avant d’agir, et observe ce que ça change.'},
+manifestor:{n:'La vague',off:'Manifesteur (Manifestor)',img:'Une vague qui se lève d’elle-même et redessine le rivage.',strat:'Prévenir avant d’agir',sig:'la paix',ns:'la colère',
+ p:'Tu portes en toi l’élan de commencer sans attendre qu’on te le demande. Tes idées arrivent comme des envies d’agir, et tu as besoin d’espace pour les suivre. Ce qui t’épuise, ce n’est pas l’action : c’est d’être freiné·e, contrôlé·e, de devoir demander la permission. Ton énergie vient par vagues : un grand élan, puis le besoin de te retirer pour te reposer.',
+ st:'Tu peux initier, c’est ta force. Ce qui adoucit ton chemin, c’est de prévenir les personnes que ton élan va toucher, avant d’agir. Pas pour demander l’autorisation : pour que la vague ne surprenne personne.',
+ fo:['L’audace de commencer','Une présence qui change l’ambiance','L’indépendance : tu n’as pas besoin d’attendre les autres'],
+ pi:['Agir sans prévenir, puis subir la résistance des autres','Se fermer pour éviter d’être contrôlé·e','Ne pas respecter ses temps de retrait'],
+ cs:'Avant ta prochaine décision qui touche quelqu’un, préviens-le en une phrase. Note si la colère baisse.'},
+projector:{n:'Le passeur',off:'Projecteur (Projector)',img:'Celle ou celui qui voit le gué et aide les autres à traverser.',strat:'Attendre d’être invité·e',sig:'le succès',ns:'l’amertume',
+ p:'Tu as un don pour voir les autres : comment ils fonctionnent, où ils se perdent, ce qui pourrait les aider. Ton énergie n’est pas faite pour travailler sans relâche, mais pour guider, orienter, voir juste. Tu as peut-être connu l’amertume d’avoir donné un conseil précieux que personne n’avait demandé, et qui est tombé à plat. Ce n’était pas ta valeur qui était en cause, c’était le moment.',
+ st:'Pour les grandes choses de ta vie (un travail, une relation, un lieu), attends que l’on reconnaisse ce que tu apportes et qu’on t’invite. En attendant, nourris ce que tu aimes étudier : c’est cela qui attire les bonnes invitations.',
+ fo:['Une lecture fine des personnes et des systèmes','Le talent de guider sans faire à la place','L’efficacité : tu sais obtenir beaucoup avec peu d’effort'],
+ pi:['Conseiller sans qu’on te le demande','Vouloir suivre le rythme des personnes qui ont une énergie continue','Chercher la reconnaissance là où on ne te voit pas'],
+ cs:'Cette semaine, retiens un conseil que tu as envie de donner, et attends qu’on te demande ton avis. Remarque comment il est reçu.'},
+reflector:{n:'Le lac',off:'Réflecteur (Reflector)',img:'Une eau calme qui reflète le ciel, et change avec lui.',strat:'Laisser passer une lune',sig:'la surprise',ns:'la déception',
+ p:'Ta carte est rare : aucun de tes centres n’est fixe. Tu reflètes les gens et les lieux autour de toi, comme un lac reflète le ciel. C’est pour cela que l’endroit où tu vis et les personnes que tu fréquentes comptent autant : ils te colorent. Tu peux te sentir différent·e d’un jour à l’autre, et ce n’est pas un manque de constance, c’est ta nature.',
+ st:'Pour les décisions importantes, donne-toi le temps d’un cycle de lune, environ vingt-neuf jours, et parles-en à plusieurs personnes de confiance pendant ce temps. Ce qui reste vrai d’un bout à l’autre du cycle, c’est ta réponse.',
+ fo:['Une sensibilité qui révèle la santé d’un groupe','Un regard neuf, que rien ne fige','La capacité à te laisser surprendre par la vie'],
+ pi:['Te croire « sans personnalité » alors que tu es un miroir précis','Rester dans un lieu ou un groupe qui t’éteint','Décider vite sous la pression des autres'],
+ cs:'Pendant un mois, note chaque soir ton humeur et le lieu où tu étais. Tu verras peut-être apparaître ton propre rythme.'}};
+const AUTH={
+emotional:{n:'Laisser passer la vague',off:'Autorité émotionnelle (plexus solaire)',p:'Tes décisions importantes ont besoin de temps. Tes émotions montent et redescendent comme une marée : au sommet, tout paraît évident, au creux, rien ne va. La clarté vient quand la vague s’est calmée. Une phrase peut devenir ton amie : « Je te réponds demain. »'},
+sacral:{n:'Le oui du ventre',off:'Autorité sacrale',p:'Ton corps répond avant ta tête : un élan, un « mmh » de oui, ou un léger repli. Pose-toi des questions fermées, ou demande à quelqu’un de te les poser, et écoute le son qui sort avant que la raison ne s’en mêle.'},
+splenic:{n:'L’intuition de l’instant',off:'Autorité splénique',p:'Ta sagesse parle doucement, une seule fois, sur le moment : une petite certitude, un « pas ça », une alerte. Elle ne se répète pas. Apprends à la reconnaître et à lui faire confiance, même quand tu ne peux pas l’expliquer.'},
+'ego-manifested':{n:'Ce que ton cœur veut',off:'Autorité du cœur (ego manifesté)',p:'Demande-toi simplement : est-ce que j’en ai vraiment envie ? Qu’est-ce que j’y gagne ? Ta volonté sait ce qui est juste pour toi. Écoute ce que tu dis quand tu parles de tes envies, sans te justifier.'},
+'ego-projected':{n:'Ce que ton cœur veut',off:'Autorité du cœur (ego projeté)',p:'Ta réponse vient quand tu parles de ce que tu veux vraiment, à une personne qui te reconnaît. Demande-toi : est-ce que j’en ai envie, et est-ce qu’on m’a invité·e ?'},
+self:{n:'T’entendre parler',off:'Autorité de l’identité (auto-projetée)',p:'Tu trouves ta réponse en parlant. Raconte ton choix à quelqu’un de confiance, non pour avoir son avis, mais pour entendre ta propre voix. Ce qui sonne juste dans ta bouche indique ta direction.'},
+mental:{n:'Le bon lieu, les bonnes oreilles',off:'Autorité mentale (ou « de l’environnement »)',p:'Tu n’as pas de boussole intérieure fixe pour décider : ta clarté vient en parlant à plusieurs personnes de confiance, dans un lieu où tu te sens bien. Ce n’est pas ta tête qui tranche ; elle t’aide à entendre ce qui résonne.'},
+lunar:{n:'Le temps d’une lune',off:'Autorité lunaire',p:'Pour les grandes décisions, donne-toi environ vingt-neuf jours. En un cycle de lune, tu traverses toutes tes humeurs : ce qui reste vrai d’un bout à l’autre est ta réponse.'}};
+const LINES=[null,
+{n:'les fondations',off:'investigateur',c:'Tu as besoin de comprendre à fond avant de te sentir en sécurité : tu creuses, tu lis, tu vérifies.',u:'sans y penser, tu cherches des bases solides avant d’avancer'},
+{n:'le don naturel',off:'ermite',c:'Tu as des talents que tu ne vois pas toujours toi-même, et tu as besoin de temps seul·e pour les laisser mûrir, jusqu’à ce qu’on vienne te chercher.',u:'tu as des dons naturels que les autres voient avant toi, et un vrai besoin de retrait'},
+{n:'l’essai',off:'martyr',c:'Tu apprends en essayant, en te trompant, en recommençant. Tes « erreurs » sont des découvertes : elles te montrent ce qui ne marche pas.',u:'ton corps apprend par l’expérience, les essais et les détours'},
+{n:'le réseau',off:'opportuniste',c:'Tes occasions viennent de tes liens. Tu as besoin d’un cercle fidèle, et c’est par lui que les portes s’ouvrent.',u:'tes amitiés et ton réseau t’ouvrent des portes, souvent sans que tu les aies cherchées'},
+{n:'le recours',off:'hérétique',c:'Les autres projettent sur toi des attentes : on vient te chercher quand il faut une solution. Tu as besoin de réponses pratiques et d’une réputation claire.',u:'on te prête facilement le rôle de celle ou celui qui sauve la situation'},
+{n:'le regard d’en haut',off:'modèle',c:'Ta vie se vit en trois temps : expérimenter, prendre du recul, puis devenir un exemple. Tu cherches ce qui est vrai et durable.',u:'tu portes discrètement l’envie d’être un exemple juste, une fois l’expérience faite'}];
+const CENT={
+head:{n:'La tête',r:'l’inspiration',d:'Tu as un flux régulier de questions et d’idées : ton esprit trouve toujours quelque chose à creuser.',o:'Tu captes les questions des autres et tu peux t’y perdre. Toutes celles qui tournent dans ta tête ne sont pas les tiennes.',q:'Est-ce que je me casse la tête pour des questions qui ne me regardent pas ?'},
+ajna:{n:'Le front',r:'la pensée',d:'Tu as une façon de penser constante et fiable : on reconnaît ta logique.',o:'Ta pensée est souple : tu vois plusieurs points de vue à la fois. Inutile de faire semblant d’être sûr·e.',q:'Est-ce que je fais semblant d’être certain·e ?'},
+throat:{n:'La gorge',r:'l’expression',d:'Tu as une voix reconnaissable et une manière constante de t’exprimer et d’agir.',o:'Tu peux ressentir une pression à parler pour être vu·e. Ta parole porte mieux quand on t’a laissé une place.',q:'Est-ce que je parle pour qu’on me remarque ?'},
+g:{n:'Le cœur d’identité',r:'la direction',d:'Tu as un sens stable de qui tu es et de là où tu vas, même quand tu ne sais pas l’expliquer.',o:'Ton identité est fluide : les lieux et les gens te transforment. Choisir les bons lieux, c’est choisir qui tu deviens.',q:'Est-ce que je cherche l’amour et ma direction au mauvais endroit ?'},
+heart:{n:'La volonté',r:'la volonté',d:'Tu as une volonté sur laquelle compter, à condition de te reposer après l’effort et de ne promettre que ce que tu veux vraiment.',o:'Tu n’as rien à prouver. Tu peux pourtant te sentir obligé·e de te justifier, de te surpasser, de promettre trop.',q:'Est-ce que j’essaie de prouver ma valeur ?'},
+spleen:{n:'La rate',r:'l’instinct',d:'Tu as un système d’alerte intérieur fiable, et un bien-être de fond assez stable.',o:'Tu peux t’accrocher à ce qui te rassure, même quand ce n’est plus bon pour toi : une relation, un travail, une habitude.',q:'Est-ce que je reste par peur de lâcher ?'},
+sp:{n:'Le plexus solaire',r:'les émotions',d:'Tu vis tes émotions en vagues, avec intensité, et elles colorent l’ambiance autour de toi.',o:'Tu ressens fort les émotions des autres, parfois plus qu’eux. Tu peux éviter les conflits pour garder la paix.',q:'Est-ce que j’évite la vérité pour ne pas faire de vagues ?'},
+sacral:{n:'Le sacré',r:'l’énergie de vie',d:'Tu as une énergie durable, qui se renouvelle quand tu fais ce qui te plaît.',o:'Ton énergie n’est pas faite pour durer sans pause. Tu sais rarement quand c’est assez : apprends à t’arrêter avant l’épuisement.',q:'Est-ce que je sais quand c’est assez ?'},
+root:{n:'La racine',r:'la poussée',d:'Tu gères la pression à ta façon, avec un rythme qui t’est propre.',o:'Tu ressens la pression du monde et tu te dépêches pour t’en libérer. Tout n’est pas urgent.',q:'Est-ce que je me presse pour ne plus sentir la pression ?'}};
+const OPEN_ORDER=['sp','g','heart','sacral','spleen','root','head','ajna','throat'];
+const GATES={1:'créer à sa façon',2:'savoir où aller',3:'mettre de l’ordre dans le nouveau',4:'trouver des réponses',5:'les rythmes réguliers',6:'la juste distance, l’intimité',7:'guider le groupe',8:'apporter sa touche unique',9:'se concentrer sur le détail',10:'s’aimer tel·le qu’on est',11:'les idées et l’imagination',12:'la parole choisie, la prudence',13:'l’écoute, les confidences',14:'faire fructifier ses ressources',15:'aimer la diversité humaine',16:'l’enthousiasme qui se travaille',17:'les opinions, la vision',18:'corriger, améliorer',19:'sentir les besoins',20:'l’instant présent',21:'garder la main',22:'la grâce, l’ouverture du cœur',23:'simplifier, traduire l’intuition',24:'revenir sur une idée jusqu’à l’éclairer',25:'l’innocence, l’amour sans condition',26:'convaincre, savoir transmettre',27:'prendre soin, nourrir',28:'donner un sens à la lutte',29:'dire oui, s’engager',30:'le désir, le feu des sentiments',31:'l’influence, mener par la voix',32:'sentir ce qui durera',33:'se retirer, raconter après coup',34:'la force d’agir',35:'l’envie de vivre des expériences',36:'traverser les crises',37:'l’amitié, les accords',38:'se battre pour ce qui compte',39:'provoquer, réveiller',40:'la solitude qui recharge',41:'le rêve, le début d’un cycle',42:'mener à terme',43:'l’éclair de compréhension',44:'le flair pour les gens',45:'rassembler, partager',46:'la joie d’habiter son corps',47:'comprendre après coup',48:'la profondeur du savoir',49:'les principes, savoir dire non',50:'les valeurs, veiller sur les autres',51:'le courage face au choc',52:'l’immobilité, la concentration',53:'commencer, lancer',54:'l’ambition, s’élever',55:'l’abondance des humeurs',56:'raconter, stimuler',57:'l’intuition fine',58:'la joie d’améliorer',59:'tomber les barrières',60:'accepter les limites',61:'le mystère, la vérité intérieure',62:'nommer précisément',63:'le doute qui vérifie',64:'la confusion avant la clarté'};
+const CHN={'1-8':['l’inspiration','Tu as besoin d’exprimer ta façon unique de voir, et ton exemple donne aux autres l’envie d’oser.'],
+'2-14':['le cap et les ressources','Ton énergie suit une direction intérieure : quand tu es aligné·e, les moyens finissent par venir.'],
+'3-60':['l’élan du changement','Tu avances par paliers : de longues périodes calmes, puis des bonds soudains.'],
+'4-63':['la logique','Ton esprit doute, vérifie et cherche des réponses qui tiennent debout.'],
+'5-15':['le rythme','Tu as ton propre tempo, et ton énergie aime les rythmes réguliers.'],
+'6-59':['l’intimité','Tu crées vite de la proximité ; ton humeur ouvre ou ferme la porte.'],
+'7-31':['la voix qui guide','On t’écoute quand tu prends la parole pour orienter un groupe, surtout si on te l’a demandé.'],
+'9-52':['la concentration','Tu sais te poser et creuser une seule chose longtemps.'],
+'10-20':['l’éveil','Être toi-même, ici et maintenant, et le dire simplement.'],
+'10-34':['la conviction','Tu suis ce en quoi tu crois avec force, même seul·e.'],
+'10-57':['l’instinct d’être soi','Ton intuition te guide pour rester fidèle à toi-même et en sécurité.'],
+'11-56':['la curiosité','Tu cherches des idées et tu les partages en histoires.'],
+'12-22':['l’ouverture','Ta parole touche profondément quand ton humeur est juste.'],
+'13-33':['le témoin','Tu écoutes, tu gardes en mémoire, puis tu racontes ce que la vie t’a appris.'],
+'16-48':['le talent','Tu approfondis un savoir-faire jusqu’à la maîtrise.'],
+'17-62':['l’organisation','Tu mets les idées en ordre et tu les expliques avec précision.'],
+'18-58':['l’amélioration','Tu vois ce qui pourrait être mieux, et ça te donne de l’énergie.'],
+'19-49':['la sensibilité','Tu sens les besoins des autres, et tu poses tes conditions pour t’engager.'],
+'20-34':['le charisme','Tu es en mouvement, occupé·e, avec une énergie qui se voit.'],
+'20-57':['l’intuition parlée','Ton intuition s’exprime sur le moment, en mots justes.'],
+'21-45':['la gestion','Tu aimes avoir la main sur les ressources et en prendre soin pour le groupe.'],
+'23-43':['l’original','Tu as des intuitions neuves, qu’il faut apprendre à expliquer.'],
+'24-61':['la conscience','Ton esprit tourne autour des grandes questions, jusqu’à l’évidence.'],
+'25-51':['le saut','Tu as le courage de te lancer dans l’inconnu.'],
+'26-44':['la transmission','Tu sens ce qui marche et tu sais le faire valoir.'],
+'27-50':['la préservation','Tu prends soin des autres et tu veilles aux valeurs communes.'],
+'28-38':['la lutte qui a du sens','Tu as besoin d’un combat qui en vaille la peine.'],
+'29-46':['la découverte','Quand tu t’engages, tu vas au bout, et tu découvres en chemin.'],
+'30-41':['le désir','Tu rêves fort ; l’envie d’expériences nouvelles te porte.'],
+'32-54':['la transformation','Tu as de l’ambition et le flair de ce qui durera.'],
+'34-57':['la réactivité','Tu réagis vite et juste, avec ton corps.'],
+'35-36':['l’expérience','Tu as besoin de vivre des choses, même mouvementées, pour grandir.'],
+'37-40':['la communauté','Tu donnes beaucoup aux tiens, si l’on respecte ton besoin de repos.'],
+'39-55':['l’humeur créative','Tes humeurs sont riches, créatives, et vont et viennent.'],
+'42-53':['la maturation','Tu commences et tu termines des cycles, un pas après l’autre.'],
+'47-64':['l’abstraction','Ton esprit transforme le passé en compréhension.']};
+const PLN={Sun:'Soleil',Earth:'Terre',NorthNode:'Nœud nord',SouthNode:'Nœud sud',Moon:'Lune',Mercury:'Mercure',Venus:'Vénus',Mars:'Mars',Jupiter:'Jupiter',Saturn:'Saturne',Uranus:'Uranus',Neptune:'Neptune',Pluto:'Pluton'};
+const SIGNS=['Bélier','Taureau','Gémeaux','Cancer','Lion','Vierge','Balance','Scorpion','Sagittaire','Capricorne','Verseau','Poissons'];
+</script><script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const clamp=x=>Math.max(-1,Math.min(1,x));
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const HD=makeHD(Astronomy);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+/* heure locale -> UTC via Intl (historique des fuseaux, heure d'été comprise) */
+function tzOff(tz,ms){const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});const p={};for(const x of f.formatToParts(new Date(ms)))p[x.type]=x.value;return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-ms)/6e4}
+function localToUtc(y,m,d,h,mi,tz){const g=Date.UTC(y,m-1,d,h,mi);let off=tzOff(tz,g),u=g-off*6e4;const o2=tzOff(tz,u);if(o2!==off)u=g-o2*6e4;return new Date(u)}
+$('cities').innerHTML=CITIES.map(c=>`<option value="${esc(c[0])}">`).join('');
+try{$('tzs').innerHTML=Intl.supportedValuesOf('timeZone').map(z=>`<option value="${z}">`).join('')}catch(e){}
+$('other').onclick=()=>{$('manual').classList.toggle('on');if($('manual').classList.contains('on'))$('lat').focus()};
+if(window.Lieu)window.LIEU_PL=Lieu.attach({input:'pl',lat:'lat',lon:'lon',tz:'tz',manual:'manual',date:'bd',time:'bt'});
+
+/* données : les nôtres, sinon celles d'un autre outil, sinon l'exemple */
+const KEY='human-design-v1';
+const BF=['fn','bd','bt','pl','lat','lon','tz'];
+const SAMPLE={fn:'Camille',bd:'1991-05-14',bt:'08:30',pl:'Lyon',lat:'',lon:'',tz:'',manual:false,sample:true};
+let st=LS(KEY),from='';
+if(!st||!st.bd){st=null;
+ for(const [k,f] of [['theme-occidental-v1','ton thème astral'],['langages-amour-naissance-v1','tes langages de l’amour'],['big-five-naissance-v1','tes 5 grands traits'],['attachement-naissance-v1','ton test d’attachement'],['enneagramme-naissance-v1','tes 9 visages'],['seize-profils-naissance-v1','tes 16 profils'],['disc-elans-naissance-v1','tes 4 élans'],['profil-croise-v1','ton profil croisé']]){
+  const b=LS(k);if(b&&b.bd&&!b.sample){st={...b};from=f;break}}
+ if(st&&!st.fn){for(const k of ['big-five-v1','attachement-v1','enneagramme-v1','seize-profils-v1','disc-elans-v1','langages-amour-v1']){const a=LS(k);if(a&&a.nm){st.fn=a.nm.trim().split(/\s+/)[0];break}}}
+}
+st=st||SAMPLE;
+BF.forEach(k=>$(k).value=st[k]||'');if(st.manual)$('manual').classList.add('on');
+if(from)$('from').textContent=`Données reprises de ${from}.`;
+const readF=()=>{const v={};BF.forEach(k=>v[k]=$(k).value.trim());v.manual=$('manual').classList.contains('on');return v};
+
+function compute(v){
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v.bd||'');if(!m)return {error:'Indique ta date de naissance complète.'};
+ const y=+m[1],mo=+m[2],d=+m[3];if(y<1900||y>2100)return {error:'Choisis une année entre 1900 et 2100.'};
+ const errs=[];let place=null;
+ if(v.lat&&v.lon){const la=parseFloat(String(v.lat).replace(',','.')),lo=parseFloat(String(v.lon).replace(',','.'));let tz=v.tz||'UTC';
+  try{new Intl.DateTimeFormat('fr',{timeZone:tz})}catch(e){errs.push('Fuseau horaire inconnu : UTC utilisé.');tz='UTC'}
+  if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180)place={name:v.pl||`${la.toFixed(2)}, ${lo.toFixed(2)}`,lat:la,lon:lo,tz};else errs.push('Coordonnées invalides : latitude entre -90 et 90, longitude entre -180 et 180.')}
+ else if(v.pl){const c=CITIES.find(c=>fold(c[0])===fold(v.pl))||CITIES.find(c=>fold(c[0]).startsWith(fold(v.pl)));
+  if(c)place={name:c[0],lat:c[1],lon:c[2],tz:c[3]};else errs.push(`« ${v.pl} » n’a pas été trouvé : choisis une ligne dans la liste des lieux, ou saisis ses coordonnées.`)}
+ const tz=place?place.tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+ const hasT=/^\d{2}:\d{2}$/.test(v.bt||'');const [hh,mi]=hasT?v.bt.split(':').map(Number):[12,0];
+ const date=localToUtc(y,mo,d,hh,mi,tz);const ch=HD.chart(date);
+ let stab=null;
+ if(!hasT){const all=[];for(let k=0;k<48;k++){all.push(HD.chart(localToUtc(y,mo,d,Math.floor(k/2),(k%2)*30,tz)))}
+  const same=f=>all.filter(c=>f(c)===f(ch)).length/all.length;
+  stab={type:same(c=>c.type),auth:same(c=>c.auth),prof:same(c=>c.profile.join('/')),cent:same(c=>[...c.defined].sort().join()),types:[...new Set(all.map(c=>c.type))],profs:[...new Set(all.map(c=>c.profile.join('/')))]}}
+ return {v,y,mo,d,hasT,place,tz,date,ch,stab,errs}}
+
+/* ---------- la carte : neuf bassins, des rivières ---------- */
+const POS={head:[200,46],ajna:[200,132],throat:[200,224],g:[200,324],heart:[294,290],spleen:[76,426],sp:[324,426],sacral:[200,458],root:[200,552]};
+const RAD={g:28,sacral:28};
+const LBL={head:[234,51,'start'],ajna:[234,137,'start'],throat:[234,216,'start'],g:[164,352,'end'],heart:[326,296,'start'],spleen:[76,472,'middle'],sp:[324,472,'middle'],sacral:[238,494,'start'],root:[234,580,'start']};
+const BEND={'throat-sacral':58,'heart-spleen':-46,'sacral-throat':-58,'spleen-heart':46};
+function geom(){const groups={};
+ HD.CHANNELS.forEach(([a,b])=>{const ca=HD.G2C[a],cb=HD.G2C[b];const k=[ca,cb].sort().join('|');(groups[k]=groups[k]||[]).push([a,b])});
+ const out=[];
+ for(const k in groups){const L=groups[k];L.forEach(([a,b],i)=>{const ca=HD.G2C[a],cb=HD.G2C[b];const [ax,ay]=POS[ca],[bx,by]=POS[cb];
+  const dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
+  const bend=BEND[ca+'-'+cb]||0;const cx=(ax+bx)/2+nx*bend,cy=(ay+by)/2+ny*bend;
+  const off=(i-(L.length-1)/2)*14;
+  const dir=(px,py,qx,qy)=>{const l=Math.hypot(qx-px,qy-py);return [(qx-px)/l,(qy-py)/l]};
+  const [u1x,u1y]=bend?dir(ax,ay,cx,cy):[ux,uy],[u2x,u2y]=bend?dir(bx,by,cx,cy):[-ux,-uy];
+  const ra=(RAD[ca]||23)-2,rb=(RAD[cb]||23)-2;
+  const A=[ax+u1x*ra+nx*off,ay+u1y*ra+ny*off],B=[bx+u2x*rb+nx*off,by+u2y*rb+ny*off];
+  let h1,h2,M;
+  if(bend){const C=[cx+nx*off,cy+ny*off];const AC=[(A[0]+C[0])/2,(A[1]+C[1])/2],CB=[(C[0]+B[0])/2,(C[1]+B[1])/2];M=[(AC[0]+CB[0])/2,(AC[1]+CB[1])/2];
+   h1=`M${A} Q${AC} ${M}`;h2=`M${M} Q${CB} ${B}`}
+  else{M=[(A[0]+B[0])/2,(A[1]+B[1])/2];h1=`M${A} L${M}`;h2=`M${M} L${B}`}
+  const lab=(P,u)=>[P[0]+u[0]*14,P[1]+u[1]*14];
+  out.push({a,b,h1,h2,la:lab(A,[u1x,u1y]),lb:lab(B,[u2x,u2y])})})}
+ return out}
+const GEO=geom();
+function draw(ch){
+ const s=$('bg');const gates=ch.gates;const def=ch.defined;const chset=new Set(ch.chans.map(c=>c.join('-')));
+ const half=(path,g)=>{const w=gates.get(g);let o=`<path d="${path}" stroke="#f3f4fb" stroke-opacity=".13" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+  if(w&1)o+=`<path d="${path}" stroke="#f3f4fb" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+  if(w===2)o+=`<path d="${path}" stroke="#ff8a70" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+  if(w===3)o+=`<path d="${path}" stroke="#ff8a70" stroke-width="5" stroke-dasharray="5 5" fill="none"/>`;return o};
+ let o=`<defs><radialGradient id="gd" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe3a6"/><stop offset="1" stop-color="#e0a640"/></radialGradient></defs>`;
+ let labs='',flows='';
+ for(const g of GEO){o+=half(g.h1,g.a)+half(g.h2,g.b);
+  if(chset.has(g.a+'-'+g.b))flows+=`<path class="flow" d="${g.h1} ${g.h2.replace(/^M[^ QL]+ /,'')}" stroke="#2a2f55" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  for(const [gt,P] of [[g.a,g.la],[g.b,g.lb]])if(gates.has(gt))labs+=`<text x="${P[0].toFixed(1)}" y="${P[1].toFixed(1)}" class="gl">${gt}</text>`}
+ o+=flows;
+ for(const c of HD.CENTERS){const [x,y]=POS[c],r=RAD[c]||23,d=def.has(c);
+  o+=d?`<circle cx="${x}" cy="${y}" r="${r+7}" fill="#f2c46d" fill-opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#gd)" stroke="#fff1c9" stroke-width="1.5"/>`
+   :`<circle cx="${x}" cy="${y}" r="${r}" fill="#1d2340" stroke="#f3f4fb" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+  const [lx,ly,an]=LBL[c];o+=`<text x="${lx}" y="${ly}" text-anchor="${an}" class="cl">${CENT[c].r}</text>`}
+ s.innerHTML=`<style>.gl{font:700 10px Figtree,sans-serif;fill:#f3f4fb;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#1d2340;stroke-width:3px}.cl{font:600 13px Figtree,sans-serif;fill:#f3f4fb;fill-opacity:.9;paint-order:stroke;stroke:#1d2340;stroke-width:4px}</style>`+o+labs}
+
+/* ---------- rendu ---------- */
+const DEFN=['aucune définition','une définition simple (tout est relié)','une définition double (deux îlots)','une définition triple (trois îlots)','une définition quadruple (quatre îlots)'];
+const TYPE_WHY={generator:'ton sacré est fixe et aucun moteur n’est relié à ta gorge',mg:'ton sacré est fixe et un moteur (sacré, émotions, volonté ou racine) est relié à ta gorge',manifestor:'ton sacré est ouvert et un moteur est relié à ta gorge',projector:'ton sacré est ouvert et aucun moteur n’est relié à ta gorge',reflector:'aucun de tes neuf centres n’est fixe'};
+const SN=l=>SIGNS[Math.floor(HD.norm(l)/30)];
+const dm=l=>{const x=HD.norm(l)%30;let a=Math.floor(x),m=Math.round((x-a)*60);if(m===60){a++;m=0}return `${a}°${String(m).padStart(2,'0')}′`};
+const pct=x=>Math.round(x*100)+' %';
+let R=null;
+const TRY={generator:'de répondre plutôt que de forcer',mg:'de répondre, puis de prévenir avant de foncer',manifestor:'de prévenir avant d’agir',projector:'d’attendre qu’on t’invite pour les grandes choses',reflector:'de laisser passer une lune avant les grands choix'};
+const AV={emotional:'de laisser passer la vague','sacral':'d’écouter le oui de ton ventre',splenic:'d’écouter ton intuition de l’instant','ego-manifested':'d’écouter ce que ton cœur veut','ego-projected':'d’écouter ce que ton cœur veut',self:'de t’entendre parler',mental:'de chercher le bon lieu et les bonnes oreilles',lunar:'de prendre le temps d’une lune'};
+function render(){
+ const c=R,ch=c.ch,v=c.v,nm=(v.fn||'').trim().split(/\s+/)[0],T=TYPES[ch.type],Au=AUTH[ch.auth],[p1,p2]=ch.profile;
+ $('err').textContent=c.errs.join(' ');
+ const when=`${c.d} ${MOIS[c.mo-1]} ${c.y}`+(c.hasT?` à ${v.bt.replace(':',' h ')}`:'')+(c.place?`, ${c.place.name}`:'');
+ $('who').textContent=(v.sample?'Exemple à remplacer par tes données : ':'')+(nm?`${nm}, née ou né le ${when}`:`Né·e le ${when}`);
+ $('big').textContent=T.n;$('img').textContent=T.img;
+ $('kv').innerHTML=[['Pour avancer',T.strat],['Pour décider',Au.n],['Ton profil',`${p1}/${p2} · ${LINES[p1].n} et ${LINES[p2].n}`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+ if(!c.hasT){const S=c.stab;const sure=[],var_=[];
+  (S.type===1?sure:var_).push('ton type');(S.auth===1?sure:var_).push('ta façon de décider');(S.prof===1?sure:var_).push('ton profil');(S.cent===1?sure:var_).push('tes centres');
+  $('tnote').innerHTML=`Sans heure de naissance, ta carte est lue à midi. La Lune change de porte toutes les dix heures environ, donc certaines choses peuvent bouger. ${sure.length?`Sûr toute la journée : ${sure.join(', ')}. `:''}${var_.length?`Peut changer selon l’heure : ${var_.join(', ')}${S.types.length>1?` (types possibles : ${S.types.map(t=>TYPES[t].n.toLowerCase()).join(', ')})`:''}. Ajoute ton heure pour trancher.`:''}`;$('tnote').hidden=false}
+ else $('tnote').hidden=true;
+ const cr=[ch.pers[0].gate,ch.pers[1].gate,ch.des[0].gate,ch.des[1].gate];
+ $('whyT').innerHTML=`<p>Dans le vocabulaire officiel, ${T.n.toLowerCase()} s’appelle <b>${T.off}</b>, parce que ${TYPE_WHY[ch.type]}. Sa stratégie : « ${T.strat.toLowerCase()} ». Sa signature : ${T.sig} ; son signal d’alerte : ${T.ns}.</p>
+  <p>« ${Au.n} » correspond à l’<b>${Au.off.charAt(0).toLowerCase()+Au.off.slice(1)}</b>. Le profil ${p1}/${p2} s’appelle officiellement <b>${LINES[p1].off} / ${LINES[p2].off}</b> : le premier chiffre vient de la ligne de ton Soleil conscient, le second de ton Soleil inconscient. Nos noms (« ${LINES[p1].n} », « ${LINES[p2].n} ») sont des images à nous.</p>
+  <p>Ta carte a ${DEFN[ch.parts]}. Ta « croix d’incarnation », le thème de vie selon le Human Design, est formée par les portes ${cr[0]} et ${cr[1]} (Soleil et Terre conscients) et ${cr[2]} et ${cr[3]} (Soleil et Terre inconscients).</p>`;
+ draw(ch);
+ /* lettre */
+ const opens=OPEN_ORDER.filter(k=>!ch.defined.has(k)),key=opens[0];
+ const P=[`<p>${esc(nm?nm+',':'Toi,')}</p>`,
+  `<p>Ta carte est un dessin de ton énergie, tiré du ciel au moment de ta naissance et de celui d’environ trois mois plus tôt. Ce n’est pas une prédiction, plutôt un miroir que l’on tend : garde ce qui te parle, laisse le reste.</p>`,
+  `<h3>${esc(T.n)}</h3><p>${esc(T.p)}</p>`,
+  `<h3>Comment avancer</h3><p>${esc(T.st)} Quand tu es sur ton chemin, tu ressens ${esc(T.sig)}. Quand tu t’en éloignes, c’est souvent ${esc(T.ns)} qui te prévient.</p>`,
+  `<h3>Comment décider</h3><p>${esc(Au.p)}</p>`,
+  `<h3>Ton profil, ${p1}/${p2}</h3><p>${esc(LINES[p1].c)} Et, plus discrètement, ${esc(LINES[p2].u)}.</p>`];
+ if(ch.type==='reflector')P.push(`<h3>Là où tu reflètes les autres</h3><p>Tous tes centres sont ouverts : tu goûtes l’énergie de chaque personne que tu croises. Ce n’est pas une fragilité, c’est un instrument. Ta question de fond : « Est-ce que ce que je ressens m’appartient, ou est-ce que je le reflète ? »</p>`);
+ else if(opens.length){const k2=opens[1];P.push(`<h3>Là où tu absorbes les autres</h3><p>${esc(CENT[key].o)}${k2?` ${esc(CENT[k2].o)}`:''} Ce sont aussi tes lieux de sagesse : en apprenant à reconnaître ce qui vient des autres, tu deviens capable de sentir ce qui se passe chez eux.</p>`)}
+ else P.push(`<h3>Une carte très définie</h3><p>Tous tes centres sont fixes : tu as une énergie constante et reconnaissable. Ton défi est plutôt de laisser de la place aux autres, qui ne fonctionnent pas comme toi.</p>`);
+ if(ch.chans.length){const L=ch.chans.slice(0,2).map(x=>CHN[x.join('-')]);P.push(`<h3>Ce qui est fixe en toi</h3><p>${L.map(l=>esc(l[1])).join(' ')}</p>`)}
+ P.push(`<p>Ta carte ne dit pas qui tu dois être. Elle propose une expérience : pendant quelques semaines, essaie ${TRY[ch.type]} et, pour décider, ${AV[ch.auth]}. Puis regarde si ta vie devient un peu plus légère.</p>`);
+ $('letter').innerHTML=P.join('');
+ $('forces').innerHTML=T.fo.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('pieges').innerHTML=T.pi.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('conseil').textContent=T.cs;
+ $('qq').textContent=ch.type==='reflector'?'Qu’est-ce qui m’appartient vraiment, dans ce que je ressens aujourd’hui ?':key?CENT[key].q:'Où est-ce que je laisse de la place aux autres ?';
+ /* centres */
+ $('centers').innerHTML=HD.CENTERS.map(k=>{const d=ch.defined.has(k),C=CENT[k];return `<div class="cc ${d?'def':'open'}"><h3>${C.n}<span>${d?'fixe':'ouvert'} · ${C.r}</span></h3><p>${esc(d?C.d:C.o)}</p>${d?'':`<p class="q">${esc(C.q)}</p>`}</div>`}).join('');
+ /* canaux, portes */
+ const side=g=>{const w=ch.gates.get(g);return w===3?'<span class="side b">les deux</span>':w===1?'<span class="side p">conscient</span>':'<span class="side d">inconscient</span>'};
+ $('chintro').textContent=ch.chans.length?`Un canal relie deux centres quand tu as les deux portes de ses extrémités. Tu en as ${ch.chans.length===1?'un':ch.chans.length} : ce sont tes énergies les plus constantes.`:'Ta carte n’a aucun canal complet : aucune énergie n’est fixée en toi, tu les découvres au contact des autres.';
+ $('chans').innerHTML=ch.chans.map(([a,b])=>{const l=CHN[a+'-'+b];return `<div class="chr"><div class="num">${a} – ${b}</div><div><h3>${cap(l[0])}</h3><p style="margin:0">${esc(l[1])} <span class="small muted">De ${CENT[HD.G2C[a]].r} à ${CENT[HD.G2C[b]].r}.</span></p></div></div>`}).join('');
+ const inCh=new Set(ch.chans.flat());
+ $('gates').innerHTML=[...ch.gates.keys()].sort((a,b)=>a-b).map(g=>`<li><b>${g}</b><span>${esc(GATES[g])} ${side(g)}${inCh.has(g)?'':' <span class="small muted">seule</span>'}</span></li>`).join('');
+ const fmt=t=>`${t.getUTCDate()} ${MOIS[t.getUTCMonth()]} ${t.getUTCFullYear()} à ${String(t.getUTCHours()).padStart(2,'0')} h ${String(t.getUTCMinutes()).padStart(2,'0')} (heure universelle)`;
+ $('whyC').innerHTML=`<p>Le Human Design lit deux instants. Le premier est ta naissance, le ${fmt(c.date)} : c’est ta part <b>consciente</b> (la « personnalité »). Le second est le moment où le Soleil se trouvait 88° plus tôt sur sa route, environ trois mois avant, ici le ${fmt(ch.designDate)} : c’est ta part <b>inconsciente</b> (le « design »), celle que les autres voient souvent avant toi.</p>
+  <p>Pour chacun, on place 13 points : le Soleil, la Terre (à l’opposé du Soleil), les nœuds lunaires (nœud vrai), la Lune et les planètes de Mercure à Pluton. Le zodiaque est découpé en 64 portes de 5,625°, en commençant par la porte 41 à 2° du Verseau ; chaque porte a 6 lignes de 0,9375°. Les positions viennent du même moteur astronomique que notre outil d’astrologie (astronomy-engine).</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>Point</th><th>Conscient</th><th>Inconscient</th></tr></thead><tbody>${ch.pers.map((a,i)=>{const b=ch.des[i];return `<tr><td>${PLN[a.key]}</td><td class="n">${a.gate}.${a.line} <span class="muted">(${dm(a.lon)} ${SN(a.lon)})</span></td><td class="n">${b.gate}.${b.line} <span class="muted">(${dm(b.lon)} ${SN(b.lon)})</span></td></tr>`}).join('')}</tbody></table></div>
+  <p>Vérification : sur cinq cartes publiées (un exemple complet de 26 positions, puis Donald Trump, Angelina Jolie, Brad Pitt et George W. Bush), nous retrouvons les mêmes portes, lignes, types, profils, autorités et canaux. Comparé à l’éphéméride suisse sur 52 000 positions, 99,9 % tombent dans la même ligne ; les rares écarts concernent des points posés à quelques secondes d’arc d’une frontière.</p>${c.hasT?'':'<p>Sans heure, la Lune et parfois les lignes peuvent changer dans la journée : vérifie avec ton heure.</p>'}`;
+ renderX();
+ if(!v.sample)try{localStorage.setItem(KEY,JSON.stringify({...v,res:{type:ch.type,auth:ch.auth,profile:ch.profile,defined:[...ch.defined],chans:ch.chans.map(x=>x.join('-')),gates:[...ch.gates.keys()],hasT:c.hasT}}))}catch(e){}
+}
+
+/* ---------- croisements ---------- */
+const VD={c:'Ça converge',d:'Une question',n:'Neutre',p:'En partie',f:'Même ciel'};
+const n50=s=>clamp((s-50)/50);
+const Q16='+-++-+--+-++-+--+-++++----++-+--+--+-++-';
+function read16(){const s=LS('seize-profils-v1');if(s&&Array.isArray(s.ans)&&s.ans.length===40&&s.ans.every(x=>x!==null)){const v=[0,0,0,0];s.ans.forEach((a,j)=>{v[j%4]+=(Q16[j]==='+'?1:-1)*(a-2)/20});return v}return null}
+function readDisc(){const s=LS('disc-elans-v1');if(s&&Array.isArray(s.ans)&&s.ans.length===24&&s.ans.every(a=>a&&a.m!==null&&a.l!==null)){const c=[0,0,0,0];s.ans.forEach(a=>{c[a.m]++;c[a.l]--});return c}return null}
+function readEnn(){const s=LS('enneagramme-v1');if(s&&Array.isArray(s.ans)&&s.ans.length===54&&s.ans.every(x=>x!==null)){const raw=Array(9).fill(0);let j=0;for(let r=0;r<6;r++)for(let k=0;k<9;k++){raw[(k*4+r*2)%9]+=s.ans[j++]}let t=0;raw.forEach((x,i)=>{if(x>raw[t])t=i});return t}return null}
+const readAtt=()=>{const s=LS('attachement-v1');return s&&s.res&&typeof s.res.a==='number'?s.res:null};
+const readB5=()=>{const s=LS('big-five-v1');return s&&s.res&&typeof s.res.O==='number'?s.res:null};
+/* attentes tirées de la carte : table de notre choix */
+const EXP_E={mg:.4,manifestor:.4,generator:.1,projector:-.2,reflector:-.1};
+function verdict(pairs){const sig=pairs.filter(([e])=>Math.abs(e)>=.15);if(!sig.length)return 'n';const ok=sig.filter(([e,t])=>Math.sign(e)===Math.sign(t)&&Math.abs(t)>=.1).length,ko=sig.filter(([e,t])=>Math.sign(e)!==Math.sign(t)&&Math.abs(t)>=.1).length;
+ return ok===sig.length?'c':ko===sig.length?'d':'p'}
+const xcard=(t,vd,src,body,why)=>`<div class="xc"><h3>${t} <span class="vd ${vd}">${VD[vd]}</span></h3><p class="small muted">${src}</p><p>${body}</p><p class="small muted">${why}</p></div>`;
+const miss=(t,m)=>`<div class="xc off"><h3>${t}</h3><p class="muted small">${m}</p></div>`;
+const VTXT={c:'Ton test va dans le même sens.',d:'Ton test dit plutôt l’inverse. Ce n’est pas une erreur : laquelle des deux images te ressemble le plus aujourd’hui ?',p:'Ton test le confirme en partie.',n:'Rien de net ne se dégage ici : ton test reste ton repère.'};
+function renderX(){const ch=R.ch,out=[];const t=ch.type,emo=ch.auth==='emotional';
+ /* astrologie : le même calcul, pas un choix */
+ const sP=ch.pers[0].lon,sD=ch.des[0].lon,mP=ch.pers[4].lon;
+ out.push(xcard('Ton thème astral','f',`Soleil ${dm(sP)} ${SN(sP)}, Lune ${R.hasT?'':'environ '}${dm(mP)} ${SN(mP)}`,
+  `Ta carte utilise exactement les mêmes positions que ton thème astral. Ton Soleil en ${SN(sP)} devient la porte ${ch.pers[0].gate} (${esc(GATES[ch.pers[0].gate])}), ta Lune en ${SN(mP)} la porte ${ch.pers[4].gate}. Ta part inconsciente ajoute un second Soleil, en ${SN(sD)}, porte ${ch.des[0].gate} : un signe que ton thème astral ne montre pas.`,
+  'Lien <b>de calcul</b>, pas d’interprétation : mêmes éphémérides, même instant. Le sens donné aux portes reste propre au Human Design.'));
+ const B5=readB5();
+ if(B5){const eE=EXP_E[t],eN=emo?.35:ch.auth==='splenic'||ch.auth==='sacral'?-.15:0;const vd=verdict([[eE,n50(B5.E)],[eN,n50(B5.N)]]);
+  out.push(xcard('Tes 5 grands traits',vd,`Énergie sociale ${B5.E}, sensibilité ${B5.N}`,`${TYPES[t].n} laisse attendre une énergie sociale ${eE>=.15?'plutôt haute':eE<=-.15?'plutôt modérée':'moyenne'}${emo?', et ton autorité émotionnelle une sensibilité marquée':''}. ${VTXT[vd]}`,'Table <b>de notre choix</b> : la vague et le torrent vont vers l’énergie sociale, le passeur et le lac vers la réserve, l’autorité émotionnelle vers la sensibilité.'))}
+ else out.push(miss('Tes 5 grands traits','Pas encore de résultat « Tes 5 grands traits » dans ce navigateur.'));
+ const S16=read16();
+ if(S16){const eF=emo?.3:ch.auth==='mental'||ch.auth==='self'?-.1:0;const vd=verdict([[EXP_E[t],S16[0]*2],[eF,S16[2]*2]]);const L=(S16[0]>=0?'E':'I')+(S16[1]>=0?'N':'S')+(S16[2]>=0?'F':'T')+(S16[3]>=0?'J':'P');
+  out.push(xcard('Tes 16 profils',vd,`Profil ${L}`,`Ta carte laisse attendre ${EXP_E[t]>=.15?'un penchant pour l’extraversion':EXP_E[t]<=-.15?'un penchant pour l’introversion':'un équilibre entre extraversion et introversion'}${emo?' et une décision plutôt guidée par le ressenti (F)':''}. ${VTXT[vd]}`,'Table <b>de notre choix</b>, tirée des descriptions des types : aucune étude ne relie les deux systèmes.'))}
+ else out.push(miss('Tes 16 profils','Pas encore de résultat « Tes 16 profils » dans ce navigateur.'));
+ const DI=readDisc();
+ if(DI){const EXP={manifestor:[0],mg:[0,1],generator:[2],projector:[3,1],reflector:[2,3]}[t];const N=['le moteur (D)','l’étincelle (I)','le pilier (S)','l’horloger (C)'];const top=DI.indexOf(Math.max(...DI)),low=DI.indexOf(Math.min(...DI));
+  const vd=EXP.includes(top)?'c':EXP.includes(low)?'d':'p';
+  out.push(xcard('Tes 4 élans',vd,`Élan principal : ${N[top]}`,`${TYPES[t].n} laisse attendre surtout ${EXP.map(i=>N[i]).join(' ou ')}. ${VTXT[vd]}`,'Table <b>de notre choix</b> : la vague initie (D), le torrent initie et entraîne (D, I), la source tient sur la durée (S), le passeur observe et guide (C, I), le lac reflète (S, C).'))}
+ else out.push(miss('Tes 4 élans','Pas encore de résultat « Tes 4 élans » dans ce navigateur.'));
+ const EN=readEnn();
+ if(EN!==null){const cE=[7,8,0].includes(EN)?'ventre':[1,2,3].includes(EN)?'coeur':'tete';
+  const exp=emo?'coeur':['sacral','splenic','ego-manifested','ego-projected'].includes(ch.auth)?'ventre':'tete';const NC={ventre:'l’instinct (ventre)',coeur:'le cœur',tete:'la tête'};
+  const vd=exp===cE?'c':'d';
+  out.push(xcard('Tes 9 visages',vd,`Type ${EN+1}, centre de ${NC[cE]}`,`Ta façon de décider (${AUTH[ch.auth].n.toLowerCase()}) passe surtout par ${NC[exp]}. ${vd==='c'?'Ton ennéagramme te place dans le même centre.':'Ton ennéagramme te place dans un autre centre : peut-être décides-tu avec une partie de toi qui n’est pas ta boussole naturelle ?'}`,'Table <b>de notre choix</b> : autorité émotionnelle ↔ centre du cœur (2, 3, 4) ; sacrale, splénique et du cœur ↔ centre instinctif (8, 9, 1) ; les autres ↔ centre de la tête (5, 6, 7).'))}
+ else out.push(miss('Tes 9 visages','Pas encore de résultat « Tes 9 visages » dans ce navigateur.'));
+ const At=readAtt();
+ if(At){const eA=(ch.defined.has('sp')?-.1:.2)+(ch.defined.has('g')?-.1:.2)-(ch.defined.has('spleen')?.1:0),eV=t==='manifestor'?.3:t==='reflector'?-.1:0;const vd=verdict([[eA,n50(At.a)],[eV,n50(At.v)]]);const STN=['le port','la veilleuse','l’île','la marée'];
+  out.push(xcard('Ta façon de t’attacher',vd,`Style : ${STN[At.style]||'—'} (inquiétude ${At.a}, distance ${At.v})`,`${!ch.defined.has('sp')||!ch.defined.has('g')?'Tes centres ouverts des émotions ou de l’identité laissent attendre une sensibilité aux liens, voire un peu d’inquiétude.':'Tes centres des émotions et de l’identité sont fixes : ta carte laisse attendre des liens plutôt stables.'}${t==='manifestor'?' Et la vague a besoin d’indépendance.':''} ${VTXT[vd]}`,'Table <b>de notre choix</b> : centres ouverts des émotions et de l’identité vers l’inquiétude, rate fixe vers l’apaisement, la vague vers la distance.'))}
+ else out.push(miss('Ta façon de t’attacher','Pas encore de résultat « Ta façon de t’attacher » dans ce navigateur.'));
+ $('xout').innerHTML=out.join('');
+ $('whyX').innerHTML=`<p>Le lien avec l’astrologie est un lien de calcul : le Human Design place les mêmes planètes, au même instant, sur une autre roue. Tous les autres liens sont <b>notre choix</b>. Aucune recherche ne relie le Human Design aux tests de psychologie, et le Human Design lui-même n’a pas de validation scientifique. Nous avons traduit chaque élément de la carte en tendance attendue, à partir des descriptions de chaque système, pour t’aider à te poser des questions.</p>
+  <p>Comment lire : « ça converge » quand tous les repères nets vont dans le même sens que ton test ; « une question » quand ils vont tous à l’inverse ; « en partie » entre les deux ; « neutre » quand la carte ne laisse rien attendre de net. Les tests sont lus dans ce navigateur, s’ils y ont été passés.</p>`}
+
+function run(v,scroll){const r=compute(v);if(r.error){$('err').textContent=r.error;return}R=r;render();if(scroll)$('res').scrollIntoView({behavior:RM,block:'start'})}
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=readF();run(v,true)});
+run({...readF(),sample:!!st.sample},false);
+}
+</script></body></html>

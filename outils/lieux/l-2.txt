@@ -1,0 +1,13 @@
+20-solagii Istiḳlolijati Toçikiston		37.547	68.461	TJ	Khatlon	8000	Asia/Dushanbe
+28 May		40.458	49.644	AZ	Abseron	7100	Asia/Baku
+28 de Noviembre		-51.584	-72.214	AR	Santa Cruz	4686	America/Argentina/Rio_Gallegos
+2da. Sección de Medio Monte		14.882	-92.184	MX	Chiapas	4182	America/Mexico_City
+23 August		43.917	28.583	RO	Constanta	2849	Europe/Bucharest
+25 de Mayo		-34.189	-56.339	UY	Florida	1852	America/Montevideo
+25 de Agosto		-34.412	-56.402	UY	Florida	1849	America/Montevideo
+26 de Octubre		15.085	-92.252	MX	Chiapas	986	America/Mexico_City
+20 de Noviembre (El Morro)		16.29	-94.481	MX	Oaxaca	888	America/Mexico_City
+2.Bezirk		46.625	14.309	AT	Carinthia	734	Europe/Vienna
+23 August		45.523	22.399	RO	Caras-Severin	674	Europe/Bucharest
+24 de Febrero		18.637	-99.328	MX	Morelos	541	America/Mexico_City
+20 de Noviembre		15.738	-92.379	MX	Chiapas	524	America/Mexico_City

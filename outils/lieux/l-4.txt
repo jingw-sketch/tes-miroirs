@@ -1,0 +1,2 @@
+4 Arm (Kharwali)		28.749	73.067	IN	Rajasthan	2139	Asia/Kolkata
+4.Bezirk		46.622	14.306	AT	Carinthia	673	Europe/Vienna

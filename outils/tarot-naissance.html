@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ton tarot de naissance</title>
+<meta name="claude:search" content="Outil de tarot de naissance en français, calculé à partir de la date seule : carte de personnalité, carte d’âme (méthode des cartes de naissance popularisée par Mary K. Greer), carte cachée, carte de l’année et frise des années à venir, famille d’arcanes. Résultat en lettre chaleureuse, 22 arcanes aux visuels originaux, réglages pour les autres écoles (Marseille ou Rider-Waite, tous les chiffres un par un, Le Mat, année civile). Croisements avec la numérologie, le signe solaire (correspondances de l’Aube dorée), l’élément chinois du jour de naissance, et les tests Big Five, 16 profils, ennéagramme, DISC, attachement et langages de l’amour.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE chaleureux et intime : une lettre d'amie qui tire les cartes avec toi, jamais une prédiction ; le calcul et les choix d'école restent dans les « Pourquoi ? »
+   IDEA ta date de naissance cache trois cartes : celle qui se voit (personnalité), celle qui te guide en dedans (âme), celle de ton année
+   PICTURE trois cartes face cachée qui se retournent ; des cartes dessinées pour la page (cadre crème, emblème au trait, chiffre romain)
+   COLOUR nuit d'encre et or pour le décor ; chaque arcane a sa teinte, prise sur un cercle de 22 couleurs
+   LAYOUT bandeau nuit (saisie + trois cartes), lettre, ton année + frise, famille, autres tests, symboles, les 22 arcanes, écoles, mentions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#1b1f2a,#e9ebf0);--mut:light-dark(#5a6272,#a5acb9);--card:light-dark(#f6f5f1,#181c24);--line:light-dark(#e3e1da,#2b303b);
+--night:#17183a;--night2:#212352;--nink:#f4f2ea;--gold:#d8b45c;--face:#fbf5e6;--faceink:#2a2433;
+--c:#d8b45c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}.nar{max-width:740px;margin:0 auto}
+.muted{color:var(--mut)}.small{font-size:14px}
+.sec{border-top:1px solid var(--line)}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--gold);color:#1a1530}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;opacity:.9}
+.lnk{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}label small{font-weight:400;color:var(--mut)}
+/* bandeau nuit */
+.hero{background:radial-gradient(120% 90% at 80% 10%,var(--night2),var(--night) 60%);color:var(--nink)}
+.hero .muted{color:color-mix(in srgb,var(--nink) 72%,transparent)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.kick{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.lead{font:500 clamp(19px,2.2vw,23px)/1.45 Literata,Georgia,serif;margin:16px 0 22px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:460px}
+.hero input{background:color-mix(in srgb,var(--nink) 8%,transparent);color:var(--nink);border-color:color-mix(in srgb,var(--nink) 30%,transparent);color-scheme:dark}
+.form .acts{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.err{color:#ffb4a8;font-size:14px;min-height:1em;grid-column:1/-1;margin:0}
+#from{font-size:14px;margin-top:12px}
+/* cartes */
+.spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:end}
+.slot{display:grid;gap:10px;justify-items:center;text-align:center}
+.slot .lab{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.slot .sub{font-size:14px;line-height:1.35;color:color-mix(in srgb,var(--nink) 78%,transparent);min-height:2.7em}
+.flip{width:100%;max-width:210px;aspect-ratio:3/5;perspective:900px}
+.flip .in3{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip.on .in3{transform:rotateY(180deg)}
+.flip .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .fr{transform:rotateY(180deg)}
+.slot:nth-child(2) .in3{transition-delay:.15s}.slot:nth-child(3) .in3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){.flip .in3{transition:none}}
+svg.cd{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
+.cd .face{fill:var(--face)}.cd .frame{fill:none;stroke:var(--k);stroke-width:1.6}
+.cd .num{font:600 17px Literata,Georgia,serif;fill:var(--k);text-anchor:middle;letter-spacing:.05em}
+.cd .nm{font:600 11.5px Figtree,sans-serif;fill:var(--faceink);text-anchor:middle;letter-spacing:.02em}
+.cd .em{fill:none;stroke:var(--k);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.cd .em .fl{fill:var(--k);stroke:none}.cd .em .hl{stroke:#c9962a}.cd .em .lv{stroke-width:6;opacity:.35}
+.cd .halo{fill:var(--k);opacity:.1}
+.cd .band2{fill:var(--k);opacity:.12}
+.cd .back{fill:var(--night)}.cd .bk{fill:none;stroke:var(--gold);stroke-width:1.4}.cd .bkf{fill:var(--gold)}
+.hidden-note{margin-top:18px;font-size:15px;text-align:center}
+/* lettre */
+.letter{font:500 clamp(18px,1.9vw,20px)/1.62 Literata,Georgia,serif}
+.letter p{margin-bottom:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:26px 0}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin-bottom:4px}
+.q{font:italic 500 20px/1.45 Literata,Georgia,serif;border-inline-start:4px solid var(--gold);padding:6px 0 6px 16px;margin:22px 0}
+details.why{border-top:1px solid var(--line);margin-top:8px}
+details.why>summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.why>div{padding:0 0 14px;font-size:15px}
+details.why>div p{margin-bottom:10px}
+.calc{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--card);padding:8px 12px;border-radius:8px;overflow-wrap:anywhere}
+/* année */
+.yr{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.yr .mini{max-width:220px}
+.act{background:color-mix(in srgb,var(--k) 10%,var(--card));border-inline-start:5px solid var(--k);border-radius:10px;padding:14px 18px;margin:14px 0}
+.act b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--k);margin-bottom:2px}
+.tl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:26px}
+.tl button{display:grid;gap:4px;justify-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.tl button .y{font-size:13px;font-weight:700;color:var(--mut)}
+.tl button .r{font:600 20px Literata,Georgia,serif;color:var(--k)}
+.tl button .n{font-size:12px;line-height:1.2;text-align:center}
+.tl button.now{outline:2px solid var(--gold);outline-offset:1px}
+.tl button[aria-pressed=true]{background:color-mix(in srgb,var(--k) 16%,var(--card));border-color:var(--k)}
+/* famille */
+.fam{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+.fam .fm{width:clamp(96px,14vw,128px);text-align:center;font-size:14px}
+.fam .fm.me{font-weight:700}
+.fam .fm .t{display:block;margin-top:6px;line-height:1.25}
+/* croisements */
+.xs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.xc{background:var(--card);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column}
+.xc h3{font-size:19px}
+.xc .vd{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px;align-self:flex-start;border:1px solid var(--line)}
+.vd.c{background:color-mix(in srgb,#2f8f5b 16%,transparent);border-color:#2f8f5b}
+.vd.d{background:color-mix(in srgb,#c8432f 14%,transparent);border-color:#c8432f}
+.vd.p{background:color-mix(in srgb,#d8b45c 22%,transparent);border-color:#b8902f}
+.xc details.why{margin-top:auto}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:16px 20px;color:var(--mut);font-size:15px}
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;margin-top:16px}
+.gal button{position:relative;background:none;border:0;padding:0;cursor:pointer;border-radius:10px}
+.gal button svg.cd{filter:none}
+.gal button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
+.gal button.mine::after{content:"";position:absolute;left:50%;bottom:-11px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.gal{row-gap:18px}
+.gpanel{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+/* réglages */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;margin-top:14px}
+.opt{display:grid;gap:6px}
+.opt p{font-size:14px;color:var(--mut);margin:0}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:820px){.hgrid,.yr,.two,.xs,.opts,.gpanel{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(6,minmax(0,1fr))}.tl{grid-template-columns:repeat(5,minmax(0,1fr))}.tl button:nth-child(n+6){display:none}.yr .mini,.gpanel .gc{max-width:170px}}
+@media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}.slot .sub{font-size:13px}.gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{.hero{background:none;color:#000}.flip .in3{transform:rotateY(180deg)!important}}
+</style></head>
+<body>
+<header class="band hero"><div class="in hgrid">
+ <div>
+  <div class="kick">Tarot de naissance</div>
+  <h1>Les trois cartes cachées dans ta date de naissance</h1>
+  <p class="lead">Celle que les autres voient de toi, celle qui te guide en dedans, et celle de ton année. On les retourne ensemble ?</p>
+  <form class="form" id="f" novalidate>
+   <label>Ton prénom <small>(facultatif)</small><input id="nm" autocomplete="given-name" maxlength="40"></label>
+   <label>Ta date de naissance<input id="bd" type="date" required min="1900-01-01"></label>
+   <p class="err" id="err" role="alert"></p>
+   <div class="acts"><button class="btn" type="submit">Retourner mes cartes</button><button class="lnk" type="button" id="ex">Voir un exemple</button></div>
+  </form>
+  <p id="from" class="muted" hidden></p>
+ </div>
+ <div>
+  <div class="spread" id="spread">
+   <div class="slot"><div class="lab">Personnalité</div><div class="flip" id="c1"><div class="in3"><div class="fc bk1"></div><div class="fc fr"></div></div></div><div class="sub" id="s1">Ce que les autres voient</div></div>
+   <div class="slot"><div class="lab">Âme</div><div class="flip" id="c2"><div class="in3"><div class="fc bk1"></div><div class="fc fr"></div></div></div><div class="sub" id="s2">Ce qui te guide en dedans</div></div>
+   <div class="slot"><div class="lab" id="l3">Ton année</div><div class="flip" id="c3"><div class="in3"><div class="fc bk1"></div><div class="fc fr"></div></div></div><div class="sub" id="s3">Le thème de ton année</div></div>
+  </div>
+  <p class="hidden-note muted" id="hid" hidden></p>
+ </div>
+</div></header>
+
+<main id="res" hidden>
+<section class="band"><div class="nar">
+ <h2 id="lt">Ta lettre</h2>
+ <div class="letter" id="letter"></div>
+ <div class="two"><div class="box"><h3>Tes forces</h3><ul id="forces"></ul></div><div class="box"><h3>Tes pièges</h3><ul id="pieges"></ul></div></div>
+ <p class="q" id="quest"></p>
+ <details class="why"><summary>Pourquoi ces cartes-là ?</summary><div id="whyC"></div></details>
+</div></section>
+
+<section class="band sec" id="yearS"><div class="in">
+ <div class="yr">
+  <div class="mini" id="ycard"></div>
+  <div>
+   <h2 id="yt">Ton année</h2>
+   <p class="muted" id="yrange"></p>
+   <p id="ytxt"></p>
+   <div class="act" id="yact"></div>
+   <details class="why"><summary>Pourquoi cette carte cette année ?</summary><div id="whyY"></div></details>
+  </div>
+ </div>
+ <div class="tl" id="tl" role="group" aria-label="Tes cartes des années autour de celle-ci"></div>
+</div></section>
+
+<section class="band sec"><div class="nar">
+ <h2>Ta famille d’arcanes</h2>
+ <p id="famtxt"></p>
+ <div class="fam" id="fam"></div>
+ <details class="why"><summary>Pourquoi une famille ?</summary><div id="whyF"></div></details>
+</div></section>
+
+<section class="band sec"><div class="in">
+ <div class="nar" style="margin:0"><h2>Avec tes autres tests</h2>
+ <p class="muted">Tes tests viennent de tes réponses, tes cartes viennent de ta date. Quand les deux se rejoignent, c’est un bon point d’appui. Quand ils se contredisent, le test a le dernier mot, et la carte devient une question à te poser.</p></div>
+ <div class="xs" id="xs"></div>
+</div></section>
+
+<section class="band sec"><div class="in">
+ <div class="nar" style="margin:0"><h2>Tes cartes et tes symboles</h2>
+ <p class="muted">Ce que ta date raconte aussi en numérologie, en astrologie et en astrologie chinoise, et la carte qui y répond.</p></div>
+ <div class="xs" id="sy"></div>
+</div></section>
+
+<section class="band sec"><div class="in">
+ <h2>Les 22 arcanes</h2>
+ <p class="muted nar" style="margin:0">Touche une carte pour la découvrir. Les points dorés marquent les tiennes. Toutes les cartes ont été dessinées pour cette page.</p>
+ <div class="gal" id="gal"></div>
+ <div class="gpanel" id="gp"></div>
+</div></section>
+
+<section class="band sec"><div class="nar">
+ <h2>Les écoles</h2>
+ <p>Il existe plusieurs façons de calculer et de numéroter les cartes. Nous avons choisi les plus répandues, mais tu peux changer ici : tes cartes se mettent à jour tout de suite.</p>
+ <div class="opts">
+  <label class="opt">Méthode de calcul<select id="oM"><option value="greer">Jour + mois + année (par défaut)</option><option value="digits">Tous les chiffres un par un</option></select><p>La première additionne les trois nombres de ta date, la seconde chaque chiffre séparément. Le résultat peut changer pour ta carte de personnalité, jamais pour ta carte d’âme.</p></label>
+  <label class="opt">Numérotation<select id="oN"><option value="marseille">Tarot de Marseille (par défaut)</option><option value="rws">Tarot de Rider-Waite</option></select><p>Dans le tarot de Marseille, la Justice porte le 8 et la Force le 11. Dans celui de Rider-Waite (1909), c’est l’inverse, et les noms changent un peu (Le Fou, La Tour…).</p></label>
+  <label class="opt">Quand on tombe sur 22<select id="oX"><option value="mat">C’est Le Mat (par défaut)</option><option value="reduce">On réduit en 4, L’Empereur</option></select><p>Le Mat n’a pas de numéro dans le tarot de Marseille. Beaucoup lui donnent le 22, d’autres préfèrent réduire 22 en 2 + 2 = 4.</p></label>
+  <label class="opt">Ta carte de l’année court<select id="oY"><option value="anniv">D’un anniversaire au suivant (par défaut)</option><option value="civile">Du 1er janvier au 31 décembre</option></select><p>La méthode d’origine fait commencer l’année à ton anniversaire. L’année civile est plus simple à suivre, et c’est celle de la numérologie.</p></label>
+ </div>
+</div></section>
+</main>
+
+<footer class="band sec"><div class="nar">
+ <p><b>À lire avant de croire.</b> Le tarot n’a aucun pouvoir de prédiction démontré, et personne n’est enfermé dans une carte. Utilise-le comme un miroir : une façon de te poser de bonnes questions. Les textes et les dessins de cette page sont originaux. Les noms des arcanes appartiennent à la tradition.</p>
+ <p>Méthode des cartes de personnalité et d’âme : idée popularisée par Mary K. Greer (<i>Tarot Constellations</i>, 1987). Correspondances avec les signes et les planètes : tradition de l’Aube dorée (fin du XIXᵉ siècle). Tes données restent dans ton navigateur (clé « tarot-naissance-v1 »). <button class="lnk" id="clear" type="button">Effacer mes données</button></p>
+</div></footer>
+<script>
+/* Les 22 arcanes, rangés par numéro de Marseille (0 = Le Mat). Textes originaux.
+   t = penchants sur [curiosité, cadre, énergie sociale, coopération, sensibilité] : notre choix */
+const ARC=[
+{m:'Le Mat',r:'Le Fou',kw:['élan','liberté','saut dans l’inconnu'],img:'Un voyageur léger qui avance sans carte, le nez au vent.',
+per:'Tu as peut-être déjà senti que les chemins tout tracés t’étouffent un peu. Le Mat, c’est cette part de toi qui fait confiance avant d’avoir toutes les preuves : tu pars, tu essaies, tu recommences. Les autres te trouvent parfois imprévisible. En réalité, tu suis une boussole intérieure que tu n’as pas toujours les mots pour expliquer.',
+f:['oser commencer sans tout savoir','garder un regard neuf sur les choses','rebondir après une chute'],p:['partir quand ça devient sérieux','confondre liberté et dispersion'],
+q:'Quelle aventure attends-tu encore « le bon moment » pour commencer ?',
+an:'Une année de départ et de légèreté : quelque chose veut s’ouvrir, même si tu ne vois pas encore où ça mène.',act:'Dis oui à une proposition qui te fait un peu peur, et pose une seule règle de sécurité avant de sauter.',
+t:[.8,-.6,.4,0,-.2],gd:'l’Air (Uranus chez les modernes)'},
+{m:'Le Bateleur',r:'Le Magicien',kw:['initiative','savoir-faire','premiers pas'],img:'Quelqu’un devant une table couverte d’outils, qui choisit par lequel commencer.',
+per:'Tu as ce talent rare de transformer une idée en quelque chose de concret. Quand tu t’y mets, les mots, les mains et l’envie travaillent ensemble. Tu aimes apprendre en faisant, et il y a souvent plusieurs projets ouverts sur ta table.',
+f:['passer de l’idée à l’action','entraîner les autres par ton enthousiasme','apprendre vite'],p:['commencer mille choses sans en finir','vouloir briller plus que construire'],
+q:'Parmi tous tes outils, lequel n’as-tu encore jamais vraiment osé utiliser ?',
+an:'Une année pour commencer : poser la première pierre, apprendre, lancer un projet à ta façon.',act:'Choisis un seul projet et donne-lui quinze minutes par jour pendant un mois.',
+ame:'Au fond de toi, il y a une envie de créer à partir de presque rien. Tu te sens pleinement toi-même quand tu fais naître quelque chose : une idée, un objet, un projet. Les périodes où tu ne crées rien te pèsent plus qu’aux autres, et c’est un signal à écouter.',
+t:[.4,.2,.6,0,-.2],gd:'Mercure'},
+{m:'La Papesse',r:'La Grande Prêtresse',kw:['intuition','silence','savoir intérieur'],img:'Un livre ouvert sur les genoux, dans une pièce calme où l’on entend penser.',
+per:'Tu perçois beaucoup plus que ce que tu montres. Tu observes, tu ressens, tu ranges en silence, et tu parles quand tu sais. Les autres viennent souvent te confier des choses, parce qu’avec toi, ils se sentent écoutés sans être jugés.',
+f:['écouter vraiment','sentir ce qui n’est pas dit','garder un secret'],p:['te taire trop longtemps','attendre une certitude totale avant d’agir'],
+q:'Qu’est-ce que ta petite voix te dit depuis un moment, et que tu n’as pas encore écouté ?',
+an:'Une année de gestation : moins de bruit, plus d’écoute. Ce qui mûrit en silence aura de la force plus tard.',act:'Le soir, écris trois lignes sur ce que tu as ressenti dans la journée, sans chercher à l’expliquer.',
+ame:'Ton âme cherche la profondeur. Tu as besoin de temps pour toi, de lectures, de silence, pour te retrouver. Ta sagesse vient de l’intérieur : quand tu te fies à ce que tu sens, tu te trompes rarement.',
+t:[.5,.2,-.6,.2,.3],gd:'la Lune'},
+{m:'L’Impératrice',r:'L’Impératrice',kw:['créativité','fécondité','expression'],img:'Un jardin au printemps, où tout pousse un peu plus vite que prévu.',
+per:'Tu as une énergie qui fait grandir les choses : les idées, les gens, les projets. Tu t’exprimes avec facilité, tu aimes la beauté, et tu as besoin que ta vie ait du goût. Autour de toi, on se sent nourri.',
+f:['créer et embellir','encourager les autres','parler avec chaleur'],p:['t’éparpiller','attendre le regard des autres pour te sentir légitime'],
+q:'Qu’aimerais-tu faire pousser dans ta vie cette année, rien que pour toi ?',
+an:'Une année d’abondance et d’expression : parle, crée, montre ce que tu fais. Ce que tu sèmes prend vite.',act:'Partage une chose que tu as créée, même imparfaite, avec quelqu’un de bienveillant.',
+ame:'Ton âme a besoin de s’exprimer et de faire grandir. Tu te sens à ta place quand tu crées, quand tu prends soin, quand tu rends un lieu ou une relation plus beau. Étouffer cette part-là te rend triste sans que tu saches toujours pourquoi.',
+t:[.5,-.1,.5,.5,0],gd:'Vénus'},
+{m:'L’Empereur',r:'L’Empereur',kw:['structure','stabilité','protection'],img:'Une maison aux fondations profondes, où l’on se sent à l’abri.',
+per:'Tu sais construire. Là où d’autres voient du chaos, tu vois un plan. Tu tiens tes engagements, tu poses des limites claires, et les autres savent qu’ils peuvent compter sur toi. Tu as besoin de sentir que tu maîtrises ton terrain.',
+f:['organiser','protéger les tiens','tenir dans la durée'],p:['vouloir tout contrôler','confondre fermeté et rigidité'],
+q:'Où pourrais-tu relâcher un peu le contrôle, sans que tout s’écroule ?',
+an:'Une année pour bâtir : poser des bases solides, mettre de l’ordre, assumer ta place.',act:'Choisis un domaine (argent, maison, travail) et donne-lui une règle simple que tu tiens toute l’année.',
+ame:'Ton âme cherche la stabilité. Tu as besoin d’un socle : un foyer, des repères, un projet qui dure. Quand tout bouge autour de toi, c’est en construisant quelque chose de solide que tu retrouves la paix.',
+t:[-.3,.8,.3,-.2,-.3],gd:'le Bélier'},
+{m:'Le Pape',r:'Le Hiérophant',kw:['transmission','sens','valeurs'],img:'Un pont entre deux rives : ce qu’on a reçu d’un côté, ce qu’on transmet de l’autre.',
+per:'Tu aimes comprendre le sens des choses et le partager. Tu as des valeurs fortes, et on te demande souvent conseil. Tu es à l’aise pour expliquer, guider, relier les gens entre eux, et tu sais apprendre de ceux qui sont passés avant toi.',
+f:['transmettre','donner du sens','rassembler autour de valeurs'],p:['faire la morale','suivre ce qui « se fait » plutôt que ce que tu ressens'],
+q:'Quelle valeur guide vraiment tes choix, et laquelle as-tu reçue sans jamais la questionner ?',
+an:'Une année d’apprentissage et de transmission : une formation, un mentor, ou toi qui deviens le repère de quelqu’un.',act:'Trouve une personne dont tu admires le chemin, et pose-lui trois vraies questions.',
+ame:'Ton âme a besoin de sens. Tu ne te contentes pas de faire : tu veux savoir pourquoi. Tu te sens pleinement toi-même quand tu apprends quelque chose de profond, ou quand tu aides quelqu’un à comprendre.',
+t:[.1,.5,.2,.5,0],gd:'le Taureau'},
+{m:'L’Amoureux',r:'Les Amoureux',kw:['choix','lien','valeurs du cœur'],img:'Un carrefour où deux chemins se ressemblent, et où le cœur doit trancher.',
+per:'Les relations sont au centre de ta vie. Tu ressens fort, tu cherches l’harmonie, et ce que vivent les autres compte beaucoup pour toi. Tes grands tournants passent souvent par des choix : qui aimer, avec qui travailler, à quoi dire oui.',
+f:['créer du lien','sentir les nuances','chercher l’accord'],p:['hésiter longtemps de peur de perdre','te choisir en dernier'],
+q:'Dans quel choix attends-tu que quelqu’un décide à ta place ?',
+an:'Une année de choix et de rencontres : une relation, une alliance ou une décision de cœur demande ta voix.',act:'Avant chaque choix important, écris ce que tu choisirais si personne ne pouvait être déçu.',
+ame:'Ton âme cherche l’union : avec les autres, mais aussi entre tes propres envies. Tu as besoin de relations vraies, où tu peux être toi-même, et tu grandis à chaque fois que tu oses un choix qui te ressemble.',
+t:[.2,-.2,.3,.6,.3],gd:'les Gémeaux'},
+{m:'Le Chariot',r:'Le Chariot',kw:['avancée','volonté','réussite'],img:'Un char qui avance, tiré par deux forces qu’il faut faire aller dans le même sens.',
+per:'Tu as de l’élan et une volonté qui force le respect. Quand tu as un but, tu y vas, et tu sais rassembler tes forces, même contradictoires, pour avancer. Tu aimes le mouvement, les défis et les progrès que l’on voit.',
+f:['avancer malgré les obstacles','te fixer un cap','motiver les autres'],p:['foncer sans écouter','te définir seulement par tes réussites'],
+q:'Vers quoi avances-tu en ce moment, et est-ce encore vraiment ton but ?',
+an:'Une année d’avancée : tes efforts paient si tu gardes le cap. Bouge, voyage, prends les rênes.',act:'Écris ton objectif de l’année en une phrase et mets-la là où tu la vois chaque matin.',
+ame:'Ton âme a besoin d’avancer. Le surplace te pèse plus que la fatigue. Tu te sens en vie quand tu as un cap, que tu te mets en route et que tu sens tes propres forces travailler ensemble.',
+t:[.2,.4,.5,-.2,-.3],gd:'le Cancer'},
+{m:'La Justice',r:'La Justice',kw:['équilibre','clarté','responsabilité'],img:'Une balance qui ne penche ni par peur ni par faveur.',
+per:'Tu as un sens aigu de ce qui est juste. Tu pèses, tu compares, tu veux comprendre avant de trancher. Les autres apprécient ta franchise et ton honnêteté, même quand elles dérangent un peu.',
+f:['juger avec équité','dire les choses clairement','assumer tes actes'],p:['te montrer sévère, avec toi d’abord','mal supporter le flou'],
+q:'Envers qui manques-tu de douceur en ce moment : les autres, ou toi ?',
+an:'Une année de mise au clair : contrats, décisions, comptes à faire. Tu récoltes ce qui a été semé.',act:'Dans une relation importante, note ce que tu donnes et ce que tu reçois, puis rééquilibre une seule chose.',
+ame:'Ton âme cherche l’équilibre et la vérité. Tu as besoin que les choses soient justes, autour de toi et en toi. Tu trouves la paix quand ta vie ressemble à tes valeurs, et quand tu oses mettre de la clarté là où règne le flou.',
+t:[0,.7,0,.1,-.1],gd:'la Balance'},
+{m:'L’Ermite',r:'L’Ermite',kw:['recherche','recul','sagesse'],img:'Une lanterne dans la nuit, qui éclaire juste le prochain pas.',
+per:'Tu as besoin de recul pour comprendre. Tu préfères la profondeur à la quantité, quelques amis vrais à une foule. Tu prends ton temps, et quand tu parles, c’est souvent avec une justesse qui surprend.',
+f:['réfléchir en profondeur','te débrouiller par toi-même','éclairer les autres par ton expérience'],p:['t’isoler trop longtemps','douter de la valeur de ce que tu sais'],
+q:'Quelle question te travaille depuis longtemps, et à qui pourrais-tu enfin en parler ?',
+an:'Une année de recul et de bilan : on ralentit, on fait le tri, on prépare un nouveau cycle.',act:'Offre-toi une demi-journée par mois rien que pour toi, sans écran, pour faire le point.',
+ame:'Ton âme cherche la sagesse. Tu as besoin de comprendre ta vie de l’intérieur, à ton rythme. Les moments de solitude choisie te ressourcent, et ce que tu trouves en toi finit souvent par éclairer les autres.',
+t:[.5,.4,-.7,0,.1],gd:'la Vierge'},
+{m:'La Roue de Fortune',r:'La Roue de Fortune',kw:['cycles','changement','occasion'],img:'Une roue qui tourne : ce qui était en bas remonte, et l’inverse.',
+per:'Tu as une grande capacité d’adaptation. Ta vie a sans doute connu des hauts, des bas et des virages inattendus, et tu as appris à faire avec. Tu sens quand le vent tourne, et tu sais saisir une occasion.',
+f:['t’adapter','saisir les occasions','relativiser'],p:['croire que tout dépend de la chance','attendre que la roue tourne au lieu d’agir'],
+q:'Quel scénario se répète dans ta vie, et qu’as-tu envie d’y changer cette fois ?',
+an:'Une année de tournant : des changements arrivent, parfois sans prévenir. Reste souple et saisis ce qui passe.',act:'Repère une situation qui revient souvent dans ta vie, et note ce que tu feras autrement la prochaine fois.',
+t:[.5,-.3,.3,0,.1],gd:'Jupiter'},
+{m:'La Force',r:'La Force',kw:['courage doux','maîtrise','cœur'],img:'Une main calme posée sur la tête d’un lion, sans un geste de violence.',
+per:'Ta force ne fait pas de bruit. Tu sais apprivoiser tes émotions et celles des autres avec douceur et patience. Les situations tendues ne te font pas fuir : tu restes, tu respires, et tu trouves comment faire.',
+f:['garder ton calme','encourager sans forcer','tenir face à la difficulté'],p:['tout porter sans rien dire','dompter tes émotions au lieu de les écouter'],
+q:'Quelle émotion essaies-tu de dompter, alors qu’elle voudrait juste être entendue ?',
+an:'Une année de courage tranquille : tu apprends à tenir bon avec douceur, et à faire de tes émotions des alliées.',act:'Quand une émotion forte monte, nomme-la à voix basse avant de réagir.',
+ame:'Ton âme cherche le courage du cœur. Tu te sens à ta place quand tu affrontes ce qui te fait peur avec douceur, sans te brusquer. Ta vraie puissance, c’est la patience.',
+t:[0,.3,.1,.5,-.4],gd:'le Lion'},
+{m:'Le Pendu',r:'Le Pendu',kw:['lâcher-prise','autre regard','pause'],img:'Quelqu’un suspendu la tête en bas, qui découvre le monde sous un angle que personne ne voit.',
+per:'Tu vois les choses autrement. Là où les autres foncent, tu prends le temps de retourner le problème, et tu trouves souvent une solution inattendue. Tu sais aussi attendre, accepter ce qui ne dépend pas de toi, te mettre à la place des autres.',
+f:['changer de point de vue','patienter','te mettre à la place des autres'],p:['te sacrifier pour les autres','rester en suspens sans jamais trancher'],
+q:'Si tu regardais ton souci du moment à l’envers, qu’est-ce que tu verrais ?',
+an:'Une année de pause féconde : les choses avancent moins vite, mais tu comprends ce qui t’échappait.',act:'Devant chaque blocage, demande-toi : « Qu’est-ce que cette attente m’apprend ? »',
+t:[.6,-.2,-.4,.5,.3],gd:'l’Eau (Neptune chez les modernes)'},
+{m:'L’Arcane sans nom',r:'La Mort',kw:['transformation','fin','renouveau'],img:'Un champ fauché où de nouvelles pousses percent déjà la terre.',
+per:'Tu as traversé des fins, et elles ont fait de toi quelqu’un de plus vrai. Tu sais tourner la page quand il le faut, couper ce qui ne vit plus et repartir sur des bases neuves. Les autres admirent souvent ta capacité à te relever.',
+f:['te transformer en profondeur','aller à l’essentiel','renaître après une crise'],p:['tout couper trop vite','garder ce qui est fini par peur du vide'],
+q:'Qu’est-ce qui, dans ta vie, est déjà fini, mais que tu continues de porter ?',
+an:'Une année de mue : quelque chose se termine pour laisser la place au neuf. Fais le tri, sans brutalité.',act:'Chaque semaine, laisse partir une chose (objet, habitude, engagement) qui ne te ressemble plus.',
+t:[.4,.2,-.2,-.2,.2],gd:'le Scorpion'},
+{m:'Tempérance',r:'La Tempérance',kw:['équilibre','guérison','patience'],img:'De l’eau versée doucement d’une coupe à l’autre, sans en perdre une goutte.',
+per:'Tu as un don pour l’équilibre. Tu sais doser, apaiser, trouver le juste milieu entre des personnes ou des idées qui s’opposent. Ta présence calme, et on vient vers toi quand ça déborde.',
+f:['apaiser','concilier','prendre soin dans la durée'],p:['éviter les conflits à tout prix','t’oublier en voulant tout harmoniser'],
+q:'Qu’est-ce que tu adoucis, pour ne pas faire de vagues, alors que ça mériterait d’être dit ?',
+an:'Une année de réparation et de dosage : prendre soin de ton corps, de tes liens, trouver ton rythme.',act:'Choisis un petit rituel de soin quotidien et tiens-le comme un rendez-vous.',
+t:[.1,.3,-.1,.6,-.3],gd:'le Sagittaire'},
+{m:'Le Diable',r:'Le Diable',kw:['désir','intensité','attachements'],img:'Des chaînes posées si lâchement qu’on pourrait les retirer soi-même.',
+per:'Tu as une énergie intense, presque magnétique. Tu connais la force du désir, de l’ambition et du plaisir, et tu n’as pas peur de ce que d’autres préfèrent cacher. Tu sais aussi que certains liens retiennent autant qu’ils nourrissent.',
+f:['ton charisme','ton ambition','ta lucidité sur les jeux de pouvoir'],p:['les liens qui enferment (habitudes, relations)','vouloir tout garder pour toi'],
+q:'Quelle chaîne, dans ta vie, tiens-tu toi-même sans t’en rendre compte ?',
+an:'Une année d’intensité : désirs, argent, passions. Profite de cette énergie, et regarde ce qui te retient.',act:'Repère une habitude qui te coûte plus qu’elle ne t’apporte, et réduis-la de moitié pendant trente jours.',
+t:[.3,-.2,.5,-.4,.2],gd:'le Capricorne'},
+{m:'La Maison Dieu',r:'La Tour',kw:['bouleversement','vérité','libération'],img:'Un éclair qui ouvre une tour trop fermée et laisse enfin entrer l’air.',
+per:'Tu as connu des bouleversements, et tu as appris qu’après la secousse vient souvent la libération. Tu as un côté franc, direct, qui fait tomber les faux-semblants. Tu préfères une vérité qui secoue à un mensonge confortable.',
+f:['dire la vérité','te relever après un choc','faire tomber ce qui sonne faux'],p:['tout casser quand la colère monte','vivre dans l’attente de la prochaine tempête'],
+q:'Quelle façade tiens-tu debout alors qu’elle ne te protège plus ?',
+an:'Une année de déblocage : des cadres trop étroits peuvent tomber. C’est secouant, mais ça libère.',act:'Ose une conversation honnête que tu repousses depuis longtemps, avec douceur.',
+t:[.4,-.4,.3,-.4,.3],gd:'Mars'},
+{m:'L’Étoile',r:'L’Étoile',kw:['espoir','confiance','générosité'],img:'Une source sous un ciel clair, où l’on vient remplir sa cruche.',
+per:'Tu portes une forme d’espoir qui fait du bien autour de toi. Tu crois en des choses plus grandes, tu donnes sans compter, et tu inspires les autres simplement en étant toi-même. Tu as souvent une sensibilité artistique ou spirituelle.',
+f:['inspirer','donner généreusement','garder confiance'],p:['idéaliser les gens et les projets','donner jusqu’à t’épuiser'],
+q:'Quel rêve as-tu rangé dans un tiroir, et que tu pourrais ressortir ?',
+an:'Une année de renouveau : on se remet à rêver, on se montre, on retrouve confiance en soi.',act:'Écris un rêve sur un papier, et fais un premier pas concret dans la semaine.',
+t:[.6,0,.2,.5,-.2],gd:'le Verseau'},
+{m:'La Lune',r:'La Lune',kw:['imagination','émotions','mystère'],img:'Un chemin éclairé par la lune, où tout paraît plus grand et plus flou.',
+per:'Tu as une vie intérieure riche, des rêves vifs et une imagination qui t’emmène loin. Tu captes les ambiances, les non-dits, les émotions des autres. Parfois, tu doutes, tu te perds dans tes pensées, et la nuit te paraît plus grande qu’elle n’est.',
+f:['ton imagination','ton intuition','ta créativité'],p:['te laisser envahir par tes peurs','prendre tes doutes pour des certitudes'],
+q:'Parmi tes peurs du moment, laquelle est un fait, et laquelle est une histoire que tu te racontes ?',
+an:'Une année de rêves et de brume : tes émotions remontent, ton intuition s’aiguise. Avance doucement.',act:'Le soir, note ce qui t’inquiète, puis, à côté, ce que tu sais vraiment. Compare les deux colonnes.',
+t:[.6,-.3,-.3,.2,.6],gd:'les Poissons'},
+{m:'Le Soleil',r:'Le Soleil',kw:['joie','rayonnement','simplicité'],img:'Deux enfants qui jouent sous un grand soleil, sans arrière-pensée.',
+per:'Tu as une chaleur naturelle qui attire les gens. Tu aimes la vie, les rires, les choses simples et vraies. Tu as besoin de rayonner un peu, de partager, et ta joie est contagieuse quand tu t’autorises à la montrer.',
+f:['rayonner','rassembler','voir le bon côté'],p:['cacher ta fatigue derrière un sourire','avoir besoin d’être au centre'],
+q:'Quand as-tu ri sans retenue pour la dernière fois, et avec qui ?',
+an:'Une année lumineuse : réussite, joie, clarté. Montre-toi, partage, fête ce qui va bien.',act:'Chaque semaine, offre-toi un vrai moment de joie, et partage-le.',
+t:[.3,.1,.8,.4,-.6],gd:'le Soleil'},
+{m:'Le Jugement',r:'Le Jugement',kw:['appel','éveil','renaissance'],img:'Une trompette qui sonne et réveille ce qui dormait.',
+per:'Tu ressens souvent un appel, quelque chose qui te pousse à devenir pleinement toi-même. Tu sais faire le bilan de ta vie avec honnêteté, et te relever. Tu entends ce que les autres n’osent pas entendre.',
+f:['te réinventer','pardonner','répondre à ta vocation'],p:['juger durement ton passé','attendre un signe au lieu de répondre à l’appel'],
+q:'Qu’est-ce qui t’appelle depuis des années, et que tu fais semblant de ne pas entendre ?',
+an:'Une année d’éveil : un appel, une vocation, une réconciliation avec ton passé. On renaît un peu.',act:'Écris une lettre (que tu n’envoies pas forcément) à la personne que tu étais il y a dix ans.',
+t:[.5,.2,.3,.2,0],gd:'le Feu (Pluton chez les modernes)'},
+{m:'Le Monde',r:'Le Monde',kw:['accomplissement','unité','ouverture'],img:'Une danse au centre d’une couronne de feuillage, quand tout trouve enfin sa place.',
+per:'Tu as besoin que ta vie forme un tout. Tu aimes aller au bout des choses, et tu te sens bien quand tout s’assemble : le travail, l’amour, le sens. Tu as souvent le goût de l’ailleurs, des autres cultures, du grand large.',
+f:['mener à terme','voir l’ensemble','t’ouvrir au monde'],p:['attendre que tout soit parfait pour t’autoriser à souffler','avoir du mal à ouvrir un nouveau cycle'],
+q:'Qu’as-tu déjà accompli que tu n’as jamais vraiment fêté ?',
+an:'Une année d’accomplissement : un cycle se termine en beauté. Récolte, fête, et ouvre-toi à plus grand.',act:'Termine un projet laissé en suspens, puis marque la fin par un petit rituel.',
+t:[.5,.4,.4,.3,-.3],gd:'Saturne'}
+];
+/* familles (constellations) : ce que les cartes d'un même nombre racine ont en commun */
+const FAM=['','commencer et créer','ressentir et écouter','t’exprimer et faire grandir','construire et transformer','chercher le sens','aimer et choisir librement','avancer et traverser','trouver l’équilibre et l’espoir','chercher ta lumière intérieure'];
+/* emblèmes dessinés pour cette page (viewBox 0 0 100 100) */
+const EMB=[
+'<path d="M8 86 Q26 70 44 78 T84 52" stroke-dasharray="3 6"/><circle cx="44" cy="40" r="9"/><path d="M44 49 L44 66 M44 56 L58 48 L66 28"/><circle cx="68" cy="24" r="6" class="fl"/><path d="M84 14 l2.5 5.5 6 .5 -4.5 4 1.5 6 -5.5 -3 -5.5 3 1.5 -6 -4.5 -4 6 -.5z" class="fl"/>',
+'<path d="M50 28 C41 16 24 18 24 28 C24 38 41 40 50 28 C59 16 76 18 76 28 C76 38 59 40 50 28Z"/><path d="M16 62 H84 M24 62 V88 M76 62 V88"/><circle cx="34" cy="55" r="5"/><rect x="46" y="49" width="10" height="10" rx="1"/><path d="M64 60 L70 46 L74 60"/>',
+'<path d="M56 8 A18 18 0 0 0 56 44 A22 22 0 0 1 56 8Z" class="fl"/><rect x="26" y="54" width="48" height="32" rx="3"/><path d="M50 54 V86 M32 62 H44 M32 70 H44 M56 62 H68 M56 70 H68"/>',
+'<path d="M34 22 L40 10 L50 20 L60 10 L66 22"/><circle cx="50" cy="42" r="16"/><path d="M50 58 V88 M36 74 H64"/>',
+'<rect x="26" y="46" width="48" height="40" rx="2"/><path d="M26 60 H74"/><circle cx="50" cy="30" r="9"/><path d="M50 10 V21 M45 15 H55"/>',
+'<path d="M50 10 V88 M40 22 H60 M35 33 H65 M30 44 H70"/><circle cx="30" cy="78" r="6"/><circle cx="70" cy="78" r="6"/>',
+'<circle cx="38" cy="58" r="20"/><circle cx="62" cy="58" r="20"/><path d="M50 8 V30 M43 22 L50 31 L57 22"/>',
+'<path d="M50 12 l3 7 7.5 .5 -5.8 4.8 1.9 7.4 -6.6 -4.1 -6.6 4.1 1.9 -7.4 -5.8 -4.8 7.5 -.5z" class="fl"/><rect x="24" y="40" width="52" height="30" rx="3"/><path d="M24 50 H76"/><circle cx="34" cy="78" r="8"/><circle cx="66" cy="78" r="8"/>',
+'<path d="M50 12 V82 M22 28 H78 M38 82 H62 M22 28 L12 52 M22 28 L32 52 M78 28 L68 52 M78 28 L88 52 M10 52 Q22 64 34 52 M66 52 Q78 64 90 52"/><circle cx="50" cy="12" r="4" class="fl"/>',
+'<path d="M68 10 V90"/><path d="M40 22 V30"/><path d="M30 34 H50 L54 46 L50 58 H30 L26 46Z"/><circle cx="40" cy="46" r="5" class="fl"/><path d="M26 90 Q40 80 54 90"/>',
+'<circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="7"/><path d="M50 16 V43 M50 57 V84 M16 50 H43 M57 50 H84 M26 26 L45 45 M55 55 L74 74 M74 26 L55 45 M45 55 L26 74"/>',
+'<path d="M50 20 C43 11 31 13 31 20 C31 27 43 29 50 20 C57 11 69 13 69 20 C69 27 57 29 50 20Z"/><circle cx="50" cy="62" r="14"/><path d="M50 40 V44 M66 46 L64 49 M72 62 H68 M66 78 L64 75 M50 84 V80 M34 78 L36 75 M28 62 H32 M34 46 L36 49 M59 42 L58 46 M70 54 L66 56 M70 70 L66 68 M59 82 L58 78 M41 82 L42 78 M30 70 L34 68 M30 54 L34 56 M41 42 L42 46"/>',
+'<path d="M18 12 H82 M50 12 V32"/><path d="M50 32 V64 M50 44 L62 32 M50 64 L40 54 M50 64 L60 54"/><circle cx="50" cy="76" r="9"/><circle cx="50" cy="94" r="2" class="fl"/>',
+'<path d="M30 86 L62 16"/><path d="M62 16 Q86 22 88 46 Q76 30 58 28"/><path d="M12 88 H88"/><path d="M40 88 Q38 78 30 74 M40 88 Q42 76 50 72 M70 88 Q70 80 64 76"/>',
+'<path d="M14 26 H36 L32 42 H18Z"/><path d="M64 62 H86 L82 78 H68Z"/><path d="M34 32 Q56 30 52 50 Q48 66 70 64" stroke-dasharray="2 5"/><path d="M25 42 V52 M75 78 V88"/>',
+'<path d="M40 30 Q36 14 28 8 M60 30 Q64 14 72 8"/><circle cx="50" cy="40" r="11"/><path d="M50 51 V60 M50 60 L36 70 M50 60 L64 70"/><circle cx="34" cy="78" r="7"/><circle cx="66" cy="78" r="7"/><path d="M41 78 H59" stroke-dasharray="3 3"/>',
+'<path d="M36 40 V88 H64 V40 M36 40 V32 H43 V40 H50 V32 H57 V40 H64 V32"/><rect x="46" y="58" width="8" height="12"/><path d="M90 6 L70 26 L79 28 L60 46" class="hl"/><circle cx="24" cy="54" r="2.5" class="fl"/><circle cx="18" cy="68" r="2.5" class="fl"/><circle cx="78" cy="62" r="2.5" class="fl"/>',
+'<path d="M50 8 L55 26 L72 18 L64 34 L82 38 L64 44 L72 60 L55 52 L50 70 L45 52 L28 60 L36 44 L18 38 L36 34 L28 18 L45 26Z"/><circle cx="18" cy="14" r="2.5" class="fl"/><circle cx="84" cy="12" r="2.5" class="fl"/><circle cx="88" cy="58" r="2.5" class="fl"/><path d="M10 84 Q22 78 34 84 T58 84 T82 84 T94 84"/>',
+'<path d="M56 6 A18 18 0 0 0 56 42 A22 22 0 0 1 56 6Z" class="fl"/><rect x="12" y="52" width="14" height="30"/><rect x="74" y="52" width="14" height="30"/><path d="M42 50 V56 M50 48 V58 M58 50 V56"/><path d="M6 90 Q18 84 30 90 T54 90 T78 90 T96 90"/>',
+'<circle cx="50" cy="42" r="16" class="fl"/><path d="M50 12 V20 M50 64 V72 M20 42 H28 M72 42 H80 M29 21 L34 26 M66 58 L71 63 M71 21 L66 26 M34 58 L29 63"/><path d="M14 86 H86 M14 86 V78 M86 86 V78"/>',
+'<path d="M20 10 L58 36 L62 30 L70 44 L56 46 L60 40 L22 14Z"/><path d="M28 86 A22 22 0 0 1 72 86"/><path d="M14 86 H86 M50 60 V52 M34 66 L29 60 M66 66 L71 60"/>',
+'<ellipse cx="50" cy="50" rx="22" ry="32"/><ellipse cx="50" cy="50" rx="22" ry="32" stroke-dasharray="2 6" transform="rotate(0 50 50)" class="lv"/><circle cx="50" cy="42" r="5" class="fl"/><path d="M50 47 V62 M50 62 L44 70 M50 62 L56 70"/><circle cx="14" cy="14" r="6"/><circle cx="86" cy="14" r="6"/><circle cx="14" cy="86" r="6"/><circle cx="86" cy="86" r="6"/>'
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const KEY='tarot-naissance-v1';
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const clamp=(x,a=-1,b=1)=>Math.max(a,Math.min(b,x));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const list=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+
+let S=LS(KEY)||{};
+S.opt=Object.assign({meth:'greer',num:'marseille',mat:'mat',yr:'anniv'},S.opt||{});
+const O=S.opt;
+let birthFrom='',selY=null,selG=null,isEx=false;
+
+/* ---------- cartes ---------- */
+const roman=n=>{if(!n)return '0';const t=[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const [v,r] of t)while(n>=v){s+=r;n-=v}return s};
+const idOf=n=>{if(n===22||n===0)return 0;if(O.num==='rws'&&(n===8||n===11))return 19-n;return n};
+const numOf=id=>{if(id===0)return O.num==='rws'?0:null;if(O.num==='rws'&&(id===8||id===11))return 19-id;return id};
+const numLab=id=>{const n=numOf(id);return n===null?'':roman(n)};
+const nameOf=id=>O.num==='rws'?ARC[id].r:ARC[id].m;
+const hue=id=>Math.round((id*360/22+8)%360);
+const kc=id=>`hsl(${hue(id)} 52% 36%)`;
+const lc=id=>`hsl(${hue(id)} 62% 72%)`;/* teinte claire pour fonds sombres */
+let uid=0;
+function cardSVG(id){const nm=nameOf(id),n=numLab(id),fs=nm.length>17?9.6:nm.length>13?10.6:11.5;uid++;
+ return `<svg class="cd" viewBox="0 0 120 200" role="img" aria-label="${esc((n?n+' – ':'')+nm)}" style="--k:${kc(id)}">
+ <rect class="face" x="1" y="1" width="118" height="198" rx="10"/>
+ <rect class="frame" x="7" y="7" width="106" height="186" rx="6"/>
+ <rect class="band2" x="7" y="160" width="106" height="33" rx="0"/>
+ <text class="num" x="60" y="31">${n||'·'}</text>
+ <circle class="halo" cx="60" cy="96" r="44"/>
+ <g class="em" transform="translate(16 52) scale(.88)">${EMB[id]}</g>
+ <text class="nm" x="60" y="181" style="font-size:${fs}px">${esc(nm)}</text></svg>`}
+const BACK=`<svg class="cd" viewBox="0 0 120 200" aria-hidden="true"><rect class="back" x="1" y="1" width="118" height="198" rx="10"/><rect class="bk" x="7" y="7" width="106" height="186" rx="6"/><path class="bk" d="M60 30 L96 100 L60 170 L24 100Z M60 52 L84 100 L60 148 L36 100Z"/><circle class="bk" cx="60" cy="100" r="14"/><path class="bkf" d="M60 90 l2.6 6 6.4 .6 -4.9 4.2 1.5 6.3 -5.6 -3.4 -5.6 3.4 1.5 -6.3 -4.9 -4.2 6.4 -.6z"/><circle class="bkf" cx="60" cy="20" r="2"/><circle class="bkf" cx="60" cy="180" r="2"/><circle class="bkf" cx="20" cy="100" r="2"/><circle class="bkf" cx="100" cy="100" r="2"/></svg>`;
+document.querySelectorAll('.bk1').forEach(e=>e.innerHTML=BACK);
+
+/* ---------- calcul ---------- */
+const dsum=n=>String(n).split('').reduce((a,c)=>a+(+c),0);
+function draw(d,m,y){const s=O.meth==='greer'?d+m+y:dsum(d)+dsum(m)+dsum(y);
+ const steps=[s];let p=s;while(p>22){p=dsum(p);steps.push(p)}
+ if(p===22&&O.mat==='reduce'){p=4;steps.push(4)}
+ const chain=[p];let x=p;while(x>9){x=dsum(x);chain.push(x)}
+ return {s,steps,chain}}
+const root=n=>{while(n>9)n=dsum(n);return n};
+const keepM=n=>{while(n>9&&n!==11&&n!==22&&n!==33)n=dsum(n);return n};
+function parse(bd){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bd||'');if(!m)return null;const Y=+m[1],M=+m[2],D=+m[3];const t=new Date(Y,M-1,D);if(t.getMonth()!==M-1||Y<1900)return null;return {Y,M,D}}
+function cycleYear(b){const now=new Date(),y=now.getFullYear();if(O.yr==='civile')return y;const bdThis=new Date(y,b.M-1,b.D);return now>=bdThis?y:y-1}
+const yearCard=(b,Y)=>idOf(draw(b.D,b.M,Y).chain[0]);
+const dateTxt=b=>`${b.D===1?'1er':b.D} ${MOIS[b.M-1]} ${b.Y}`;
+const rangeTxt=(b,Y)=>O.yr==='civile'?`Du 1er janvier au 31 décembre ${Y}`:`De ton anniversaire, le ${b.D===1?'1er':b.D} ${MOIS[b.M-1]} ${Y}, au suivant`;
+
+/* ---------- données des autres outils ---------- */
+const BKEYS=[['langages-amour-naissance-v1','ton test des langages de l’amour'],['big-five-naissance-v1','ton test des 5 grands traits'],['attachement-naissance-v1','ton test d’attachement'],['enneagramme-naissance-v1','ton test des 9 visages'],['seize-profils-naissance-v1','ton test 16 profils'],['disc-elans-naissance-v1','ton test des 4 élans'],['profil-croise-v1','ton profil croisé']];
+function findBirth(){
+ if(S.bd)return {bd:S.bd,nm:S.nm||'',from:''};
+ const n=LS('numero-v1');if(n&&n.bd)return {bd:n.bd,nm:(n.fn||'').trim().split(/\s+/)[0]||'',from:'ta numérologie'};
+ const a=LS('theme-occidental-v1');if(a&&a.bd&&!a.sample)return {bd:a.bd,nm:a.fn||'',from:'ton thème astral'};
+ for(const [k,f] of BKEYS){const b=LS(k);if(b&&b.bd)return {bd:b.bd,nm:'',from:f}}
+ const w=LS('wx-naissance-v1');if(w&&w.date)return {bd:w.date,nm:'',from:'ton conseil du jour'};
+ return null}
+function findName(){for(const k of ['langages-amour-v1','big-five-v1','attachement-v1','enneagramme-v1','seize-profils-v1','disc-elans-v1']){const a=LS(k);if(a&&a.nm)return a.nm.trim().split(/\s+/)[0]}const n=LS('numero-v1');if(n&&n.fn)return n.fn.trim().split(/\s+/)[0];return ''}
+function birthTime(bd){const a=LS('theme-occidental-v1');if(a&&a.bd===bd&&a.bt)return a.bt;const w=LS('wx-naissance-v1');if(w&&w.date===bd&&w.time)return w.time;return ''}
+
+/* ---------- rendu ---------- */
+function setFlip(el,id){const f=el.querySelector('.fr');f.innerHTML=cardSVG(id);el.classList.remove('on');void el.offsetWidth;requestAnimationFrame(()=>el.classList.add('on'))}
+function render(scroll){
+ const b=parse(S.bd);if(!b)return;
+ const nm=(S.nm||'').trim();
+ const D=draw(b.D,b.M,b.Y),ch=D.chain;
+ const P=idOf(ch[0]),A=idOf(ch[ch.length-1]),H=ch.length===3?idOf(ch[1]):null,single=ch.length===1;
+ const Y0=cycleYear(b);if(selY===null)selY=Y0;
+ const YC=yearCard(b,Y0);
+ S.res={pers:P,soul:A,hidden:H,year:{Y:Y0,id:YC},chain:ch};save();
+ $('res').hidden=false;
+ setFlip($('c1'),P);setFlip($('c2'),A);setFlip($('c3'),YC);
+ $('s1').textContent=cap(ARC[P].kw.join(', '));$('s2').textContent=single?'La même carte, deux fois':cap(ARC[A].kw.join(', '));
+ $('l3').textContent=O.yr==='civile'?`Ton année ${Y0}`:`Ton année ${Y0}-${String(Y0+1).slice(2)}`;$('s3').textContent=cap(ARC[YC].kw.join(', '));
+ $('hid').hidden=H===null;if(H!==null)$('hid').innerHTML=`Entre les deux se cache une troisième carte : <b>${esc(nameOf(H))}</b>. On t’en parle dans la lettre.`;
+ /* lettre */
+ const p=ARC[P],a=ARC[A],y=ARC[YC];
+ const L=[];
+ L.push(`<p>${nm?esc(nm)+', ':''}${nm?'t':'T'}u es né·e le ${dateTxt(b)}, et ta date cache ${single?'une carte qui compte double':'deux cartes qui se répondent'}.</p>`);
+ if(single){
+  L.push(`<p>Ta carte de personnalité et ta carte d’âme sont la même : <b>${esc(nameOf(P))}</b>. ${esc(p.img)} ${esc(p.per)}</p>`);
+  L.push(`<p>Quand les deux cartes n’en font qu’une, ce que les autres voient de toi et ce qui t’anime au fond se ressemblent beaucoup. C’est une force : tu es d’un seul tenant, cohérent·e, reconnaissable. C’est aussi un défi : tu as moins de recul sur ta propre énergie, et il peut être utile de demander à des proches comment ils te voient.</p>`);
+  if(a.ame)L.push(`<p>${esc(a.ame)}</p>`);
+ }else{
+  L.push(`<p>La première, <b>${esc(nameOf(P))}</b>, c’est ta carte de personnalité : la façon dont tu avances dans le monde, celle que les autres remarquent. ${esc(p.img)} ${esc(p.per)}</p>`);
+  L.push(`<p>La seconde, <b>${esc(nameOf(A))}</b>, c’est ta carte d’âme : plus discrète, elle dit ce qui te nourrit en profondeur. ${esc(a.ame||a.per)}</p>`);
+  L.push(`<p>Les deux parlent ensemble. À l’extérieur, on voit surtout ${esc(p.kw[0])} et ${esc(p.kw[1])}. À l’intérieur, ce qui te fait vraiment avancer, c’est ${esc(a.kw[0])} et ${esc(a.kw[1])}. Quand tu te sens à côté de ta vie, c’est souvent que la première a pris toute la place : reviens alors vers la seconde.</p>`);
+  if(H!==null)L.push(`<p>Ta date cache aussi une troisième carte, entre les deux : <b>${esc(nameOf(H))}</b>. ${esc(ARC[H].img)} Elle te rappelle que ta vie avance par cycles, et que tu sais tirer parti des virages.</p>`);
+ }
+ L.push(`<p>Et cette année, c’est <b>${esc(nameOf(YC))}</b> qui t’accompagne. ${esc(y.an)}</p>`);
+ L.push(`<p>Rien de tout cela n’est un destin. Prends ce qui te parle, laisse le reste, et regarde ce que ces images réveillent en toi.</p>`);
+ $('lt').textContent=nm?`Ta lettre, ${nm}`:'Ta lettre';
+ $('letter').innerHTML=L.join('');
+ const fo=single?p.f:[p.f[0],p.f[1],a.f[0]],pi=single?p.p:[p.p[0],a.p[0]];
+ $('forces').innerHTML=fo.map(x=>`<li>${esc(cap(x))}</li>`).join('');
+ $('pieges').innerHTML=pi.map(x=>`<li>${esc(cap(x))}</li>`).join('');
+ $('quest').textContent=single||!a.ame?p.q:a.q;
+ const fmt=D.steps.map((v,i)=>i?`${String(D.steps[i-1]).split('').join(' + ')} = ${v}`:'').filter(Boolean);
+ const first=O.meth==='greer'?`${b.D} + ${b.M} + ${b.Y} = ${D.s}`:`${String(b.D).padStart(2,'0')}${String(b.M).padStart(2,'0')}${b.Y} → ${(String(b.D).padStart(2,'0')+String(b.M).padStart(2,'0')+b.Y).split('').join(' + ')} = ${D.s}`;
+ const chainTxt=ch.length>1?ch.slice(1).map((v,i)=>`${String(ch[i]).split('').join(' + ')} = ${v}`).join(', puis '):'';
+ $('whyC').innerHTML=`<p class="calc">${first}${fmt.length?'<br>'+fmt.join('<br>'):''}${O.mat==='reduce'&&D.steps[D.steps.length-1]===4&&D.steps[D.steps.length-2]===22?'<br>22 réduit en 4 (réglage choisi)':''}</p>
+ <p>${O.meth==='greer'?'On additionne le jour, le mois et l’année de ta naissance':'On additionne un par un tous les chiffres de ta date'}, puis on additionne les chiffres du résultat jusqu’à obtenir un nombre entre 1 et 22, le nombre des arcanes majeurs. ${ch[0]===22?'Le 22 correspond au Mat, la carte sans numéro du tarot de Marseille. ':''}Ce nombre donne ta <b>carte de personnalité</b>.</p>
+ <p>${single?'Ici, le nombre est déjà entre 1 et 9 : il donne aussi ta carte d’âme.':`On le réduit encore (${chainTxt}) pour obtenir un nombre entre 1 et 9 : c’est ta <b>carte d’âme</b>.${H!==null?' Le passage par 10 donne la carte cachée, La Roue de Fortune.':''}`}</p>
+ <p>Cette méthode a été popularisée par l’autrice américaine Mary K. Greer dans les années 1980. Les noms « carte de personnalité » et « carte d’âme » viennent d’elle. Les textes, eux, sont les nôtres. ${P===13||A===13?'L’Arcane sans nom n’annonce aucune mort : il parle de fin et de renouveau. ':''}${P===15||A===15?'Le Diable n’a rien de maléfique ici : il parle du désir et de ce qui nous attache. ':''}Tu peux changer de méthode en bas de la page, dans « Les écoles ».</p>`;
+ renderYear(b,Y0);renderFam(A,P,H);renderX(P,A,b);renderSym(b,P,A);renderGal(P,A,H,YC);syncOpts();
+ if(scroll)$('res').scrollIntoView({behavior:RM,block:'start'});
+}
+function renderYear(b,Y0){
+ const id=yearCard(b,selY),y=ARC[id];
+ document.getElementById('yearS').style.setProperty('--k',kc(id));
+ $('ycard').innerHTML=cardSVG(id);
+ const past=selY<Y0,now=selY===Y0;
+ $('yt').textContent=now?`Ton année : ${nameOf(id)}`:`${past?'Ton année':'L’année'} ${selY} : ${nameOf(id)}`;
+ $('yrange').textContent=rangeTxt(b,selY)+(now?' (en ce moment)':past?' (passée)':'');
+ $('ytxt').textContent=y.an+' '+y.img;
+ $('yact').innerHTML=`<b>${past?'Ce que tu aurais pu essayer':'À essayer'}</b>${esc(y.act)}`;
+ const D=draw(b.D,b.M,selY);
+ $('whyY').innerHTML=`<p class="calc">${O.meth==='greer'?`${b.D} + ${b.M} + ${selY} = ${D.s}`:`chiffres de ta date avec ${selY} = ${D.s}`}${D.steps.length>1?' → '+D.steps.slice(1).join(' → '):''}</p>
+ <p>Même calcul que ta carte de personnalité, en remplaçant ton année de naissance par l’année que tu vis. ${O.yr==='civile'?'Tu as choisi l’année civile : la carte change le 1er janvier.':'Par défaut, la carte change à ton anniversaire, comme dans la méthode d’origine. Tu peux passer à l’année civile dans « Les écoles ».'}</p>
+ <p>Ta carte de l’année n’est pas une prévision : c’est un thème de réflexion. Les années reviennent par cycles, c’est pourquoi on retrouve souvent les mêmes cartes à quelques années d’écart.</p>`;
+ const ys=[];for(let k=-2;k<=6;k++)ys.push(Y0+k);
+ $('tl').innerHTML=ys.map(Y=>{const c=yearCard(b,Y);return `<button type="button" data-y="${Y}" aria-pressed="${Y===selY}" class="${Y===Y0?'now':''}" style="--k:${kc(c)}"><span class="y">${Y}</span><span class="r">${numLab(c)||'✶'}</span><span class="n">${esc(nameOf(c))}</span></button>`}).join('');
+}
+function renderFam(A,P,H){
+ const r=numOf(A)||4;const nums=[];for(let n=r;n<=22;n+=9)nums.push(n);
+ const ids=nums.map(n=>n===22?(O.mat==='reduce'?null:0):idOf(n)).filter(x=>x!==null);
+ $('famtxt').innerHTML=`Ta carte d’âme porte le nombre ${r}. Toutes les cartes dont les chiffres s’additionnent en ${r} forment ta famille : elles parlent du même apprentissage, ${esc(FAM[r])}, chacune à sa façon. Celles qui ne sont pas « à toi » ne sont pas étrangères : ce sont des lieux où tu apprends, et tu les croiseras souvent dans tes années.`;
+ $('fam').innerHTML=ids.map(id=>`<div class="fm ${id===A||id===P||id===H?'me':''}">${cardSVG(id)}<span class="t">${esc(nameOf(id))}${id===P?'<br><span class="muted">ta personnalité</span>':id===A?'<br><span class="muted">ton âme</span>':id===H?'<br><span class="muted">ta carte cachée</span>':''}</span></div>`).join('');
+ $('whyF').innerHTML=`<p>Mary K. Greer appelle ces familles des « constellations » : les cartes ${nums.join(', ')} se réduisent toutes à ${r}. L’idée qu’elles partagent un même apprentissage vient de sa méthode. Les mots que nous utilisons pour le décrire sont les nôtres.</p>`;
+}
+
+/* ---------- croisements avec les tests ---------- */
+const VD={c:'Ça converge',d:'Une question',n:'Pas de lien net',p:'En partie',a:'Une carte alliée'};
+const DIM=['la curiosité','le goût du cadre','l’énergie sociale','la coopération','la sensibilité'];
+function cmp(t,v,th){const ag=[],dg=[],lines=[];t.forEach((w,i)=>{if(Math.abs(w)<.5||v[i]===null||isNaN(v[i]))return;
+ const dir=Math.abs(v[i])<th?0:Math.sign(v[i]);lines.push([i,w,v[i]]);if(!dir)return;(dir===Math.sign(w)?ag:dg).push(i)});
+ return {ag,dg,lines,vd:ag.length&&!dg.length?'c':dg.length&&!ag.length?'d':ag.length?'p':'n'}}
+const hl=(w)=>w>0?'beaucoup de':'peu de';
+function cmpText(r,P){const nm=nameOf(P);
+ if(r.vd==='c')return `${esc(nm)} et ton test vont dans le même sens sur ${list(r.ag.map(i=>hl(ARC[P].t[i])+' '+DIM[i]))}. Deux chemins très différents qui arrivent au même endroit : tu peux t’appuyer dessus.`;
+ if(r.vd==='d')return `Ici, ta carte et ton test ne disent pas la même chose : ${esc(nm)} laisse attendre ${list(r.dg.map(i=>hl(ARC[P].t[i])+' '+DIM[i]))}, et tes réponses montrent l’inverse. Fie-toi à tes réponses. Et si tu veux, garde la carte comme une question : est-ce une part de toi que tu montres peu, ou qui reste à développer ?`;
+ if(r.vd==='p')return `Ta carte et ton test se rejoignent sur ${list(r.ag.map(i=>DIM[i]))}, mais pas sur ${list(r.dg.map(i=>DIM[i]))}. Garde ce qui se rejoint comme un point d’appui, et l’écart comme une piste de réflexion.`;
+ return `Ton test ne tranche pas nettement sur les points où ${esc(nm)} est la plus marquée. Pas de convergence ni de contradiction : la carte reste une image parmi d’autres.`}
+const Q16='+-++-+--+-++-+--+-++++----++-+--+--+-++-';
+function read16(){const s=LS('seize-profils-v1');if(s&&Array.isArray(s.ans)&&s.ans.length===40&&s.ans.every(x=>x!==null)){const v=[0,0,0,0];s.ans.forEach((a,j)=>{v[j%4]+=(Q16[j]==='+'?1:-1)*(a-2)/20});return v}return null}
+function readEnn(){const s=LS('enneagramme-v1');if(s&&Array.isArray(s.ans)&&s.ans.length===54&&s.ans.every(x=>x!==null)){const raw=Array(9).fill(0);let j=0;for(let r=0;r<6;r++)for(let k=0;k<9;k++){raw[(k*4+r*2)%9]+=s.ans[j++]}let t=0;raw.forEach((x,i)=>{if(x>raw[t])t=i});return t}return null}
+function readDisc(){const s=LS('disc-elans-v1');if(s&&Array.isArray(s.ans)&&s.ans.length===24&&s.ans.every(a=>a&&a.m!==null&&a.l!==null)){const c=[0,0,0,0];s.ans.forEach(a=>{c[a.m]++;c[a.l]--});let t=0;c.forEach((x,i)=>{if(x>c[t])t=i});return t}return null}
+const readAtt=()=>{const s=LS('attachement-v1');return s&&s.res&&typeof s.res.a==='number'?s.res:null};
+const readB5=()=>{const s=LS('big-five-v1');return s&&s.res&&typeof s.res.O==='number'?s.res:null};
+const readLA=()=>{const s=LS('langages-amour-v1');return s&&s.res&&Array.isArray(s.res.top)&&s.res.top.length?s.res:null};
+const ENN=['la boussole (1)','le foyer (2)','la flèche (3)','la note bleue (4)','la lanterne (5)','la vigie (6)','le cerf-volant (7)','le rempart (8)','la rivière (9)'];
+const ENNA=[[8,4],[3,14],[7,19],[18,17],[9,2],[5,8],[0,19],[11,4],[14,21]];
+const DS=['D, le moteur','I, l’étincelle','S, le pilier','C, l’horloger'];
+const DSA=[[4,7,16],[1,19,0],[14,3,5],[9,8,2]];
+const STN=['le port','la veilleuse','l’île','la marée'];
+const ATA=[[19,'garder ta confiance chaleureuse, et la partager'],[17,'la confiance qui n’attend pas de preuve, et l’espoir que l’autre reste'],[6,'choisir de t’ouvrir, un petit pas à la fois'],[14,'doser : te rapprocher et t’éloigner sans tout renverser']];
+const LAN={M:['les mots',1,'les paroles qui donnent vie'],P:['la présence',2,'l’écoute silencieuse'],A:['les attentions',3,'le soin qui fait grandir'],G:['les coups de main',4,'le soutien concret et solide'],T:['la tendresse',17,'la douceur qui se donne sans compter']};
+function xcard(title,vd,body,why){return `<div class="xc"><h3>${title}</h3><span class="vd ${vd}">${VD[vd]}</span><p>${body}</p><details class="why"><summary>Pourquoi ?</summary><div>${why}</div></details></div>`}
+function nextYearWith(b,set){const Y0=cycleYear(b);for(let Y=Y0;Y<Y0+12;Y++){if(set.includes(yearCard(b,Y)))return Y}return null}
+function setTest(P,A,set,b){const mine=set.filter(id=>id===P||id===A);if(mine.length)return {vd:'c',mine};const ny=nextYearWith(b,set);return {vd:'n',ny}}
+function renderX(P,A,b){const out=[],miss=[];
+ const B5=readB5();
+ if(B5){const v=['O','C','E','A','N'].map(k=>(B5[k]-50)/50);const r=cmp(ARC[P].t,v,.2);
+  out.push(xcard('Tes 5 grands traits',r.vd,cmpText(r,P),`<p>Pour chaque carte, nous avons noté vers quoi elle penche sur les cinq grands traits (curiosité, cadre, énergie sociale, coopération, sensibilité). Ces penchants sont <b>notre choix</b> : aucune étude ne relie le tarot aux traits de personnalité. On ne compare que les traits où ta carte de personnalité est nettement marquée : ${r.lines.map(([i,w,s])=>`${DIM[i]} (la carte dit ${w>0?'haut':'bas'}, ton test dit ${Math.round(50+50*s)}/100)`).join(' ; ')||'aucun'}. Un score entre 40 et 60 compte comme neutre.</p>`))}else miss.push('les 5 grands traits');
+ const v16=read16();
+ if(v16){const v=[v16[1],v16[3],v16[0],v16[2],null];const r=cmp(ARC[P].t,v,.15);
+  out.push(xcard('Tes 16 profils',r.vd,cmpText(r,P),`<p>Les quatre axes des 16 profils recoupent quatre des cinq grands traits : extraversion → énergie sociale, intuition → curiosité, sentiment → coopération, jugement → goût du cadre. La sensibilité n’y est pas mesurée. Le lien entre axes et traits est publié (McCrae et Costa, 1989) ; les penchants des cartes sont <b>notre choix</b>.</p>`))}else miss.push('les 16 profils');
+ const en=readEnn();
+ if(en!==null){const set=ENNA[en],r=setTest(P,A,set,b);
+  out.push(xcard('Tes 9 visages',r.vd==='c'?'c':'a',r.vd==='c'?`Ton type, ${ENN[en]}, ressemble beaucoup à ${list(set.map(id=>nameOf(id)))}. Et justement, ${list(r.mine.map(id=>nameOf(id)))} ${r.mine.length>1?'sont tes cartes':'est l’une de tes cartes'} : ton test et ta date se rejoignent.`:`Ton type, ${ENN[en]}, ressemble surtout à ${list(set.map(id=>nameOf(id)))}. Ce ne sont pas tes cartes de naissance, et ce n’est pas une contradiction : ce sont des cartes alliées, qui parlent ta langue.${r.ny?` L’une d’elles reviendra comme carte de l’année en ${r.ny}.`:''}`,`<p>Le lien entre chaque type de l’ennéagramme et deux arcanes est <b>notre choix</b>, fait à partir des thèmes communs (par exemple la lanterne, qui cherche à comprendre, et L’Ermite). Il n’existe pas de table officielle.</p>`))}else miss.push('l’ennéagramme');
+ const di=readDisc();
+ if(di!==null){const set=DSA[di],r=setTest(P,A,set,b);
+  out.push(xcard('Tes 4 élans',r.vd==='c'?'c':'a',r.vd==='c'?`Ton élan principal, ${DS[di]}, se reconnaît dans ${list(set.map(id=>nameOf(id)))}, et ${list(r.mine.map(id=>nameOf(id)))} ${r.mine.length>1?'sont parmi tes cartes':'est l’une de tes cartes'}. Ta façon d’agir et ta date racontent la même chose.`:`Ton élan principal, ${DS[di]}, se reconnaît plutôt dans ${list(set.map(id=>nameOf(id)))}. Tes cartes de naissance montrent une autre facette de toi : celle que ton élan cache peut-être un peu.${r.ny?` Une de ces cartes revient comme carte de l’année en ${r.ny}.`:''}`,`<p>Le lien entre élans et arcanes est <b>notre choix</b>, fait à partir des thèmes (le moteur et L’Empereur, l’étincelle et Le Bateleur, le pilier et Tempérance, l’horloger et L’Ermite).</p>`))}else miss.push('les 4 élans');
+ const at=readAtt();
+ if(at&&ATA[at.style]){const [id,t]=ATA[at.style];const mine=id===P||id===A;
+  out.push(xcard('Ta façon de t’attacher','a',`Ton style, ${STN[at.style]}, trouve une alliée dans <b>${esc(nameOf(id))}</b> : ${t}.${mine?' Et c’est l’une de tes cartes de naissance : la ressource est déjà en toi.':' Garde-la en tête quand un lien te remue.'}`,`<p>Cette carte alliée est <b>notre choix</b> : elle ne décrit pas ton style, elle propose une image pour l’apaiser. Rien ne relie scientifiquement le tarot à l’attachement.</p>`))}else miss.push('l’attachement');
+ const la=readLA();
+ if(la&&LAN[la.top[0]]){const [ln,id,t]=LAN[la.top[0]];const mine=id===P||id===A;
+  out.push(xcard('Tes langages de l’amour','a',`Ce qui te touche le plus, ${ln}, a son arcane : <b>${esc(nameOf(id))}</b>, ${t}.${mine?' C’est aussi l’une de tes cartes : pas étonnant que ça compte autant pour toi.':''}`,`<p>Le lien entre chaque langage et un arcane est <b>notre choix</b>.</p>`))}else miss.push('les langages de l’amour');
+ $('xs').innerHTML=out.join('')+(miss.length?`<div class="empty">${out.length?'Pas encore fait : ':'Tu n’as pas encore fait d’autre test sur cet appareil. Quand tu en feras, ils apparaîtront ici : '}${list(miss)}.</div>`:'');
+}
+
+/* ---------- symboles ---------- */
+const SIGNS=[[1,20,'Verseau',17],[2,19,'Poissons',18],[3,21,'Bélier',4],[4,20,'Taureau',5],[5,21,'Gémeaux',6],[6,21,'Cancer',7],[7,23,'Lion',11],[8,23,'Vierge',9],[9,23,'Balance',8],[10,23,'Scorpion',13],[11,22,'Sagittaire',14],[12,22,'Capricorne',15]];
+function sunSign(M,D){let s=SIGNS[11];for(const x of SIGNS){if(M>x[0]||(M===x[0]&&D>=x[1]))s=x}const cusp=SIGNS.some(x=>x[0]===M&&(D===x[1]||D===x[1]-1));return {n:s[2],id:s[3],cusp}}
+function jdn(Y,M,D){const a=Math.floor((14-M)/12),y=Y+4800-a,m=M+12*a-3;return D+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045}
+const WX=[['le Bois',3,'qui fait grandir'],['le Feu',19,'qui rayonne'],['la Terre',4,'qui stabilise'],['le Métal',8,'qui tranche et clarifie'],['l’Eau',2,'qui sait en silence']];
+function renderSym(b,P,A){const out=[];
+ const lp=keepM(keepM(b.D)+keepM(b.M)+keepM(b.Y)),lr=root(lp),A_n=numOf(A);
+ const now=new Date().getFullYear(),py=root(b.D+b.M+now),yc=idOf(draw(b.D,b.M,now).chain[0]);
+ out.push(xcard('Ta numérologie','c',`Ton chemin de vie est ${lp}${lp>9?` (qui se réduit en ${lr})`:''}, et ta carte d’âme porte le nombre ${A_n===null?4:A_n}. Ce n’est pas un hasard : les deux viennent de ta date, et se réduisent toujours au même chiffre. ${esc(nameOf(A))} est en quelque sorte le visage de ton chemin de vie. De même, ton année personnelle ${now} (${py}) a la même racine que ta carte de l’année civile, ${esc(nameOf(yc))}.`,`<p>Ce lien est <b>mathématique</b>, pas un choix : additionner les chiffres d’un nombre garde toujours le même reste quand on divise par 9. Ton chemin de vie (jour, mois et année réduits séparément, nombres maîtres gardés, comme dans notre outil de numérologie) et ta carte d’âme tombent donc forcément sur la même racine.${lp===11||lp===22||lp===33?` Ton chemin de vie est un nombre maître : la numérologie le garde tel quel, le tarot le réduit.`:''}</p>`));
+ const sg=sunSign(b.M,b.D),same=sg.id===P||sg.id===A;
+ out.push(xcard('Ton signe solaire',same?'c':'a',`Ton soleil est en ${sg.n}${sg.cusp?' (tu es né·e près du changement de signe : vérifie dans ton thème astral)':''}. Dans la tradition, le ${sg.n} correspond à <b>${esc(nameOf(sg.id))}</b>. ${same?'C’est justement l’une de tes cartes de naissance : ton signe et ta date se font écho.':'Ce n’est pas l’une de tes cartes de naissance : vois-la comme une troisième couleur de ton portrait.'} Ta carte de personnalité, elle, est associée à ${esc(ARC[P].gd)}.`,`<p>Ces correspondances entre arcanes, signes et planètes viennent de l’ordre hermétique de l’Aube dorée (Londres, fin du XIXᵉ siècle). C’est <b>une tradition</b>, pas notre choix. Les dates des signes sont approximatives à un jour près selon les années.</p>`));
+ const bt=birthTime(S.bd);let J=jdn(b.Y,b.M,b.D);const late=bt&&bt>='23:00';if(late)J++;
+ const st=(J+9)%10,el=WX[Math.floor(st/2)],ewx=el[1],sameW=ewx===P||ewx===A;
+ out.push(xcard('Ton élément chinois',sameW?'c':'a',`Le jour de ta naissance appartient à ${el[0]} ${st%2?'yin':'yang'}, ton élément maître en BaZi. Nous lui associons <b>${esc(nameOf(ewx))}</b>, la carte ${el[2]}.${sameW?' Et c’est l’une de tes cartes : l’Orient et l’Occident disent la même chose.':''}`,`<p>L’élément maître est celui du jour de naissance dans les quatre piliers chinois. ${late?'Tu es né·e après 23 h : le jour chinois a déjà changé, nous avons pris le suivant. ':bt?'':'Sans ton heure, nous supposons que tu es né·e avant 23 h, l’heure où le jour chinois change. '}Le lien entre les cinq éléments et les arcanes est <b>notre choix</b> : les deux traditions ne se sont jamais rencontrées.</p>`));
+ $('sy').innerHTML=out.join('');
+}
+
+/* ---------- galerie ---------- */
+function renderGal(P,A,H,YC){
+ const order=[...Array(22).keys()].map(n=>idOf(n));
+ if(selG===null)selG=P;
+ $('gal').innerHTML=order.map(id=>`<button type="button" data-g="${id}" aria-pressed="${id===selG}" class="${id===P||id===A||id===H?'mine':''}" aria-label="${esc(nameOf(id))}">${cardSVG(id)}</button>`).join('');
+ const c=ARC[selG];
+ const tag=selG===P?'Ta carte de personnalité':selG===A?'Ta carte d’âme':selG===H?'Ta carte cachée':selG===YC?'Ta carte de l’année':'';
+ $('gp').innerHTML=`<div class="gc">${cardSVG(selG)}</div><div><h3>${esc(nameOf(selG))}</h3>${tag?`<p class="muted small" style="font-weight:700">${tag}</p>`:''}<p><i>${esc(c.img)}</i></p><p><b>Mots-clés :</b> ${esc(c.kw.join(', '))}.</p><p><b>En personnalité.</b> ${esc(c.per)}</p>${c.ame?`<p><b>En âme.</b> ${esc(c.ame)}</p>`:''}<p><b>En carte de l’année.</b> ${esc(c.an)}</p><p class="small muted">${O.num==='rws'?`Au tarot de Marseille : ${esc(c.m)}.`:c.r!==c.m?`Ailleurs : ${esc(c.r)}.`:''} Associée à ${esc(c.gd)} dans la tradition de l’Aube dorée.</p></div>`;
+}
+
+/* ---------- interactions ---------- */
+function save(){if(isEx)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function syncOpts(){$('oM').value=O.meth;$('oN').value=O.num;$('oX').value=O.mat;$('oY').value=O.yr}
+$('f').addEventListener('submit',e=>{e.preventDefault();const bd=$('bd').value,b=parse(bd);
+ if(!b||new Date(b.Y,b.M-1,b.D)>new Date()){$('err').textContent='Indique une date de naissance complète, entre 1900 et aujourd’hui.';$('bd').focus();return}
+ $('err').textContent='';isEx=false;S.bd=bd;S.nm=$('nm').value.trim();selY=null;selG=null;$('from').hidden=true;save();render(true)});
+$('ex').onclick=()=>{isEx=true;S.bd='1968-04-20';S.nm='Camille';$('bd').value=S.bd;$('nm').value=S.nm;selY=null;selG=null;$('from').hidden=false;$('from').textContent='Exemple : Camille, née le 20 avril 1968. Mets ta date pour voir tes cartes.';render(true)};
+$('tl').addEventListener('click',e=>{const t=e.target.closest('[data-y]');if(!t)return;selY=+t.dataset.y;renderYear(parse(S.bd),cycleYear(parse(S.bd)))});
+$('gal').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(!t)return;selG=+t.dataset.g;const r=S.res||{};renderGal(r.pers,r.soul,r.hidden,r.year&&r.year.id)});
+for(const [el,k] of [['oM','meth'],['oN','num'],['oX','mat'],['oY','yr']])$(el).addEventListener('change',()=>{O[k]=$(el).value;selY=null;save();render(false)});
+$('clear').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S={opt:{meth:'greer',num:'marseille',mat:'mat',yr:'anniv'}};Object.assign(O,S.opt);S.opt=O;$('res').hidden=true;$('bd').value='';$('nm').value='';$('from').hidden=true;document.querySelectorAll('.flip').forEach(f=>f.classList.remove('on'));scrollTo({top:0,behavior:RM})};
+
+/* ---------- démarrage ---------- */
+(function init(){syncOpts();const f=findBirth();
+ if(f){S.bd=f.bd;S.nm=S.nm||f.nm||findName();$('bd').value=S.bd;$('nm').value=S.nm||'';
+  if(f.from){$('from').hidden=false;$('from').textContent=`Date reprise de ${f.from}. Change-la si besoin.`}
+  render(false)}else{$('nm').value=findName()}})();
+</script>
+</body></html>

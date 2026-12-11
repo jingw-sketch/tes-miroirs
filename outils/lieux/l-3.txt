@@ -1,0 +1,5 @@
+31 de Octubre		27.296	-110.037	MX	Sonora	1440	America/Hermosillo
+3.Bezirk		46.623	14.31	AT	Carinthia	873	Europe/Vienna
+3 de Mayo		18.824	-98.996	MX	Morelos	804	America/Mexico_City
+3 b		29.942	73.845	IN	Rajasthan	787	Asia/Kolkata
+3 B		30.132	73.968	IN	Rajasthan	556	Asia/Kolkata

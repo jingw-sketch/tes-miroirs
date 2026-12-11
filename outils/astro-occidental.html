@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thème astral occidental</title>
+<meta name="claude:search" content="Un calculateur de thème astral en astrologie occidentale tropicale. On saisit prénom, nom, date de naissance et, si on les connaît, l'heure et le lieu ; la page dessine la roue du thème et lit le Soleil, la Lune, l'ascendant, les planètes en signes et en maisons, l'équilibre des éléments et des modes, une synthèse et le transit du jour. Planche céleste blanche et outremer, horoscope natal, carte du ciel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=Noto+Sans+Symbols:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calme et précis : un miroir, pas une prédiction
+   IDEA une planche de planisphère imprimée : ciel outremer, papier blanc, encre et vermillon
+   PICTURE la roue du thème, dessinée à la vraie position des planètes, maisons et aspects
+   COLOUR blanc, encre #15172b, outremer #2338a0 en grand aplat, vermillon #e0492f en accent ; éléments en quatre encres
+   TYPE Cormorant Garamond pour les titres, Work Sans pour le texte, Noto Sans Symbols pour les glyphes
+   LAYOUT bandeau outremer : formulaire à gauche, roue à droite ; phone : titre, roue, formulaire ; puis lectures en bandes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0e1c);--ink:light-dark(#15172b,#e9e9f4);--mute:light-dark(#5a5d74,#a4a7c0);--sky:light-dark(#2338a0,#16205c);--sky2:light-dark(#1b2c82,#111947);--onsky:#f4f5ff;--paper:light-dark(#f5f6fb,#141731);--rule:light-dark(#dcdfeb,#2a2e4d);--acc:light-dark(#d63f25,#ff7a5c);--fire:light-dark(#d63f25,#ff7a5c);--earth:light-dark(#7a6a1c,#cdb85a);--air:light-dark(#2f86c0,#6cc0f0);--water:light-dark(#2338a0,#8b9cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:14px}h3{font-size:24px}
+p{margin:0 0 10px}
+.sy{font-family:"Noto Sans Symbols","Segoe UI Symbol","Apple Symbols",sans-serif;font-variant-emoji:text}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:var(--onsky)}
+.top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:'head wheel' 'form wheel';gap:clamp(16px,3vw,40px) clamp(20px,4vw,56px);align-items:start}
+.head{grid-area:head}.wrapw{grid-area:wheel;align-self:center}.formcol{grid-area:form}
+.lede{color:#cfd4ff;margin:10px 0 20px;max-width:46ch}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+label{display:block;font-size:14px;font-weight:500;color:#dfe2ff}
+label small{font-weight:400;color:#aab3f0}
+input{width:100%;font:16px "Work Sans",sans-serif;padding:11px 12px;margin-top:4px;border-radius:8px;border:1px solid #5d6bd0;background:#fff;color:#15172b;min-height:44px}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffb39f;outline-offset:2px}
+.full{grid-column:1/-1}
+.manual{display:none;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.manual.on{display:grid}
+button{font:600 16px "Work Sans",sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;border:1px solid #8d98e6;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gives{margin-top:20px;border-top:1px solid #4a58bf;padding-top:14px;font-size:14px;color:#dfe2ff}
+.gives ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.gives li{display:grid;grid-template-columns:5.5em 1fr;gap:8px}
+.gives b{color:#fff}
+.ok{color:#9ff0c0}.no{color:#ffb39f}
+.wheelbox{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center;margin:0 auto}
+.wheelbox svg{position:absolute;inset:0;width:100%;height:100%}
+.wcap{font-size:14px;color:#cfd4ff;text-align:center;margin-top:8px}
+.who{font-size:15px;color:#cfd4ff;margin:0 0 4px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px)}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .gl{font-size:34px;color:var(--sky)}
+:root[data-theme=dark] .card .gl{color:#8b9cff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .gl{color:#8b9cff}}
+.lbl{font-size:14px;color:var(--mute);font-weight:500}
+.deg{font-size:14px;color:var(--mute);white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+.paper{background:var(--paper)}
+table{width:100%;border-collapse:collapse}
+th{font-size:14px;text-align:left;color:var(--mute);font-weight:500;border-bottom:1px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+td.p{white-space:nowrap;font-weight:600}
+td.s{white-space:nowrap}
+.R{color:var(--acc);font-size:13px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0}
+.bar .t{height:14px;background:var(--rule);border-radius:7px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:7px;transition:width .6s ease}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+.syn{font-size:18px;max-width:68ch}
+.syn p{margin-bottom:12px}
+.ritual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 20px}
+.rit{background:var(--sky);color:var(--onsky);border-radius:12px;padding:16px}
+.rit .lbl{color:#cfd4ff}
+.rit p{margin:6px 0 0;font-size:17px}
+.tr li{margin-bottom:8px}
+.sky-today{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.sky-today span{white-space:nowrap}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+.err{background:#ffe1da;color:#7a1d0c;border-radius:8px;padding:10px 12px;font-size:14px;display:none;grid-column:1/-1}
+.err.on{display:block}
+details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.top .in{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'wheel' 'form'}.wheelbox{max-width:520px;margin:0 auto}}
+@media(max-width:720px){.three,.two,.ritual{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.manual{grid-template-columns:minmax(0,1fr)}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td.p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.bar .t i{transition:none}#planets-g{animation:none!important}}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+#planets-g{animation:rise .8s ease}
+</style>
+<script src="lieu.js"></script>
+</head>
+<body>
+<section class="band top">
+<div class="in">
+ <div class="head">
+  <h1 id="title">Ton thème astral</h1>
+  <p class="lede">Astrologie occidentale tropicale. Ton prénom et ton nom personnalisent la lecture ; seules la date, l'heure et le lieu servent au calcul.</p>
+ </div>
+ <div class="wrapw">
+  <div class="wheelbox" id="wheelbox" role="img" aria-label="Roue du thème natal"><svg id="wheel"></svg></div>
+  <p class="wcap" id="wcap">Chargement des éphémérides…</p>
+ </div>
+ <div class="formcol">
+  <form id="f" autocomplete="off">
+   <label>Prénom<input id="fn" required></label>
+   <label>Nom<input id="ln"></label>
+   <label class="full">Date de naissance<input id="bd" type="date" required min="1800-01-01" max="2100-12-31"></label>
+   <label>Heure <small>facultatif</small><input id="bt" type="time"></label>
+   <label>Lieu <small>facultatif</small><input id="pl" list="cities" placeholder="Commence à taper…"></label>
+   <datalist id="cities"></datalist>
+   <div class="manual" id="manual">
+    <label>Latitude<input id="lat" inputmode="decimal" placeholder="48.86"></label>
+    <label>Longitude<input id="lon" inputmode="decimal" placeholder="2.35"></label>
+    <label>Fuseau<input id="tz" list="tzs" placeholder="Europe/Paris"></label>
+    <datalist id="tzs"></datalist>
+   </div>
+   <p class="err" id="err"></p>
+   <div class="btns full"><button type="submit">Calculer mon thème</button><button type="button" class="ghost" id="other">Saisir les coordonnées à la main</button></div>
+  </form>
+  <div class="gives">
+   <b>Ce que chaque donnée apporte</b>
+   <ul id="gives">
+    <li><b>Date</b><span>Soleil, planètes en signes, éléments et modes. La Lune avance de 12 à 15° par jour : sans heure, elle peut changer de signe.</span></li>
+    <li><b>Heure</b><span>Lune précise au degré près.</span></li>
+    <li><b>Lieu</b><span>Avec l'heure : ascendant, milieu du ciel et maisons. Le lieu donne aussi le fuseau horaire de l'époque, heure d'été comprise.</span></li>
+   </ul>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band"><div class="in">
+ <p class="who" id="who"></p>
+ <h2>Tes trois repères</h2>
+ <div class="three" id="three"></div>
+</div></section>
+
+<section class="band paper"><div class="in">
+ <h2>Les planètes dans tes signes</h2>
+ <p class="note" id="plnote">Chaque planète décrit une fonction de ta personnalité ; le signe dit comment elle s'exprime, la maison dans quel domaine de ta vie.</p>
+ <table class="stack"><thead><tr><th>Planète</th><th>Position</th><th>Lecture</th></tr></thead><tbody id="ptab"></tbody></table>
+</div></section>
+
+<section class="band"><div class="in two">
+ <div><h2>Éléments</h2><div id="els"></div><p id="eltxt"></p></div>
+ <div><h2>Modes</h2><div id="mods"></div><p id="motxt"></p><p class="note" id="wnote"></p></div>
+</div></section>
+
+<section class="band paper"><div class="in">
+ <h2>Synthèse</h2>
+ <div class="syn" id="syn"></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2 id="trtitle">Le ciel du jour</h2>
+ <p class="note" id="trsub"></p>
+ <div class="ritual" id="ritual"></div>
+ <h3>Transits marquants</h3>
+ <ul class="tr" id="trlist"></ul>
+ <div class="sky-today" id="skytoday"></div>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p><b>Réflexion personnelle, ni médicale ni prédictive.</b> Ce thème est un miroir pour te poser des questions sur toi, pas un diagnostic ni une prévision. Pour toute difficulté de santé ou psychologique, parle à un professionnel.</p>
+ <details><summary>Méthode de calcul</summary>
+ <p>Positions géocentriques apparentes dans le zodiaque tropical, calculées avec la bibliothèque astronomy-engine 2.1.19 (précision d'environ une minute d'arc). Ascendant et milieu du ciel à partir du temps sidéral vrai et de l'obliquité vraie ; maisons Placidus, ou Porphyre au-delà des cercles polaires. Heure locale convertie en temps universel avec l'historique des fuseaux (heure d'été comprise). Vérification : le thème d'Albert Einstein (14 mars 1879, 11 h 30, Ulm) retrouve les positions publiées à une minute d'arc près, maisons comprises.</p>
+ <p>Pondération des éléments et modes : Soleil, Lune et Ascendant comptent 2 ; Mercure, Vénus, Mars, Jupiter, Saturne comptent 1 ; Uranus, Neptune et Pluton, qui décrivent surtout une génération, comptent 0,5.</p>
+ </details>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+// Moteur de calcul (partagé page + tests)
+function makeCalc(A){
+const BODIES=[['Soleil','Sun'],['Lune','Moon'],['Mercure','Mercury'],['Vénus','Venus'],['Mars','Mars'],['Jupiter','Jupiter'],['Saturne','Saturn'],['Uranus','Uranus'],['Neptune','Neptune'],['Pluton','Pluto']];
+const norm=x=>((x%360)+360)%360, R=Math.PI/180;
+function lon(body,date){
+  if(body==='Sun') return A.SunPosition(date).elon;
+  if(body==='Moon') return A.EclipticGeoMoon(date).lon;
+  return A.Ecliptic(A.GeoVector(A.Body[body],date,true)).elon;
+}
+function planets(date){
+  const d2=new Date(date.getTime()+864e5);
+  return BODIES.map(([fr,en])=>{const l=norm(lon(en,date)),l2=norm(lon(en,d2));let sp=l2-l;if(sp>180)sp-=360;if(sp<-180)sp+=360;return {name:fr,key:en,lon:l,retro:sp<0}});
+}
+function angles(date,lat,lng){
+  const t=A.MakeTime(date), eps=A.e_tilt(t).tobl*R;
+  const ramc=norm(A.SiderealTime(date)*15+lng)*R, phi=lat*R;
+  const mc=norm(Math.atan2(Math.sin(ramc),Math.cos(ramc)*Math.cos(eps))/R);
+  const asc=norm(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))/R);
+  const raToLon=ra=>norm(Math.atan2(Math.sin(ra),Math.cos(ra)*Math.cos(eps))/R);
+  let cusps=null, system='Placidus';
+  if(Math.abs(lat)<66){
+    const cusp=(frac,below)=>{let l=raToLon(ramc+(below?Math.PI:0)+frac*Math.PI/2);
+      for(let i=0;i<50;i++){const dec=Math.asin(Math.sin(eps)*Math.sin(l*R));const x=Math.tan(phi)*Math.tan(dec);if(Math.abs(x)>=1)return null;const ad=Math.asin(x);
+        const ra=below? ramc+Math.PI-frac*(Math.PI/2-ad)*1 : ramc+frac*(Math.PI/2+ad);
+        const nl=raToLon(ra); if(Math.abs(nl-l)<1e-7){l=nl;break} l=nl;} return l};
+    // 11: 1/3 DSA, 12: 2/3 DSA ; 2: RAMC+180-2/3 NSA ; 3: RAMC+180-1/3 NSA
+    const c11=cusp(1/3,false),c12=cusp(2/3,false),c2=cusp(2/3,true),c3=cusp(1/3,true);
+    if([c11,c12,c2,c3].every(v=>v!=null)) cusps=[asc,c2,c3,norm(mc+180),norm(c11+180),norm(c12+180),norm(asc+180),norm(c2+180),norm(c3+180),mc,c11,c12];
+  }
+  if(!cusps){system='Porphyre';const q1=norm(mc-asc+360)/3;/* not used */
+    const a=asc,ic=norm(mc+180),s1=norm(ic-a)/3,s2=norm(norm(a+180)-ic)/3;
+    cusps=[a,norm(a+s1),norm(a+2*s1),ic,norm(ic+s2),norm(ic+2*s2),norm(a+180),norm(a+180+s1),norm(a+180+2*s1),mc,norm(mc+s2),norm(mc+2*s2)];}
+  return {asc,mc,cusps,system};
+}
+function house(l,cusps){for(let i=0;i<12;i++){const a=cusps[i],b=cusps[(i+1)%12];if(norm(l-a)<norm(b-a))return i+1}return 1}
+// heure locale -> UTC via Intl (gère l'historique des fuseaux)
+function tzOffsetMin(tz,utcMs){const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const p={};for(const x of f.formatToParts(new Date(utcMs)))p[x.type]=x.value;
+  return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-utcMs)/6e4}
+function localToUtc(y,m,d,h,mi,tz){const guess=Date.UTC(y,m-1,d,h,mi);let off=tzOffsetMin(tz,guess);let u=guess-off*6e4;const off2=tzOffsetMin(tz,u);if(off2!==off)u=guess-off2*6e4;return new Date(u)}
+return {planets,angles,house,localToUtc,tzOffsetMin,lon,norm,BODIES};
+}
+if(typeof module!=='undefined')module.exports=makeCalc;
+const SIGNS=[
+{n:'Bélier',g:'♈',el:0,mo:0,k:'élan, courage, spontanéité',m:"tu y mets de l'élan et de la franchise ; tu préfères agir vite plutôt que tergiverser.",
+ sun:"Tu te sens vivant·e quand tu ouvres un chemin. Ton énergie vient de l'action, des défis et de la liberté de commencer.",
+ moon:"Tu as besoin de bouger pour digérer tes émotions. Elles montent vite et retombent vite ; la frustration t'épuise plus que l'effort.",
+ asc:"On te perçoit direct·e, énergique, parfois impatient·e. Tu abordes le monde en y allant, puis tu ajustes."},
+{n:'Taureau',g:'♉',el:1,mo:1,k:'stabilité, sens du concret, sensualité',m:"tu y cherches la stabilité et le concret ; tu avances lentement mais sûrement, en savourant.",
+ sun:"Tu te construis par la constance. Ce qui te nourrit : le tangible, le beau, ce qui dure.",
+ moon:"Tu te rassures par le corps, le confort et les habitudes. Les changements brusques te déstabilisent ; le calme te répare.",
+ asc:"On te perçoit posé·e, fiable, présent·e. Tu prends le temps d'observer avant de t'engager."},
+{n:'Gémeaux',g:'♊',el:2,mo:2,k:'curiosité, souplesse, communication',m:"tu y apportes curiosité et mobilité ; tu as besoin de variété, d'échanges et de mots.",
+ sun:"Tu t'épanouis en apprenant et en reliant les idées. L'ennui est ton vrai adversaire.",
+ moon:"Tu as besoin de parler pour comprendre ce que tu ressens. Mettre des mots sur une émotion t'apaise.",
+ asc:"On te perçoit vif·ve, drôle, curieux·se. Tu entres en contact par la conversation."},
+{n:'Cancer',g:'♋',el:3,mo:0,k:'sensibilité, protection, mémoire',m:"tu y engages ta sensibilité ; tu protèges, tu te souviens, tu as besoin de te sentir en sécurité.",
+ sun:"Ton énergie vient du lien et du soin. Tu brilles quand tu crées un lieu sûr, pour toi et pour les autres.",
+ moon:"Ta Lune est chez elle ici : émotions riches, mémoire du cœur, besoin d'un nid. Tu ressens l'ambiance avant les mots.",
+ asc:"On te perçoit doux·ce, attentif·ve, un peu réservé·e au début. Tu te protèges avant de t'ouvrir."},
+{n:'Lion',g:'♌',el:0,mo:1,k:'générosité, créativité, rayonnement',m:"tu y mets du cœur et de la générosité ; tu as besoin de créer et d'être reconnu·e.",
+ sun:"Tu as besoin d'exprimer qui tu es et d'être vu·e pour cela. Ta chaleur entraîne les autres.",
+ moon:"Tu as besoin d'attention sincère et de reconnaissance. L'indifférence te blesse plus que la critique.",
+ asc:"On te perçoit chaleureux·se, assuré·e, avec une présence. Tu entres dans une pièce et on le remarque."},
+{n:'Vierge',g:'♍',el:1,mo:2,k:'précision, service, discernement',m:"tu y cherches la justesse ; tu analyses, tu améliores, tu veux être utile.",
+ sun:"Tu te sens bien quand tu es utile et que les choses sont bien faites. Ton regard repère ce qui peut s'améliorer.",
+ moon:"Tu te rassures en organisant. Le désordre et l'imprévu te rendent anxieux·se ; une routine claire te calme.",
+ asc:"On te perçoit discret·e, attentif·ve, soigné·e. Tu observes les détails avant de te livrer."},
+{n:'Balance',g:'♎',el:2,mo:0,k:'harmonie, relation, sens de la justice',m:"tu y cherches l'harmonie et l'équilibre ; tu penses en relation, avec tact.",
+ sun:"Tu te découvres à travers l'autre. L'équité, la beauté et l'accord te donnent de l'énergie.",
+ moon:"Tu as besoin de paix dans tes relations. Les conflits te pèsent ; tu peux t'oublier pour préserver l'harmonie.",
+ asc:"On te perçoit aimable, élégant·e, diplomate. Tu cherches spontanément le terrain d'entente."},
+{n:'Scorpion',g:'♏',el:3,mo:1,k:'intensité, profondeur, transformation',m:"tu y vas en profondeur ; intensité, loyauté, besoin de vérité et de transformation.",
+ sun:"Tu vis tout intensément et tu ne te contentes pas de la surface. Tu te renforces en traversant les crises.",
+ moon:"Tes émotions sont profondes et tu les gardes souvent pour toi. La confiance se gagne lentement, puis elle engage.",
+ asc:"On te perçoit magnétique, réservé·e, difficile à lire. Tu sondes avant de te dévoiler."},
+{n:'Sagittaire',g:'♐',el:0,mo:2,k:'enthousiasme, quête de sens, liberté',m:"tu y apportes enthousiasme et vision ; tu as besoin de sens, d'espace et d'horizons.",
+ sun:"Tu as besoin d'un horizon et d'une raison d'avancer. Voyages, idées et convictions te portent.",
+ moon:"Tu as besoin d'espace et d'optimisme. Te sentir enfermé·e te pèse ; une perspective te remet debout.",
+ asc:"On te perçoit ouvert·e, jovial·e, franc·he. Tu abordes la vie comme une exploration."},
+{n:'Capricorne',g:'♑',el:1,mo:0,k:'ambition, structure, persévérance',m:"tu y mets de la rigueur et de la patience ; tu construis sur la durée, avec ambition.",
+ sun:"Tu te réalises en bâtissant quelque chose de solide. Tu gagnes en assurance avec le temps.",
+ moon:"Tu contrôles tes émotions et tu te rassures en étant responsable. Tu as aussi le droit d'être porté·e.",
+ asc:"On te perçoit sérieux·se, mature, maître de toi. Tu prends ta place pas à pas."},
+{n:'Verseau',g:'♒',el:2,mo:1,k:'indépendance, originalité, collectif',m:"tu y apportes indépendance et originalité ; tu as besoin de liberté et d'idées neuves.",
+ sun:"Tu te sens toi-même quand tu penses librement et sers une cause plus grande. Tu détonnes, et c'est une force.",
+ moon:"Tu prends de la distance avec tes émotions pour les comprendre. Tu as besoin d'amitié et d'espace personnel.",
+ asc:"On te perçoit original·e, amical·e, un peu insaisissable. Tu abordes les gens comme des égaux."},
+{n:'Poissons',g:'♓',el:3,mo:2,k:'empathie, imagination, lâcher-prise',m:"tu y mets de l'empathie et de l'imagination ; tu ressens beaucoup, tu te laisses porter.",
+ sun:"Tu es relié·e à quelque chose de plus vaste : l'art, le soin, le spirituel. Ta sensibilité est un instrument.",
+ moon:"Tu absorbes les émotions des autres comme une éponge. La solitude, l'eau, la musique te rechargent.",
+ asc:"On te perçoit doux·ce, rêveur·se, accueillant·e. Tu t'adaptes à l'ambiance sans t'en rendre compte."}];
+const PL={Sun:{g:'☉',d:"ton identité, ce qui te donne de l'énergie et du sens"},Moon:{g:'☽',d:"tes besoins émotionnels, ce qui te rassure"},
+Mercury:{g:'☿',d:"ta façon de penser, d'apprendre et de communiquer"},Venus:{g:'♀',d:"ta manière d'aimer, ce qui te plaît, tes valeurs"},
+Mars:{g:'♂',d:"ton énergie d'action, ta façon de t'affirmer et de vivre la colère"},Jupiter:{g:'♃',d:"là où tu grandis, ta confiance, ta quête de sens"},
+Saturn:{g:'♄',d:"tes responsabilités, tes peurs, ce que tu construis avec le temps"},Uranus:{g:'♅',d:"ton besoin de liberté et de rupture",slow:1},
+Neptune:{g:'♆',d:"tes idéaux et ton imaginaire",slow:1},Pluto:{g:'♇',d:"tes transformations profondes",slow:1}};
+const HOUSES=["ta personnalité et ta façon d'agir","ton argent, tes ressources, ta valeur personnelle","tes échanges, tes apprentissages, ton entourage proche","ta famille, ton foyer, tes racines","ta créativité, tes plaisirs, tes amours","ton quotidien, ton travail, ta santé au jour le jour","ton couple et tes associations","l'intimité, les crises, ce que tu partages","tes études, tes voyages, tes croyances","ta carrière, ta vocation, ton image publique","tes amitiés, tes projets, les collectifs","ta vie intérieure, ce qui reste caché, le repos"];
+const ELS=[{n:'Feu',c:'--fire',hi:"Tu fonctionnes à l'élan et à l'enthousiasme : tu as besoin d'agir et d'y croire.",lo:"Le feu est discret : l'élan peut te manquer. Commencer petit, mais commencer, t'aidera."},
+{n:'Terre',c:'--earth',hi:"Tu as les pieds sur terre : tu fais confiance au concret, au corps, aux résultats.",lo:"La terre est discrète : le concret peut te coûter. Une routine simple et des étapes visibles t'ancrent."},
+{n:'Air',c:'--air',hi:"Tu penses en idées et en liens : comprendre, échanger et prendre du recul te nourrit.",lo:"L'air est discret : tu vis les choses avant de les penser. Écrire ou en parler t'aide à prendre du recul."},
+{n:'Eau',c:'--water',hi:"Tu ressens d'abord : intuition, empathie et mémoire émotionnelle guident tes choix.",lo:"L'eau est discrète : tes émotions passent parfois au second plan. Te demander « qu'est-ce que je ressens ? » t'éclaire."}];
+const MODES=[{n:'Cardinal',d:"tu aimes initier et lancer les choses"},{n:'Fixe',d:"tu tiens, tu approfondis, tu restes fidèle"},{n:'Mutable',d:"tu t'adaptes, tu fais circuler, tu changes de cap"}];
+const ASP=[{a:0,n:'conjonction',t:"intensifie",h:0},{a:60,n:'sextile',t:"ouvre une petite porte à",h:1},{a:90,n:'carré',t:"met sous tension",h:-1},{a:120,n:'trigone',t:"soutient",h:1},{a:180,n:'opposition',t:"met face à face avec",h:-1}];
+const TR={Sun:["ton énergie","Mets ta lumière sur un projet qui te tient à cœur.","Repère où tu forces et choisis une seule priorité."],
+Moon:["ton humeur","Accorde-toi un moment de douceur et note ce qui te fait du bien.","Accueille l'émotion sans décider tout de suite."],
+Mercury:["tes échanges","Envoie le message que tu repousses ; c'est un bon jour pour clarifier.","Relis avant d'envoyer et écoute jusqu'au bout."],
+Venus:["tes relations et ton plaisir","Offre une attention sincère à quelqu'un, ou à toi.","Remarque ce que tu acceptes pour plaire."],
+Mars:["ton énergie d'action","Lance la tâche que tu reportes : 20 minutes suffisent.","Dépense ton énergie en mouvement plutôt qu'en conflit."],
+Jupiter:["ta confiance","Ose demander plus grand : une idée, une aide, un rêve.","Garde l'enthousiasme mais vérifie les promesses."],
+Saturn:["tes limites et tes responsabilités","Pose une base solide : une décision, une structure, un engagement.","Ce qui pèse indique ce qui doit être réorganisé ; fais un pas."]};
+const NATAL={Sun:"ton Soleil (ton identité)",Moon:"ta Lune (tes émotions)",Venus:"ta Vénus (tes liens)",Mars:"ton Mars (ton élan)",Mercury:"ton Mercure (ta pensée)",ASC:"ton Ascendant (ta façon d'aborder le monde)"};
+const PHASES=['Nouvelle lune','Premier croissant','Premier quartier','Lune gibbeuse croissante','Pleine lune','Lune gibbeuse décroissante','Dernier quartier','Dernier croissant'];
+const PHASE_TXT=["Moment pour poser une intention.","Moment pour se lancer doucement.","Moment pour décider et ajuster.","Moment pour persévérer.","Moment de clarté : ce qui était caché devient visible.","Moment pour partager ce que tu as compris.","Moment pour trier et lâcher.","Moment pour te reposer avant un nouveau cycle."];
+const CITIES=[
+['Paris',48.857,2.352,'Europe/Paris'],['Marseille',43.296,5.370,'Europe/Paris'],['Lyon',45.764,4.836,'Europe/Paris'],['Toulouse',43.605,1.444,'Europe/Paris'],['Nice',43.710,7.262,'Europe/Paris'],['Nantes',47.218,-1.554,'Europe/Paris'],['Strasbourg',48.573,7.752,'Europe/Paris'],['Montpellier',43.611,3.877,'Europe/Paris'],['Bordeaux',44.838,-0.579,'Europe/Paris'],['Lille',50.629,3.057,'Europe/Paris'],['Rennes',48.117,-1.678,'Europe/Paris'],['Reims',49.258,4.032,'Europe/Paris'],['Le Havre',49.494,0.108,'Europe/Paris'],['Saint-Étienne',45.440,4.387,'Europe/Paris'],['Toulon',43.124,5.928,'Europe/Paris'],['Grenoble',45.188,5.724,'Europe/Paris'],['Dijon',47.322,5.041,'Europe/Paris'],['Angers',47.478,-0.563,'Europe/Paris'],['Nîmes',43.837,4.360,'Europe/Paris'],['Clermont-Ferrand',45.778,3.087,'Europe/Paris'],['Limoges',45.834,1.261,'Europe/Paris'],['Tours',47.394,0.685,'Europe/Paris'],['Amiens',49.894,2.296,'Europe/Paris'],['Metz',49.120,6.176,'Europe/Paris'],['Besançon',47.238,6.024,'Europe/Paris'],['Perpignan',42.699,2.895,'Europe/Paris'],['Orléans',47.903,1.909,'Europe/Paris'],['Rouen',49.443,1.099,'Europe/Paris'],['Caen',49.183,-0.371,'Europe/Paris'],['Nancy',48.692,6.184,'Europe/Paris'],['Brest',48.390,-4.486,'Europe/Paris'],['Pau',43.295,-0.371,'Europe/Paris'],['Avignon',43.949,4.806,'Europe/Paris'],['Poitiers',46.580,0.340,'Europe/Paris'],['La Rochelle',46.160,-1.151,'Europe/Paris'],['Ajaccio',41.919,8.739,'Europe/Paris'],['Bastia',42.697,9.451,'Europe/Paris'],
+['Fort-de-France',14.617,-61.059,'America/Martinique'],['Pointe-à-Pitre',16.241,-61.533,'America/Guadeloupe'],['Saint-Denis (La Réunion)',-20.882,55.450,'Indian/Reunion'],['Cayenne',4.922,-52.313,'America/Cayenne'],['Nouméa',-22.276,166.458,'Pacific/Noumea'],['Papeete',-17.535,-149.570,'Pacific/Tahiti'],['Mamoudzou',-12.781,45.228,'Indian/Mayotte'],
+['Bruxelles',50.850,4.352,'Europe/Brussels'],['Liège',50.633,5.567,'Europe/Brussels'],['Namur',50.467,4.867,'Europe/Brussels'],['Charleroi',50.411,4.444,'Europe/Brussels'],['Genève',46.204,6.143,'Europe/Zurich'],['Lausanne',46.520,6.633,'Europe/Zurich'],['Zurich',47.377,8.541,'Europe/Zurich'],['Luxembourg',49.612,6.130,'Europe/Luxembourg'],['Monaco',43.738,7.424,'Europe/Monaco'],
+['Montréal',45.502,-73.567,'America/Toronto'],['Québec',46.813,-71.208,'America/Toronto'],['Ottawa',45.421,-75.697,'America/Toronto'],['Toronto',43.653,-79.383,'America/Toronto'],['Vancouver',49.283,-123.121,'America/Vancouver'],
+['Casablanca',33.573,-7.590,'Africa/Casablanca'],['Rabat',34.020,-6.842,'Africa/Casablanca'],['Marrakech',31.629,-7.981,'Africa/Casablanca'],['Alger',36.754,3.059,'Africa/Algiers'],['Oran',35.697,-0.633,'Africa/Algiers'],['Tunis',36.806,10.182,'Africa/Tunis'],['Dakar',14.716,-17.467,'Africa/Dakar'],['Abidjan',5.360,-4.008,'Africa/Abidjan'],['Bamako',12.639,-8.003,'Africa/Bamako'],['Kinshasa',-4.441,15.266,'Africa/Kinshasa'],['Douala',4.051,9.768,'Africa/Douala'],['Yaoundé',3.848,11.502,'Africa/Douala'],['Antananarivo',-18.879,47.508,'Indian/Antananarivo'],['Beyrouth',33.894,35.502,'Asia/Beirut'],
+['Pékin',39.904,116.407,'Asia/Shanghai'],['Shanghai',31.230,121.474,'Asia/Shanghai'],['Canton (Guangzhou)',23.129,113.264,'Asia/Shanghai'],['Wenzhou',27.994,120.699,'Asia/Shanghai'],['Hong Kong',22.320,114.169,'Asia/Hong_Kong'],['Taipei',25.033,121.565,'Asia/Taipei'],['Tokyo',35.676,139.650,'Asia/Tokyo'],['Séoul',37.566,126.978,'Asia/Seoul'],['Hanoï',21.028,105.854,'Asia/Bangkok'],['Hô Chi Minh-Ville',10.823,106.630,'Asia/Ho_Chi_Minh'],['Phnom Penh',11.556,104.928,'Asia/Phnom_Penh'],['Bangkok',13.756,100.502,'Asia/Bangkok'],['Singapour',1.352,103.820,'Asia/Singapore'],['Mumbai',19.076,72.878,'Asia/Kolkata'],
+['Londres',51.507,-0.128,'Europe/London'],['Berlin',52.520,13.405,'Europe/Berlin'],['Madrid',40.417,-3.704,'Europe/Madrid'],['Barcelone',41.385,2.173,'Europe/Madrid'],['Rome',41.903,12.496,'Europe/Rome'],['Milan',45.464,9.190,'Europe/Rome'],['Lisbonne',38.722,-9.139,'Europe/Lisbon'],['Amsterdam',52.368,4.904,'Europe/Amsterdam'],['New York',40.713,-74.006,'America/New_York'],['Los Angeles',34.052,-118.244,'America/Los_Angeles'],['Mexico',19.433,-99.133,'America/Mexico_City'],['São Paulo',-23.551,-46.633,'America/Sao_Paulo'],['Buenos Aires',-34.604,-58.382,'America/Argentina/Buenos_Aires'],['Sydney',-33.869,151.209,'Australia/Sydney']];
+</script><script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=makeCalc(Astronomy);
+const T='︎';
+const sg=l=>SIGNS[Math.floor(l/30)];
+const dm=l=>{const d=l%30;let a=Math.floor(d),m=Math.round((d-a)*60);if(m===60){a++;m=0}return a+'°'+String(m).padStart(2,'0')+'′'};
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+$('cities').innerHTML=CITIES.map(c=>`<option value="${esc(c[0])}">`).join('');
+try{$('tzs').innerHTML=Intl.supportedValuesOf('timeZone').map(z=>`<option value="${z}">`).join('')}catch(e){}
+const KEY='theme-occidental-v1';
+const SAMPLE={fn:'Camille',ln:'Martin',bd:'1991-05-14',bt:'08:30',pl:'Lyon',lat:'',lon:'',tz:'',manual:false,sample:true};
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+st=st||SAMPLE;
+for(const k of ['fn','ln','bd','bt','pl','lat','lon','tz'])$(k).value=st[k]||'';
+if(st.manual)$('manual').classList.add('on');
+$('other').onclick=()=>{$('manual').classList.toggle('on');if($('manual').classList.contains('on'))$('lat').focus()};
+if(window.Lieu)window.LIEU_PL=Lieu.attach({input:'pl',lat:'lat',lon:'lon',tz:'tz',manual:'manual',date:'bd',time:'bt'});
+let chart=null;
+
+function read(){
+  const v={fn:$('fn').value.trim(),ln:$('ln').value.trim(),bd:$('bd').value,bt:$('bt').value,pl:$('pl').value.trim(),lat:$('lat').value.trim(),lon:$('lon').value.trim(),tz:$('tz').value.trim(),manual:$('manual').classList.contains('on')};
+  return v;
+}
+function compute(v){
+  const errs=[];
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v.bd);if(!m)return {error:'Indique une date de naissance complète.'};
+  const [y,mo,d]=[+m[1],+m[2],+m[3]];
+  let place=null;
+  if(v.lat&&v.lon){const la=parseFloat(v.lat.replace(',','.')),lo=parseFloat(v.lon.replace(',','.'));let tz=v.tz||'UTC';
+    try{new Intl.DateTimeFormat('fr',{timeZone:tz})}catch(e){errs.push('Fuseau horaire inconnu : UTC utilisé.');tz='UTC'}
+    if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180)place={name:v.pl||`${la.toFixed(2)}, ${lo.toFixed(2)}`,lat:la,lon:lo,tz};else errs.push('Coordonnées invalides : latitude entre -90 et 90, longitude entre -180 et 180.');}
+  else if(v.pl){const c=CITIES.find(c=>fold(c[0])===fold(v.pl))||CITIES.find(c=>fold(c[0]).startsWith(fold(v.pl)));
+    if(c)place={name:c[0],lat:c[1],lon:c[2],tz:c[3]};else errs.push(`« ${v.pl} » n’a pas été trouvé : choisis une ligne dans la liste des lieux, ou saisis ses coordonnées.`);}
+  const btz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+  const tz=place?place.tz:btz;
+  const hasT=!!v.bt;const [hh,mi]=hasT?v.bt.split(':').map(Number):[12,0];
+  const date=C.localToUtc(y,mo,d,hh,mi,tz);
+  const pls=C.planets(date);
+  let moonR=null;
+  if(!hasT){const a=C.lon('Moon',C.localToUtc(y,mo,d,0,0,tz)),b=C.lon('Moon',C.localToUtc(y,mo,d,23,59,tz));moonR=[C.norm(a),C.norm(b)]}
+  const ang=(hasT&&place)?C.angles(date,place.lat,place.lon):null;
+  if(ang)pls.forEach(p=>p.house=C.house(p.lon,ang.cusps));
+  return {v,y,mo,d,hasT,place,tz,date,pls,moonR,ang,errs};
+}
+
+/* ---------- roue ---------- */
+function drawWheel(){
+  const s=$('wheel');if(!chart||chart.error){s.innerHTML='';return}
+  const W=s.clientWidth;if(!W)return;
+  const cx=W/2,cy=W/2,R0=W/2-2,bw=Math.max(26,W*.08),R1=R0-bw,Rp=R1-Math.max(20,W*.055),Ri=R1-Math.max(42,W*.12);
+  const fs=Math.max(13,Math.min(20,W*.036)),pfs=Math.max(15,Math.min(24,W*.042));
+  const base=chart.ang?chart.ang.asc:0;
+  const th=l=>(180+(l-base))*Math.PI/180;
+  const P=(l,r)=>[cx+r*Math.cos(th(l)),cy-r*Math.sin(th(l))];
+  const col=['#ff8a6e','#e2cf6a','#8fd0ff','#a9b6ff'];
+  let o=`<circle cx="${cx}" cy="${cy}" r="${R0}" fill="#1a2a85" stroke="#c9cff7" stroke-width="1.2"/>`;
+  for(let i=0;i<12;i++){const a=i*30,[x1,y1]=P(a,R0),[x2,y2]=P(a+30,R0),[x3,y3]=P(a+30,R1),[x4,y4]=P(a,R1);
+    o+=`<path d="M${x1},${y1} A${R0},${R0} 0 0 0 ${x2},${y2} L${x3},${y3} A${R1},${R1} 0 0 1 ${x4},${y4}Z" fill="${col[SIGNS[i].el]}" fill-opacity=".16" stroke="#c9cff7" stroke-opacity=".55" stroke-width="1"/>`;
+    const [gx,gy]=P(a+15,(R0+R1)/2);o+=`<text x="${gx}" y="${gy}" class="sy" font-size="${fs}" fill="${col[SIGNS[i].el]}" text-anchor="middle" dominant-baseline="central">${SIGNS[i].g+T}</text>`;
+    for(let k=1;k<6;k++){const [a1,b1]=P(a+k*5,R1),[a2,b2]=P(a+k*5,R1+5);o+=`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="#c9cff7" stroke-opacity=".6"/>`}}
+  o+=`<circle cx="${cx}" cy="${cy}" r="${R1}" fill="#20319a" stroke="#c9cff7" stroke-opacity=".7"/><circle cx="${cx}" cy="${cy}" r="${Ri}" fill="#16257a" stroke="#c9cff7" stroke-opacity=".45"/>`;
+  if(chart.ang){const cu=chart.ang.cusps;cu.forEach((c,i)=>{const ax=i===0||i===3||i===6||i===9;const [x1,y1]=P(c,R1),[x2,y2]=P(c,Ri);
+      o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ax?'#ffffff':'#c9cff7'}" stroke-opacity="${ax?.95:.45}" stroke-width="${ax?2:1}"/>`;
+      let span=C.norm(cu[(i+1)%12]-c);const [nx,ny]=P(c+span/2,Ri+12);o+=`<text x="${nx}" y="${ny}" font-size="12" fill="#c9cff7" text-anchor="middle" dominant-baseline="central">${i+1}</text>`});
+    for(const [l,t] of [[chart.ang.asc,'AC'],[chart.ang.mc,'MC']]){const [x,y]=P(l,R0+0);const [lx,ly]=P(l,R1-12);
+      o+=`<text x="${lx}" y="${ly}" font-size="12" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">${t}</text>`}}
+  // aspects
+  const pl=chart.pls;
+  for(let i=0;i<pl.length;i++)for(let j=i+1;j<pl.length;j++){if(PL[pl[i].key].slow&&PL[pl[j].key].slow)continue;
+    if(!chart.hasT&&(pl[i].key==='Moon'||pl[j].key==='Moon'))continue;
+    const d=Math.abs(((pl[i].lon-pl[j].lon+540)%360)-180);
+    for(const a of ASP){if(a.a===0)continue;const orb=(pl[i].key==='Sun'||pl[i].key==='Moon'||pl[j].key==='Sun'||pl[j].key==='Moon')?7:5;
+      if(Math.abs(d-a.a)<=orb){const [x1,y1]=P(pl[i].lon,Ri),[x2,y2]=P(pl[j].lon,Ri);
+        o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a.h>0?'#8fd0ff':'#ff8a6e'}" stroke-opacity="${1-Math.abs(d-a.a)/orb*.6}" stroke-width="1.4"/>`}}}
+  // planètes, étalées pour éviter les chevauchements
+  const minSep=(pfs*1.25)/Rp*180/Math.PI;
+  const ord=pl.map(p=>({p,l:p.lon})).sort((a,b)=>a.l-b.l);
+  for(let it=0;it<40;it++){let moved=false;for(let i=0;i<ord.length;i++){const a=ord[i],b=ord[(i+1)%ord.length];let gap=C.norm(b.l-a.l);if(ord.length>1&&gap<minSep){const push=(minSep-gap)/2;a.l=C.norm(a.l-push);b.l=C.norm(b.l+push);moved=true}}if(!moved)break}
+  let g='';
+  if(chart.moonR){const [a,b]=chart.moonR;const r=R1-4,[x1,y1]=P(a,r),[x2,y2]=P(b,r);const span=C.norm(b-a);
+    g+=`<path d="M${x1},${y1} A${r},${r} 0 ${span>180?1:0} 0 ${x2},${y2}" fill="none" stroke="#ffd2c6" stroke-width="3" stroke-dasharray="4 4"/>`}
+  for(const q of ord){const [tx,ty]=P(q.p.lon,R1),[tx2,ty2]=P(q.p.lon,R1-7),[gx,gy]=P(q.l,Rp);
+    const unsure=q.p.key==='Moon'&&!chart.hasT;
+    g+=`<line x1="${tx}" y1="${ty}" x2="${tx2}" y2="${ty2}" stroke="#fff" stroke-width="2"/><text x="${gx}" y="${gy}" class="sy" font-size="${pfs}" fill="${unsure?'#ffd2c6':'#fff'}" text-anchor="middle" dominant-baseline="central">${PL[q.p.key].g+T}</text>`;
+    if(q.p.retro){const [rx,ry]=P(q.l,Rp-pfs*.95);g+=`<text x="${rx}" y="${ry}" font-size="11" fill="#ffb39f" text-anchor="middle" dominant-baseline="central">R</text>`}}
+  s.innerHTML=o+`<g id="planets-g">${g}</g>`;
+}
+const ro=new ResizeObserver(drawWheel);ro.observe($('wheelbox'));
+
+/* ---------- rendu ---------- */
+function render(){
+  const c=chart,v=c.v;
+  const name=[v.fn,v.ln].filter(Boolean).join(' ');const fn=v.fn||'toi';
+  $('err').textContent=c.errs.join(' ');$('err').classList.toggle('on',c.errs.length>0);
+  $('title').textContent=v.fn?`Le thème de ${v.fn}`:'Ton thème astral';
+  const when=`${c.d} ${MOIS[c.mo-1]} ${c.y}`+(c.hasT?` à ${v.bt.replace(':',' h ')}`:'')+(c.place?`, ${c.place.name}`:'');
+  $('who').innerHTML=(v.sample&&st.sample?'Exemple à remplacer par tes données : ':'')+esc(name||'Thème')+', né·e le '+esc(when);
+  $('wcap').textContent=c.ang?`Ascendant à gauche, maisons ${c.ang.system}. Lignes bleues : aspects fluides ; rouges : aspects de tension.`:
+    `Roue des signes, Bélier à gauche. ${c.hasT?'Ajoute le lieu':"Ajoute l'heure et le lieu"} pour placer l'ascendant et les maisons.`+(c.moonR?' Pointillés : zone possible de la Lune ce jour-là.':'');
+  // gives
+  const ok=(b,t)=>`<span class="${b?'ok':'no'}">${b?'✓':'○'}</span> ${t}`;
+  $('gives').innerHTML=`<li><b>Date</b><span>${ok(1,'Soleil, planètes en signes, éléments et modes.')} La Lune avance de 12 à 15° par jour : sans heure, elle peut changer de signe.</span></li>
+   <li><b>Heure</b><span>${ok(c.hasT,'Lune précise au degré près.')}${c.hasT&&!c.place?' Sans lieu, l\'heure est lue dans ton fuseau actuel.':''}</span></li>
+   <li><b>Lieu</b><span>${ok(c.place&&c.hasT,"Avec l'heure : ascendant, milieu du ciel et maisons.")} Le lieu donne aussi le fuseau horaire de l'époque, heure d'été comprise.</span></li>`;
+  // trois repères
+  const sun=c.pls[0],moon=c.pls[1],S=sg(sun.lon),M=sg(moon.lon);
+  let moonNote='';
+  if(c.moonR){const a=sg(c.moonR[0]),b=sg(c.moonR[1]);moonNote=a===b?`<p class="note">Sans heure de naissance, la Lune reste en ${a.n} toute la journée : le signe est sûr, le degré approximatif.</p>`:`<p class="note">Sans heure, la Lune est approximative : elle passe de ${a.n} à ${b.n} ce jour-là. Position lue à midi ; ajoute l'heure pour trancher.</p>`}
+  const card=(lbl,s,l,txt,extra='')=>`<div class="card"><div class="lbl">${lbl}</div><div class="big"><span class="gl sy">${s.g+T}</span><h3>${s.n}</h3><span class="deg">${l!=null?dm(l):''}</span></div><p>${txt}</p>${extra}</div>`;
+  $('three').innerHTML=card('Soleil, ton identité',S,sun.lon,S.sun)+card('Lune, tes émotions',M,moon.lon,M.moon,moonNote)+
+   (c.ang?card('Ascendant, ta façon d\'aborder le monde',sg(c.ang.asc),c.ang.asc,sg(c.ang.asc).asc):
+   `<div class="card"><div class="lbl">Ascendant, ta façon d'aborder le monde</div><div class="big"><span class="gl sy">?</span><h3>À découvrir</h3></div><p>L'ascendant change de signe toutes les deux heures environ. Ajoute ${c.hasT?'ton lieu':'ton heure et ton lieu'} de naissance pour le calculer.</p></div>`);
+  // planètes
+  $('plnote').textContent='Chaque planète décrit une fonction de ta personnalité ; le signe dit comment elle s\'exprime'+(c.ang?', la maison dans quel domaine de ta vie.':'. Les maisons apparaîtront avec l\'heure et le lieu.');
+  $('ptab').innerHTML=c.pls.map(p=>{const s=sg(p.lon),P_=PL[p.key];
+    let t=`<b>${cap(P_.d)}</b> : ${s.m}`;
+    if(p.house)t+=` En maison ${p.house}, cela se joue surtout dans ${HOUSES[p.house-1]}.`;
+    if(P_.slow)t+=` <span class="note">Planète lente : elle décrit surtout ta génération.</span>`;
+    if(p.retro)t+=` <span class="note">Rétrograde : un thème que tu vis plutôt de l'intérieur, en relecture.</span>`;
+    if(p.key==='Moon'&&c.moonR)t+=` <span class="note">Position approximative sans heure.</span>`;
+    return `<tr><td class="p"><span class="sy">${P_.g+T}</span> ${p.name}</td><td class="s"><span class="sy">${s.g+T}</span> ${s.n} ${dm(p.lon)}${p.retro?' <span class="R">R</span>':''}${p.house?`<br><span class="note">maison ${p.house}</span>`:''}</td><td>${t}</td></tr>`}).join('')+
+    (c.ang?`<tr><td class="p">Ascendant</td><td class="s"><span class="sy">${sg(c.ang.asc).g+T}</span> ${sg(c.ang.asc).n} ${dm(c.ang.asc)}</td><td>Ta porte d'entrée dans le monde : ${sg(c.ang.asc).m}</td></tr><tr><td class="p">Milieu du ciel</td><td class="s"><span class="sy">${sg(c.ang.mc).g+T}</span> ${sg(c.ang.mc).n} ${dm(c.ang.mc)}</td><td>Ta direction de vie et ta vocation : ${sg(c.ang.mc).m}</td></tr>`:'');
+  // éléments, modes
+  const el=[0,0,0,0],mo=[0,0,0];
+  const add=(l,w)=>{const s=sg(l);el[s.el]+=w;mo[s.mo]+=w};
+  c.pls.forEach(p=>add(p.lon,p.key==='Sun'||p.key==='Moon'?2:PL[p.key].slow?.5:1));if(c.ang)add(c.ang.asc,2);
+  const tot=el.reduce((a,b)=>a+b,0);
+  const bars=(arr,names,cols)=>arr.map((x,i)=>`<div class="bar"><span>${names[i]}</span><span class="t"><i style="width:${(x/tot*100).toFixed(1)}%;background:var(${cols[i]})"></i></span><span class="v">${Math.round(x/tot*100)} %</span></div>`).join('');
+  $('els').innerHTML=bars(el,ELS.map(e=>e.n),ELS.map(e=>e.c));
+  $('mods').innerHTML=bars(mo,MODES.map(m=>m.n),['--sky','--acc','--air']);
+  const eMax=el.indexOf(Math.max(...el)),eMin=el.indexOf(Math.min(...el)),mMax=mo.indexOf(Math.max(...mo));
+  $('eltxt').innerHTML=`<b>Dominante ${ELS[eMax].n.toLowerCase()}.</b> ${ELS[eMax].hi}`+(el[eMin]/tot<.13?` ${ELS[eMin].lo}`:'');
+  $('motxt').innerHTML=`<b>Dominante ${MODES[mMax].n.toLowerCase()}e</b> : ${MODES[mMax].d}.`.replace('fixee','fixe').replace('mutablee','mutable');
+  $('wnote').textContent=`Pondération : Soleil, Lune${c.ang?' et Ascendant':''} comptent double, planètes lentes pour moitié.`;
+  // synthèse
+  const pair=(a,b)=>a===b?'same':((a===0&&b===2)||(a===2&&b===0)||(a===1&&b===3)||(a===3&&b===1))?'ok':'diff';
+  const rel=pair(S.el,M.el);
+  const ART=["le feu","la terre","l'air","l'eau"];
+  const mSpan=c.moonR&&sg(c.moonR[0])!==sg(c.moonR[1]);
+  const mName=mSpan?`${sg(c.moonR[0]).n} ou ${sg(c.moonR[1]).n} (l'heure tranchera)`:M.n;
+  let syn;
+  if(S===M&&!mSpan)syn=`<p>${esc(fn)}, ton Soleil et ta Lune sont tous deux en ${S.n} : ce qui te met en mouvement et ce qui te rassure parlent la même langue, faite de ${S.k}. Cette cohérence est une force ; elle peut aussi rendre plus difficile de sortir de ce registre.</p>`;
+  else syn=`<p>${esc(fn)}, ton Soleil en ${S.n} parle de ce qui te met en mouvement : ${S.k}. Ta Lune en ${mName} parle de ce dont tu as besoin pour te sentir en sécurité${mSpan?'':' : '+M.k}. `+
+   (mSpan?`</p>`:(rel==='same'?`Les deux partagent l'élément ${ELS[S.el].n.toLowerCase()} : ce que tu veux et ce dont tu as besoin vont dans le même sens.`:
+    rel==='ok'?`${cap(ART[S.el])} et ${ART[M.el]} se complètent : ta volonté et tes besoins se soutiennent plutôt bien.`:
+    `${cap(ART[S.el])} et ${ART[M.el]} parlent deux langues différentes : une richesse, et parfois un tiraillement entre ce que tu veux et ce dont tu as besoin.`)+`</p>`);
+  if(c.ang){const A_=sg(c.ang.asc);syn+=`<p>Avec l'ascendant ${A_.n}, on te découvre d'abord par ${A_.k.split(',')[0]} ; ce masque d'entrée n'est pas toute ta personne, c'est ta façon de faire le premier pas.</p>`}
+  const cnt={};c.pls.filter(p=>!PL[p.key].slow).forEach(p=>{const n=sg(p.lon).n;cnt[n]=(cnt[n]||[]).concat(p.name)});
+  const st3=Object.entries(cnt).find(([k,a])=>a.length>=3);
+  syn+=`<p>Ton thème penche vers ${ART[eMax]} et le mode ${MODES[mMax].n.toLowerCase()} : ${MODES[mMax].d}.`+(st3?` ${st3[1].join(', ').replace(/, ([^,]*)$/,' et $1')} se regroupent en ${st3[0]} : ce signe colore fortement ta personnalité.`:'')+`</p>`;
+  const Q=["Qu'est-ce qui te met vraiment en mouvement en ce moment, et qu'est-ce qui t'en empêche ?","Qu'as-tu besoin de construire ou de stabiliser pour te sentir en sécurité ?","Quelle idée tourne en boucle chez toi, et à qui pourrais-tu en parler ?","Quelle émotion demande à être écoutée en ce moment ?"];
+  syn+=`<p><b>Une question pour toi :</b> ${Q[eMax]}</p>`;
+  $('syn').innerHTML=syn;
+  renderToday(c);
+}
+function renderToday(c){
+  const now=new Date(),tp=C.planets(now);
+  const tm=tp[1],ms=sg(tm.lon),ph=Math.floor(((Astronomy.MoonPhase(now)+22.5)%360)/45);
+  const natal=[];
+  for(const p of c.pls)if(NATAL[p.key]&&!(p.key==='Moon'&&c.moonR&&sg(c.moonR[0])!==sg(c.moonR[1])))natal.push({k:p.key,l:p.lon});
+  if(c.ang)natal.push({k:'ASC',l:c.ang.asc});
+  const W_={Moon:1,Sun:2,Mercury:1.5,Venus:1.5,Mars:2,Jupiter:2.5,Saturn:3},ORB={Moon:4,Jupiter:1.5,Saturn:1.5};
+  const hits=[];
+  for(const t of tp){if(!W_[t.key])continue;const orb=ORB[t.key]||2;
+    for(const n of natal){const d=Math.abs(((t.lon-n.l+540)%360)-180);
+      for(const a of ASP){const e=Math.abs(d-a.a);if(e<=orb)hits.push({t,n,a,e,score:W_[t.key]*(1-e/orb*.7)})}}}
+  hits.sort((a,b)=>b.score-a.score);
+  const top=hits.slice(0,4);
+  const dstr=`${now.getDate()} ${MOIS[now.getMonth()]} ${now.getFullYear()}`;
+  $('trtitle').textContent=`Le ciel du ${dstr}`;
+  $('trsub').textContent=`La Lune est en ${ms.n}, ${PHASES[ph].toLowerCase()}. ${PHASE_TXT[ph]} Voici ce que le ciel d'aujourd'hui touche dans ton thème, de quoi nourrir ton rituel du jour.`;
+  const h=top[0];
+  const harm=h?(h.a.h>0||(h.a.h===0&&!['Saturn','Mars'].includes(h.t.key))):true;
+  const intent=h?`${cap(TR[h.t.key][0])} ${h.a.t} ${NATAL[h.n.k]}.`:`Pas de transit serré aujourd'hui : une journée pour observer sans forcer.`;
+  const action=h?TR[h.t.key][harm?1:2]:PHASE_TXT[ph];
+  $('ritual').innerHTML=`<div class="rit"><div class="lbl">Énergie</div><p>Lune en ${ms.n} : énergie ${['de feu, d\'élan','de terre, d\'ancrage','d\'air, d\'échange','d\'eau, de ressenti'][ms.el]}.</p></div><div class="rit"><div class="lbl">Intention</div><p>${intent}</p></div><div class="rit"><div class="lbl">Action</div><p>${action}</p></div>`;
+  const trn=t=>({Sun:'Le Soleil',Moon:'La Lune',Mercury:'Mercure',Venus:'Vénus',Mars:'Mars',Jupiter:'Jupiter',Saturn:'Saturne'}[t]);
+  $('trlist').innerHTML=top.length?top.map(x=>`<li><b>${trn(x.t.key)} en ${sg(x.t.lon).n}, ${x.a.n} à ${NATAL[x.n.k]}</b> (orbe ${x.e.toFixed(1).replace('.',',')}°) : ${TR[x.t.key][0]} ${x.a.t} ${NATAL[x.n.k].replace(/ \(.*\)/,'')}.</li>`).join(''):'<li>Aucun transit serré aujourd\'hui avec tes points principaux.</li>';
+  $('skytoday').innerHTML='Ciel du jour : '+tp.map(p=>`<span><span class="sy">${PL[p.key].g+T}</span> ${p.name} en ${sg(p.lon).n}${p.retro?' R':''}</span>`).join('');
+}
+function run(save){
+  const v=read();chart=compute(v);
+  if(chart.error){$('err').textContent=chart.error;$('err').classList.add('on');return}
+  if(save){st={...v,sample:false};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  chart.v.sample=st.sample;render();drawWheel();
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();run(true)});
+run(false);
+}
+</script>
+</body></html>

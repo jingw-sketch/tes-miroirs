@@ -1,0 +1,525 @@
+Ho Chi Minh City	Cathair Ho Chi Minh|Cidade de Ho Chi Minh|Ciudad Ho Chi Minh|Gia GJinh|Gia Định|HCM City|Hcm|Ho Chi Minh|Ho Chi Minh Ville|Ho Chi Minh-borg|Ho Chi Minh-byen|Ho Chi Minh-staden|Ho Chi Minhin kaupunki|Ho Chi Minhstad|Ho Ci Minovo Mesto|Ho Si Min|Ho Si Min Grad|Ho Si Minh-varos|Ho-Chi-Minh-Stadt|Ho-Ci-Min-urbo|Hosimina|Hosiminh|Khashymin|Kho Shi Min|Kota Ho Chi Minh|Sai Gon|Sajgon|Sayqon|T.P. Ho Chi Minh|Thanh pho Ho Chi Minh|ホーチミン|胡志明	10.823	106.63	VN	Ho Chi Minh City	14002598	Asia/Ho_Chi_Minh
+Seoul	Hanyang|Seoel|Seol|Seoul-si|Seuel|Seul|Seula|Seulas|Seulo|Seulum|Siul|Soeul|Sol|Soul|Sye-ul|Syou-ouen|Szoeul|Szöul|Wang-ching|Wo-jo|ソウル特別|首尔|首尔特别|首爾	37.566	126.978	KR	Seoul	10349312	Asia/Seoul
+Dongguan	Deng-uang|Dongguan City|Dongwen shehiri|Dunguan|GJong Hoan|Ntonkouan|Tong-koan-chhi|Tung-kon-su|Tung-kuan|Tungkun|Đông Hoản|东莞|東莞	23.018	113.749	CN	Guangdong	9644871	Asia/Shanghai
+London	ILondon|Lakana|Landan|Landen|Ljondan|Llundain|Lodoni|Londain|Londan|Londar|Londe|Londen|Londin|Londinium|Londino|Londn|London osh|Londona|Londonas|Londoni|Londono|Londons|Londonu|Londra|Londres|Londrez|Londri|Londro|Londye|Londyn|Lonn|Lonton|Lontoo|Lontra|Loundres|Luan GJon|Lun-tun|Lunden|Lundra|Lundun|Lundunir|Lung-dung|Lunnainn|Lunnin|Lunnon|Luân Đôn|Ranana|Łondra|伦敦|倫敦	51.509	-0.126	GB	England	8961989	Europe/London
+Taipei	GJai Bac|Kota Taipei|Pan Kiao|Pan-ch'iao|Pan-ch'iao-chen|Pan-ch'iao-chieh|T'ai-pei Shih|T'ai-pei-hsien|Taibei Shi|Taibei Shih|Taibejus|Taipe|Taipeh|Taipeia|Taipeium|Taipejus|Tajbehj|Tajbej|Tajpej|Tajpeo|Tayipeh|Taypey|Tchaj-pej|Đài Bắc|台北|臺北	25.053	121.526	TW	Taiwan	7871900	Asia/Taipei
+Harbin	Cap Nhi Tan|Charbin|Charbinas|Charmpin|Ha'erbin|Ha-erh-pin|Ha-erh-pin-shih|Harbin Shi|Harbin-chhi|Harbina|Harbino|Harbinq|Kharbin|Lungsod ng Harbin|Pin-chiang|Pin-chiang-hsien|Pinkiang|Xarbin|ハルビン|哈尔滨|哈爾濱	45.75	126.65	CN	Heilongjiang	5242897	Asia/Shanghai
+Riyadh	Al-Riad|Al-Riyad|Ar Riyadh|Ar-Riaad|Ar-Rijad|Ar-Riyad|Ar-Riyod|Ehr-Rijad|Ehr-Ryjad|Er-Rijad|Er-riyad|Riaad|Riad|Riade|Riadi|Riado|Riadum|Riant|Rihad|Rijad|Rijada|Rijadas|Riyad|Ər-Riyad|利雅得|利雅德	24.688	46.722	SA	Ar Riyad	4205961	Asia/Riyadh
+Tangshan	GJuong Son|T'ang-shan-chen|T'ang-shan-shih|Tan'nksan|Tangsan|Tangsanas|Tangsano|Tanshan|Tchang-san|Tongshan|Đường Sơn|唐山	39.644	118.183	CN	Hebei	3372102	Asia/Shanghai
+Madrid	La Villa y Corte de Madrid|Los Madriles|Lungsod ng Madrid|Ma-daik-li|Ma-tet-li|Madrid osh|Madridas|Madride|Madridi|Madrido|Madrids|Madril|Madrit|Madrite|Madryd|Madryt|Magerit|Maidrid|Mairil|Makelika|Matrit|Matritum|マドリード|馬德里|马德里	40.416	-3.703	ES	Madrid	3255944	Europe/Madrid
+Zibo	C-po|Chang-chou-shih|Chang-tien|Chang-tien-shih|Chu-phok-chhi|Cu-bauk|Czybo|Dzubo|Truy Bac|Tzu-po|Zhangdian|シ博|淄博	36.791	118.063	CN	Shandong	3129228	Asia/Shanghai
+Ürümqi	Dihua|Dikhua|O'rumchi|OEremce|Ouroumtchi|Ouroumtsi|Ti-hua|Ti-hua-ch'eng|Ti-hua-hsien|Ti-hua-shih|Tihwa|Tihwafu|Tikhua|Tikhva|UEruemchi-su|UEruemci|UEruemcsi|UEruemqi|UEruemqi-chhi|Urumchi|Urumchy|Urumci|Urumcio|Urumcis|Urumczi|Urumi City|Urumptsi|Urumtschi|Urumtsi|Urumutsi|Urunchi|Wu-lu-mu-ch'i|Wu-lu-mu-ch'i-shih|Wulumuqi|Wurumch'ih|Öremçe|Ürümchi-sṳ|Ürümcsi|Ürümqi-chhī|ウルムチ|乌鲁木齐|烏魯木齊|迪化	43.801	87.6	CN	Xinjiang	3029372	Asia/Urumqi
+Taichung	GJai Trung|Kota Taichung|Tai-tiong-chhi|Taicungas|Taizhong|Taizhong Shi|Tajchzhun|Tajcungo|Tajzhun|Taychun|Tchaj-cung|Teyjong shehiri|Thoi-chung-su|Đài Trung|台中|臺中	24.147	120.684	TW	Taiwan	2850285	Asia/Taipei
+Brooklyn	Bklyn|Borough of Brooklyn|Breuckelen|Breukelen|Broklino|Brucclinu|Bruklin|Bruklina|Bruklinas|Comitatus Bruclinum|Kings County|Marechkawick|ブルックリン|布鲁克林	40.65	-73.95	US	New York	2736074	America/New_York
+Daegu	Daegu Kong-hek-chhi|Daegu-si|Daikyu|GJai Khau|Ntenkou|Taegu|Taikando|Taiku|Taikyu|Tegu|Teguo|Tehgu|Tägu|Đại Khâu|大邱广域|大邱広域|大邱廣域	35.87	128.591	KR	Daegu	2365523	Asia/Seoul
+Hohhot	Choech Chot|Chöch Chot|Hohhot Shi|Hohhot-chhi|Hohhot-su|Hohotas|Hohoto|Hou-ho|Hoxhot|Hu-ho-hao-t'e|Hu-ho-hao-t'e-shih|Huhe Hoter|Huhehaote|Huhehot|Huhhot|Khokh khot|Khokhot|Khukh-Khoto|Koekxot shehiri|Kuei-hua|Kuei-sui|Kuei-sui-hsien|Kuei-sui-shih|Kuku-khoto|Kwei-hwa-cheng|Kwei-hwa-ting|Kweihwa|Kweihwa-Suiyuan|Kweisui|Kweisui-hsien|Kökxot shehiri|Suiyuan|フフホト|呼和浩特|呼市	40.811	111.652	CN	Inner Mongolia	2350000	Asia/Shanghai
+Havana	A Habana|Abana|Gavana|Gavanae|Gavane|Habana|Hafana|Hahvaxnaz|Havan|Havanna|Havano|Hawana|Khavana|L'Avana|LAvann-a|LHabana|LHavana|La Ahuana|La Avan|La Habana|La Havana|La Havane|Ħavana|ŁAvana|哈瓦那|夏灣拿	23.133	-82.383	CU	La Habana	2163824	America/Havana
+Weifang	Duy Phuong|I-hng-chhi|Vehjfan|Vejfan|Vejfang|Wei|Wei-fang-shih|Wei-hsien|Wej-fang|イ坊|潍坊|濰坊	36.71	119.102	CN	Shandong	2044028	Asia/Shanghai
+Ganzhou	Cam Chau|Gan'chzhou|Gandzou|Gandzov|Gang-ciu|Gantsjou|Ganzhou Shi|Kam-chu-su|Kan|Kan-chou|Kan-chou-shih|Kan-cou|Kan-hsien|Kanchow|Kong-chiu-chhi|カン州|贛州|赣州	25.847	114.933	CN	Jiangxi	1977253	Asia/Shanghai
+Hamburg	Amborg|Ambourgo|Amburgo|Amburgu|Augusta Gambriviorum|Gamburg|Hamboarch|Hamboerg|Hamboerj|Hamborg|Hambourg|Hamburch|Hamburga|Hamburgas|Hamburgo|Hamburgu|Hamburgum|Hamburk|Hamburq|Hambuurich|Hambörj|Hamepuka|Hampuri|Hanburgo|Khamburg|Ħamburg|汉堡|漢堡	53.551	9.993	DE	Hamburg	1973896	Europe/Berlin
+Ordos	Erdos|Ordos khot|オルドス|鄂尔多斯	39.609	109.782	CN	Inner Mongolia	1940653	Asia/Shanghai
+Tainan	Dai-nang|GJai Nam|Kota Tainan|Tai-lam-chhi|Tainan City|Tainanas|Tajnan|Tajnano|Taynam|Tchaj-nan|Teynen shehiri|Thoi-nam-su|Đài Nam|台南|臺南	22.991	120.213	TW	Taiwan	1856642	Asia/Taipei
+Datong	Dagu|Daido|Datong City|Datongas|Datongo|Datun|Datung|GJai GJong|Ta-jen|Ta-jen-hsien|Ta-ku|Ta-t'ung|Ta-t'ung-hsien|Ta-t'ung-shih|Ta-tchung|Đại Đồng|大同	40.094	113.291	CN	Shanxi	1850000	Asia/Shanghai
+Abu Dhabi	A-pu-that-pi|AEbu Saby|Aboe Dhabi|Abou Dabi|Abu Dabi|Abu Dabis|Abu Daby|Abu Daibi|Abu Dhabi Island and Internal Islands City|Abu Dhabi emiraat|Abu Zabi|Abu Zaby|Abu Zabye|Abu Zabyo|Abu-Dabi khot|Abu-Dabio|Abu-Dzabi|Ampou Ntampi|Ebu Dabi|Ebu Dhabi|Äbu Saby|Əbu-Dabi|阿布扎比	24.451	54.397	AE	Abu Dhabi	1807000	Asia/Dubai
+Jiangmen	Chiang-men|Chiang-men-ch'eng|Chiang-men-shih|Czjanmehn'|Czjanmen'|Czjanmyn'|Dziangmenas|Dzjanmun|Geng-muong|Giang Mon|Gjanmen|Hsin-hui|Hsin-hui-hsien|Kang-mng-chhi|Kong-mun-su|Kongmoon|Kongmoon City|Kongmun|Pakhai|Sunwui|Tiang-men|Wom Moon|Đangmen|江門|江门	22.583	113.083	CN	Guangdong	1795459	Asia/Shanghai
+Erbil	Arbeel|Arbela|Arbil|Arvila|Ehrbil'|Ermpil|Hawler|Hewler|Irbil|Viloati Arbil|Ərbil|アルビール県|埃爾比勒省	36.191	44.009	IQ	Arbil	1612700	Asia/Baghdad
+Daqing	An-ta|An-ta-shih|Anda|DaCing|Dachin|Dacin|Dacyn|Dai-keng|Daqing CIty|GJai Khanh|Sa-erh-t'u|Sartu|Sha-erh-t'u|Ta-cching|Taching|Tai-kheng-chhi|Đại Khánh|大庆|大慶	46.583	125	CN	Heilongjiang	1604027	Asia/Shanghai
+Dazhou	Dachzhou|Dak-ciu|Dasyan'|Daxian|GJat Chau|Sui-ting|Sui-ting-fu|Suting|Suydin|Ta-cou|Ta-hsien|Tat-chiu-chhi|That-chu-su|Đạt Châu|达州|達州	31.211	107.463	CN	Sichuan	1589435	Asia/Shanghai
+Putian	Buo-dieng|Hinghwa|Hinghwafu|Hsing-hua|P'u-t'ien|P'u-t'ien-hsien|P'u-t'ien-hsien-ch'eng|Pchu-tchien|Pho-chhan-chhi|Phu GJien|Phu-thien-su|Phủ Điền|Putian Shi|Putjan'|Putjen|Putyen shehiri|ホ田|莆田	25.439	119.01	CN	Fujian	1539389	Asia/Shanghai
+Heze	Caozhou|Che-ce|Ha Trach|Ha-tek-chhi|He-tse|Ho-dek|Ho-tse|Ho-tse-shih|Hotseh|Hotseh-hsien|Khece|Khehczeh|Ko-tse|Ko-tse-hsien|Ts'ao-chou|Ts'aochow|Tsaochowfu|カ沢|菏泽|菏澤	35.239	115.474	CN	Shandong	1346717	Asia/Shanghai
+Batam	Kota Batam|Kutha Batam|バタム島|巴淡島	1.149	104.025	ID	Riau	1296960	Asia/Jakarta
+Luohe	Lo-he|Lo-ho|Lo-ho-chai|Lo-ho-shih|Lokheh|Lui-ho-chhi|Luo-che|Luokhe|T'a-ho|T'a-ho-chai|Tak-o|Thap Ha|ラク河|漯河	33.574	114.033	CN	Henan	1294974	Asia/Shanghai
+Da Nang	Danan|GJa Nang|Thanh Thai Phien|Tourane|Turan|Đà Nẵng|岘港|峴港	16.068	108.221	VN	Da Nang	1276000	Asia/Ho_Chi_Minh
+Jining	Ca-ning|Che-leng-chhi|Chi-ning|Chi-ning-hsien|Chi-ning-shih|Csining|Czinin|Dzining|Gjining|Te Ninh|Ti-ning|Tsi-ning-hsien|Tsining|Đining|济宁|済寧|濟寗|濟寧	35.405	116.581	CN	Shandong	1241012	Asia/Shanghai
+Aden	Adan|Adehn|Adem|Aden khot|Aden shaary|Adena|Adenas|Adeni|Adeno|Aidin|Anten|Cadan|Ɛaden|亚丁|亞丁	12.78	45.039	YE	Aden	1079670	Asia/Aden
+Dongying	Dongying city|Dun'in|Dungjing|Dunuin|GJong Dinh|Shengli|Shengli Jiedao|Tung-jing|Tung-ying|Đông Dinh|东营|東営|東營|胜利	37.463	118.492	CN	Shandong	998968	Asia/Shanghai
+Cebu City	Cebo|Cebu|Cebu Sehri|Cebu Shahri|Cidade de Cebu|City of Cebu|Ciudad de Cebu|Dakbayan sa Sugbo|Garin Cebu|Jiji la Cebu|Kota Cebu|Magaalaa Cebu|Magaalada Cebu|Sebu|Sebu Shakhary|Shakhri Sebu|セブ	10.317	123.891	PH	Central Visayas	965332	Asia/Manila
+Qiqihar	Ca-ca-hak-i|Ch'i-ch'i-ha-erh|Ch'i-ch'i-ha-erh-shih|Chhe-chhe-ha-ngi-su|Ciciharas|Ciciharo|Cicikar|Cicikhar|Jijihaer|Lung-chiang|Lung-chiang-hsien|Lungkiang|Qiqiha'er|Qiqiha'er Shi|Qiqihar Shi|Qiqihar-chhi|Te Te Cap Nhi|Tsitsihar|Zizikar|チチハル|齊齊哈爾|齐齐哈尔	47.339	123.962	CN	Heilongjiang	882364	Asia/Shanghai
+Thanh Hóa	Tan Khoa|Than Hoa|Tkhan Khoa|Tkhan'khaa|タインホア|清化	19.8	105.767	VN	Thanh Hoa	850000	Asia/Bangkok
+Ahvaz	Ahvaz - ahwaz|Ahvaza|Ahvazas|Ahvazo|Ahvoz|Ahwas|Ahwaz|Akhvaz|Akhvaz shaary|Axvaz|Bandar Nasiri|Bandar-e Naser|Ehvaz|Naseri|Nasiri|Əhvaz|阿瓦士	31.319	48.684	IR	Khuzestan	841145	Asia/Tehran
+Vientiane	Bientian|Fanhyiengh|Nakhon Viangchan|V'ent'jan|Venc'jan|Ventyan|Vianchan|Viang chan|Vien Can|Vien Chang|Vienciana|Vieng Quy|Vieng-Caen|Vieng-Chan|Vieng-Cæn|Viengtjan|Vientane|Vientian|Vientianas|Vientijan|Vientjan|Vientyan|Vijentijan|Vjencana|Vjentiano|Vjentjan|Vyantyan|Vyentyan|Wei-t'ien|Wiang Chan|Wiangcan|Wien Tsjan|Wientian|Wyentyan|ヴィエンチャン|万象|永珍	17.967	102.6	LA	Vientiane	840940	Asia/Vientiane
+Xingtai	Chin-t'ai|Heng-tai-chhi|Hing-dai|Hinh GJai|Hsing-t'ai|Hsing-t'ai-hsien|Hsing-tai-shih|Hình Đài|Setay|Shun'de|Shun-te|Shunteh|Shuntehfu|Sing-tchaj|Singtai|Singtaj|Sintaj|Yingtaihsien|ケイ台|邢台	37.062	114.493	CN	Hebei	798770	Asia/Shanghai
+Chuzhou	Cchu-cou|Ch'u|Ch'u-ch'uan|Ch'u-hsien|Chuchow|Chuchzhou|Chudzhou|Chudzou|Chuju shehiri|Chutsjou|Chuxian|Du-ciu|Tru Chau|Tu-chiu-chhi|ジョ州|滁州	32.322	118.298	CN	Anhui	782671	Asia/Shanghai
+Erzurum	Ard-ar-Rum|Arzan-ar-Rum|Arzirum|Carana|Ehrzorum|Ehrzurum|Erserum|Erzeroum|Erzerum|Erzirom|Erzirum|Erzuruma|Erzurumas|Kalikala|Karin|Theodosiopolis|Theodosioupoli|Ərzurum|埃尔祖鲁姆	39.909	41.277	TR	Erzurum	767848	Europe/Istanbul
+Andijon	Andican|Andidzhan|Andijan|Andisjan|Andizan|Andizhan|Andizhan - Andijon|Andizhon|Andizjan|Əndican|安集延	40.783	72.351	UZ	Andijon	747800	Asia/Tashkent
+Deyang	Daik-iong|Dehjan|Deyan|GJuc Duong|Te-jang|Te-yang|Te-yang-hsien|Tehyang|Tehyang-hsien|Tek-iong-chhi|Đức Dương|徳陽|德阳|德陽	31.13	104.382	CN	Sichuan	735070	Asia/Shanghai
+Dezhou	Daik-ciu|Dedzou|Degou|Dehchzhou|Detsjou|GJuc Chau|Te-chou|Te-chou-shih|Te-cou|Te-hsien|Techow|Teh-hsien|Tehchow|Tehetsouen|Tek-chiu-chhi|Đức Châu|徳州|德州	37.447	116.367	CN	Shandong	679535	Asia/Shanghai
+Vancouver	Ban'kouber|Fankuver|Vancover|Vancuverium|Vanguve|Vankuver|Vankuvera|Vankuveris|Vankuvero|Vankuvur|Venkuver|Wankuwer|バンクーバー|溫哥華	49.25	-123.119	CA	British Columbia	662248	America/Vancouver
+Helsinki	Elsin'ki|Elzinki|Gel'sinki|Heilsinci|Helsenkis|Helsingfors|Helsingi|Helsingia|Helsinkis|Helsinkium|Helsinko|Helsinky|Helsinqui|Helsinquia|Helsset|Khel'sinki|Khel'sinki osh|Khelzinki|Lungsod ng Helsinki|Stadi|Xelsinki|Ħelsinki|赫尔辛基|赫爾辛基	60.17	24.935	FI	Uusimaa	658864	Europe/Helsinki
+Łódź	Litzmannstadt|Lo-tsu|Lodz|Lodz' osh|Lodza|Lodze|Lodzia|Lodzo|Log|Loj|Lotz|Luc|Ludz|Luz|Łůdź|罗兹|羅茲	51.771	19.474	PL	Lodz Voivodeship	639890	Europe/Warsaw
+Al Aḩmadī	Ahmad|Ahmadi|Ahmedi|Al Aħmadi|Ehl'-Akhmadi|El Ahmedi|Əl-Ahmadi|Əl-Akhmadi	29.077	48.084	KW	Al Ahmadi	637411	Asia/Kuwait
+Dandong	An-tung-hsien|An-tung-shih|Andong|Antung|Dan'dun|Dandong - dan dong|Dandong Shi|Dandung|Dang-dung|GJan GJong|Sha-ho-ch'en|Sha-ho-tzu|Tan-tong-chhi|Tan-tung|Tan-tung-shih|Đan Đông|丹东|丹東	40.129	124.395	CN	Liaoning	631973	Asia/Shanghai
+Djibouti	Byen Djibouti|Cibuti|Dinas Jibwti|Diobuiti|Djiboeti|Djibouti Chhi|Djibuti|Dschibuti|Dzhibuti|Dzhybuci|Dzibuti|Dzibutis|Dzjibuty|Dzsibuti|Gibuti|Gibuto|Gibutum|Ilu Djibouti|Jabuuti|Jiboti|Jibouti|Jibuti|Lungsod ng Djibouti|Mbanza ya Djibuti|Sita Jibouti|Syudad han Djibouti|Tzimpouti|Xibuti|Yibuti|Zhibuti shaary|ジブチ|吉布地|吉布提城	11.589	43.145	DJ	Djibouti	626512	Africa/Djibouti
+Zhangzhou	Cang-cou|Chang-chou|Chang-chou-shih|Changchow|Changchowfu|Chiang-chiu-chhi|Chong-chu-su|Chuong Chau|Chzhanchzhou|Ciong-ciu|Dzangdzou|Dzhandzhou|Gangou|Jyangju shehiri|Lung-ch'i|Lung-ch'i-hsien-ch'eng|Lungki|Lunki|Zhangtsjou|ショウ州|漳州	24.513	117.656	CN	Fujian	589831	Asia/Shanghai
+Jiamusi	Ch'a-mu-ssu|Chia-mu-ssu|Chia-mu-ssu-shih|Chieh-mu-ssu|Czjamusy|Dziamusi|Ga-muk-su|Giai Moc Tu|Gjamusi|Hua-ch'uan-hsien|Hua-chuan|Hwachwan|Jiamusi Shi|Ka-bok-su-chhi|Kiamusas|Kiamusze|Tia-mu-s'|ジャムス|佳木斯	46.797	130.311	CN	Heilongjiang	549549	Asia/Shanghai
+Korla	K'o-erh-lo|K'u-erh-le|K'u-erh-lo|K'u-erh-lo-chen|K'u-erh-lo-hsien|K'u-erh-lo-she-chih-chu|Khorol khot|Koria|Korla Shi|Kourla|Ku'erle|Ku'erle Shi|Kuerhlei|Kuerhli|Kuriya|Kurla|Kurlya|Sayibage|コルラ|库尔勒|萨依巴格	41.761	86.152	CN	Xinjiang	549324	Asia/Urumqi
+Aqsu	A-k'o-su|A-k'o-su-chen|A-k'o-su-hsien|A-k'o-su-hsin-ch'eng|Ak Su Yangi Shahr|Akesu|Akesu Shi|Akoso|Aksou|Aksu|Aksu New City|Aqsu New City|Aqsu Shehiri|Aqsu Yangi Shahr|Ciudad de Aksu|New Aksu|Yangi-shahr|アクス|阿克苏	41.184	80.279	CN	Xinjiang	535657	Asia/Urumqi
+Astrakhan	Actarkhan|Ashhtehrkhuan|Ashttarkhan|Astarkhaan|Astiraxan|Astraca|Astracan|Astrachan|Astrachane|Astrachanum|Astrahan|Astrahana|Astrahano|Astrakan|Astraxan|Astraxon|Asztrahan|Əsterkhan|阿斯特拉罕	46.35	48.041	RU	Astrakhan	533925	Europe/Astrakhan
+Kashgar	K'a-shih|K'o-shih|Kachgar|Kaixgar|Kaschgar|Kasgar|Kasgara|Kasgaras|Kash|Kashgar Kona Shahr|Kashgar Kone Shahr|Kashi|Kashi Shi|Kashkar|Kasjgar|Kaszgar|Kaxgar|Kona Shahr|Qashqar|Qasqar|Qeshqer|Qeshqer Shehiri|Shu-fu|Su-fu|カシュガル|喀什	39.467	75.987	CN	Xinjiang	506640	Asia/Urumqi
+Lapu-Lapu City	Dakbayan sa Lapu-Lapu|Lapu-Lapu|Opon|Siudad ti Lapu-Lapu|ラプ＝ラプ|拉普拉普	10.31	123.949	PH	Central Visayas	497813	Asia/Manila
+Taoyuan	GJao Vien|Taojuan|Taoyuan City|Taoyuan District|Taoyuan Qu|Đào Viên|桃園	24.994	121.297	TW	Taiwan	475798	Asia/Taipei
+East Jerusalem	Aust-Jerusalem|Baitulmuqaddis Timur|Dogu Kudues|Doğu Kudüs|Ekialdeko Jerusalem|GJong Jerusalem|Gerusalemme Est|Ida-Jeruusalemm|Istochen Erusalim|Istocni Jerusalem|Istocni Jeruzalem|Iztochen Jerusalim|Jerusalem East|Jerusalem Est|Jerusalem Oriental|Jerusalen Este|OEstra Jerusalem|Oost-Jeruzalem|Orienta Jerusalemo|Ost-Jerusalem|Skhidnij Erusalim|Urselime Rocvetisi|Urşelimê Rocvetışi|Uskhodni Ierusalim|Vostochnyj Ierusalim|Vychodni Jeruzalem|Vzhodni Jeruzalem|Wschodnia Jerozolima|Yerusalem Timur|Yerusalem Wetan|Yerusalemu ya Mashariki|Yerushalayim Oryentala|Östra Jerusalem|Øst-Jerusalem|Đông Jerusalem|东耶路撒冷|東エルサレム	31.783	35.234	PS	West Bank	428304	Asia/Hebron
+Gujangbagh	Chotan|Ciudad de Jotan|Gujiangbage|Hetian|Hetianshi Gujiang Bage Jiedao|Ho-t'ien|Ho-t'ien-chen|Ho-tien-hsien|Hotan|Hotanas|Hoten|Khotan|Xotan|Xoten|ホータン|古江巴格|和田|和田市古江巴格	37.109	79.934	CN	Xinjiang	408894	Asia/Urumqi
+Luhansk	Loehansk|Louchansk|Louhansk|Lugan'sk|Luganskaj|Luhanska|Luhanskas|Luhansko|Luhanszk|Lukhansk|Luqansk|Voroshilovgrad|Woroschilowgrad|Ługańsk|Łuhańsk|卢甘斯克	48.568	39.306	UA	Luhansk	397677	Europe/Kyiv
+Samut Prakan	Ban Pak Nam|Mueang Samut Prakan|Paakunamu|Pakham|Paknam|Samudh Prakarn|Samut|Samutpraken|Smutprakan|サムットプラカーン県|沙没巴干府	13.598	100.597	TH	Samut Prakan	388920	Asia/Bangkok
+Yogyakarta	DI Yogyakarta|Daerah Istimewa Yogyakarta|Djogjakarta|Djokja|Djokjakarta|Dzhodzhakarta|Dzhok'jakarta|Dzogdzakarta|Dzogjakarta|Gionkiakarta|Jogjakarta|Jogjakarto|Jogyakarta|Jokjakarta|Jokyakarta|Kota Yogyakarta|Kuta Yogyakarta|Kutha Ngayogyakarta|Special Region of Yogyakarta|ジョグジャカルタ|日惹	-7.801	110.365	ID	Daerah Istimewa Yogyakarta	375699	Asia/Jakarta
+Đống Đa	Dong Da	21.013	105.825	VN	Ha Noi	371606	Asia/Bangkok
+Desna	Desnjans'kij Rajon|Desnyanskyi|Desnyanskyi District|Desnyanskyi Rayon|Desznai keruelet|Desznai kerület|デスニアンスキー地	50.522	30.682	UA	Kyiv City	368500	Europe/Kyiv
+Dniprovskyi	Dniprovs'kij rajon|Dniprovskyi District|Dniprovskyi Rayon|Dnyiprovszkij keruelet|Dnyiprovszkij kerület|ドニプロ地	50.454	30.601	UA	Kyiv City	357900	Europe/Kyiv
+Iwaki	Banjsingz Si|Iuaki|Ivaki|Iwaki-chhi|いわき|磐城	37.05	140.883	JP	Fukushima	357309	Asia/Tokyo
+Darnytsya	Darnic'kij rajon|Darnicja|Darnickiji keruelet|Darnickiji kerület|Darnytsia|Darnytsia District|Darnytsia Raion|Darnytsia Rayon|Darnytskyi Raion|Darnytskyi Rayon|Darnytskyy Raion|Darnytskyy Rayon|Darnytsya District|Darnytsya Raion|Darnytsya Rayon|ダルニツキー地	50.416	30.695	UA	Kyiv City	343384	Europe/Kyiv
+Thessaloníki	Ftohomana|I Protevoussa ton Prosfigon|Salonic|Salonica|Salonicco|Salonik|Salonika|Salonikai|Salonike|Saloniki|Salonique|Saluniccu|Saruna|Selanik|Solun|THessalonika|Tesalonica|Tesaloniki|Tessalonica|Thessalonica|Thessalonike|Thessalonique|Þessalóníka|塞萨洛尼基	40.641	22.935	GR	Central Macedonia	317778	Europe/Athens
+Al-Kut	Al Koet|Ehl'-Kut|El'-Kut|Kut|Kut al Amara|Kut al Amarah|Kut al Imara|Kut-al-Imarah|Əl-Kuet|Əl-Küt	32.513	45.818	IQ	Wasit	315162	Asia/Baghdad
+Grozny	Dzhokhar|Dzhokhargala|Dzohar|Dzohhar|Dƶohargala|Dƶoxar|Grosni|Grosnij|Grosny|Grozna|Groznai|Groznas|Grozni|Groznii|Groznij|Grozniy|Grozno|Groznoi|Groznyi|Groznyj|Groznyy|Groznıy|Nasongi|Nkrozny|Novyj Hutor|Qrozni|Qroznı|So'lzh-GIala|So'lzha-GIala|Soelz-Ghala|Soelƶ-Gala|Soelƶa-Gala|Sölž-Ghala|Sölƶ-Ġala|Sölƶa-Ġala|Ƶovhar-Gala	43.312	45.689	RU	Chechnya	297137	Europe/Moscow
+Phu Quoc	Fukuok|Koh Trol|フーコック島|富國島	10.224	103.972	VN	Kien Giang	294419	Asia/Ho_Chi_Minh
+Dindigul	Dhundgal|Dindukkal|Dundigal|ティンドゥッカル県|丁迪古爾	10.369	77.98	IN	Tamil Nadu	292512	Asia/Kolkata
+Turpan	Lukchun|T'u-lu-fan|T'u-lu-fan-chen|T'u-lu-fan-hsien|T'urfang|Tourfan|Tufan|Tulupan|Tulupan Xian|Turfan|トルファン|吐鲁番	42.948	89.179	CN	Xinjiang	273385	Asia/Urumqi
+Ljubljana	Aemona|Jubaljana|Laibach|Laiboch|Lioumpliana|Liubliana|Liublianne|Liublijana|Liuibleana|Ljubljan|Ljubljana osh|Ljubljanae|Ljubljano|Lubian-a|Lubiane|Lubiann-a|Lubjana|Lublan|Lublana|Lubliano|Lubljana|Luebiana|Lueblaen|Lueblana|Lyoubyana|Lyublyana|Łubiana|卢布尔雅那|盧布爾雅那	46.051	14.505	SI	Ljubljana	272220	Europe/Ljubljana
+Hạ Long	Hon Cay|Hon Gai|Hon Gay|Hon Goi|Hong Gai|Honggay|Khalong|Thanh Pho Ha Long|ハロン|下龍|下龙	20.95	107.073	VN	Quang Ninh	270054	Asia/Bangkok
+Karamay	Hei-yu-shan|K'o-la-ma-i|K'o-la-ma-i-shih|K'o-na-ma-i|Karamai|Karamaj|Karamaj khot|Karamajus|Karamay-chhi|Kelamayi|Kramaj|カラマイ|克拉玛依|克拉瑪依	45.585	84.887	CN	Xinjiang	261445	Asia/Urumqi
+Ðà Lạt	Da Lat	11.946	108.442	VN	Lam Dong	258014	Asia/Ho_Chi_Minh
+Muridke	Muridike|ムリドゥケ|穆里德蓋	31.803	74.258	PK	Punjab	254291	Asia/Karachi
+Burnaby	Barnabis|Bernabi|Bernabija|Bjornabi|Burnabi|バーナビー|本拿比|本那比	49.266	-122.953	CA	British Columbia	249125	America/Vancouver
+Thị Trấn Đông Triều	Dong Trieu|Thi Tran Dong Trieu|Đông Triều	21.082	106.514	VN	Quang Ninh	248896	Asia/Bangkok
+Hami	Chamil|Ha-mi-ch'eng-chen|Ha-mi-chen|Ha-mi-hsien|Ha-mi-shih|Kamil|Kha-mi|Khamil|Komul|Koumoul|Kumul|Qomul|Qumul|クムル|哈密地|哈密	42.834	93.506	CN	Xinjiang	246373	Asia/Urumqi
+Al ‘Āshir min Ramaḑān	Al 'Ashir min Ramadan|Cidade do Ramadao|Citta del decimo Ramadan|Ehl'-Ashir-min-Ramadan|El Asher|El'-Ashir-min-Ramadan|Madinat Al Ashir min Ramadan|Ramadan City|Tenth of Ramadan City|Urbo de la Deka de Ramadaanon|ラマダーン10日シティ|斋月十日城|斋月市第十	30.296	31.746	EG	Eastern Province	246148	Africa/Cairo
+Groningen	Chronin'nken|Greunienge|Grins|Groninga|Groninge|Groningena|Groningenas|Groningue|Grunneng|Qroningen|Vilojati Groningen|フローニンゲン|格罗宁根	53.219	6.567	NL	Groningen	244807	Europe/Amsterdam
+Tsukuba	Cukuba|Tsukuba-kenkyugakuen-toshi|Tukuba-chhi|つくば|筑波	36.083	140.117	JP	Ibaraki	241656	Asia/Tokyo
+Obolon	Obolon District|Obolon Raion|Obolon Rayon|Obolons'kij rajon|Obolonskyi District|Obolonskyi Raion|Obolonskyi Rayon|Obolonskyy Raion|Obolonskyy Rayon|Obolonszkij keruelet|Obolonszkij kerület|オボロン地	50.513	30.506	UA	Kyiv City	239500	Europe/Kyiv
+Al Jubayl	Ainain|Ainan|Al Jubail|Al'-Dzhubajl'|Al-Dschubail|Al-Dzubajl|Dzhubail'|Dzubail|El-Cuebeyl|El-Cübeyl|Jubail|Jubail al Bahri|Jubayl|Jubayl al Bahri|Əl-Cuebeyl|Əl-Cübeyl	27.017	49.623	SA	Eastern Province	237274	Asia/Riyadh
+Điện Bàn	Dien Ban|Kwang Nam|Quang Nam|Vinh Dien|Vĩnh Điện	15.889	108.254	VN	Quang Nam	226564	Asia/Ho_Chi_Minh
+Tongchuanshi	Deng-chiong|GJong Xuyen|Shih-li-p'u|Shilipu|T'ung-ch'uan|T'ung-ch'uan-shih|Tang-chhoan-chhi|Tchung-cchuan|Tongchuan|Tunchuan'|Đồng Xuyên|銅川|铜川	35.075	109.085	CN	Shaanxi	223603	Asia/Shanghai
+Shevchenkivskyi	Sevcsenkivszkij keruelet|Sevcsenkivszkij kerület|Shevchenkivs'kij rajon|Shevchenkivskyi District|Shevchenkivskyi Rayon|Shevchenko|シェフチェンコフスキー地	50.464	30.466	UA	Kyiv City	220077	Europe/Kyiv
+Jamaica	Jaimaica|Jamaicah|Jamaick|Jamaico|Jamaika|Jamanica|Jameco|Jemaica|Jemaicae|Jemaico|Jemecah|Rustdorp|ジャマイカ地	40.691	-73.806	US	New York	216866	America/New_York
+Trondheim	Drontheim|Kaupangen|Kommun Trondheim|Nidaros|Nidrosia|THrandheimur|Troandin|Trondheimas|Trondhjem|Trondkhajm|Trondkhejm|Trongejm|Tronheima|Tronkhejm|Trontchaim|Truondheims|Þrándheimur|特隆赫姆	63.43	10.395	NO	Sor-Trondelag	216518	Europe/Oslo
+Lutsk	Loetsk|Loutsk|Luc'k|Luceoria|Lucioria|Luckas|Lucko|Luzk|Łuck|盧茨克	50.758	25.35	UA	Volyn	215986	Europe/Kyiv
+Hailar	Hai-la-erh|Hai-la-erh-shih|Hailar Shi|Hairaru|Hu-lun|Khailar|Khajlar|ハイラル|海拉尔	49.2	119.7	CN	Inner Mongolia	211066	Asia/Shanghai
+Ternate	Kota Ternate|テルナテ島	0.791	127.384	ID	Maluku Utara	210836	Asia/Jayapura
+Bandundu Province	Bandundu|Bandundu Boelgesi|Bandundu Bölgesi|Bandundu Lardin|Bandundu oblusu|Bandundu oblysy|Bandundu tartomany|Bandundu viloyati|Banningville|Gobolka Bandundu|Mkoa wa Bandundu|Pravincyja Bandundu|Provincia de Bandundu|Provincia di Bandundu|Provinco Bandundu|Provinsi Bandundu|Provinz Bandundu|Vilojati Bandundu|Wilayah Bandundu|バンドゥンドゥ州|班顿杜省	-3.317	17.381	CD	Bandundu	202904	Africa/Kinshasa
+Cabo San Lucas	Kabo San Lukas|Kabo Sanlukasa|Kavo San Loukas|Mys svaeteho Lukasa|Mys svätého Lukáša|San Lucas|サンルーカス岬|卡布聖盧卡斯|卡波圣卢卡斯|卡波聖盧卡斯	22.891	-109.912	MX	Baja California Sur	202694	America/Mazatlan
+Al Khums	Al Hums|Al Jums|Al-Chums|Ehl'-Khums|El Choms|El Hums|El Xums|Homs|Humsas|Khoms|Khums|Kums|Labdah|Lebda|Qabilat al Khums|Əl-Khums|胡姆斯	32.649	14.262	LY	Al Marqab	201943	Africa/Tripoli
+Az Zāwīyah	Az Zawiya|Az Zawiyah al Gherbiyah|Ehz-Zavija|Ez Zauia|Ez Zaviye|Zauia|Zavia|Zawia|Zawiyah|Əz-Zavija	32.757	12.728	LY	Az Zawiyah	200000	Africa/Tripoli
+Phra Pradaeng	Amphoe Bhra Pradeng|Amphoe Phra Padaeng|Amphoe Phra Pradaeng|Bhra Pradeng|Khoan Khan|Muang Nagorn Khoean Khan|Muang Nakawn Khoan Khan|Muang Nakhon Khaun Khan|Muang Nakhon Khuan Khan|Nakhon Khuan Khan|Nakhon Khuen Khan|プラプラデーン郡	13.659	100.534	TH	Samut Prakan	196129	Asia/Bangkok
+Hat Yai	Amphoe Hat Yai|Ban Haad Yai|Ban Hat Yai|Haad Yai|Had Yai|Hatjaj|Hatjajus|Khat Jai|Khatujaj|ハートヤイ郡|合艾	7.008	100.477	TH	Songkhla	191696	Asia/Bangkok
+Jōetsu	Dz'oecu|Dzjoehcu|Joecu|Joetsu-shi|Zyoetu-chhi|Đoecu|上越	37.148	138.236	JP	Niigata	189430	Asia/Tokyo
+Dunhuang	Duenxuang Shehiri|Dun'khuan|Dung-huong|Dunxuan|Dünxuang Shehiri|GJon Hoang|Tun-chuang|Tun-huang|Tun-huang-hsien|Tunghwang|Tunhwang|Đôn Hoàng|敦煌	40.167	94.683	CN	Gansu	186027	Asia/Shanghai
+Edirne	Adrianapolis|Adrianopel|Adrianople|Adrianopoja|Adrianopol|Adrianopoli|Adrianopolis|Adrianoupoli|Adrianoupolis|Adrinople|Andrianoplin|Andrinople|Drinapoly|Drinopolje|Ederne|Edirnae|Edirnä|Edrene|Ehdirne|Ehdyrneh|Hadrianople|Hadrianopolis|Jedrene|Odrin|Ədirne|埃迪爾內	41.677	26.556	TR	Edirne	180002	Europe/Istanbul
+Thị Trấn Đại Từ	Dai Tu|Thi Tran Dai Tu|Đại Từ	21.634	105.638	VN	Bac Kan	179192	Asia/Ho_Chi_Minh
+Rutchenkivskyi	Kirov District|Kirovs'kij|Kirovs'kij rajon|Kirovskyi|Kirovskyi District|Kirovskyi Rayon|Rutchenkivs'kij|Rutchenkivs'kij rajon|Rutchenkivskyi District|Rutchenkivskyi rayon|Rutchenkove|Rutchenkove District|キーロフ地|ルチェンキフスキー地	47.976	37.697	UA	Donetsk	168029	Europe/Kyiv
+Đồng Xoài	Ap Dong Xoai|Cong Xoai|Don Luan|Dong Xoa|Dong Xoai|Dong Xoi|Gjong Xoai|Zong Khoaj|Ấp Đồng Xoài	11.535	106.883	VN	Binh Phuoc	168000	Asia/Ho_Chi_Minh
+Ðông Hà	Dong Ha|Dong Kha|Dong Na|GJong Ha|Thi Xa Dong Ha|Thi Xã Ðòng Hà|Đông Hà	16.816	107.1	VN	Quang Tri	164228	Asia/Bangkok
+‘Ibrī	Ibri	23.226	56.516	OM	Az Zahirah	163473	Asia/Muscat
+Đưc Trọng	Duc Trong|Dyk Trong|Lien Nghia	11.736	108.373	VN	Lam Dong	161232	Asia/Ho_Chi_Minh
+Hitachi-Naka	Khitachinaka|Khitatinaka|ひたちなか	36.397	140.535	JP	Ibaraki	156581	Asia/Tokyo
+Örebro	Ehrebru|Ehrehbru|Erebro|Erebru|Erempro|Jorebru|OErebro|OErebro kommuna|OErebro  Isvec|Orebrogia|Örebro kommuna|Örebro  İsveç|Ørebro|厄勒布鲁	59.274	15.207	SE	OErebro	155989	Europe/Stockholm
+Đức Phổ	Duc Pho|Pho Duc	14.814	108.959	VN	Quang Ngai	155743	Asia/Ho_Chi_Minh
+Erzincan	Arzanjan|Aziris|Ehrzindzhan|Ehrzinzhan|Ersindjan|Ersingan|Ersingjan|Erzinca|Erzincam|Erzindjan|Erzindzan|Erzindzanas|Erzindzhan|Erzingan|Erzinjan|Erzinzhan|Erznka|Erzıngan|Ezirgan|Jerznka|Yerznka|Ərzincan|埃尔津詹	39.739	39.49	TR	Erzincan	150714	Europe/Istanbul
+Aix-en-Provence	AEx-in-Profentse|Aikso Provenca|Ais de Provenca|Aix|Aix-an-Provans|Aquae Sextiae|Ehks-an-Provans|Eks an Provans|Eksanprovansa|Provanso Eksas|Æx-in-Profentse|亞桑蒲坊|普罗旺斯地区艾克斯	43.528	5.45	FR	Bouches-du-Rhône	146821	Europe/Paris
+Taishan	GJai Son|Hsin-ning|Sunning|Sunninghsien|Taicheng|Taicheng Jiedao|Taishan Shi|Tajshan'|Thoi-san-su|Toi San|Toishan|Toyshan|Đài Sơn|台城|台山	22.251	112.78	CN	Guangdong	145440	Asia/Shanghai
+Atibaia	Atibaja|アチバイア|阿蒂巴亚	-23.117	-46.55	BR	Sao Paulo	144088	America/Sao_Paulo
+Kyivskyi	Kiivs'kij|Kiivs'kij rajon|Kyivskyi District|Kyivskyi Rayon|キエフ地	48.046	37.776	UA	Donetsk	139177	Europe/Kyiv
+Đồng Hới	Dong Hoi|Dongkhoj|GJong Hoi|Kwang Binh|同海	17.469	106.622	VN	Quang Binh	133672	Asia/Bangkok
+Kentron	Kedron|Kentron District|Kentron varch'akan shrjan|Kentrono|ケントロン地|肯特隆	40.178	44.513	AM		133000	Asia/Yerevan
+Quận Đức Thịnh	GJuc Thinh Sa GJec|Đức Thịnh Sa Đéc	10.31	105.739	VN		132000	Asia/Ho_Chi_Minh
+Al Bayḑā’	Al-Baida|Az Zawiyah al Bayda'|Baida|Balagrae|Balis|Bayda|Beda|Beida|Ehl'-Bajda|El Beida|El Beyda|White Monastery|Zauia el Beda|Zawiat al-Baida|Zawiyat al Bayda'|Zawiyat el-Beda'|Əl-Bajda	32.763	21.755	LY	Al Jabal al Akhdar	129439	Africa/Tripoli
+Győr	Arrabona|D'er|D'jor|D'or|Deras|Dz'jor|GJer|Gera|Gjur|Gyirmot|Gyoer|Gyorszentivan|Iaurinum|Javarin|Jura|Menfocsanak|Pinnyed|Raab|Đer|杰尔	47.683	17.635	HU	Gyor-Moson-Sopron	129301	Europe/Budapest
+Savannakhet	Kaysone Phomvihane|Khwaeng Savannakhet|Muang Kaysone Phomvihane|Muang Savannaket|Savannaket|Savannakkhet|Suvannakhet|Suwanakhet|Svannakhet|サワンナケート県	16.57	104.762	LA		125760	Asia/Vientiane
+‘Ajlūn	Adjlun|Adzhlun|Ajloun	32.333	35.753	JO	Ajlun	125557	Asia/Amman
+Uruma	Uruma-chhi|うるま|宇流麻	26.376	127.859	JP	Okinawa	125303	Asia/Tokyo
+Lhasa	La-sa-shih|Lasa|Lasao|Lassa|Lhas|Lhasa Shi|Lhasa-chhi|Lhasa-su|Lhassa|Lhasza|Lkhas|Lkhasa|Lkhasa shaary|Lkhasae|Lkhase|ラサ|拉萨|拉薩	29.65	91.1	CN	Tibet Autonomous Region	118721	Asia/Shanghai
+Smolyanskyi	Kujbishevs'kij|Kujbishevs'kij rajon|Kuybyshev District|Kuybyshevskyi|Kuybyshevskyi District|Kuybyshevskyi Rayon|Smolianskyi|Smolianskyi District|Smolianskyi raion|Smolianskyi rayon|Smolianskyy|Smolianskyy District|Smolianskyy raion|Smolianskyy rayon|Smoljans'kij|Smoljans'kij rajon|Smolyanskyi District|Smolyanskyi raion|Smolyanskyi rayon|Smolyanskyy|Smolyanskyy District|Smolyanskyy raion|Smolyanskyy rayon|クイビシェフ地|スモリャンスキー地	48.014	37.736	UA	Donetsk	116779	Europe/Kyiv
+Ar Rifā‘	Al-Riffa|Ar Rifa|Er Rifaa|Rifa|Riffa|Ryfa|Ər-Rifa|里法	26.13	50.555	BH	Northern	115495	Asia/Bahrain
+Fujimino	Fujimi|ふじみ野	35.902	139.525	JP	Saitama	113597	Asia/Tokyo
+Jönköping	Encheping|Iunecopia|Jensepinga|Jensheping|Jjonchjoping|Joenkoeping|Joenkoepings kommuna|Jonchehping|Jonsh'oping|Jonsiopingas|Jönköpings kommuna|Jønkøping|ヨンショーピング|延雪平	57.781	14.156	SE	Joenkoeping	112766	Europe/Stockholm
+Douliu	Douliou|Doulju|GJau Luc|Tau-lak-chhi|Teu-liuk-su|Tou-liou|Tou-liu|Tou-liu-chieh|Yun-lin|Yun-lin-hsien|Đấu Lục|斗六	23.709	120.543	TW	Taiwan	107924	Asia/Taipei
+Taitung	GJai GJong|Pinamu|T'ai-tung Shih|T'ai-tung-chen|T'ai-tung-hsien|Taichung|Taidong|Taito|Tchaj-tung|Đài Đông|台東|臺東	22.76	121.145	TW	Taiwan	103260	Asia/Taipei
+Kalynivskyi	Kalinin District|Kalinins'kij|Kalinins'kij rajon|Kalininskyi|Kalininskyi District|Kalininskyi Rayon|Kalinivka|Kalinivs'kij|Kalinivs'kij rajon|Kalynivka|Kalynivka District|Kalynivskyi District|Kalynivskyi rayon|カリニフスキー地|カリーニン地	48.007	37.854	UA	Donetsk	103249	Europe/Kyiv
+Chumakivskyi	Chumakivs'kij|Chumakivs'kij rajon|Chumakivskyi District|Chumakivskyi rayon|Chumakove|Chumakove District|Proletars'kij|Proletars'kij rajon|Proletarskyi|Proletarskyi District|Proletarskyi Rayon|チュマキフスキー地|プロレタリア地	47.957	37.942	UA	Donetsk	103005	Europe/Kyiv
+Pechersk	Pechers'kij Rajon|Pechersk District|Pecherskyi District|Pecherskyi Rayon|Pecserszkij keruelet|Pecserszkij kerület|ペチェルスク地	50.444	30.523	UA	Kyiv City	100900	Europe/Kyiv
+Oleksandrivskyi	Lenin District|Lenins'kij|Lenins'kij rajon|Leninskyi|Leninskyi District|Leninskyi rayon|Oleksandrivka|Oleksandrivka District|Oleksandrivs'kij|Oleksandrivs'kij rajon|Oleksandrivskyi District|Oleksandrivskyi rayon|オレクサンドリフスキー地|レーニンスキー地|レーニン地	47.968	37.803	UA	Donetsk	100330	Europe/Kyiv
+‘Amrān		15.659	43.944	YE	Omran	90792	Asia/Aden
+Dongxing	Dunghhingh|GJong Hung|Shih-wan-shan|Tong Hing|Tung-hsing|Tung-hsing-chen|Tung-hsing-ko-tsu-tzu-chih-hsien|Tung-hsing-shih|Tunghing|Đông Hưng	21.55	107.967	CN	Guangxi	88607	Asia/Shanghai
+Akiruno	あきる野	35.729	139.232	JP	Tokyo	81912	Asia/Tokyo
+Rikaze	Gigatze|Hsi-ko-tzu|Jih-k'a-tse|Jih-k'e-tze|Jih-k'o-tse|Samdruptse|Samzhubze|Samzhubze District|Sh'i-ka-tse|Shigadze|Shigatse|Shigatze|Siketze|Xigaze|Zhikatse|サムドゥプツェ|日喀则|桑珠孜	29.25	88.883	CN	Tibet Autonomous Region	80000	Asia/Shanghai
+‘Alemaya		9.393	42.01	ET	Oromiya	63700	Africa/Addis_Ababa
+Łomża		53.178	22.059	PL	Podlasie	62019	Europe/Warsaw
+Mutsu	Mucu|Mutu-chhi|Tanabe|Tanabu|むつ|陸奧	41.289	141.217	JP	Aomori	56244	Asia/Tokyo
+‘Izbat ‘Alī as Sayyid		31.157	30.148	EG	Al Buhayrah	53079	Africa/Cairo
+Đố Sơn		20.714	106.789	VN	Hai Duong	51417	Asia/Ho_Chi_Minh
+Midori	Midori-chhi|みどり|綠市	36.445	139.284	JP	Gunma	50266	Asia/Tokyo
+‘Ayn al ‘Arab		36.891	38.353	SY	Aleppo	50000	Asia/Damascus
+Tsukubamirai	Cukuba-Miraj|Tukubamirai-chhi|つくばみらい|筑波未來	35.984	140.009	JP	Ibaraki	49872	Asia/Tokyo
+‘Afrīn		36.512	36.87	SY	Aleppo	48693	Asia/Damascus
+Inabe	いなべ	35.113	136.572	JP	Mie	44973	Asia/Tokyo
+‘Irbīn		33.537	36.366	SY	Rif-dimashq	42474	Asia/Damascus
+‘Irqah		24.68	46.611	SA	Ar Riyad	42179	Asia/Riyadh
+Kasumigaura	Kasumigaura-chhi|かすみがうら|霞浦	36.153	140.246	JP	Ibaraki	40087	Asia/Tokyo
+Đan Phượng		21.089	105.662	VN	Ha Noi	39917	Asia/Bangkok
+Miyoshidai	Miyoshi|みよし台	35.833	139.544	JP	Saitama	38434	Asia/Tokyo
+‘Izbat al Burj		31.508	31.841	EG	Muhafazat ad Daqahliyah	37953	Africa/Cairo
+ʻEwa Gentry-West Loch		21.353	-158.028	US	Hawaii	35828	Pacific/Honolulu
+Isumi	Isumi-chhi|いすみ|夷隅	35.23	140.405	JP	Chiba	35544	Asia/Tokyo
+‘Afak		32.064	45.247	IQ	Al Qadisiyah	35536	Asia/Baghdad
+Kahoku	Kahoku-chhi|Kakhoku|かほく|河北	36.758	136.712	JP	Ishikawa	34889	Asia/Tokyo
+Đông Phú		15.674	108.22	VN	Quang Nam	34122	Asia/Ho_Chi_Minh
+Tsugaru	Cugaru|Tugaru-chhi|つがる|津輕	40.804	140.403	JP	Aomori	30934	Asia/Tokyo
+Ichikikushikino	いちき串木野	31.729	130.293	JP	Kagoshima	30551	Asia/Tokyo
+Łuków		51.929	22.38	PL	Lublin Voivodeship	30465	Europe/Warsaw
+Nagqu	Hei-ho|Hei-ho-chen|Kheykhe|Na-ch'u|Na-ch'u-k'a|Na-ko-ch'u-tsung|Na-ku-chia|Nag-chu-dsong|Nagchhu Dzong|Nagchhuka|Nagchhukha|Nagchu|Nagchu-dzong|Nagchuka|Nagqu Prefektura|Nagqu Te-khu|Nagqu thi-khi|Nakchu|Nakchukha Dzong|Naqu|Naqu Zhen|Prefecture de Nagchu|Prefettura di Nagqu|ナクチュ地|那曲	31.477	92.057	CN	Tibet Autonomous Region	30000	Asia/Shanghai
+Łowicz		52.107	19.945	PL	Lodz Voivodeship	29809	Europe/Warsaw
+Awara	Avara|Awara-chhi|あわら|蘆原	36.223	136.192	JP	Fukui	27524	Asia/Tokyo
+‘Anah		34.369	41.982	IQ	Anbar	27000	Asia/Baghdad
+‘Āmūdā		37.104	40.93	SY	Al-Hasakah	26821	Asia/Damascus
+‘Aţārūt		31.867	35.217	PS	West Bank	25595	Asia/Hebron
+‘Ara-‘Ar‘ara		32.496	35.093	IL	Haifa	24904	Asia/Jerusalem
+‘Alem T’ēna		8.3	38.95	ET	Oromiya	23700	Africa/Addis_Ababa
+‘Alem Ketema		10.083	39.033	ET	Amhara	23500	Africa/Addis_Ababa
+Nikaho	Nikaho-chhi|Nikakho|にかほ|仁賀保	39.271	139.939	JP	Akita	23435	Asia/Tokyo
+‘Ālī Shahr		28.931	51.066	IR	Bushehr	23178	Asia/Tehran
+‘Aqrah		36.76	43.894	IQ	Ninawa	23000	Asia/Baghdad
+‘Izrā		31.159	35.693	JO	Karak	22756	Asia/Amman
+‘Ewa Gentry		21.34	-158.03	US	Hawaii	22690	Pacific/Honolulu
+Ino	Inocho|いの町	33.55	133.433	JP	Kochi	22155	Asia/Tokyo
+Łaziska Górne		50.15	18.842	PL	Silesian Voivodeship	21983	Europe/Warsaw
+Łęczna		51.301	22.881	PL	Lublin Voivodeship	21719	Europe/Warsaw
+ʻEwa Beach-Iroquois Point		21.315	-157.991	US	Hawaii	21088	Pacific/Honolulu
+‘Inak		26.52	50.027	SA	Eastern Province	20038	Asia/Riyadh
+‘Anat al Qadīmah		34.469	41.942	IQ	Anbar	19719	Asia/Baghdad
+‘Alī al Gharbī		32.462	46.688	IQ	Maysan	19711	Asia/Baghdad
+Łask		51.591	19.133	PL	Lodz Voivodeship	18577	Europe/Warsaw
+Łańcut		50.069	22.229	PL	Subcarpathian Voivodeship	18266	Europe/Warsaw
+‘Anbarābād		28.476	57.848	IR	Kerman	18185	Asia/Tehran
+‘Abasān al Kabīrah		31.319	34.34	PS	Gaza Strip	18163	Asia/Gaza
+Azamino	あざみ野	35.57	139.545	JP	Kanagawa	17682	Asia/Tokyo
+‘Eyn-e Do		31.346	48.601	IR	Khuzestan	17653	Asia/Tehran
+‘Ar‘ara BaNegev		31.16	35.023	IL	Southern District	17640	Asia/Jerusalem
+‘Anjarah		32.307	35.754	JO	Irbid	17634	Asia/Amman
+Əhmədbəyli		39.881	48.392	AZ	Saatli	17242	Asia/Baku
+Đakovo		45.308	18.411	HR	Osjecko-Baranjska	16875	Europe/Zagreb
+Łapy		52.991	22.884	PL	Podlasie	16434	Europe/Warsaw
+‘Ewa Beach		21.316	-158.007	US	Hawaii	16415	Pacific/Honolulu
+Đại Lộc		15.882	108.121	VN	Quang Nam	16215	Asia/Ho_Chi_Minh
+Đinh Văn		11.786	108.243	VN	Lam Dong	16036	Asia/Ho_Chi_Minh
+‘Uyūn al Jiwā’		26.498	43.631	SA	Al-Qassim	15619	Asia/Riyadh
+Łęczyca		52.06	19.2	PL	Lodz Voivodeship	15528	Europe/Warsaw
+Łomianki		52.334	20.886	PL	Masovian Voivodeship	15315	Europe/Warsaw
+‘Ein Māhil		32.723	35.353	IL	Northern District	13335	Asia/Jerusalem
+Арачиново		42.027	21.563	MK		12800	Europe/Skopje
+Minabe	みなべ町	33.769	135.318	JP	Wakayama	12561	Asia/Tokyo
+‘Isfiyā		32.718	35.065	IL	Haifa	12503	Asia/Jerusalem
+‘Anātā		31.809	35.259	PS	West Bank	11946	Asia/Hebron
+Đức Thọ		18.54	105.583	VN	Ha Tinh	11728	Asia/Bangkok
+Đại Nghĩa		15.879	108.089	VN	Quang Nam	10808	Asia/Ho_Chi_Minh
+Đại Quang		15.867	108.05	VN	Quang Nam	10666	Asia/Ho_Chi_Minh
+Đại Đồng		15.874	108.021	VN	Quang Nam	10659	Asia/Ho_Chi_Minh
+Łobez		53.639	15.621	PL	West Pomeranian Voivodeship	10609	Europe/Warsaw
+‘Attīl		32.369	35.072	PS	West Bank	10100	Asia/Hebron
+Ħamrun		35.885	14.485	MT		9743	Europe/Malta
+‘Uqlat aş Şuqūr		25.829	42.201	SA	Al-Qassim	9717	Asia/Riyadh
+‘Arrābah		32.405	35.202	PS	West Bank	9703	Asia/Hebron
+‘Ayn Jannā		32.335	35.764	JO	Irbid	9586	Asia/Amman
+Minamino	みなみ野	35.626	139.32	JP	Tokyo	9513	Asia/Tokyo
+‘Aiea		21.382	-157.934	US	Hawaii	9338	Pacific/Honolulu
+‘Alāqahdārī Dīshū		30.432	63.298	AF	Helmand	9196	Asia/Kabul
+Hibarigaoka	ひばりが丘	35.745	139.536	JP	Tokyo	8956	Asia/Tokyo
+‘Āhuimanu		21.445	-157.838	US	Hawaii	8810	Pacific/Honolulu
+Đại Cường		15.85	108.083	VN	Quang Nam	8436	Asia/Ho_Chi_Minh
+‘Ilūṭ		32.718	35.26	IL	Northern District	8356	Asia/Jerusalem
+Đường Lâm		21.153	105.471	VN	Ha Noi	8329	Asia/Bangkok
+Петровец		41.939	21.615	MK	Petrovec	8298	Europe/Skopje
+‘Azzūn		32.175	35.058	PS	West Bank	7727	Asia/Hebron
+‘Aqrabā		32.125	35.345	PS	West Bank	7707	Asia/Hebron
+‘Omer		31.265	34.848	IL	Southern District	7530	Asia/Jerusalem
+‘Aşīrah ash Shamālīyah		32.251	35.267	PS	West Bank	7475	Asia/Hebron
+‘Ayy		31.134	35.644	JO	Karak	7340	Asia/Amman
+Łosice		52.211	22.718	PL	Masovian Voivodeship	7207	Europe/Warsaw
+Łazy		50.428	19.395	PL	Silesian Voivodeship	7166	Europe/Warsaw
+‘Anabtā		32.308	35.117	PS	West Bank	7106	Asia/Hebron
+Łodygowice		49.73	19.139	PL	Silesian Voivodeship	6925	Europe/Warsaw
+ʻEwa Villages-Honouliuli		21.345	-158.051	US	Hawaii	6699	Pacific/Honolulu
+‘Illār		32.37	35.107	PS	West Bank	6681	Asia/Hebron
+Łochów		52.531	21.682	PL	Masovian Voivodeship	6486	Europe/Warsaw
+Ørsta		62.2	6.129	NO	More og Romsdal	6337	Europe/Oslo
+‘Ewa Villages		21.341	-158.04	US	Hawaii	6108	Pacific/Honolulu
+Đồng Lộc		18.376	105.717	VN	Ha Tinh	6076	Asia/Ho_Chi_Minh
+‘Abasān al Jadīdah		31.342	34.346	PS	Gaza Strip	5984	Asia/Gaza
+Đại Tân		15.833	108.05	VN	Quang Nam	5881	Asia/Ho_Chi_Minh
+Đurđevac		46.041	17.07	HR	Koprivnicko-Krizevacka	5834	Europe/Zagreb
+‘Anbarān		38.487	48.432	IR	Ardabil	5757	Asia/Tehran
+‘Eilabun		32.837	35.401	IL	Northern District	5752	Asia/Jerusalem
+‘Awartā		32.161	35.284	PS	West Bank	5563	Asia/Hebron
+‘Aiea Heights		21.391	-157.921	US	Hawaii	5487	Pacific/Honolulu
+Ølstykke		55.796	12.155	DK	Capital Region	5348	Europe/Copenhagen
+‘As ‘Êla		11.004	42.102	DJ	Dikhil	5173	Africa/Djibouti
+‘Ajjah		32.361	35.196	PS	West Bank	4995	Asia/Hebron
+Łaskarzew		51.79	21.591	PL	Masovian Voivodeship	4893	Europe/Warsaw
+‘Asgarān		32.865	50.853	IR	Isfahan	4858	Asia/Tehran
+Ðurđevo		45.326	20.065	RS	Autonomna Pokrajina Vojvodina	4668	Europe/Belgrade
+Łabiszyn		52.952	17.92	PL	Kujawsko-Pomorskie	4454	Europe/Warsaw
+Erimo	Erimo-cho|えりも町|襟裳	42.016	143.149	JP	Hokkaido	4374	Asia/Tokyo
+Старо Нагоричане		42.198	21.829	MK	Staro Nagoricane	4112	Europe/Skopje
+‘Alāmardasht		27.625	52.998	IR	Fars	4068	Asia/Tehran
+Łeba		54.761	17.555	PL	Pomeranian Voivodeship	3744	Europe/Warsaw
+Ølgod		55.807	8.629	DK	South Denmark	3705	Europe/Copenhagen
+‘Ali ‘Addé		11.133	42.886	DJ	Ali Sabieh	3700	Africa/Djibouti
+‘Immanu‘el		32.161	35.136	PS	West Bank	3693	Asia/Jerusalem
+‘Anīn		32.503	35.167	PS	West Bank	3647	Asia/Hebron
+‘Ein Naqūbā		31.794	35.121	IL	Jerusalem	3505	Asia/Jerusalem
+Łososina Dolna		49.75	20.631	PL	Lesser Poland Voivodeship	3400	Europe/Warsaw
+Łasin		53.518	19.088	PL	Kujawsko-Pomorskie	3285	Europe/Warsaw
+‘Uzayr		32.791	35.325	IL	Northern District	3276	Asia/Jerusalem
+Łużna		49.713	21.046	PL	Lesser Poland Voivodeship	3221	Europe/Warsaw
+Łobżenica		53.262	17.256	PL	Greater Poland Voivodeship	3211	Europe/Warsaw
+‘Ibwayn		32.031	35.2	PS	West Bank	3077	Asia/Hebron
+‘Abdol Khān-e Pā'īn		31.874	48.342	IR	Khuzestan	3061	Asia/Tehran
+‘Ayn Yabrūd		31.949	35.251	PS	West Bank	2959	Asia/Hebron
+Łagiewniki		50.791	16.845	PL	Lower Silesian Voivodeship	2900	Europe/Warsaw
+‘Ūrīf		32.159	35.222	PS	West Bank	2890	Asia/Hebron
+Łącko		49.558	20.436	PL	Lesser Poland Voivodeship	2875	Europe/Warsaw
+Łęgowo		54.226	18.643	PL	Pomeranian Voivodeship	2850	Europe/Warsaw
+Łambinowice		50.539	17.561	PL	Opole Voivodeship	2800	Europe/Warsaw
+Łętownia		49.697	19.871	PL	Lesser Poland Voivodeship	2800	Europe/Warsaw
+‘Abbāsā		36.546	51.992	IR	Mazandaran	2685	Asia/Tehran
+Слупчане		42.173	21.628	MK	Opstina Lipkovo	2658	Europe/Skopje
+Østbirk		55.965	9.756	DK	Central Jutland	2644	Europe/Copenhagen
+‘Azmūţ		32.223	35.31	PS	West Bank	2622	Asia/Hebron
+‘Alīābād		27.2	60.722	IR	Sistan and Baluchestan	2616	Asia/Tehran
+Łukowa		50.374	22.943	PL	Lublin Voivodeship	2604	Europe/Warsaw
+‘Āmerī		28.508	51.1	IR	Bushehr	2581	Asia/Tehran
+Łęknica		51.541	14.736	PL	Lubusz	2565	Europe/Warsaw
+‘Ele‘ele		21.907	-159.583	US	Hawaii	2390	Pacific/Honolulu
+Łyse		53.364	21.565	PL	Masovian Voivodeship	2350	Europe/Warsaw
+Łaszczów		50.533	23.726	PL	Lublin Voivodeship	2341	Europe/Warsaw
+‘Aşīrah al Qiblīyah		32.178	35.216	PS	West Bank	2341	Asia/Hebron
+Ðurđenovac		45.543	18.046	HR	Osjecko-Baranjska	2318	Europe/Zagreb
+‘Aynabūs		32.147	35.245	PS	West Bank	2315	Asia/Hebron
+‘Ommān		35.334	49.11	IR	Hamadan	2305	Asia/Tehran
+‘Ālewa Heights		21.341	-157.848	US	Hawaii	2305	Pacific/Honolulu
+Октябрьский		54.041	28.198	BY	Minsk	2300	Europe/Minsk
+Идризово		41.961	21.576	MK	Ilinden	2292	Europe/Skopje
+‘Ez Efrayim		32.12	35.047	PS	West Bank	2292	Asia/Jerusalem
+‘Aţārah		32.001	35.205	PS	West Bank	2240	Asia/Hebron
+Łukowica		49.611	20.483	PL	Lesser Poland Voivodeship	2220	Europe/Warsaw
+‘Alavīyeh		28.581	53.767	IR	Fars	2208	Asia/Tehran
+Łękawica		49.722	19.265	PL	Silesian Voivodeship	2169	Europe/Warsaw
+‘Ein Qunīya		33.238	35.731	IL	Northern District	2098	Asia/Jerusalem
+‘Ezzatābād		29.375	55.784	IR	Kerman	2085	Asia/Tehran
+Јурумлери		41.967	21.557	MK	Ilinden	2061	Europe/Skopje
+‘Ābūd		32.016	35.068	PS	West Bank	2056	Asia/Hebron
+Þorlákshöfn		63.856	-21.383	IS	South	2037	Atlantic/Reykjavik
+‘Arrānah		32.497	35.323	PS	West Bank	1972	Asia/Hebron
+Œting		49.173	6.915	FR	Moselle	1941	Europe/Paris
+Łapczyca		49.96	20.384	PL	Lesser Poland Voivodeship	1918	Europe/Warsaw
+‘Ezzatābād		38.585	44.969	IR	Azarbayjan-e Gharbi	1912	Asia/Tehran
+‘Adi		32.785	35.173	IL	Northern District	1910	Asia/Jerusalem
+Ølsted		55.923	12.071	DK	Capital Region	1894	Europe/Copenhagen
+‘Anzah		32.359	35.22	PS	West Bank	1851	Asia/Hebron
+‘Alī Beyglū		38.176	45.514	IR	East Azerbaijan	1828	Asia/Tehran
+Łobodno		50.931	18.991	PL	Silesian Voivodeship	1810	Europe/Warsaw
+Ørslev		55.044	11.968	DK	Zealand	1801	Europe/Copenhagen
+Ørje		59.48	11.66	NO	Ostfold	1722	Europe/Oslo
+Ørbæk		55.258	10.671	DK	South Denmark	1702	Europe/Copenhagen
+Łomazy		51.904	23.177	PL	Lublin Voivodeship	1700	Europe/Warsaw
+Łęki Górne		49.974	21.174	PL	Subcarpathian Voivodeship	1700	Europe/Warsaw
+‘Abbāsābād		33.115	47.359	IR	Ilam	1695	Asia/Tehran
+Łaziska		49.936	18.447	PL	Silesian Voivodeship	1689	Europe/Warsaw
+‘Aramsha		33.087	35.227	IL	Northern District	1682	Asia/Jerusalem
+Łabunie		50.655	23.366	PL	Lublin Voivodeship	1670	Europe/Warsaw
+Łagów		52.334	15.298	PL	Lubusz	1666	Europe/Warsaw
+Øystese		60.388	6.193	NO	Hordaland	1634	Europe/Oslo
+Łagów		50.775	21.084	PL	Swietokrzyskie	1630	Europe/Warsaw
+Ørnes		66.869	13.706	NO	Nordland	1624	Europe/Oslo
+Łopuszka Wielka		49.935	22.393	PL	Subcarpathian Voivodeship	1621	Europe/Warsaw
+Łubniany		50.786	18.001	PL	Opole Voivodeship	1610	Europe/Warsaw
+Łosiów		50.791	17.566	PL	Opole Voivodeship	1600	Europe/Warsaw
+Łączany		49.984	19.579	PL	Lesser Poland Voivodeship	1589	Europe/Warsaw
+Łęki Dukielskie		49.6	21.677	PL	Subcarpathian Voivodeship	1585	Europe/Warsaw
+‘Az̄āb		38.463	44.961	IR	Azarbayjan-e Gharbi	1575	Asia/Tehran
+‘Ayn ‘Arīk		31.906	35.143	PS	West Bank	1546	Asia/Hebron
+Łęczyce		54.594	17.859	PL	Pomeranian Voivodeship	1524	Europe/Warsaw
+Łopuszna		49.473	20.13	PL	Lesser Poland Voivodeship	1508	Europe/Warsaw
+Łęki Dolne		49.974	21.247	PL	Subcarpathian Voivodeship	1500	Europe/Warsaw
+‘Azriqam		31.751	34.699	IL	Southern District	1495	Asia/Jerusalem
+Łętownia		50.325	22.234	PL	Subcarpathian Voivodeship	1450	Europe/Warsaw
+‘Arab ar Rashāydah		31.571	35.232	PS	West Bank	1435	Asia/Hebron
+Ørum		56.481	9.625	DK	Central Jutland	1420	Europe/Copenhagen
+Łapsze Niżne		49.398	20.243	PL	Lesser Poland Voivodeship	1403	Europe/Warsaw
+‘En Boqeq		31.199	35.363	IL	Southern District	1400	Asia/Jerusalem
+‘Almon		31.832	35.297	PS	West Bank	1378	Asia/Jerusalem
+‘Alīābād		34.099	51.385	IR	Isfahan	1375	Asia/Tehran
+‘Abdollāhābād		36.502	52.127	IR	Mazandaran	1365	Asia/Tehran
+Łąck		52.466	19.611	PL	Masovian Voivodeship	1350	Europe/Warsaw
+‘Ōma‘o		21.926	-159.488	US	Hawaii	1301	Pacific/Honolulu
+Łazy		52.084	20.874	PL	Masovian Voivodeship	1300	Europe/Warsaw
+Łajski		52.429	20.949	PL	Masovian Voivodeship	1300	Europe/Warsaw
+Łubowo		53.586	16.392	PL	West Pomeranian Voivodeship	1300	Europe/Warsaw
+Łopuszno		50.949	20.251	PL	Swietokrzyskie	1279	Europe/Warsaw
+Łąka Prudnicka		50.311	17.528	PL	Opole Voivodeship	1270	Europe/Warsaw
+‘Ein Rāfa		31.79	35.115	IL	Jerusalem	1250	Asia/Jerusalem
+‘En HaMifrats		32.903	35.096	IL	Northern District	1249	Asia/Jerusalem
+‘Alī ‘Arab		32.859	50.656	IR	Isfahan	1248	Asia/Tehran
+‘Ajjūl		32.022	35.18	PS	West Bank	1220	Asia/Hebron
+Łukowa		50.093	20.975	PL	Lesser Poland Voivodeship	1200	Europe/Warsaw
+‘Alīābād-e Kenār Shahr		36.898	54.521	IR	Golestan	1163	Asia/Tehran
+‘En Ayyala		32.629	34.945	IL	Haifa	1150	Asia/Jerusalem
+‘Arugot		31.735	34.77	IL	Southern District	1147	Asia/Jerusalem
+‘Ayn al Bayḑā		32.381	35.508	PS	West Bank	1145	Asia/Hebron
+‘En Ya‘aqov		33.01	35.231	IL	Northern District	1137	Asia/Jerusalem
+Łąg		53.83	18.066	PL	Pomeranian Voivodeship	1135	Europe/Warsaw
+‘Olesh		32.332	34.986	IL	Central District	1131	Asia/Jerusalem
+‘Atsmon Segev		32.866	35.252	IL	Northern District	1121	Asia/Jerusalem
+Łabowa		49.528	20.855	PL	Lesser Poland Voivodeship	1100	Europe/Warsaw
+Łyszkowice		51.986	19.907	PL	Lodz Voivodeship	1100	Europe/Warsaw
+Łysomice		53.086	18.62	PL	Kujawsko-Pomorskie	1100	Europe/Warsaw
+Łubnice		51.164	18.291	PL	Lodz Voivodeship	1100	Europe/Warsaw
+Łagów		51.158	15.044	PL	Lower Silesian Voivodeship	1095	Europe/Warsaw
+Łęki		49.81	21.66	PL	Subcarpathian Voivodeship	1088	Europe/Warsaw
+‘Amminadav		31.752	35.147	IL	Jerusalem	1086	Asia/Jerusalem
+Ðurići		43.847	19.409	RS	Central Serbia	1081	Europe/Belgrade
+Đông Sơn		16.113	107.32	VN	Thua Thien-Hue	1081	Asia/Ho_Chi_Minh
+‘En Dor		32.657	35.416	IL	Northern District	1026	Asia/Jerusalem
+‘Abd ol Mow’men		35.432	48.349	IR	Hamadan	1008	Asia/Tehran
+Łukta		53.805	20.084	PL	Warmian-Masurian Voivodeship	1000	Europe/Warsaw
+Łapanów		49.865	20.291	PL	Lesser Poland Voivodeship	1000	Europe/Warsaw
+‘Aseret		31.825	34.747	IL	Central District	998	Asia/Jerusalem
+Ðelekovec		46.249	16.867	HR	Koprivnicko-Krizevacka	990	Europe/Zagreb
+Горно Јаболчиште		41.722	21.486	MK		977	Europe/Skopje
+Łęki		49.835	20.017	PL	Lesser Poland Voivodeship	966	Europe/Warsaw
+Мирковци		42.094	21.406	MK		958	Europe/Skopje
+Łubianka		53.139	18.481	PL	Kujawsko-Pomorskie	953	Europe/Warsaw
+Łoniowa		49.916	20.694	PL	Lesser Poland Voivodeship	951	Europe/Warsaw
+Łubowo		52.512	17.453	PL	Greater Poland Voivodeship	951	Europe/Warsaw
+Ærøskøbing		54.888	10.411	DK	South Denmark	935	Europe/Copenhagen
+‘Alīābād		31.107	51.426	IR	Isfahan	923	Asia/Tehran
+‘En Karmel		32.677	34.953	IL	Haifa	922	Asia/Jerusalem
+‘Askarī		27.418	52.752	IR	Bushehr	907	Asia/Tehran
+Жана-Аул		49.85	88.917	RU	Altay	900	Asia/Barnaul
+Ølen		59.604	5.808	NO	Rogaland	891	Europe/Oslo
+‘Ein el Asad		32.94	35.4	IL	Northern District	886	Asia/Jerusalem
+‘En Ẕurim		31.695	34.719	IL	Southern District	863	Asia/Jerusalem
+‘En HaShofet		32.595	35.1	IL	Northern District	861	Asia/Jerusalem
+‘Evron		32.996	35.101	IL	Northern District	847	Asia/Jerusalem
+‘Aslah		32.173	35.036	PS	West Bank	845	Asia/Hebron
+Łupowo		52.702	15.121	PL	Lubusz	840	Europe/Warsaw
+‘En HaH̱oresh		32.386	34.94	IL	Central District	836	Asia/Jerusalem
+‘Enat		32.083	34.939	IL	Central District	829	Asia/Jerusalem
+‘Īsvand		29.151	51.098	IR	Bushehr	823	Asia/Tehran
+Łęczyca		52.308	16.875	PL	Greater Poland Voivodeship	820	Europe/Warsaw
+‘Ézer		31.737	34.671	IL	Southern District	817	Asia/Jerusalem
+Łukowa		50.725	20.539	PL	Swietokrzyskie	810	Europe/Warsaw
+‘Ayn ad Duyūk al Fawqā		31.887	35.427	PS	West Bank	810	Asia/Hebron
+‘En Ha‘Emeq		32.63	35.084	IL	Northern District	803	Asia/Jerusalem
+Ðulovac		45.666	17.433	HR	Bjelovarsko-Bilogorska	801	Europe/Zagreb
+‘Ayn Qīniyā		31.927	35.15	PS	West Bank	801	Asia/Hebron
+‘Arabbūnah		32.511	35.363	PS	West Bank	800	Asia/Hebron
+Никиштане		42.067	21.335	MK		793	Europe/Skopje
+Łomna		52.382	20.779	PL	Masovian Voivodeship	787	Europe/Warsaw
+Łapalice		54.346	18.129	PL	Pomeranian Voivodeship	787	Europe/Warsaw
+Ðurmanec		46.196	15.841	HR	Krapinsko-Zagorska	786	Europe/Zagreb
+Łączna		51.002	20.797	PL	Swietokrzyskie	780	Europe/Warsaw
+Ðenovići		42.437	18.602	ME		772	Europe/Podgorica
+‘Irāq Būrīn		32.201	35.242	PS	West Bank	760	Asia/Hebron
+‘Abdolābād		35.493	51.324	IR	Tehran	749	Asia/Tehran
+‘En Yahav		30.658	35.237	IL	Southern District	742	Asia/Jerusalem
+Łupawa		54.419	17.415	PL	Pomeranian Voivodeship	730	Europe/Warsaw
+Łęka Opatowska		51.212	18.107	PL	Greater Poland Voivodeship	727	Europe/Warsaw
+‘Arab al Jahālīn		31.759	35.285	PS	West Bank	715	Asia/Hebron
+‘Izbat Salmān		32.142	34.998	PS	West Bank	713	Asia/Hebron
+‘Azīnābād		36.7	52.808	IR	Mazandaran	705	Asia/Tehran
+Мралино		41.957	21.602	MK		703	Europe/Skopje
+‘Ayn Sīnyā		31.971	35.228	PS	West Bank	701	Asia/Hebron
+Извор		41.555	21.697	MK		696	Europe/Skopje
+‘Ālī Changī		28.956	51.062	IR	Bushehr	693	Asia/Tehran
+Ðurđekovec		45.877	16.117	HR	Grad Zagreb	690	Europe/Zagreb
+Łaziska		50.586	18.366	PL	Opole Voivodeship	686	Europe/Warsaw
+‘Amir		33.179	35.621	IL	Northern District	682	Asia/Jerusalem
+‘En Gev		32.783	35.639	IL	Northern District	676	Asia/Jerusalem
+Кипарисово-2		43.448	131.933	RU	Primorskiy	676	Asia/Vladivostok
+Łowyń		52.501	15.909	PL	Greater Poland Voivodeship	671	Europe/Warsaw
+‘Avdon		33.048	35.18	IL	Northern District	668	Asia/Jerusalem
+‘Abbāsābād-e Bozorg		35.864	50.727	IR	Alborz	667	Asia/Tehran
+Половинка		52.187	85.632	RU	Altai Krai	664	Asia/Barnaul
+Łukowe		49.428	22.241	PL	Subcarpathian Voivodeship	647	Europe/Warsaw
+‘En Hod		32.7	34.983	IL	Haifa	643	Asia/Jerusalem
+Łanięta		52.362	19.28	PL	Lodz Voivodeship	634	Europe/Warsaw
+‘En Gedi		31.452	35.384	IL	Southern District	610	Asia/Jerusalem
+Łukowa		50.325	22.37	PL	Subcarpathian Voivodeship	610	Europe/Warsaw
+Кучково		42.057	21.305	MK		608	Europe/Skopje
+‘En HaNetsiv		32.471	35.5	IL	Northern District	604	Asia/Jerusalem
+‘Alīābād		30.77	52.559	IR	Fars	589	Asia/Tehran
+Œuilly		49.067	3.8	FR	Marne	586	Europe/Paris
+‘Abdolābād		35.381	51.644	IR	Tehran	582	Asia/Tehran
+Николаевка-2		53.953	30.383	BY	Mogilev	580	Europe/Minsk
+Łopiennik Górny		51.041	23.018	PL	Lublin Voivodeship	563	Europe/Warsaw
+‘Arab al Furayjāt		31.356	34.921	PS	West Bank	563	Asia/Hebron
+Łękińsko		51.217	19.347	PL	Lodz Voivodeship	560	Europe/Warsaw
+Łaziska		51.24	15.608	PL	Lower Silesian Voivodeship	560	Europe/Warsaw
+Łaziska		52.376	19.878	PL	Masovian Voivodeship	550	Europe/Warsaw
+‘En ‘Iron		32.484	35.009	IL	Haifa	546	Asia/Jerusalem
+‘Alalūlū		39.042	47.358	IR	East Azerbaijan	544	Asia/Tehran
+‘Agur		31.698	34.912	IL	Jerusalem	528	Asia/Jerusalem
+Łaziska		51.142	21.879	PL	Lublin Voivodeship	519	Europe/Warsaw
+‘Adanim		32.139	34.908	IL	Central District	515	Asia/Jerusalem
+Øksfjord		70.239	22.351	NO	Finnmark Fylke	515	Europe/Oslo
+Łagów		51.367	21.751	PL	Masovian Voivodeship	506	Europe/Warsaw
+‘Azīzābād		37.541	55.695	IR	Golestan	504	Asia/Tehran
+Łoniów		50.564	21.526	PL	Swietokrzyskie	450	Europe/Warsaw
+Łęki Szlacheckie		51.188	19.798	PL	Lodz Voivodeship	450	Europe/Warsaw
+Łubnice		50.412	21.15	PL	Swietokrzyskie	310	Europe/Warsaw
+‘Alāqahdārī Shāh Jōy		32.522	67.413	AF	Zabul	0	Asia/Kabul
+‘Alāqahdārī Gēlān		32.727	67.637	AF	Ghazni	0	Asia/Kabul
+‘Alāqahdārī Aṯghar		31.735	67.357	AF	Zabul	0	Asia/Kabul
+‘Alāqahdārī-ye Almār		35.846	64.531	AF	Faryab	0	Asia/Kabul
+‘Alī Shēr ‘Alāqahdārī		33.436	70.067	AF	Khowst	0	Asia/Kabul
+‘Alī Khēl		33.943	69.719	AF	Paktia	0	Asia/Kabul
+‘Alāqahdārī Yōsuf Khēl		33.052	68.65	AF	Paktika	0	Asia/Kabul
+‘Alāqahdārī Saṟōbī		32.793	69.087	AF	Paktika	0	Asia/Kabul
+‘Alīābād		36.521	68.9	AF	Kunduz	0	Asia/Kabul
+Golmud	A-erh-t'un-ch'u-k'o-chung-hsin-ch'u|A-erh-tun-ch'u-k'o-ha-sa-k'o-tsu-tzu-chih-ch'u|Ge'ermu|Ge'ermu Zhen|Golmo|Golmu|Golmud Shi|Ka-erh-mu|Karmu|Ke Erh Mu|Ko-erh-mu|Ko-erh-mu-shih|ゴルムド|格尔木	36.407	94.901	CN	Qinghai	0	Asia/Shanghai
+Yining	Ghulja|Gulja|I-li|I-ning|I-ning-hsien|I-ning-shih|Kaldja|Khouldja|Kol'dzhat|Kuldja|Kuldscha|Kuldzha|Kulja|Ning-yuan|Ning-yuen|Ningyuanhsien|Qulja|Yining Xian|Ƣulja|伊宁	43.978	81.518	CN	Xinjiang	0	Asia/Urumqi
+‘Ayn Tamr		32.567	43.488	IQ	Muhafazat Karbala'	0	Asia/Baghdad
+‘Aynkāwah		36.231	43.994	IQ	Arbil	0	Asia/Baghdad
+‘Irjān		32.394	35.733	JO	Irbid	0	Asia/Amman
+‘Ayn al Bāshā		32.057	35.831	JO	Balqa	0	Asia/Amman
+‘Allān		32.118	35.744	JO	Balqa	0	Asia/Amman
+Fujimino	ふじみ野	35.861	139.515	JP	Saitama	0	Asia/Tokyo
+‘Arīqah		32.89	36.483	SY	As-Suwayda	0	Asia/Damascus
+‘Uqayribāt		35.043	37.464	SY	Hama	0	Asia/Damascus
+‘Ayn ‘Īsá		36.386	38.862	SY	Ar-Raqqah	0	Asia/Damascus
+‘Ayn at Tīnah		35.564	36.101	SY	Latakia	0	Asia/Damascus
+‘Ayn Shiqāq		35.394	36.03	SY	Latakia	0	Asia/Damascus
+‘Ayn ash Sharqīyah		35.332	36.1	SY	Latakia	0	Asia/Damascus
+‘Ayn al Fījah		33.615	36.183	SY	Rif-dimashq	0	Asia/Damascus
+‘Ayn al Bayḑā		35.656	35.889	SY	Latakia	0	Asia/Damascus
+‘Awaj		34.907	36.404	SY	Hama	0	Asia/Damascus
+‘Assāl al Ward		33.865	36.414	SY	Rif-dimashq	0	Asia/Damascus
+‘Arīshah		36.232	40.772	SY	Al-Hasakah	0	Asia/Damascus
+‘Ayn an Nasr		34.841	36.928	SY	Homs	0	Asia/Damascus
+Đầm Dơi		8.992	105.196	VN	Ca Mau	0	Asia/Ho_Chi_Minh
+Đức Phong		11.813	107.244	VN	Binh Phuoc	0	Asia/Ho_Chi_Minh
+Đắk Mil		12.45	107.622	VN	Dak Nong	0	Asia/Ho_Chi_Minh
+Đồng Xuân		13.377	109.108	VN	Phu Yen	0	Asia/Ho_Chi_Minh
+Đồng Mỏ		21.657	106.578	VN	Lang Son	0	Asia/Bangkok
+Đoan Hùng		21.623	105.185	VN	Phu Tho	0	Asia/Bangkok
+Đình Lập		21.546	107.098	VN	Lang Son	0	Asia/Bangkok
+Đắk Song		12.255	107.609	VN	Dak Nong	0	Asia/Ho_Chi_Minh
+Đắk Tô		14.661	107.839	VN	Kon Tum	0	Asia/Ho_Chi_Minh
+Đồi Ngô		21.306	106.387	VN	Bac Giang	0	Asia/Bangkok
+Điện Biên Đông		21.297	103.22	VN	Huyen Dien Bien	0	Asia/Bangkok
+Đà Bắc		20.877	105.254	VN	Hoa Binh	0	Asia/Bangkok
+Đông Hưng		20.557	106.355	VN	Thai Binh	0	Asia/Bangkok
+Đu		21.738	105.704	VN	Thai Nguyen	0	Asia/Bangkok
+Đại Nghĩa		20.687	105.745	VN	Ha Noi	0	Asia/Bangkok
+Đông Anh		21.14	105.849	VN	Ha Noi	0	Asia/Bangkok
+Đồng Lê		17.884	106.025	VN	Quang Binh	0	Asia/Bangkok
+Đắk Glei		15.086	107.736	VN	Kon Tum	0	Asia/Ho_Chi_Minh
+Đắk Hà		14.513	107.921	VN	Kon Tum	0	Asia/Ho_Chi_Minh
+Đắk Rve		14.507	108.247	VN	Kon Tum	0	Asia/Ho_Chi_Minh
+Đăk Đoa		13.995	108.112	VN	Gia Lai	0	Asia/Ho_Chi_Minh
+Đắk Mâm		12.458	107.862	VN	Dak Nong	0	Asia/Ho_Chi_Minh
+Đồng Nai		11.58	107.365	VN	Lam Dong	0	Asia/Ho_Chi_Minh
+Đạ Tẻh		11.511	107.491	VN	Lam Dong	0	Asia/Ho_Chi_Minh
+Đông Thành		10.892	106.306	VN	Long An	0	Asia/Ho_Chi_Minh
+‘Usaylān		15.032	45.828	YE	Shabwah	0	Asia/Aden
+‘Ubāl		14.988	43.544	YE	Muhafazat al Hudaydah	0	Asia/Aden
+‘Amd		15.3	47.983	YE	Muhafazat Hadramawt	0	Asia/Aden

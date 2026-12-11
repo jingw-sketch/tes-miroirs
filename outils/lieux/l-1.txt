@@ -1,0 +1,11 @@
+1 Decembrie		44.291	26.058	RO	Ilfov	7817	Europe/Bucharest
+100 Mile House		51.65	-121.286	CA	British Columbia	1980	America/Vancouver
+1ra. Sección de Izapa		14.921	-92.171	MX	Chiapas	1329	America/Mexico_City
+10 de Abril		16.829	-99.741	MX	Guerrero	1051	America/Mexico_City
+108 Mile Ranch		51.749	-121.369	CA	British Columbia	1043	America/Vancouver
+18 de Marzo		18.969	-98.16	MX	Puebla	1029	America/Mexico_City
+12 de Diciembre (Sombreretillo)		24.708	-103.574	MX	Durango	909	America/Monterrey
+19 de Febrero de 1812		18.878	-98.964	MX	Morelos	871	America/Mexico_City
+1A		30.188	73.968	IN	Rajasthan	857	Asia/Kolkata
+1 Arm (Surjanwali)		28.747	73.142	IN	Rajasthan	758	Asia/Kolkata
+17 de Octubre		26.798	-109.702	MX	Sonora	590	America/Hermosillo

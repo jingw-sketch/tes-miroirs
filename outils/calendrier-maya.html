@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ton jour maya</title>
+<meta name="claude:search" content="Outil du calendrier maya (Tzolk’in, 260 jours) à partir de la seule date de naissance : signe parmi vingt et ton parmi treize, famille de couleur, vague de treize jours. Compte traditionnel (corrélation GMT 584283) par défaut, variante Dreamspell en option. Lettre chaleureuse, énergie du jour pour le rituel quotidien (intention, action, couleur), croisements avec le Big Five, les 16 profils, le DISC, l’ennéagramme, l’attachement, l’élément chinois du jour, le signe solaire et le chemin de vie.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE chaleureux et intime : une lettre d'amie ; le jargon et les sources restent dans les « Pourquoi ? »
+   IDEA le jour de ta naissance avait un visage : un signe parmi vingt, un ton parmi treize, une couleur parmi quatre
+   PICTURE à l'accueil, la ronde des vingt signes ; au résultat, un emblème couleur avec le chiffre maya en points et barres, et la vague de treize
+   COLOUR les quatre directions : rouge (est), blanc (nord), nuit (ouest), jaune (sud)
+   LAYOUT accueil : texte puis mosaïque ; résultat : bandeau nuit, lettre, énergie du jour, croisements tests, croisements symboles, mentions */
+/* VOICE chaleureux et intime : une lettre d'amie, jamais un verdict ; les chiffres et le jargon restent dans les « Pourquoi ? »
+   IDEA chacun reçoit l'amour dans sa langue : les mots, la présence, les attentions, les coups de main, la tendresse ; on a besoin des cinq, mais pas au même dosage
+   PICTURE à l'accueil, cinq cartes ; au résultat, un bandeau nuit avec cinq jauges « ce qui te touche » et, en fin, « ce que tu donnes »
+   COLOUR mots bleu, présence violet, attentions rose, coups de main vert, tendresse ambre (toujours étiquetés)
+   LAYOUT accueil : texte puis cartes ; test : une colonne, 4 pages ; résultat : bandeau, lettre, lecture par lien, à deux, croisements, symboles, mentions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1317);--ink:light-dark(#18202a,#e8ecf0);--mut:light-dark(#596474,#a2acb8);--card:light-dark(#f6f7f9,#171d24);--line:light-dark(#e1e4e9,#2a323c);
+--nt:light-dark(#4b4fc4,#a3a6ff);--nf:light-dark(#b83f72,#f08bb5);--sj:light-dark(#a9690f,#e9b25c);--sp:light-dark(#11807a,#66d1c9);
+--astro:light-dark(#3557d6,#8fa6ff);--bazi:light-dark(#d1452c,#ff8a70);--zod:light-dark(#a8326a,#f07ab0);--num:light-dark(#1d8a5b,#6fd3a0);
+--night:light-dark(#1d2340,#151a33);--nink:#f3f4fb;--fam:var(--nf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}.nar{max-width:720px;margin:0 auto}
+.muted{color:var(--mut)}.small{font-size:14px}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;opacity:.9}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--nt);outline-offset:2px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}label small{font-weight:400;color:var(--mut)}
+/* accueil */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.lead{font:500 clamp(20px,2.3vw,24px)/1.4 Literata,Georgia,serif;margin:16px 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mut);margin-bottom:20px}
+.namef{max-width:360px;margin-bottom:16px}
+.mosa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tl{position:relative;aspect-ratio:1/1;border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);overflow:hidden}
+.tl b{font:700 clamp(15px,2vw,20px)/1 Figtree,sans-serif;letter-spacing:.04em;color:var(--c)}
+.tl span{font:500 clamp(11px,1.25vw,14px)/1.2 Literata,Georgia,serif}
+.tl::after{content:"";position:absolute;right:-18%;bottom:-18%;width:60%;height:60%;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.tl.me{background:var(--c);color:#fff;border-color:var(--c);transform:scale(1.04);box-shadow:0 10px 24px -10px var(--c)}
+.tl.me b{color:#fff}
+.mlg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);margin-top:12px}
+.mlg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+/* test */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.top .nar{display:flex;align-items:center;gap:14px}
+.prog{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ink);border-radius:4px;transition:width .4s}
+.cnt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.it{border:0;margin:0;padding:22px 0;border-bottom:1px solid var(--line)}
+.it legend{font:500 clamp(19px,2.2vw,22px)/1.35 Literata,Georgia,serif;padding:0;margin-bottom:14px}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;gap:4px;max-width:440px}
+.sc input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.sc label{display:grid;place-items:center;width:100%;min-height:52px;cursor:pointer}
+.sc label i{display:block;border-radius:50%;border:2px solid var(--mut);transition:background .15s,border-color .15s}
+.sc label:nth-child(1) i,.sc label:nth-child(5) i{width:44px;height:44px}.sc label:nth-child(2) i,.sc label:nth-child(4) i{width:34px;height:34px}.sc label:nth-child(3) i{width:24px;height:24px}
+.sc label:nth-child(-n+2) i{border-color:var(--sp)}.sc label:nth-child(n+4) i{border-color:var(--nt)}
+.sc input:checked+i{background:currentColor}
+.sc label:nth-child(-n+2){color:var(--sp)}.sc label:nth-child(n+4){color:var(--nt)}.sc label:nth-child(3){color:var(--mut)}
+.sc input:focus-visible+i{outline:3px solid var(--nt);outline-offset:3px}
+.ends{display:flex;justify-content:space-between;max-width:440px;font-size:13px;color:var(--mut);margin-top:2px}
+.tnav{display:flex;justify-content:space-between;gap:10px;padding:24px 0 8px}
+.hint{font-size:14px;color:var(--mut);margin:14px 0 0}
+/* résultat */
+.res{background:var(--night);color:var(--nink)}
+.res .muted{color:color-mix(in srgb,var(--nink) 72%,transparent)}
+.rgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.code{display:flex;gap:clamp(6px,1vw,10px);margin:14px 0 10px}
+.code span{display:grid;place-items:center;width:clamp(58px,9vw,92px);aspect-ratio:3/4;border-radius:14px;background:color-mix(in srgb,var(--nink) 10%,transparent);border:1px solid color-mix(in srgb,var(--nink) 22%,transparent);font:600 clamp(40px,6.4vw,68px)/1 Literata,Georgia,serif}
+.code span.w{border-style:dashed;opacity:.8}
+.nick{font:500 clamp(24px,3vw,32px)/1.2 Literata,Georgia,serif;margin-bottom:6px}
+.img{font:italic 500 18px/1.45 Literata,Georgia,serif;margin-bottom:16px}
+.ax{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--nink) 16%,transparent)}
+.ax:last-child{border-bottom:0}
+.axh{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.axh b{font-variant-numeric:tabular-nums}
+.axh .on{font-weight:700}
+.trk{position:relative;height:12px;border-radius:6px;background:color-mix(in srgb,var(--nink) 14%,transparent);margin:7px 0 4px}
+.trk .mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:color-mix(in srgb,var(--nink) 45%,transparent)}
+.trk .fill{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--nink)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--nink) 35%,transparent)}
+.axn{font-size:13px;opacity:.8}
+.letter{font:500 clamp(18px,1.9vw,20px)/1.6 Literata,Georgia,serif}
+.letter p{margin-bottom:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:26px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 26px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin-bottom:8px}
+.box h3{font-size:19px}
+.cs{border-inline-start:4px solid var(--fam);padding:6px 0 6px 18px;margin:0 0 26px;font-size:17px}
+.qq{font:italic 500 clamp(22px,2.6vw,28px)/1.35 Literata,Georgia,serif;text-align:center;margin:34px auto 10px;max-width:620px}
+details.why{border-top:1px solid var(--line);margin-top:8px}
+details.why>summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.why>div{padding:0 0 14px;font-size:15px}
+.res details.why{border-color:color-mix(in srgb,var(--nink) 20%,transparent)}
+.sec{border-top:1px solid var(--line)}
+/* croisement */
+.cf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0}
+.cf .full{grid-column:1/-1}
+#manual{display:none;grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}#manual.on{display:grid}
+.lnk{background:none;border:0;color:var(--nt);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:0;min-height:32px;justify-self:start}
+#cerr{color:#c0392b;margin:0}
+.xsum{font:500 clamp(20px,2.3vw,24px)/1.4 Literata,Georgia,serif;margin:8px 0 18px}
+.xr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.xh h3{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.vd{font:700 13px Figtree,sans-serif;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.vd.c{background:color-mix(in srgb,var(--num) 18%,transparent);color:var(--num)}
+.vd.d{background:color-mix(in srgb,var(--bazi) 16%,transparent);color:var(--bazi)}
+.vd.n{background:var(--card);color:var(--mut)}
+.dual{position:relative;height:30px;margin:8px 0 2px}
+.dual .ln{position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
+.dual .mid{position:absolute;left:50%;top:6px;height:20px;width:2px;background:var(--line)}
+.dual .p{position:absolute;top:15px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid var(--bg)}
+.dual .p.t{background:var(--ink)}.dual .p.s{background:transparent;border:3px solid var(--zod);transform:rotate(45deg);border-radius:3px}
+.dpl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.src{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut);margin-top:6px}
+.src span{display:inline-flex;gap:6px;align-items:center}.src i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.src .off{opacity:.5}
+.xq{font-family:Literata,Georgia,serif;font-style:italic;font-size:18px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hero,.rgrid{grid-template-columns:minmax(0,1fr)}.xr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.two,.three{grid-template-columns:minmax(0,1fr)}.mosa{gap:6px}.tl{padding:7px;border-radius:10px}}
+:root{--sd:light-dark(#b53a2c,#e86a5a);--si:light-dark(#a87f0c,#cfa632);--ss:light-dark(#2f8a5b,#3daa76);--sc:light-dark(#3460c8,#7d95f0);--fam:var(--sd)}
+.res{--nd:#e86a5a;--ni:#cfa632;--ns:#3daa76;--nc:#7d95f0}
+/* cartes d'accueil */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card4{border-radius:16px;padding:16px 18px;background:color-mix(in srgb,var(--c) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);position:relative;overflow:hidden}
+.card4 b{display:block;font:700 30px/1 Literata,Georgia,serif;color:var(--c)}
+.card4 h3{font-size:19px;margin:8px 0 4px}.card4 p{font-size:14px;margin:0;color:var(--mut)}
+.card4.me{outline:3px solid var(--c);outline-offset:2px}
+/* choix forcé */
+.fch{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px;align-items:center;font-size:13px;color:var(--mut);font-weight:600;padding-bottom:4px}
+.fch span:nth-child(n+2){text-align:center}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px;align-items:center;border-top:1px solid var(--line);min-height:56px}
+.opt .ot{padding:8px 10px 8px 0;font-size:16px;line-height:1.4}
+.pm{display:grid;place-items:center;min-height:52px;cursor:pointer;font-weight:600}
+.pm input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.pm i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--mut);font:700 20px/1 Figtree,sans-serif;font-style:normal;color:var(--mut)}
+.pm.p i{border-color:var(--ss);color:var(--ss)}.pm.l i{border-color:var(--sd);color:var(--sd)}
+.pm.p input:checked+i{background:var(--ss);color:#fff}.pm.l input:checked+i{background:var(--sd);color:#fff}
+.pm input:focus-visible+i{outline:3px solid var(--nt);outline-offset:3px}
+.opt.isP .ot{font-weight:600}.opt.isL .ot{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+/* graphique DISC */
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.bcol{display:grid;gap:8px;justify-items:center;text-align:center}
+.bplot{position:relative;width:100%;height:200px;border-radius:6px;background:color-mix(in srgb,var(--nink) 7%,transparent)}
+.bplot .mid{position:absolute;left:-6px;right:-6px;top:50%;height:2px;background:color-mix(in srgb,var(--nink) 50%,transparent)}
+.bplot .bar{position:absolute;left:22%;right:22%;border-radius:4px;background:var(--c)}
+.bplot .val{position:absolute;left:0;right:0;font:700 15px Figtree,sans-serif;font-variant-numeric:tabular-nums}
+.blab b{display:block;font:600 26px/1 Literata,Georgia,serif}
+.blab span{font-size:13px;opacity:.85}
+.bcol.dom .blab b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--c)}
+.bkey{display:flex;justify-content:space-between;font-size:13px;opacity:.8;margin-top:10px}
+.stag{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.stag span{font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--nink) 35%,transparent)}
+.stag i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.big{font:600 clamp(40px,6.4vw,64px)/1.02 Literata,Georgia,serif;margin:10px 0 8px}
+/* lettre */
+.letter h3{font-size:20px;margin:26px 0 6px}
+/* naturel / adapté */
+.na{display:grid;gap:14px;margin:16px 0}
+.nar2{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 14px;align-items:center}
+.nar2 .nm b{display:block;font:600 18px Literata,Georgia,serif}.nar2 .nm span{font-size:13px;color:var(--mut)}
+.pair{display:grid;gap:5px}
+.hb{display:grid;grid-template-columns:70px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.hb .tr{height:12px;border-radius:6px;background:var(--line);position:relative}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--c)}
+.hb.ad .tr i{background:repeating-linear-gradient(135deg,var(--c) 0 4px,color-mix(in srgb,var(--c) 45%,var(--bg)) 4px 7px)}
+.hb b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.three .box h3 i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.xin{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:10px 0}
+.xin label{width:180px}
+.dual .p.s.b16{border-color:var(--nt)}
+.elx{background:var(--card);border-radius:14px;padding:14px 18px;margin:14px 0}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bplot{height:160px}.nar2{grid-template-columns:minmax(0,1fr)}.fch,.opt{grid-template-columns:minmax(0,1fr) 54px 54px}.pm i{width:38px;height:38px}}
+/* ===BIG FIVE=== */
+/* VOICE chaleureux et intime : une lettre d'amie, jamais un verdict ; les chiffres et le jargon restent dans les « Pourquoi ? »
+   IDEA cinq curseurs plutôt qu'une case : on est un mélange de cinq couleurs, chacune avec deux facettes
+   PICTURE à l'accueil, cinq cartes ; au résultat, un bandeau nuit avec les cinq curseurs et leurs dix facettes
+   COLOUR curiosité violet, cadre bleu, énergie sociale ambre, coopération vert, sensibilité rose (toujours étiquetés)
+   LAYOUT accueil : texte puis cartes ; test : une colonne, 10 phrases par page ; résultat : bandeau, lettre, facettes, socle du profil croisé, croisements, mentions */
+:root{--tO:light-dark(#7b4fb8,#b48ef0);--tC:light-dark(#3460c8,#7d95f0);--tE:light-dark(#b0700c,#e0a640);--tA:light-dark(#2f8a5b,#3daa76);--tN:light-dark(#b83f72,#f08bb5);--fam:var(--tO)}
+.res{--nO:#b48ef0;--nC:#7d95f0;--nE:#e0a640;--nA:#3daa76;--nN:#f08bb5}
+.sc label:nth-child(-n+2) i,.sc label:nth-child(n+4) i{border-color:var(--mut)}
+.sc label:nth-child(-n+2),.sc label:nth-child(3){color:var(--mut)}.sc label:nth-child(n+4){color:var(--ink)}
+.sc label:nth-child(n+4) i{border-color:var(--ink)}
+.cards5{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.card4 b{font:700 13px/1.2 Figtree,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.card4 h3{font-size:21px}
+.t5{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--nink) 16%,transparent)}
+.t5:last-child{border-bottom:0}
+.t5h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.t5h b{font:600 18px Literata,Georgia,serif}.t5h span{font-variant-numeric:tabular-nums;font-weight:700}
+.t5 .trk{height:12px;margin:7px 0 4px}
+.t5 .trk .fill{left:0;background:var(--c)}
+.t5 .pl{display:flex;justify-content:space-between;font-size:12px;opacity:.75}
+.fc{display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px;margin-top:5px;opacity:.9}
+.fc .tr{height:6px;border-radius:3px;background:color-mix(in srgb,var(--nink) 14%,transparent);position:relative}
+.fc .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--c);opacity:.75}
+.fc b{text-align:right;font-variant-numeric:tabular-nums}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.fbox{background:var(--card);border-radius:14px;padding:14px 16px;border-inline-start:4px solid var(--c)}
+.fbox h3{font-size:17px;display:flex;justify-content:space-between;gap:8px}.fbox h3 span{font:700 15px Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--c)}
+.fbox .k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.fbox p{font-size:15px;margin:4px 0 0}
+.soc12{display:grid;gap:0;margin:12px 0}
+.s12{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,2fr);gap:6px 18px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.s12 h3{font-size:17px;margin:0}.s12 .dpl{font-size:12px}
+.s12 .dual{margin:0}
+.s12 .srcl{font-size:13px;font-weight:600}
+.s12.off{opacity:.55}
+.s12 .fam{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:640px){.s12{grid-template-columns:minmax(0,1fr)}.fc{grid-template-columns:90px minmax(0,1fr) 28px}}
+:root{--lM:light-dark(#3460c8,#7d95f0);--lP:light-dark(#7b4fb8,#b48ef0);--lA:light-dark(#b83f72,#f08bb5);--lG:light-dark(#2f8a5b,#3daa76);--lT:light-dark(#b0620c,#e8a050);--fam:var(--lP)}
+.res{--nM:#7d95f0;--nP:#b48ef0;--nA2:#f08bb5;--nG:#3daa76;--nT:#e8a050}
+.ptitle{font:600 clamp(24px,3vw,30px)/1.15 Literata,Georgia,serif;margin:18px 0 4px}
+.dch{display:grid;gap:10px}
+.dop{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:16px;font-weight:400;line-height:1.4}
+.dop input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.dop::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--mut)}
+.dop:has(input:checked){border-color:var(--ink);background:var(--card);font-weight:600}
+.dop:has(input:checked)::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 4px var(--bg)}
+.dop:has(input:focus-visible){outline:3px solid var(--nt);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.box .k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:700;margin:12px 0 2px}
+.duof{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0}
+.duof .full{grid-column:1/-1}
+.code2{font:700 18px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;background:var(--bg);display:inline-block;word-break:break-all}
+.ph,.pr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 30px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px}
+.ph{color:var(--mut);font-weight:700;margin:6px 0 2px}
+.pr{padding:5px 0}
+.pr .pn{font-weight:600}
+.pr .pb{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.pr .pb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.pr .pb.o i{opacity:.55}
+.pr b{text-align:right;font-variant-numeric:tabular-nums}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:14px 0}
+.xc{background:var(--card);border-radius:14px;padding:16px 18px}
+.xc h3{font-size:19px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.xc.off h3{color:var(--mut)}
+.duo h3{font-size:20px;margin:22px 0 6px}
+
+/* ===MAYA=== */
+:root{--rouge:light-dark(#c2412b,#ff8a70);--blanc:light-dark(#7d8794,#e7ebf0);--nuit:light-dark(#2f4fb5,#8fa6ff);--jaune:light-dark(#b07a06,#f0c15a);--fam:var(--nt)}
+.mosa20{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mosa20 .tl{aspect-ratio:1/1.05}
+.mosa20 .tl b{font-size:clamp(13px,1.6vw,16px)}
+.mosa20 .tl span{font-size:clamp(11px,1.2vw,14px)}
+.sys{display:grid;gap:8px;margin:0 0 16px;max-width:520px}
+.sys label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;border:1px solid transparent}
+.sys label:has(input:checked){border-color:var(--ink)}
+.sys input{width:auto;min-height:0;margin-top:5px;accent-color:var(--ink)}
+.sys b{display:block}
+.inrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:520px;margin-bottom:14px}
+#ierr{color:var(--bazi);font-weight:600;min-height:1.6em;margin:0 0 6px}
+.emb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.glyph{width:clamp(120px,16vw,170px);aspect-ratio:1/1;border-radius:28px;background:var(--gc);display:grid;place-items:center;box-shadow:0 18px 40px -20px var(--gc);position:relative}
+.glyph svg{width:62%;height:auto}
+.glyph small{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:700 12px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gt)}
+.wave{display:flex;align-items:flex-end;gap:5px;height:80px;margin:6px 0 4px}
+.wave i{flex:1;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--nink) 22%,transparent)}
+.wave i.me{background:var(--nink)}
+.wavel{display:flex;justify-content:space-between;font-size:12px;opacity:.75}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;margin:14px 0 0}
+.kv dt{opacity:.75}.kv dd{margin:0;font-weight:600}
+.day{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,4vw,48px);align-items:start;margin-top:14px}
+.dcard{border-radius:20px;padding:22px 24px;background:color-mix(in srgb,var(--dc) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--dc) 35%,transparent)}
+.dcard .dn{font:600 clamp(26px,3vw,32px)/1.1 Literata,Georgia,serif;margin:4px 0 6px}
+.dcard .sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.dcard .sw i{width:22px;height:22px;border-radius:50%;background:var(--dc);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.drow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.drow:last-child{border-bottom:0}
+.drow b{font-size:14px;color:var(--mut);font-weight:600}
+.rel{background:var(--card);border-radius:14px;padding:14px 18px;margin-top:14px}
+.dsel{display:flex;gap:10px;flex-wrap:wrap;align-items:end;max-width:520px}
+.dsel label{flex:1;min-width:180px}
+.xsym{margin-top:8px}
+@media(max-width:760px){.mosa20{grid-template-columns:repeat(4,minmax(0,1fr))}.day{grid-template-columns:minmax(0,1fr)}.emb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero,.rgrid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<main>
+<section id="vIntro" class="band"><div class="in hero">
+ <div>
+  <h1>Ton jour maya</h1>
+  <p class="lead">Dans le calendrier sacré des Mayas, chaque jour a un visage et une force. Celui de ta naissance te donne un signe parmi vingt et un ton parmi treize. Il te suffit de ta date de naissance.</p>
+  <div class="facts"><span>Une minute</span><span>Ni heure ni lieu</span><span>Tes données restent sur ton appareil</span></div>
+  <form id="inf" novalidate>
+   <div class="inrow">
+    <label>Ton prénom <small>pour que ta lettre te soit adressée</small><input id="nm" autocomplete="given-name" placeholder="Ton prénom"></label>
+    <label>Ta date de naissance<input type="date" id="bd" min="1900-01-01" max="2100-12-31" required></label>
+   </div>
+   <div class="sys" role="radiogroup" aria-label="Compte des jours">
+    <label><input type="radio" name="sys" value="t" checked><span><b>Le compte traditionnel</b><span class="small muted">Celui que tiennent encore les gardiens des jours mayas au Guatemala. Notre choix par défaut.</span></span></label>
+    <label><input type="radio" name="sys" value="d"><span><b>Le Dreamspell</b><span class="small muted">Une version moderne très répandue dans les livres et les applications. Ton « kin » vient sans doute de là si tu le connais déjà.</span></span></label>
+   </div>
+   <p id="ierr" role="alert"></p>
+   <div class="acts"><button class="btn" type="submit">Découvrir mon signe</button></div>
+  </form>
+  <p class="hint">Les deux comptes ne tombent presque jamais sur le même signe. Tu pourras passer de l’un à l’autre sur ton résultat ; on t’explique la différence dans les « Pourquoi ? ».</p>
+ </div>
+ <div><div class="mosa20" id="mosa" aria-label="Les vingt signes"></div>
+  <div class="mlg" id="mlg"></div></div>
+</div></section>
+
+<div id="vRes" hidden>
+<section class="band res"><div class="in rgrid">
+ <div>
+  <p class="muted" id="rhi"></p>
+  <p class="big" id="big"></p>
+  <div class="stag" id="stag"></div>
+  <p class="img" id="rimg"></p>
+  <div class="acts"><button class="btn ghost" id="edit" type="button">Changer de date</button><button class="btn ghost" id="swap" type="button"></button></div>
+ </div>
+ <div>
+  <div class="emb">
+   <div class="glyph" id="glyph"></div>
+   <div>
+    <h3 style="font-size:17px;font-family:Figtree,sans-serif;font-weight:600;margin-bottom:0">Ta place dans la vague de treize jours</h3>
+    <div class="wave" id="wave" role="img"></div>
+    <div class="wavel"><span>1 · ça commence</span><span>7 · le sommet</span><span>13 · ça s’accomplit</span></div>
+   </div>
+  </div>
+  <dl class="kv" id="kv"></dl>
+  <details class="why"><summary>Pourquoi ces chiffres ?</summary><div id="whyS"></div></details>
+ </div>
+</div></section>
+
+<section class="band"><div class="nar">
+ <div class="letter" id="letter"></div>
+ <div class="two"><div class="box"><h3>Tes forces</h3><ul id="forces"></ul></div><div class="box"><h3>Tes pièges</h3><ul id="pieges"></ul></div></div>
+ <div class="two" style="margin-top:0"><div class="box"><h3>Dans tes liens</h3><p id="liens" style="margin:0"></p></div><div class="box"><h3>Dans ton travail</h3><p id="travail" style="margin:0"></p></div></div>
+ <p class="cs" id="conseil"></p>
+ <p class="qq" id="qq"></p>
+</div></section>
+
+<section class="band sec" id="today"><div class="in">
+ <h2>L’énergie du jour</h2>
+ <p class="muted" style="max-width:70ch">Chaque jour du calendrier a lui aussi son signe et son ton. Voici celui d’aujourd’hui, ce qu’il propose, et comment il résonne avec le tien.</p>
+ <div class="dsel"><label>Voir un autre jour<input type="date" id="dd" min="1900-01-01" max="2100-12-31"></label><button class="btn ghost" type="button" id="ddnow">Aujourd’hui</button></div>
+ <div id="dayout"></div>
+</div></section>
+
+<section class="band sec" id="xtests"><div class="in">
+ <h2>Avec tes autres tests</h2>
+ <p class="muted" style="max-width:70ch">Tes tests partent de ce que tu vis : ce sont eux, l’ancre. Ton signe maya est un miroir de plus. Voici ce qu’il laisse attendre, et si tes résultats vont dans le même sens.</p>
+ <div id="xtout"></div>
+</div></section>
+
+<section class="band sec" id="xsym"><div class="in">
+ <h2>Avec tes autres symboles</h2>
+ <p class="muted" style="max-width:70ch">Ta date de naissance suffit aussi pour ton élément chinois du jour, ton signe solaire et ton chemin de vie. Les relier au calendrier maya est toujours <b>notre choix</b> : ces traditions ne se sont jamais rencontrées.</p>
+ <div id="xsout"></div>
+</div></section>
+</div>
+</main>
+
+<footer class="band sec"><div class="in foot">
+ <p><b>Réflexion personnelle, ni thérapie ni diagnostic.</b> Le Tzolk’in, le calendrier sacré de 260 jours, est une tradition vivante des peuples mayas : au Guatemala, des ajq’ij (gardiens des jours) le tiennent et l’enseignent encore. Nos noms de signes et de tons, nos portraits, nos conseils et tous nos croisements sont <b>une création à nous</b>, inspirée de ces symboles ; ce ne sont pas des enseignements traditionnels, et ils ne remplacent pas la parole d’un ajq’ij.</p>
+ <p>Le Dreamspell (« Loi du temps ») est un système moderne créé par José et Lloydine Argüelles à la fin des années 1980 ; nous en reprenons seulement le mode de calcul et les noms usuels pour que tu puisses t’y retrouver. Les méthodes symboliques sont des miroirs sans validation scientifique. Tes données restent dans ton navigateur.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lc=t=>t[0].toLowerCase()+t.slice(1);
+const uc=t=>t[0].toUpperCase()+t.slice(1);
+const mod=(a,n)=>((a%n)+n)%n;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const first=s=>(s||'').trim().split(/\s+/)[0]||'';
+
+/* ===DONNÉES=== */
+/* familles de couleur : directions mayas (est rouge, nord blanc, ouest noir, sud jaune) ; les verbes sont notre lecture, proche de celle du Dreamspell */
+const COL=[
+ {k:'rouge',n:'rouge',dir:'l’est, où le soleil se lève',de:'de l’est',verb:'commencer',c:'var(--rouge)',hex:'#c2412b',txt:'#fff',
+  p:'Ton signe appartient à la famille rouge, celle de l’est et du soleil levant. Tu es de celles et ceux qui commencent : tu ouvres, tu lances, tu donnes le premier élan.',
+  wear:'du rouge, ou une touche de couleur chaude'},
+ {k:'blanc',n:'blanche',dir:'le nord',de:'du nord',verb:'clarifier',c:'var(--blanc)',hex:'#e9e6df',txt:'#2b2f36',
+  p:'Ton signe appartient à la famille blanche, celle du nord. Tu es de celles et ceux qui clarifient : tu épures, tu affines, tu fais de la place pour l’essentiel.',
+  wear:'du blanc ou des tons très clairs'},
+ {k:'nuit',n:'de la nuit',dir:'l’ouest, où le soleil se couche',de:'de l’ouest',verb:'transformer',c:'var(--nuit)',hex:'#2f4fb5',txt:'#fff',
+  p:'Ton signe appartient à la famille de la nuit, celle de l’ouest et du soleil couchant (noire dans la tradition, bleue dans le Dreamspell). Tu es de celles et ceux qui transforment : tu traverses, tu changes, tu fais muer.',
+  wear:'du bleu nuit ou du noir'},
+ {k:'jaune',n:'jaune',dir:'le sud',de:'du sud',verb:'faire mûrir',c:'var(--jaune)',hex:'#d9a521',txt:'#2b2208',
+  p:'Ton signe appartient à la famille jaune, celle du sud et du maïs mûr. Tu es de celles et ceux qui font mûrir : tu prends le temps, tu fais grandir, tu récoltes.',
+  wear:'du jaune, de l’or ou des tons de blé'}];
+
+/* 20 signes : yu = nom yucatèque, ki = nom k'iche', ds = nom Dreamspell ; v = ce que le signe laisse attendre sur [curiosité, cadre, énergie sociale, coopération, sensibilité], de -1 à 1 (notre choix) */
+const SG=[
+{n:'La source',yu:'Imix',ki:'Imox',ds:'Dragon',th:'les commencements et le soin',v:[.3,0,0,.6,.3],
+ img:'L’eau qui jaillit de la terre : tout commence avec toi, et tu nourris ce qui naît.',
+ p:'Ton signe est celui des commencements. C’est le premier des vingt jours, celui de l’eau profonde et de la terre qui nourrit. Tu as peut-être déjà senti que les autres viennent boire à ta source : on se confie à toi, on se repose près de toi. Tu sais accueillir ce qui n’est pas encore formé, une idée, un projet, une personne qui se cherche.',
+ li:'En amour comme en amitié, tu offres un sol où s’enraciner. Le risque, c’est de nourrir sans jamais demander à boire à ton tour.',
+ tr:'Tu es à ta place là où il faut lancer du neuf ou prendre soin : créer, accompagner, fonder. Les routines sans âme te dessèchent.',
+ fo:['Tu accueilles sans juger.','Tu sais faire naître : des projets, des liens, des idées.'],pi:['Te sentir responsable de tout le monde.','Oublier tes besoins à force de nourrir ceux des autres.'],
+ cs:'Cette semaine, laisse quelqu’un prendre soin de toi, même un peu.',q:'Qui vient boire à ta source, et à quelle source vas-tu boire, toi ?',
+ di:'commencer quelque chose, même tout petit',da:'Écris la première ligne d’un projet que tu repousses.'},
+{n:'Le souffle',yu:'Ik’',ki:'Iq’',ds:'Vent',th:'la parole et l’inspiration',v:[.5,-.2,.5,.2,.1],
+ img:'Le vent qui porte les mots et les idées : tu fais circuler la vie.',
+ p:'Ton signe est celui du souffle : le vent, la respiration, la parole. Tu as sans doute remarqué que les idées te traversent vite, et que tu as besoin de les dire pour les comprendre. Tu inspires, au sens propre : tu apportes de l’air dans une pièce trop lourde. Mais un souffle a besoin d’espace, et tu étouffes quand on te tient trop serré.',
+ li:'Tu aimes par les mots, les échanges, les longues conversations. Tu as besoin d’un lien où l’on peut tout se dire, et aussi de moments pour respirer seul·e.',
+ tr:'Communiquer, enseigner, écrire, relier des gens : tu fais passer le message. Les ambiances fermées et le silence imposé te coupent le souffle.',
+ fo:['Tu mets les choses en mots.','Tu apportes de l’air et du mouvement.'],pi:['Parler pour ne pas sentir.','T’éparpiller au gré du vent.'],
+ cs:'Avant une décision, respire trois fois lentement, puis dis à voix haute ce que tu veux vraiment.',q:'Quelle parole attend en toi d’être dite ?',
+ di:'dire ce qui est vrai, avec douceur',da:'Envoie le message que tu tournes dans ta tête depuis des jours.'},
+{n:'La nuit',yu:'Ak’b’al',ki:'Aq’ab’al',ds:'Nuit',th:'le monde intérieur',v:[.4,.1,-.6,.2,.4],
+ img:'La maison au cœur de la nuit : c’est dans l’ombre que mûrissent tes rêves.',
+ p:'Ton signe est celui de la nuit, de la maison et du monde intérieur. Pour les K’iche’, son nom annonce aussi l’aube. Tu as peut-être déjà senti que tu vis beaucoup de choses en dedans, que tes rêves et tes intuitions te parlent avant ta raison. Tu as besoin d’un abri, d’un chez-toi où te retrouver. Et tu sais, mieux que d’autres, que l’obscurité n’est pas un vide : c’est là que se prépare ce qui va se lever.',
+ li:'Tu offres une intimité rare à celles et ceux que tu laisses entrer. Il te faut du temps pour ouvrir la porte, et ce n’est pas un défaut.',
+ tr:'Tu es à l’aise dans l’écoute, la création patiente, tout ce qui demande de la profondeur. L’agitation permanente et l’exposition t’épuisent.',
+ fo:['Tu sens ce qui ne se dit pas.','Tu sais créer un refuge.'],pi:['Te replier quand il faudrait demander de l’aide.','Laisser tes peurs de la nuit décider à ta place.'],
+ cs:'Ce soir, note un rêve, une intuition ou une émotion de ta journée. Ta nuit a des choses à te dire.',q:'De quoi ta maison intérieure a-t-elle besoin en ce moment ?',
+ di:'écouter ce qui se passe en dedans',da:'Offre-toi un moment calme, sans écran, avant de dormir.'},
+{n:'La graine',yu:'K’an',ki:'K’at',ds:'Graine',th:'la patience et la croissance',v:[.2,.5,-.1,.2,-.2],
+ img:'La graine de maïs qui sait déjà quel épi elle deviendra.',
+ p:'Ton signe est celui de la graine, du maïs qui nourrit tout un peuple. Pour les K’iche’, c’est aussi le filet où l’on rassemble la récolte, et parfois les nœuds qu’il faut défaire. Tu portes un potentiel qui demande du temps : tu n’es pas fait·e pour les éclosions forcées. Tu as sans doute déjà constaté que ce que tu plantes avec patience finit par donner beaucoup.',
+ li:'Tu construis tes liens dans la durée, saison après saison. Tu as besoin qu’on croie en ce que tu deviens, pas seulement en ce que tu es.',
+ tr:'Tu excelles dans ce qui pousse lentement : apprendre, faire grandir une équipe, un jardin, une entreprise. L’urgence permanente t’empêche de prendre racine.',
+ fo:['Ta patience.','Ton sens de ce qui peut grandir.'],pi:['Douter parce que ça ne pousse pas assez vite.','Rester pris·e dans les nœuds du passé.'],
+ cs:'Choisis une seule chose à faire pousser ce mois-ci, et arrose-la un peu chaque jour.',q:'Quelle graine as-tu peur de planter ?',
+ di:'semer, sans attendre la récolte tout de suite',da:'Fais un premier petit pas vers un projet à long terme.'},
+{n:'Le serpent',yu:'Chikchan',ki:'Kan',ds:'Serpent',th:'la force vitale',v:[.1,-.3,.5,-.2,.3],
+ img:'Le serpent qui remonte le long du dos : ta force vient du corps.',
+ p:'Ton signe est celui du serpent, de la force vitale, de l’instinct, du corps qui sait. Tu as peut-être déjà senti que ton corps réagit avant ta tête : une tension, une chaleur, une évidence. Ton intensité peut impressionner, ta passion se voit. Quand tu écoutes ton instinct, tu te trompes rarement ; quand tu le fais taire, tu t’éteins.',
+ li:'Tu aimes avec intensité et tu as besoin d’un lien vivant, sincère, où le corps a sa place. La tiédeur te fait fuir.',
+ tr:'Il te faut un travail où ton énergie circule : le terrain, l’action, le sport, le soin du corps. Rester assis·e trop longtemps te ronge.',
+ fo:['Ton instinct.','Ton énergie et ta présence.'],pi:['Réagir trop vite, à fleur de peau.','Ignorer les signaux de fatigue de ton corps.'],
+ cs:'Bouge chaque jour, même dix minutes. Ton corps est ton meilleur guide.',q:'Que te dit ton corps que ta tête refuse d’entendre ?',
+ di:'écouter son corps',da:'Marche, danse ou étire-toi dix minutes en sentant ta respiration.'},
+{n:'Le passage',yu:'Kimi',ki:'Kame',ds:'Passeur de mondes',th:'les transitions',v:[.4,0,-.3,.3,.2],
+ img:'La porte entre deux mondes : tu sais laisser partir pour que la vie continue.',
+ p:'Ton signe est celui du passage : la fin d’un cycle, la mort au sens symbolique, le lien avec les ancêtres. Rien de sombre là-dedans : pour les gardiens des jours k’iche’, Kame est aussi le jour où l’on remercie celles et ceux qui nous ont précédés. Tu as peut-être déjà traversé plusieurs vies dans une seule, et tu sais que lâcher n’est pas perdre. On vient vers toi quand tout bascule, parce que tu tiens debout dans les transitions.',
+ li:'Tu accompagnes les autres dans leurs changements. Mais toi aussi, tu as le droit de ne pas tout traverser seul·e.',
+ tr:'Tu es précieux·se quand tout change : conduire une transition, accompagner, soigner, faire le lien entre des mondes différents.',
+ fo:['Tu sais lâcher prise.','Tu relies les mondes et les gens.'],pi:['Partir avant d’être quitté·e.','Porter le deuil des autres en plus du tien.'],
+ cs:'Range ou donne un objet qui appartient à une époque terminée de ta vie.',q:'Qu’est-ce qui demande à se terminer pour que la suite commence ?',
+ di:'laisser partir ce qui est fini',da:'Remercie en pensée une personne de ta lignée, vivante ou disparue.'},
+{n:'Le cerf',yu:'Manik’',ki:'Kej',ds:'Main',th:'le soin et la responsabilité',v:[0,.5,0,.4,.2],
+ img:'Le cerf qui veille sur la forêt, et la main qui soigne.',
+ p:'Ton signe est celui du cerf, gardien de la forêt et des quatre directions, et de la main qui soigne et qui accomplit. Tu as sans doute remarqué que tu prends naturellement soin des autres, que tu sens vite quand quelqu’un ne va pas. Comme le cerf, tu es fort·e et sensible à la fois : capable de porter beaucoup, mais à l’écoute du moindre bruit.',
+ li:'Tu aimes en protégeant et en rendant service. Tu as besoin qu’on prenne soin de toi aussi, même si tu le demandes rarement.',
+ tr:'Le soin, l’artisanat, la transmission te vont bien : là où tes mains et ton attention changent vraiment quelque chose.',
+ fo:['Ton sens des responsabilités.','Tes mains qui savent faire et réparer.'],pi:['Tout porter sur tes épaules.','Fuir au moindre signe de danger, comme le cerf.'],
+ cs:'Fais quelque chose de tes mains aujourd’hui : cuisiner, réparer, dessiner. Ça t’apaise.',q:'Qui veille sur toi, quand tu veilles sur tout le monde ?',
+ di:'prendre soin, sans s’oublier',da:'Prépare quelque chose de tes mains, pour toi ou pour un proche.'},
+{n:'L’étoile',yu:'Lamat',ki:'Q’anil',ds:'Étoile',th:'la beauté et l’abondance',v:[.6,.2,.3,.2,0],
+ img:'Vénus, l’étoile du matin : tu apportes la beauté et l’harmonie.',
+ p:'Ton signe est celui de l’étoile, Vénus, que les Mayas suivaient avec une précision étonnante. Pour les K’iche’, Q’anil est aussi la graine qui germe et l’abondance. Tu as le sens de la beauté, de l’harmonie, de ce qui est juste et bien fait. Tu as peut-être déjà senti que le désordre ou la laideur te touchent plus que d’autres. Et tu sais multiplier : une idée en devient dix, un moment simple devient une fête.',
+ li:'Tu embellis la vie de celles et ceux que tu aimes. Tu as besoin d’un lien où l’on prend le temps de goûter les choses.',
+ tr:'L’art, le design, la mise en valeur, tout ce qui demande du goût. Tu sais aussi faire fructifier : des projets, des ressources, des talents.',
+ fo:['Ton sens de la beauté.','Tu fais fructifier ce que tu touches.'],pi:['Le perfectionnisme qui fige.','Chercher l’harmonie à tout prix, quitte à taire un conflit.'],
+ cs:'Ajoute une touche de beauté à ton quotidien : une fleur, une musique, une table mise avec soin.',q:'Qu’est-ce qui te paraît beau dans ta vie en ce moment ?',
+ di:'faire de la place à la beauté',da:'Range et embellis un seul coin de ton espace.'},
+{n:'L’offrande',yu:'Muluk',ki:'Toj',ds:'Lune',th:'les émotions et l’échange',v:[.2,0,0,.5,.5],
+ img:'La goutte d’eau offerte : tu ressens, tu donnes, tu rends.',
+ p:'Ton signe est celui de l’eau et de l’offrande. Pour les K’iche’, Toj est le jour où l’on rend ce qu’on a reçu, où l’on règle ses comptes avec la vie. Tu as peut-être déjà senti que tes émotions sont comme une marée : profondes, mouvantes, puissantes. Tu ressens beaucoup, et c’est une force quand tu laisses couler plutôt que de retenir. Tu as le sens du juste échange : donner, recevoir, rendre.',
+ li:'Tu donnes beaucoup de toi dans tes liens. Tu as besoin que l’échange aille dans les deux sens, sinon tu te vides.',
+ tr:'Tu es à ta place là où l’émotion compte : le soin, l’art, la médiation, l’accueil. Un travail sans cœur t’assèche.',
+ fo:['Ta profondeur.','Ton sens du juste échange.'],pi:['Te noyer dans les émotions des autres.','Te sentir toujours en dette.'],
+ cs:'Bois un verre d’eau lentement, et demande-toi : qu’est-ce que je retiens qui voudrait couler ?',q:'Qu’as-tu reçu de la vie que tu aimerais rendre ?',
+ di:'laisser couler ses émotions',da:'Écris franchement ce que tu ressens, sans te relire.'},
+{n:'Le compagnon',yu:'Ok',ki:'Tz’i’',ds:'Chien',th:'la loyauté',v:[0,.2,.3,.7,.1],
+ img:'Le chien fidèle qui guide dans la nuit : ton cœur est loyal.',
+ p:'Ton signe est celui du chien, le compagnon fidèle qui, dans les récits mayas, guide les âmes à travers la nuit. Pour les K’iche’, Tz’i’ est aussi le jour de la justice. Tu as un cœur loyal : quand tu aimes, c’est pour de vrai. Tu as sans doute déjà constaté que tu défends tes proches avec une énergie que tu ne mets pas toujours à te défendre toi-même.',
+ li:'Ta fidélité est un cadeau. Veille à ce qu’elle aille à celles et ceux qui la méritent, pas seulement à ceux qui la réclament.',
+ tr:'Tu es précieux·se dans une équipe : loyal·e, protecteur·rice, attaché·e à ce qui est juste. Tu as besoin de croire en ce pour quoi tu travailles.',
+ fo:['Ta loyauté.','Ton sens de la justice.'],pi:['Rester par fidélité là où tu n’es plus bien.','T’oublier au service des autres.'],
+ cs:'Fais un geste de fidélité envers toi-même : tiens une promesse que tu t’étais faite.',q:'À qui ou à quoi restes-tu fidèle par habitude plus que par amour ?',
+ di:'honorer ses liens',da:'Appelle quelqu’un à qui tu tiens, juste pour prendre des nouvelles.'},
+{n:'Le tisserand',yu:'Chuwen',ki:'B’atz’',ds:'Singe',th:'le jeu et la création',v:[.7,-.4,.6,.1,-.1],
+ img:'Le singe artisan qui tisse le fil du temps : tu crées en jouant.',
+ p:'Ton signe est celui du singe artisan et du fil. Pour les K’iche’, le jour 8 B’atz’ est celui où l’on fête les gardiens des jours et le fil du temps qui recommence. Tu as l’esprit vif, joueur, créatif. Tu as peut-être remarqué que tu apprends en t’amusant, et que tu trouves des issues là où les autres voient des impasses. Ton humour rend la vie plus légère, pour toi et pour les autres.',
+ li:'Tu apportes du jeu et de la légèreté dans tes liens. Tu as besoin qu’on rie avec toi, et qu’on ne prenne pas tout au sérieux.',
+ tr:'La création, l’artisanat, l’invention, tout ce qui tisse quelque chose de neuf. L’ennui est ton pire ennemi.',
+ fo:['Ta créativité.','Ton humour qui allège.'],pi:['Esquiver les sujets graves d’une pirouette.','Commencer dix ouvrages sans en finir un.'],
+ cs:'Reprends un fil laissé en plan : un dessin, un instrument, un projet créatif.',q:'Que ferais-tu si personne ne te regardait ?',
+ di:'jouer et créer',da:'Fais une chose juste pour le plaisir, sans but utile.'},
+{n:'Le chemin',yu:'Eb’',ki:'E',ds:'Humain',th:'la route et la destinée',v:[.2,.3,.3,.4,-.1],
+ img:'Le chemin de vie qui se dessine sous tes pas.',
+ p:'Ton signe est celui du chemin. Pour les K’iche’, E est le jour de la route, du voyage et de la destinée qu’on parcourt pas à pas. Tu as peut-être déjà senti que ta vie a une direction, même quand tu ne la vois pas clairement. Tu avances, tu explores, et tu aides les autres à trouver leur voie. Tu sais que la route compte autant que l’arrivée.',
+ li:'Tu aimes faire route avec quelqu’un. Tu as besoin de projets communs et d’horizons partagés.',
+ tr:'Le voyage, l’orientation, le conseil, l’échange : tout ce qui ouvre des chemins. Tu t’épanouis quand tu sais où tu vas.',
+ fo:['Ton sens de la direction.','Tu aides les autres à trouver leur voie.'],pi:['Te perdre à chercher le « bon » chemin.','Courir sans profiter de la route.'],
+ cs:'Prends aujourd’hui un chemin différent, au sens propre : une autre rue, un autre trajet.',q:'Où ta route te mène-t-elle, si tu l’écoutes ?',
+ di:'faire un pas sur son chemin',da:'Écris en une phrase où tu aimerais être dans un an.'},
+{n:'Le roseau',yu:'B’en',ki:'Aj',ds:'Marcheur du ciel',th:'la droiture et le foyer',v:[.1,.6,.3,0,-.2],
+ img:'Le roseau et la tige de maïs qui poussent droit vers le ciel.',
+ p:'Ton signe est celui du roseau et de la tige de maïs qui pousse droit. Pour les K’iche’, Aj est le jour du foyer, de la famille et de l’abondance. Tu as une colonne vertébrale : des valeurs, une droiture, le sens de l’engagement. Tu as peut-être remarqué que les autres s’appuient sur toi. Comme le roseau, tu plies sans rompre.',
+ li:'Tu protèges ton foyer et tu tiens tes promesses. Tu as besoin d’un lien qui respecte ta droiture sans te demander d’être parfait·e.',
+ tr:'Tu as l’étoffe d’un pilier : guider, organiser, construire du solide.',
+ fo:['Ta droiture.','Ta capacité à guider.'],pi:['La rigidité quand tu as peur.','Faire passer le devoir avant le cœur.'],
+ cs:'Redresse-toi, respire, et demande-toi ce qui mérite vraiment ton énergie aujourd’hui.',q:'Où pourrais-tu plier un peu, sans rien perdre de toi ?',
+ di:'se tenir droit dans ses valeurs',da:'Fais une chose qui compte pour ton foyer.'},
+{n:'Le jaguar',yu:'Ix',ki:'I’x',ds:'Sorcier',th:'l’intuition',v:[.5,0,-.3,-.1,.1],
+ img:'Le jaguar de la nuit : ton intuition voit dans l’ombre.',
+ p:'Ton signe est celui du jaguar, maître de la forêt et de la nuit, symbole de force secrète et d’intuition. Pour les K’iche’, I’x est aussi lié à la Terre mère et à l’énergie féminine. Tu as peut-être déjà senti que tu sais des choses sans savoir comment. Ta présence est discrète et puissante : tu n’as pas besoin de rugir pour qu’on te remarque.',
+ li:'Tu aimes avec intensité et un brin de mystère. Tu as besoin de liberté, et de quelqu’un qui n’a pas peur de ta profondeur.',
+ tr:'L’intuition, la stratégie, le soin ou la création te vont bien. Tu travailles mieux quand on te laisse ton territoire.',
+ fo:['Ton intuition.','Ta force tranquille.'],pi:['Te cacher dans ta forêt.','Garder tes intuitions pour toi, par méfiance.'],
+ cs:'Fais confiance à la première impression qui te vient aujourd’hui, puis vérifie-la tranquillement.',q:'Que sais-tu déjà, au fond, sans oser te le dire ?',
+ di:'suivre son intuition',da:'Passe un moment dans la nature, même un parc, sans téléphone.'},
+{n:'L’aigle',yu:'Men',ki:'Tz’ikin',ds:'Aigle',th:'la vision',v:[.4,.5,.2,-.3,-.1],
+ img:'L’oiseau qui voit de haut : tu vois loin et tu vises haut.',
+ p:'Ton signe est celui de l’aigle et de l’oiseau, messager entre le ciel et la terre. Pour les K’iche’, Tz’ikin est le jour de la chance, celui où l’on demande ce dont on a besoin. Tu as une vision : tu vois loin, tu vois l’ensemble, tu vois ce qui pourrait être. Tu as peut-être déjà ressenti de l’impatience devant celles et ceux qui ne regardent que leurs pieds.',
+ li:'Tu as besoin d’un lien qui te laisse voler, avec quelqu’un qui partage tes horizons.',
+ tr:'La vision, la stratégie, l’entreprise, tout ce qui demande de voir loin. Le détail sans perspective t’étouffe.',
+ fo:['Ta vision.','Ton ambition.'],pi:['Juger de trop haut.','Vivre dans demain et oublier aujourd’hui.'],
+ cs:'Écris ce que tu veux vraiment, sans te limiter, puis choisis un premier geste concret.',q:'Si tu voyais ta vie d’en haut, qu’est-ce qui te sauterait aux yeux ?',
+ di:'prendre de la hauteur',da:'Formule clairement une demande, à la vie ou à quelqu’un.'},
+{n:'La mémoire',yu:'K’ib’',ki:'Ajmaq',ds:'Guerrier',th:'la sagesse et le pardon',v:[.3,.3,-.4,.3,.1],
+ img:'La sagesse des anciens, et le pardon qui libère.',
+ p:'Ton signe est celui de la mémoire et de la sagesse ancienne. Pour les K’iche’, Ajmaq est le jour du pardon, celui qu’on demande et celui qu’on accorde. Tu portes peut-être une maturité étonnante, comme si tu avais vécu plus que ton âge. Tu réfléchis, tu questionnes, tu tires des leçons. Ta force, c’est de changer tes erreurs en sagesse.',
+ li:'Tu sais pardonner, et tu as besoin qu’on te pardonne tes imperfections. Tes liens s’approfondissent avec le temps.',
+ tr:'La recherche, l’enseignement, l’accompagnement, tout ce qui demande du recul et de l’expérience.',
+ fo:['Ta sagesse.','Ta capacité à pardonner.'],pi:['La culpabilité qui tourne en boucle.','Ruminer le passé.'],
+ cs:'Pardonne-toi une erreur ancienne : écris-la, puis écris ce qu’elle t’a appris.',q:'Que pourrais-tu te pardonner pour avancer plus léger·ère ?',
+ di:'pardonner et tirer la leçon',da:'Écris ce que t’a appris une difficulté récente.'},
+{n:'La pensée',yu:'Kab’an',ki:'No’j',ds:'Terre',th:'la connaissance',v:[.7,.1,.2,0,0],
+ img:'La terre qui tremble et l’idée qui jaillit : tu comprends vite.',
+ p:'Ton signe est celui de la terre en mouvement et de la pensée. Pour les K’iche’, No’j est le jour de la connaissance et des idées. Tu as un esprit qui relie, qui comprend vite, qui voit les liens entre les choses. Tu remarques peut-être les coïncidences et les signes. Ta pensée bouge, et elle fait bouger les autres.',
+ li:'Tu as besoin d’un lien où l’on pense ensemble et où l’on échange des idées, mais aussi de quelqu’un qui te ramène au cœur.',
+ tr:'La recherche, le conseil, l’analyse, l’enseignement, l’innovation : là où il faut comprendre et inventer.',
+ fo:['Ton intelligence vive.','Tu relies les idées.'],pi:['Tout intellectualiser.','Les pensées qui tournent la nuit.'],
+ cs:'Quand ta tête tourne, pose les pieds au sol, au sens propre : marche pieds nus quelques minutes.',q:'Quelle idée revient sans cesse et mérite que tu l’écoutes ?',
+ di:'penser clair',da:'Note trois idées sur ce qui te préoccupe, puis choisis-en une.'},
+{n:'La lame claire',yu:'Etz’nab’',ki:'Tijax',ds:'Miroir',th:'la vérité',v:[.1,.4,.1,-.4,-.2],
+ img:'La lame d’obsidienne qui tranche et qui soigne : tu dis vrai.',
+ p:'Ton signe est celui du silex et de l’obsidienne, la lame qui coupe net. Pour les K’iche’, Tijax est le jour des guérisseurs, de celles et ceux qui retirent ce qui fait mal. Tu as un rapport particulier à la vérité : tu vois clair, tu dis les choses, tu tranches. Tu as peut-être déjà constaté que ta franchise dérange parfois, et qu’elle libère souvent.',
+ li:'Tu as besoin de vérité dans tes liens. Tu aimes franchement, et tu apprends à manier ta lame avec douceur.',
+ tr:'Décider, trancher, réparer : là où il faut voir clair dans une situation difficile.',
+ fo:['Ta lucidité.','Ta capacité à trancher.'],pi:['Blesser en disant vrai.','Couper les liens trop vite.'],
+ cs:'Avant de dire une vérité, demande-toi : est-ce vrai, est-ce utile, est-ce le bon moment ?',q:'Quelle habitude, ou quel lien, demande à être tranché net ?',
+ di:'voir clair et trancher',da:'Prends une décision que tu repousses.'},
+{n:'L’orage',yu:'Kawak',ki:'Kawoq',ds:'Tempête',th:'le renouveau',v:[.4,-.2,.3,0,.4],
+ img:'L’orage qui lave et qui fait pousser : tu renouvelles.',
+ p:'Ton signe est celui de l’orage, de la pluie qui nettoie et fait pousser. Pour les K’iche’, Kawoq est aussi le jour de la communauté, de ce qui se règle ensemble. Tu as une énergie qui bouscule : là où tu passes, les choses changent. Tu as peut-être déjà traversé des tempêtes, et tu en sors chaque fois renouvelé·e.',
+ li:'Ta présence change l’air dans tes liens. Tu as besoin de quelqu’un que tes orages n’effraient pas, et toi d’apprendre à ne pas tout emporter.',
+ tr:'Tu es un catalyseur : transformer, relancer, reconstruire après la crise.',
+ fo:['Ta force de renouveau.','Ton courage dans la crise.'],pi:['Provoquer la tempête quand tout est trop calme.','Garder ta colère jusqu’à l’orage.'],
+ cs:'Laisse sortir ce qui gronde, sans blesser : écris, cours, crie dans un oreiller.',q:'Quelle tempête en toi demande seulement à pleuvoir ?',
+ di:'laisser passer l’orage, puis reconstruire',da:'Fais un grand ménage : un placard, une boîte mail, un agenda.'},
+{n:'Le soleil',yu:'Ajaw',ki:'Ajpu',ds:'Soleil',th:'la lumière et l’accomplissement',v:[.3,.2,.5,.4,-.4],
+ img:'Le soleil, le héros, la fleur : tu éclaires.',
+ p:'Ton signe est celui du soleil et du seigneur. Pour les K’iche’, Ajpu est le chasseur à la sarbacane, l’un des jumeaux héros du Popol Vuh qui vainquent les seigneurs de l’inframonde puis deviennent le soleil et la lune. Tu as une lumière : les autres se tournent vers toi. Tu as peut-être déjà senti que tu dois aller au bout des choses, accomplir. C’est le dernier des vingt jours, celui qui les réunit tous.',
+ li:'Tu réchauffes celles et ceux que tu aimes. Tu as besoin d’être vu·e pour ce que tu es, pas seulement pour ce que tu donnes.',
+ tr:'Guider, inspirer, enseigner, créer : là où ta lumière sert un ensemble.',
+ fo:['Ton rayonnement.','Ta générosité.'],pi:['Vouloir être parfait·e, toujours.','Briller pour les autres et t’éteindre en privé.'],
+ cs:'Va prendre la lumière du jour dix minutes, et pense à ce qui te rend fier·ère cette année.',q:'Qu’est-ce qui te rend lumineux·se quand personne ne regarde ?',
+ di:'rayonner sans se brûler',da:'Fais un compliment sincère à quelqu’un.'}];
+
+/* 13 tons : noms et textes à nous ; ds = nom Dreamspell */
+const TN=[null,
+ {n:'l’élan',ds:'magnétique',p:'Ton nombre est le 1, l’élan. Tu es fait·e pour commencer : poser une intention, ouvrir une voie, réunir autour d’un but.',d:'un jour pour lancer'},
+ {n:'la paire',ds:'lunaire',p:'Ton nombre est le 2, la paire. Tu vis entre deux pôles et tu sens les tensions ; ta force est de les réunir plutôt que de choisir un camp.',d:'un jour pour voir les deux côtés'},
+ {n:'le mouvement',ds:'électrique',p:'Ton nombre est le 3, le mouvement. Tu actives, tu relies, tu fais circuler ; tu as besoin que ça bouge.',d:'un jour pour agir et relier'},
+ {n:'la forme',ds:'auto-existant',p:'Ton nombre est le 4, la forme. Tu donnes un cadre, tu définis, tu poses des bases sur lesquelles on peut compter.',d:'un jour pour structurer'},
+ {n:'le centre',ds:'harmonique',p:'Ton nombre est le 5, le centre. Tu rassembles les forces autour d’un cœur, et tu donnes de la force aux autres.',d:'un jour pour rassembler'},
+ {n:'le rythme',ds:'rythmique',p:'Ton nombre est le 6, le rythme. Tu cherches l’équilibre dans le mouvement ; tu sais organiser pour que ça dure.',d:'un jour pour trouver son rythme'},
+ {n:'le miroir',ds:'résonant',p:'Ton nombre est le 7, le milieu de la vague. Tu es au sommet, à l’écoute, en résonance ; tu fais le lien entre ce qui monte et ce qui descend.',d:'un jour pour écouter'},
+ {n:'l’accord',ds:'galactique',p:'Ton nombre est le 8, l’accord. Tu cherches la cohérence entre ce que tu penses, ce que tu dis et ce que tu fais.',d:'un jour pour s’aligner'},
+ {n:'la patience',ds:'solaire',p:'Ton nombre est le 9, la patience. Tu as de l’endurance, tu vois grand et dans la durée.',d:'un jour pour persévérer'},
+ {n:'la récolte',ds:'planétaire',p:'Ton nombre est le 10, la récolte. Tu rends concret, tu fais exister ce qui n’était qu’une idée.',d:'un jour pour concrétiser'},
+ {n:'le lâcher',ds:'spectral',p:'Ton nombre est le 11, le lâcher. Tu sais défaire ce qui ne sert plus, et libérer de la place.',d:'un jour pour lâcher'},
+ {n:'le partage',ds:'cristal',p:'Ton nombre est le 12, le partage. Tu coopères, tu mets en commun, tu transmets ce que tu as compris.',d:'un jour pour partager'},
+ {n:'l’accomplissement',ds:'cosmique',p:'Ton nombre est le 13, l’accomplissement. Tu boucles les cycles, et tu prépares déjà le suivant.',d:'un jour pour finir et remercier'}];
+
+/* ===CALCUL=== */
+const GMT=584283;
+const jdnOf=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/86400000)+2440588;
+const Lp=y=>Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400);
+const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;
+/* Dreamspell : le 26 juillet 1987 = kin 34 ; les 29 février prennent le kin du 28 */
+const dsN=(y,m,d)=>jdnOf(y,m,d)-Lp(y-1)-(isLeap(y)&&(m>2||(m===2&&d===29))?1:0);
+const DSREF=dsN(1987,7,26);
+function tz(y,m,d,sys){
+ if(sys==='d'){const kin=mod(dsN(y,m,d)-DSREF+33,260)+1;return {kin,s:(kin-1)%20,t:(kin-1)%13+1}}
+ const n=jdnOf(y,m,d)-GMT,t=mod(n+3,13)+1,s=mod(n+19,20);let kin=1;while(!((kin-1)%13+1===t&&(kin-1)%20===s))kin++;return {kin,s,t}}
+const parseD=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return null;const y=+m[1],mo=+m[2],d=+m[3];if(y<1900||y>2100||mo<1||mo>12||d<1||d>31)return null;const dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCDate()!==d)return null;return {y,m:mo,d}};
+const addDays=(o,k)=>{const dt=new Date(Date.UTC(o.y,o.m-1,o.d+k));return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate()}};
+const iso=o=>`${o.y}-${String(o.m).padStart(2,'0')}-${String(o.d).padStart(2,'0')}`;
+const fmt=o=>new Date(Date.UTC(o.y,o.m-1,o.d)).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const fmtS=o=>new Date(Date.UTC(o.y,o.m-1,o.d)).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const todayO=()=>{const n=new Date();return {y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()}};
+function nextWhen(from,f){for(let k=0;k<400;k++){const o=addDays(from,k);if(f(o))return {o,k}}return null}
+const colOf=s=>COL[s%4];
+function dsLabel(s,t){const f={Nuit:1,Graine:1,Main:1,Étoile:1,Lune:1,Terre:1,Tempête:1}[SG[s].ds];const c=f?['rouge','blanche','bleue','jaune'][s%4]:['rouge','blanc','bleu','jaune'][s%4];return `${SG[s].ds} ${c} ${TN[t].ds}`}
+/* chiffre maya en points et barres */
+function barDot(t,col){const bars=Math.floor(t/5),dots=t%5,W=100,dh=dots?22:0,bh=14,gap=8,H=dh+(dots?gap:0)+bars*bh+(bars-1>0?(bars-1)*gap:0);let y=(100-H)/2,out='';
+ if(dots){const w=dots*18+(dots-1)*6;let x=(W-w)/2;for(let i=0;i<dots;i++){out+=`<circle cx="${x+9}" cy="${y+11}" r="9" fill="${col}"/>`;x+=24}y+=dh+gap}
+ for(let i=0;i<bars;i++){out+=`<rect x="8" y="${y}" width="84" height="${bh}" rx="7" fill="${col}"/>`;y+=bh+gap}
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="${t} en chiffres mayas">${out}</svg>`}
+
+/* ===ÉTAT=== */
+const KEY='calendrier-maya-v1';
+let S={nm:'',bd:'',sys:'t'};
+{const s=LS(KEY);if(s&&typeof s==='object')S={...S,...s}}
+if(!S.nm){for(const k of ['big-five-v1','attachement-v1','enneagramme-v1','seize-profils-v1','disc-elans-v1','langages-amour-v1']){const a=LS(k);if(a&&a.nm){S.nm=a.nm;break}}if(!S.nm){const n=LS('numero-v1');if(n&&n.fn)S.nm=first(n.fn)}}
+let bdFrom='';
+if(!S.bd){for(const [k,f] of [['numero-v1','ta numérologie'],['langages-amour-naissance-v1','tes langages de l’amour'],['big-five-naissance-v1','tes 5 grands traits'],['attachement-naissance-v1','ton test d’attachement'],['enneagramme-naissance-v1','tes 9 visages'],['seize-profils-naissance-v1','tes 16 profils'],['disc-elans-naissance-v1','tes 4 élans'],['profil-croise-v1','ton profil croisé'],['wx-naissance-v1','ton conseil du jour'],['theme-occidental-v1','ton thème astral']]){const b=LS(k);const v=b&&(b.bd||b.date);if(v&&parseD(v)){S.bd=v;bdFrom=f;break}}}
+let R=null;
+function compute(){const o=parseD(S.bd);if(!o)return null;const a=tz(o.y,o.m,o.d,S.sys);return {o,...a,col:colOf(a.s),sg:SG[a.s],tn:TN[a.t],wave:mod(a.s-(a.t-1),20)}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({nm:S.nm,bd:S.bd,sys:S.sys,res:R?{sys:S.sys,kin:R.kin,sign:R.s,tone:R.t,col:R.col.k,name:R.sg.n,v:R.sg.v}:null}))}catch(e){}};
+const show=v=>{['vIntro','vRes'].forEach(k=>$(k).hidden=k!==v);window.scrollTo({top:0,behavior:'auto'})};
+
+/* ===ACCUEIL=== */
+$('mosa').innerHTML=SG.map((g,i)=>`<div class="tl" style="--c:${COL[i%4].c}" data-i="${i}"><b>${i+1}</b><span>${esc(g.n)}</span></div>`).join('');
+$('mlg').innerHTML=COL.map(c=>`<span><i style="--c:${c.c}"></i>${uc(c.n==='de la nuit'?'nuit':c.n)} · ${esc(c.verb)}</span>`).join('');
+function intro(){ $('nm').value=S.nm||'';$('bd').value=S.bd||'';document.querySelector(`input[name=sys][value=${S.sys}]`).checked=true;
+ $('ierr').textContent=bdFrom&&S.bd?`Date reprise de ${bdFrom}. Tu peux la changer.`:'';show('vIntro')}
+$('inf').addEventListener('submit',e=>{e.preventDefault();const v=$('bd').value;if(!parseD(v)){$('ierr').textContent='Indique ta date de naissance (entre 1900 et 2100).';$('bd').focus();return}
+ S.nm=$('nm').value.trim();S.bd=v;S.sys=document.querySelector('input[name=sys]:checked').value;showRes()});
+$('edit').onclick=intro;
+$('swap').onclick=()=>{S.sys=S.sys==='t'?'d':'t';showRes()};
+
+/* ===RÉSULTAT=== */
+function showRes(){R=compute();if(!R){intro();return}save();
+ const nm=first(S.nm),g=R.sg,t=R.tn,c=R.col,ds=S.sys==='d';
+ document.documentElement.style.setProperty('--fam',c.c);
+ $('rhi').textContent=(nm?`${nm}, tu es né·e`:'Tu es né·e')+` un jour ${R.t} · ${lc(g.n)}`;
+ $('big').textContent=g.n;
+ $('stag').innerHTML=`<span><i style="--c:${c.c}"></i>Famille ${esc(c.n)}</span><span>Ton ${R.t} · ${esc(t.n)}</span><span>${ds?'Kin':'Jour'} ${R.kin} sur 260</span>`;
+ $('rimg').textContent=g.img;
+ $('swap').textContent=ds?'Voir le compte traditionnel':'Voir la version Dreamspell';
+ $('glyph').style.setProperty('--gc',c.hex);$('glyph').style.setProperty('--gt',c.txt);
+ $('glyph').innerHTML=barDot(R.t,c.txt)+`<small>${esc(g.n)}</small>`;
+ $('wave').innerHTML=Array.from({length:13},(_,i)=>`<i class="${i+1===R.t?'me':''}" style="height:${30+Math.min(i,12-i)*10}%"></i>`).join('');
+ $('wave').setAttribute('aria-label',`Ton ${R.t} sur 13`);
+ const other=tz(R.o.y,R.o.m,R.o.d,ds?'t':'d');
+ $('kv').innerHTML=`<dt>Compte</dt><dd>${ds?'Dreamspell':'traditionnel (corrélation 584283)'}</dd>
+  <dt>Nom ${ds?'Dreamspell':'maya'}</dt><dd>${ds?esc(dsLabel(R.s,R.t))+` (kin ${R.kin})`:`${R.t} ${esc(g.yu)} (yucatèque), ${R.t} ${esc(g.ki)} (k’iche’)`}</dd>
+  <dt>Ta vague</dt><dd>${esc(SG[R.wave].n)} (${esc(SG[R.wave].th)})</dd>
+  <dt>${ds?'En compte traditionnel':'En Dreamspell'}</dt><dd>${esc(SG[other.s].n)}, ton ${other.t}${ds?'':` · ${esc(dsLabel(other.s,other.t))}`}</dd>`;
+ $('whyS').innerHTML=`<p>Le <b>Tzolk’in</b> (on dit aussi Cholq’ij en k’iche’) est un calendrier de 260 jours : vingt signes qui tournent en même temps que treize nombres, comme deux roues dentées. Un même couple signe-nombre revient donc tous les 260 jours. Les noms traditionnels de ton signe sont <b>${esc(g.yu)}</b> en yucatèque et <b>${esc(g.ki)}</b> en k’iche’. « ${esc(g.n)} », son portrait et les noms de nos tons sont <b>notre création</b>.</p>
+  <p><b>Le compte traditionnel.</b> Pour relier les jours mayas aux nôtres, on utilise la corrélation dite GMT (Goodman, Martínez, Thompson), au nombre 584283. C’est elle qui s’accorde avec le compte que les gardiens des jours k’iche’ n’ont jamais interrompu au Guatemala. Exemple : le 21 décembre 2012, fin du 13ᵉ bak’tun, est un jour 4 Ajaw. Une variante (584285) décale tout de deux jours ; nous ne la suivons pas.</p>
+  <p><b>Le Dreamspell.</b> Créé par José et Lloydine Argüelles, il garde les vingt signes et les treize tons mais part d’un autre point (le 26 juillet 1987 = kin 34) et saute les 29 février. Il ne tombe donc presque jamais sur le même jour que le compte traditionnel, et l’écart change d’année en année. C’est lui que tu trouves dans la plupart des livres et des applications en français, avec ses noms : Dragon rouge, Main bleue, Soleil jaune… et ses tons magnétique, lunaire, électrique… Le 21 décembre 2012 y est le kin 207, Main bleue cristal.</p>
+  <p><b>Les couleurs</b> viennent de la tradition : chaque signe est lié à une direction, l’est rouge, le nord blanc, l’ouest noir, le sud jaune. Les verbes (commencer, clarifier, transformer, faire mûrir) sont <b>notre lecture</b>, proche de celle du Dreamspell. <b>Ta vague</b> est la période de treize jours dans laquelle tu es né·e ; elle porte le nom du signe de son premier jour. Nous lisons le jour selon la date du calendrier ; dans la tradition, le jour maya commence plutôt au lever ou au coucher du soleil : si tu es né·e la nuit, regarde aussi le jour voisin.</p>`;
+ const P=[`<p>${esc(nm?nm+',':'Toi,')}</p>`,
+  `<p>Le jour de ta naissance avait un visage. Dans le calendrier sacré des Mayas, il s’appelait ${R.t} ${esc(ds?SG[R.s].ds:g.ki)}. Nous l’avons appelé <i>${esc(lc(g.n))}</i>. Voici ce qu’il raconte, si tu as envie de t’y reconnaître.</p>`,
+  `<h3>${esc(g.n)}</h3><p>${esc(g.p)}</p>`,
+  `<h3>Ton nombre : ${R.t}, ${esc(t.n)}</h3><p>${esc(t.p)} ${R.t<7?'Tu es né·e dans la montée de la vague : ton énergie aime ouvrir et construire.':R.t===7?'Tu es né·e au sommet de la vague : ton énergie aime écouter et équilibrer.':'Tu es né·e dans la descente de la vague : ton énergie aime ajuster, transmettre et finir.'}</p>`,
+  `<p>${esc(c.p)} ${R.wave!==R.s?`Et tu es né·e dans la vague ${/^L’/.test(SG[R.wave].n)?'de l’':'du '}${esc(SG[R.wave].n.replace(/^(Le |La |L’)/,''))}, treize jours portés par ${esc(SG[R.wave].th)} : un fond de décor qui colore ton signe.`:'Ton jour ouvrait lui-même sa vague de treize jours : tu portes doublement l’énergie de ton signe.'}</p>`,
+  `<p>Ce portrait n’est pas une case. C’est une image à essayer, comme on essaie un vêtement : garde ce qui te va, laisse le reste. Ce que tu vis compte toujours plus que ce que dit ton signe.</p>`];
+ $('letter').innerHTML=P.join('');
+ $('forces').innerHTML=g.fo.concat([`${uc(t.n)} : ${t.d.replace('un jour pour ','tu sais ')}.`]).map(x=>`<li>${esc(x)}</li>`).join('');
+ $('pieges').innerHTML=g.pi.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('liens').textContent=g.li;$('travail').textContent=g.tr;
+ $('conseil').textContent=g.cs;$('qq').textContent=g.q;
+ renderDay();renderX();renderSym();show('vRes')}
+
+/* ===JOUR=== */
+$('dd').addEventListener('change',renderDay);
+$('ddnow').onclick=()=>{$('dd').value=iso(todayO());renderDay()};
+function renderDay(){if(!R)return;const T=todayO();if(!parseD($('dd').value))$('dd').value=iso(T);
+ const o=parseD($('dd').value),a=tz(o.y,o.m,o.d,S.sys),g=SG[a.s],t=TN[a.t],c=colOf(a.s),isT=iso(o)===iso(T);
+ const rels=[];
+ if(a.kin===R.kin)rels.push(['Ton anniversaire maya','Aujourd’hui, le calendrier revient exactement sur ton jour de naissance, signe et ton compris. Ça n’arrive qu’une fois tous les 260 jours : un bon jour pour faire le point et poser une intention pour le cycle qui s’ouvre.']);
+ else if(a.s===R.s)rels.push(['Le jour de ton signe','Ton signe revient tous les vingt jours. Dans la tradition k’iche’, le jour de son signe est un jour à part, où l’on prend soin de ce lien. Profites-en pour faire une chose qui te ressemble.']);
+ else if(a.s%4===R.s%4)rels.push(['Un jour de ta famille',`Ce jour appartient comme toi à la famille ${c.n} : son énergie va dans le sens de la tienne (${c.verb}). <i>Lien de notre choix.</i>`]);
+ else if(mod(a.s-R.s,20)===10)rels.push(['Un jour miroir','Ce signe est à l’opposé du tien dans la ronde des vingt jours. Il peut te bousculer un peu, ou te montrer ce qui te manque. <i>Lien de notre choix.</i>']);
+ else rels.push(['Un jour d’une autre couleur',`Ce jour appartient à la famille ${c.n} (${c.verb}), toi à la famille ${R.col.n} (${R.col.verb}). Une occasion d’essayer un geste qui ne t’est pas naturel. <i>Lien de notre choix.</i>`]);
+ if(a.t===R.t&&a.kin!==R.kin)rels.push(['Le même ton que toi',`Ce jour porte aussi le ton ${a.t}, ${t.n}. Ton rythme et celui du jour s’accordent.`]);
+ const nS=nextWhen(addDays(o,1),x=>tz(x.y,x.m,x.d,S.sys).s===R.s),nK=nextWhen(addDays(o,1),x=>tz(x.y,x.m,x.d,S.sys).kin===R.kin);
+ const phase=a.t<7?'La vague monte':a.t===7?'La vague est au sommet':'La vague redescend';
+ $('dayout').innerHTML=`<div class="day">
+  <div class="dcard" style="--dc:${c.hex}">
+   <p class="small muted" style="margin:0">${isT?'Aujourd’hui, ':''}${esc(fmt(o))}</p>
+   <p class="dn">${a.t} · ${esc(g.n)}</p>
+   <p class="small muted">${S.sys==='d'?esc(dsLabel(a.s,a.t))+` · kin ${a.kin}`:`${a.t} ${esc(g.ki)} en k’iche’`}</p>
+   <span class="sw"><i></i>Couleur du jour : ${esc(c.n==='de la nuit'?'bleu nuit':c.n.replace('blanche','blanc'))}</span>
+  </div>
+  <div>
+   <div class="drow"><b>Énergie</b><span>${esc(uc(g.th))}. ${esc(phase)} : ${esc(t.d)}.</span></div>
+   <div class="drow"><b>Intention</b><span>${esc(uc(g.di))}.</span></div>
+   <div class="drow"><b>Action</b><span>${esc(g.da)}</span></div>
+   <div class="drow"><b>Couleur</b><span>Porte ou regarde ${esc(c.wear)}, la couleur ${esc(c.de)}.</span></div>
+   ${rels.map(r=>`<div class="rel"><b>${esc(r[0])}</b><p style="margin:4px 0 0">${r[1]}</p></div>`).join('')}
+   <p class="small muted" style="margin-top:12px">Prochain jour de ton signe : ${nS?esc(fmtS(nS.o)):'—'}. Prochain anniversaire maya : ${nK?esc(fmtS(nK.o)):'—'}.</p>
+  </div></div>
+  <details class="why"><summary>Pourquoi ce conseil ?</summary><div>
+   <p>Le signe et le ton du jour sont calculés comme les tiens, avec le même compte (${S.sys==='d'?'Dreamspell':'traditionnel'}). La couleur suit la direction du signe dans la tradition. L’intention et l’action sont <b>notre traduction</b> du symbole en un geste simple, pensée pour ton rituel du matin ; ce ne sont pas des prescriptions traditionnelles.</p>
+   <p>Les liens entre le jour et toi : le retour de ton signe (tous les 20 jours) et de ton jour complet (tous les 260 jours) sont des faits du calendrier, et le soin porté au jour de son signe vient de la tradition k’iche’. Les familles de couleur alliées, le jour « miroir » (dix signes plus loin) et le sens de la vague sont <b>notre choix</b>.</p></div></details>`}
+
+/* ===CROISEMENTS TESTS=== */
+const DIM=['curiosité','cadre','énergie sociale','coopération','sensibilité'];
+const VD={c:'Même sens',d:'Autre regard',n:'Nuancé'};
+const n50=x=>(x-50)/50;
+const Q16='+-++-+--+-++-+--+-++++----++-+--+--+-++-';
+function read16(){const s=LS('seize-profils-v1');if(s&&Array.isArray(s.ans)&&s.ans.length===40&&s.ans.every(x=>x!==null)){const v=[0,0,0,0];s.ans.forEach((a,j)=>{v[j%4]+=(Q16[j]==='+'?1:-1)*(a-2)/20});return v}return null}
+function readDisc(){const s=LS('disc-elans-v1');if(s&&Array.isArray(s.ans)&&s.ans.length===24&&s.ans.every(a=>a&&a.m!==null&&a.l!==null)){const c=[0,0,0,0];s.ans.forEach(a=>{c[a.m]++;c[a.l]--});return c.map(x=>Math.max(-1,Math.min(1,x/12)))}return null}
+function readEnn(){const s=LS('enneagramme-v1');if(s&&Array.isArray(s.ans)&&s.ans.length===54&&s.ans.every(x=>x!==null)){const raw=Array(9).fill(0);let j=0;for(let r=0;r<6;r++)for(let k=0;k<9;k++){raw[(k*4+r*2)%9]+=s.ans[j++]}let t=0;raw.forEach((x,i)=>{if(x>raw[t])t=i});return t}return null}
+const readAtt=()=>{const s=LS('attachement-v1');return s&&s.res&&typeof s.res.a==='number'?s.res:null};
+const readB5=()=>{const s=LS('big-five-v1');return s&&s.res&&typeof s.res.O==='number'?s.res:null};
+const ENNV=[[0,.6,0,.1,.2],[0,0,.3,.6,.1],[0,.4,.4,0,-.2],[.4,0,-.3,0,.5],[.4,0,-.6,-.2,0],[0,.2,0,0,.5],[.4,-.3,.6,0,-.3],[0,0,.4,-.5,-.3],[0,0,-.2,.5,-.3]];
+const ENNN=['la boussole','le foyer','la flèche','la note bleue','la lanterne','la vigie','le cerf-volant','le rempart','la rivière'];
+const STN=['le port','la veilleuse','l’île','la marée'];
+function cosM(a,b,m){let ab=0,aa=0,bb=0;m.forEach(i=>{ab+=a[i]*b[i];aa+=a[i]*a[i];bb+=b[i]*b[i]});return aa<1e-6||bb<.01?null:ab/Math.sqrt(aa*bb)}
+function expect(G,m){const o=m.slice().sort((i,j)=>Math.abs(G[j])-Math.abs(G[i])).filter(i=>Math.abs(G[i])>=.2).slice(0,2);
+ return o.map(i=>`${G[i]>0?'beaucoup':'peu'} de ${DIM[i]}`)}
+function xcard(title,src,T,m,why,miss){const G=R.sg.v;
+ if(!T)return`<div class="xc off"><h3>${title}</h3><p class="muted small">${miss}</p></div>`;
+ const c=cosM(G,T,m),ex=expect(G,m),vd=c===null||!ex.length?'n':c>=.3?'c':c<=-.2?'d':'n';
+ const top=m.slice().sort((i,j)=>Math.abs(G[j])-Math.abs(G[i]))[0],agree=Math.sign(G[top])===Math.sign(T[top])&&Math.abs(T[top])>=.1;
+ const txt=!ex.length?'Sur ces dimensions, ton signe ne dit rien de net : ton test reste ton repère.'
+  :vd==='c'?'Ton test va dans le même sens : un miroir de plus.'
+  :vd==='d'?'Ton test dit plutôt l’inverse. Ce n’est pas une erreur : lequel des deux portraits te ressemble le plus aujourd’hui ?'
+  :agree?`Ton test le confirme surtout sur ${DIM[top]}, moins sur le reste.`:'Ton test se place entre les deux : ni confirmé, ni contredit.';
+ return`<div class="xc"><h3>${title} <span class="vd ${vd}">${VD[vd]}</span></h3><p class="small muted">${src}</p><p>${ex.length?`${esc(R.sg.n)} laisse attendre ${esc(ex.join(' et '))}. `:''}<span class="${vd==='d'?'xq':''}">${esc(txt)}</span></p><p class="small muted">${why}</p></div>`}
+function renderX(){const out=[];const B5=readB5();
+ out.push(xcard('Tes 5 grands traits',B5?`Curiosité ${B5.O}, cadre ${B5.C}, énergie sociale ${B5.E}, coopération ${B5.A}, sensibilité ${B5.N}`:'',B5?[B5.O,B5.C,B5.E,B5.A,B5.N].map(n50):null,[0,1,2,3,4],'Ton test est comparé au portrait du signe sur les cinq traits. Ce que chaque signe laisse attendre est <b>notre choix</b>, tiré de ses images traditionnelles.','Pas encore de résultat « Tes 5 grands traits » dans ce navigateur.'));
+ const v16=read16();
+ out.push(xcard('Tes 16 profils',v16?`Tes préférences : ${v16[0]>=0?'E':'I'}${v16[1]>=0?'N':'S'}${v16[2]>=0?'F':'T'}${v16[3]>=0?'J':'P'}`:'',v16?[v16[1],v16[3],v16[0],v16[2],0]:null,[0,1,2,3],'Lien <b>appuyé par la recherche</b> entre les 16 profils et les grands traits (extraversion, intuition, sentiment et jugement vont avec énergie sociale, curiosité, coopération et cadre). Le portrait du signe reste <b>notre choix</b>.','Pas encore de résultat « Tes 16 profils » dans ce navigateur.'));
+ const dv=readDisc(),DN=['le moteur','l’étincelle','le pilier','l’horloger'];
+ out.push(xcard('Tes 4 élans',dv?`Élan le plus fort : ${DN[dv.indexOf(Math.max(...dv))]}`:'',dv?[.3*dv[1],.5*dv[3]+.2*dv[2],.4*dv[0]+.5*dv[1]-.3*dv[2]-.3*dv[3],-.4*dv[0]+.2*dv[1]+.4*dv[2],0]:null,[0,1,2,3],'Tes élans sont traduits en traits (le moteur : énergie, peu de coopération ; l’étincelle : énergie et coopération ; le pilier : coopération ; l’horloger : cadre). Table <b>de notre choix</b>.','Pas encore de résultat « Tes 4 élans » dans ce navigateur.'));
+ const et=readEnn();
+ out.push(xcard('Tes 9 visages',et!==null?`Ton type : ${et+1}, ${ENNN[et]}`:'',et!==null?ENNV[et]:null,[0,1,2,3,4],'Chaque type est traduit en traits, en partie d’après quelques études qui relient l’ennéagramme aux grands traits ; la pondération est <b>notre choix</b>.','Pas encore de résultat « Tes 9 visages » dans ce navigateur.'));
+ const at=readAtt();
+ out.push(xcard('Ta façon de t’attacher',at?`Style : ${STN[at.style]||'—'} (inquiétude ${at.a}, distance ${at.v})`:'',at?[0,0,-.5*n50(at.v),-.5*n50(at.v),n50(at.a)]:null,[2,3,4],'Lien <b>appuyé par la recherche</b> : l’inquiétude dans les liens va avec la sensibilité, le besoin de distance avec moins d’énergie sociale et de coopération. Le portrait du signe reste <b>notre choix</b>.','Pas encore de résultat « Ta façon de t’attacher » dans ce navigateur.'));
+ $('xtout').innerHTML=`<div class="xgrid">${out.join('')}</div>
+  <details class="why"><summary>Pourquoi ces croisements ?</summary><div>
+   <p>Le calendrier maya ne parle ni de grands traits ni de types. Pour le croiser avec tes tests, nous avons donné à chaque signe un petit portrait sur les cinq traits du test « Tes 5 grands traits » (par exemple, le tisserand : beaucoup de curiosité et d’énergie sociale, peu de cadre). Ce portrait est <b>notre choix</b>, tiré des images du signe. Chaque test est traduit dans ces mêmes traits, puis on regarde si les deux vont dans le même sens (une similarité de -1 à 1 : « même sens » à partir de 0,3, « autre regard » sous -0,2).</p>
+   <p>Le ton, la couleur et la vague n’entrent pas dans ce calcul : ils disent un rythme, pas un caractère. Ta date de naissance ne change pas, tes tests si : leur accord avec ton signe ne prouve rien, leur désaccord n’est pas une erreur.</p></div></details>`}
+
+/* ===CROISEMENTS SYMBOLES=== */
+const EL=['bois','feu','terre','métal','eau'];
+const COL2BZ={rouge:1,blanc:3,nuit:4,jaune:2};
+const ZOD=[['Capricorne',1,19,'terre'],['Verseau',2,18,'air'],['Poissons',3,20,'eau'],['Bélier',4,19,'feu'],['Taureau',5,20,'terre'],['Gémeaux',6,20,'air'],['Cancer',7,22,'eau'],['Lion',8,22,'feu'],['Vierge',9,22,'terre'],['Balance',10,22,'air'],['Scorpion',11,21,'eau'],['Sagittaire',12,21,'feu'],['Capricorne',13,0,'terre']];
+function sun(o){let i=ZOD.findIndex(z=>o.m<z[1]||(o.m===z[1]&&o.d<=z[2]));const z=ZOD[i];const cusp=ZOD.some(x=>x[1]===o.m&&Math.abs(o.d-x[2])<=1);return {n:z[0],el:z[3],cusp}}
+const COL2AS={rouge:'feu',blanc:'air',nuit:'eau',jaune:'terre'};
+const red=n=>{while(n>9&&n!==11&&n!==22&&n!==33)n=String(n).split('').reduce((a,b)=>a+ +b,0);return n};
+const lifePath=o=>red(red(o.d)+red(o.m)+red(String(o.y).split('').reduce((a,b)=>a+ +b,0)));
+const toneNum=t=>t===11?11:red(t);
+function renderSym(){const o=R.o,c=R.col.k,cards=[];
+ const di=mod(jdnOf(o.y,o.m,o.d)+49,60),ds=di%10,el=Math.floor(ds/2),STF=['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'];
+ const want=COL2BZ[c],vb=el===want?'c':el===0?'n':'d';
+ cards.push(`<div class="xc"><h3>Ton élément chinois <span class="vd ${vb}">${vb==='c'?'Même sens':vb==='n'?'Nuancé':'Autre regard'}</span></h3><p class="small muted">Jour de naissance ${STF[ds]} : élément maître ${EL[el]}</p>
+  <p>${vb==='c'?`Ton signe maya est de la famille ${esc(R.col.n)}, que nous lisons comme ${EL[want]} ; ton élément maître chinois est aussi ${EL[el]}. Deux traditions, la même couleur.`:el===0?`Ton élément maître est le bois, qui n’a pas de famille dans le carré maya. Mais au centre du monde maya se dresse un arbre vert, le fromager (ceiba) : nous y voyons ton bois. Ta famille maya ${esc(R.col.n)} y ajoute l’envie de ${esc(R.col.verb)}.`:`Ton signe maya est de la famille ${esc(R.col.n)}, que nous lisons comme ${EL[want]} ; ton élément maître chinois est ${EL[el]}. Deux couleurs en toi : l’une dit comment tu agis, l’autre de quoi tu es fait·e.`}</p>
+  <p class="small muted">Couleurs mayas et éléments chinois reliés par <b>notre choix</b> : rouge et feu, blanc et métal, nuit et eau, jaune et terre, centre vert et bois. Les directions ne concordent pas d’une tradition à l’autre (l’est est rouge chez les Mayas, vert-bois en Chine). Si tu es né·e entre 23 h et minuit, ton jour chinois est celui du lendemain : vérifie dans l’outil du conseil du jour.</p></div>`);
+ const z=sun(o),wa=COL2AS[c],vs=z.el===wa?'c':'d';
+ cards.push(`<div class="xc"><h3>Ton signe solaire <span class="vd ${vs==='c'?'c':'n'}">${vs==='c'?'Même sens':'Autre regard'}</span></h3><p class="small muted">${esc(z.n)}, signe de ${esc(z.el)}${z.cusp?' (né·e près d’un changement de signe : vérifie dans l’outil d’astrologie)':''}</p>
+  <p>${vs==='c'?`Ta famille maya ${esc(R.col.n)} et ton Soleil en ${esc(z.n)} parlent tous deux de ${esc(z.el)} : un même tempérament vu par deux ciels.`:`Ta famille maya ${esc(R.col.n)} évoque plutôt ${esc(wa)}, ton Soleil en ${esc(z.n)} parle de ${esc(z.el)}. Ce n’est pas une contradiction : deux facettes de toi.`}</p>
+  <p class="small muted">Rapprochement de <b>notre choix</b> : rouge et feu, blanc et air, nuit et eau, jaune et terre. Le signe solaire est lu ici à la date seule.</p></div>`);
+ const lp=lifePath(o),tn=toneNum(R.t),vl=lp===tn||(lp===11&&tn===2)||(tn===11&&lp===2)?'c':'n';
+ cards.push(`<div class="xc"><h3>Ton chemin de vie <span class="vd ${vl}">${vl==='c'?'Écho':'Nuancé'}</span></h3><p class="small muted">Chemin de vie ${lp} · ton maya ${R.t}</p>
+  <p>${vl==='c'?`Ton nombre maya ${R.t} et ton chemin de vie ${lp} se font écho : le même nombre revient dans deux traditions. Un fil à suivre.`:`Ton nombre maya ${R.t} (${esc(R.tn.n)}) et ton chemin de vie ${lp} disent deux rythmes différents : l’un vient de la place de ton jour dans la vague maya, l’autre de la somme de ta date.`}</p>
+  <p class="small muted">Comparer le ton (1 à 13, ramené à un chiffre : 10 donne 1, 12 donne 3, 13 donne 4, 11 reste 11) et le chemin de vie est <b>notre choix</b>. Les deux nombres ne se calculent pas du tout de la même façon.</p></div>`);
+ $('xsout').innerHTML=`<div class="xgrid">${cards.join('')}</div><p class="small muted">Le zodiaque chinois est laissé de côté ici : son année commence début février, et il faut l’outil complet pour la trancher. Les méthodes symboliques sont des miroirs sans validation scientifique.</p>`}
+
+/* ===DÉMARRAGE=== */
+if(S.bd&&parseD(S.bd)&&LS(KEY))showRes();else intro();
+}
+</script>
+</body></html>

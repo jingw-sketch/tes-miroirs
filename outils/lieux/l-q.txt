@@ -1,0 +1,1717 @@
+Guangzhou	Cantao|Canton|Fan-yu|Guanchjou|Guanchzhou|Guanczou|Guand'ou|Guandzhou|Guandzou|Guangdzou|Guangdzov|Guangjow|Guangsu|Guangzhou Shi|Guanzhou|Guong-ciu|Gvangjcouh|Gwong Zau|Hiroshu|Kanton|Kantono|Kng-chiu-chhi|Kong-chu-su|Koshu|Kouan'nktsoou|Kouang-chou|Kuang-chou|Kuang-chou-shih|Kwang-chowfu|Kwangchow|Kwangtsjou|Kwong Chau|P'an-yu|Puyun|Quancheum|Quancjou|Quang Chau|Shengcheng|广州|広州|廣州	23.117	113.25	CN	Guangdong	16096724	Asia/Shanghai
+Kinshasa	Kincasa|Kinchasa|Kinchassa|Kinsas|Kinsasa|Kinsaso|Kinshase|Kinsjasa|Kinszasa|Kinxasa|Leopoldstad|Leopoldville|Quinxassa|金夏沙|金沙薩|雷堡城	-4.328	15.314	CD	Kinshasa	16000000	Africa/Kinshasa
+Qingdao	Cching-tao|Ch'ing-tao|Ch'ing-tao-shih|Chheng-to-chhi|Chindao|Ching-do|Cindao|Cingdao|Cjindao|Csingtao|Qingdao Shi|Sindao|Thanh GJao|Thanh Đảo|Tsin'nktao|Tsingtao|Tsingtau|青岛|青島	36.065	120.38	CN	Shandong	7172451	Asia/Shanghai
+Quezon City	Ciudad Quezon|Keson-Siti|Kezon Siti|Kezonurbo|Lungsod Quezon|Quezon|Quezon-Stadt|奎松	14.649	121.051	PH	Metro Manila	3084270	Asia/Manila
+Guiyang	Goi-iong|Guejang|Guejjan|Guijang|Guijangas|Guijango|Guiyang Shi|Gujjan|Guyan|Guyyan|Gveiyangz|Kuei-chu|Kuei-yang|Kuei-yang-shih|Kuej-jang|Kui-iong-chhi|Kweichu|Kweiyang|Kweiyangfu|Queiyanga|Quy Duong|Quyinq|貴陽|贵阳	26.583	106.717	CN	Guizhou	3037159	Asia/Shanghai
+Quito	Kita|Kitas|Kito|Kitu|Kuito|Quitu|Quitum|San Francisco de Quito|基多	-0.23	-78.525	EC	Pichincha	2781641	America/Guayaquil
+Gujranwala	Gajranvala|Gudzhranvala|Gudzranvala|Gudzranwala|Gujranvala|Qucranvala|古杰兰瓦拉	32.156	74.187	PK	Punjab	2511118	Asia/Karachi
+Huai'an	Ch'ing-chiang|Ch'ing-chiang-p'u|Ch'ing-chiang-shih|Chuaj-an|Huai-yin|Huai-yin-ch'eng|Huai-yin-hsien|Huai-yin-shih|Hwaiyin|Hwaiyin-hsien|Khuajan|Qingjiang|Tsingkiangpo|Tsinkiangpu|淮安	33.589	119.019	CN	Jiangsu	2494013	Asia/Shanghai
+Queens	Borough of Queens|Comte de Queens|Condado de Queens|Kvino|Queens County	40.681	-73.837	US	New York	2316841	America/New_York
+Gaziantep	Aintab|Antep|Ayintap|Ayıntap|Dilok|Gazi-Ayintap|Gaziantepa|Gaziantepas|Gaziantepo|Gazijantehp|Gazijantep|Guaziantep|Nkaziantep|Qazianteb|Qaziantep|加濟安泰普	37.059	37.383	TR	Gaziantep	2222415	Europe/Istanbul
+Qingyang	庆阳	35.71	107.645	CN	Gansu	2125400	Asia/Shanghai
+Qingyuan	Cching-juean|Ch'ing-yuan|Ch'ing-yuan-hsien|Chheng-oan-chhi|Chhin-yen-su|Ching-uong|Cinujuan'|Qingcheng|Thanh Vien|Tsingyuan|Tsingyun|Tsingyunhsien|Čching-jüan|清远|清遠	23.7	113.033	CN	Guangdong	1738424	Asia/Shanghai
+Santiago de Querétaro	Ciudad Queretaro|Kepetapo|Keretaro|Queretaro|Queretaro City|Queretarum|Sant'jago-de-Keretaro|Santiago Tlachco|Santiago nte Keretaro|Santiagu di Queretaro|Santijago de Keretaro|Santjago de Keretaras|克雷塔罗	20.588	-100.388	MX	Queretaro	1594212	America/Mexico_City
+Philadelphia	Coaquannock|Fi-sang|Filadehl'fija|Filadel'fi|Filadel'fij|Filadel'fija|Filadelfia|Filadelfiae|Filadelfie|Filadelfii|Filadelfijo|Filadelfio|Filadelfiya|Filadelfiye|Ga-na-ta-jen-go-na|Phila|Philadelpheia|Philadelphie|Philly|Quequenakee|費城|费城	39.952	-75.164	US	Pennsylvania	1573916	America/New_York
+Guilin	Garadskaja akruga Gujlin'|Guejlin|Guilin Shi|Gujlin|Gveilinz|Kuei-lin|Kuei-lin-shih|Kuej-lin|Kui-lim-su|Kweilin|Kweilin-hsien|Lin-kuei|Lin-kuei-hsien|Lin-kwei|Ling-ch'uan|Que Lam|桂林	25.28	110.296	CN	Guangxi	1572300	Asia/Shanghai
+Quetta	Ketta|Kotah|Kueta|Kveta|Kveto|Kvetta|Kwatah|Kweta|Shal|Shalkot|奎達	30.184	67.001	PK	Balochistan	1565546	Asia/Karachi
+Astana	Ak-Mola|Akmolins'k|Aqmola|Astano|Asztana|Bozok|Cilinograd|Noer-Soeltan|Nour-Soultan|Nur-Soltan|Nur-Sultan|Nur-Sultano|Ostona|Qaraotkel|Tselinograd|阿斯塔纳	51.18	71.446	KZ	Astana Qalasy	1544142	Asia/Almaty
+Quanzhou	Cchuean-cou|Ch'uan-chou|Ch'uan-chou-shih|Chhien-chu-su|Chin-chiang|Chin-chiang-hsien|Chinchew|Chinchu|Choan-chiu-chhi|Chuanchowfu|Chueenju shehiri|Chüenju shehiri|Ciong-ciu|Ciuandzou|Cjuan'chzhou|Quantsjou|Tsin-chiang|Tsingkianghsien|Tsinkiang|Tuyen Chau|Zaitun|Zayton|Čchüan-čou|泉州	24.914	118.586	CN	Fujian	1469157	Asia/Shanghai
+Kyoto	Kejuots|Kijota|Kiotas|Kioto|Kjoto|Kyoto-shi|Kyotu|Kyotum|Lungsod ng Kyoto|Quioto|京都	35.021	135.754	JP	Kyoto	1463723	Asia/Tokyo
+Kayseri	Caesarea|Caesarea in Cappadocia|Casarea|Cearee|Cesarea|Cesarea de Capadocia|Cesarea in Cappadocia|Cesaree|Eusebeia|Kaisareia|Kaisaria|Kaisarie|Kaisarije|Kaiseri|Kaiseris|Kaizarie|Kajseri|Kajsery|Khuajseri|Mazaca|Qaisariye|Qayseri|開塞利	38.732	35.485	TR	Kayseri	1452458	Europe/Istanbul
+Karaj	Heredi|Karadj|Karadje|Karadsch|Karadz|Karadzs|Karago|Karatz|Karej|Kerec|Keredi|Keredzas|Keredzh|Kerezh|Leredi|Qasabeh-e Karaj|卡拉季	35.833	50.992	IR	Alborz	1448075	Asia/Tehran
+Konya	Conia|Gonia|Iconio|Iconium|Ikonio|Ikoniow|Ko'niya|Kon'ja|Koni|Konia|Konieh|Konija|Konjao|Kuniyah|Kuon'ja|Qonia|Qonya|Qonye|科尼亞	37.871	32.485	TR	Konya	1433861	Europe/Istanbul
+Jinjiang	Ceng-gong|Ch'ing-yang|Ch'ing-yang-chen|Chin-chiang|Chin-kang-chhi|Czin'czjan|Jinjiang Shi|Qingyang|Qingyang Zhen|Tan Giang|Tsin-kong-su|晉江|晋江|青阳	24.82	118.574	CN	Fujian	1416151	Asia/Shanghai
+Qujing	Cchue-ting|Ch'u-ching|Ch'u-ching-hsien|Chiu-ch'u-ching|Cjujczin|Khiok-cheng-chhi|Khuc Tinh|Ku-tsing-fu|Kuoh-ceng|Kutsing|Kutsinghsien|Nan-ning|Qujing Hiria|Čchü-ťing|曲靖	25.483	103.783	CN	Yunnan	1408500	Asia/Shanghai
+Gwangju	Gouanjou|Gwangju Kong-hek-chhi|Gwangju-si|Koshu|Kosyu|Kuandzhu|Kuangju|Kuangjuo|Kvandzhu|Kvandzu|Kvangdzsu|Kvangdzu|Kvanju|Kvanzhe|Kwang-choo|Kwang-dschu|Kwangdzu|Kwangju|Quansua|光州|光州广域|光州広域|光州廣域	35.155	126.916	KR	Gwangju	1401235	Asia/Seoul
+Guadalajara	Atemaxac|Gouadalachara|Guadalajara i Jalisco|Guadalakhara|Guadalaxara|Gvadalachara|Gvadalahara|Gvadalaharo|Gvadalakhara|Gvadalakharae|Qvadalaxara|瓜达拉哈拉	20.677	-103.347	MX	Jalisco	1385629	America/Mexico_City
+Qinzhou	Cchin-cou|Ch'in|Ch'in-chou|Ch'in-chou-chen|Ch'in-chou-chuang-tsu-tzu-chih-hsien|Ch'in-hsien|Chinchow|Cin'chzhou|Ginhcouh|Kham Chau|Khim-chiu-chhi|Khim-chu-su|King-ciu|Yamchow|Yamhsien|欽州|钦州	21.982	108.651	CN	Guangxi	1296300	Asia/Shanghai
+Qingpu	Ch'ing-p'u|Ch'ing-p'u-hsien|Tsingpi hsien|Tsingpu|Tsingpu hsien|青浦	31.154	121.114	CN	Shanghai	1271424	Asia/Shanghai
+Kazan	Casanum|Caza|Kaasan|Kasa|Kasan|Kazan' osh|Kazana|Kazane|Kazani|Kazanj|Kazano|Khuazan|Khusan|Kozan'|Kuazan|Kuzon|Qazan|Qozon|喀山	55.789	49.122	RU	Tatarstan	1243500	Europe/Moscow
+Karbala	Karbalaa|Karbalo|Karbila|Karmpala|Kerbala|Kerbela|Meshed Hussain|Meshed Hussein|Nainawa|Qerbelaja|Shathi'ul-Furat|Vilojati Karbalo|卡爾巴拉	32.616	44.025	IQ	Muhafazat Karbala'	1218732	Asia/Baghdad
+Barranquilla	Barankil'ja|Barankila|Barankilija|Barankilijo|Barran'kigia|Barrancas de San Nicolas|Barrankil'ja|Barrankilya|Barranquilha|Killa|La Arenosa|Quilla|巴兰基亚|巴冷基也	10.969	-74.781	CO	Atlantico	1206319	America/Bogota
+Guigang	Goi-geng|Guicheng|Guixian|Gujgan|Gveigangj|Kuei|Kuei-hsien|Kuej-kang|Kui-kang-chhi|Kui-kong-su|Kweihsien|Quy Cang|貴港|贵港	23.116	109.595	CN	Guangxi	1086327	Asia/Shanghai
+Jerusalem	Aelia Capitolina|Al Quds|Al-Kuds|Al-Qudis|Al-Qudıs|Ariel|Baitul Maqdis|Baitulmuqaddis|Bajtul Makudis|Bayt al-Maqdis|Bayt al-Muqaddas|Cherusalem|City of David|Colonia Aelia Capitolina|Djeruzalem|El Kuds|El Quds esh Sherif|Erusagem|Erusalim|Geruesalem|Gerusalem|Gerusalemme|Gierusalemme|Girusalemmi|Herusale|Herusalem|Hierosolyma|Hierousalem|Hierusalem|Hiruharama|IJerusalem|Ia-lo-sak-leng|Ia-lo-sat-leng|Iarusaileim|Iebous|Iebus|Ierosolyma|Ierousalem|Ierousalimu|Ierusalem|Ierusalema|Ierusalim|Ir David|Ir Ha-Qdoosha|Ir Ha-Qodesh|Iyerusalim|Jarusalen|Jeriwsalem|Jerozale|Jerozolema|Jerozolima|Jerusalemi|Jerusalemo|Jerusalemu|Jerusalen|Jerusalim|Jeruusalemm|Jeruzale|Jeruzalem|Jeruzaleme|Jeruzalim|Jeruzsalem|Jorsala|Jorsalaborg|Jorsalir|Kouds|Kudues|Kudus|Moria|Morias|Orcalim|Orselim|Quddus|Qudus|Queds|Qüds|Salem|Sion|Solyma|Urselim|Urshalim|Urusalim|Xerusalen|Ya-lu-sat-lang|Yerusalem|Yerusalemi|Yerusalemu|Yerushalayim|Yirushalayim|Zion|耶路撒冷	31.769	35.216	IL	Jerusalem	971800	Asia/Jerusalem
+Quzhou	Cchue-cou|Ch'u|Ch'u-chou|Ch'u-hsien|Ch'u-hsien-ch'eng|Chu-chow|Chuchowfu|Cjujchzhou|Cu Chau|Gu-ciu|Ku-chiu-chhi|Quxian|Čchü-čou|衢州	28.959	118.869	CN	Zhejiang	902767	Asia/Shanghai
+Qom	Dakbayan sa Qom|Ghom|Homo|Kom|Kum|Kum shaary|Kumas|Qum|库姆	34.64	50.876	IR	Qom	900000	Asia/Tehran
+Qiqihar	Ca-ca-hak-i|Ch'i-ch'i-ha-erh|Ch'i-ch'i-ha-erh-shih|Chhe-chhe-ha-ngi-su|Ciciharas|Ciciharo|Cicikar|Cicikhar|Jijihaer|Lung-chiang|Lung-chiang-hsien|Lungkiang|Qiqiha'er|Qiqiha'er Shi|Qiqihar Shi|Qiqihar-chhi|Te Te Cap Nhi|Tsitsihar|Zizikar|チチハル|齊齊哈爾|齐齐哈尔	47.339	123.962	CN	Heilongjiang	882364	Asia/Shanghai
+Cochabamba	Ciudad Cochabamba|Kocabamb|Kocabamba|Kochabamba|Kuchawampa|Quchapampa|科恰班巴	-17.382	-66.16	BO	Cochabamba	841276	America/La_Paz
+Zarqa	Az Zarqa'|Ehz-Zarka|Kalaat el Zerka|Qal'at az Zarqa'|Zarka|Zerka|扎尔卡	32.073	36.088	JO	Zarqa	792665	Asia/Amman
+Qinhuangdao	Cchin-chuang-tao|Ch'in-huang-tao|Ch'in-huang-tao-shih|Chin-hong-to-chhi|Ching Wang Tao|Chinwangtao|Chinxuangdaw shehiri|Cin'khuandao|Cing-huong-do|Cinhuangdao|Cinhuangdauo|Cinkhuangdao|Cjinhuandao|Tan Hoang GJao|Tần Hoàng Đảo|秦皇岛|秦皇島	39.941	119.589	CN	Hebei	759718	Asia/Shanghai
+Denver	Dehnver|Denber|Denvr|Denver County|Denvera|Denveres|Denveris|Denverium|Denvero|Denwer|Mile-High City|Ntenver|Queen City of the Plains|Saint Charles|The Mexican Diggings|The Spanish Diggings|丹佛	39.739	-104.985	US	Colorado	729019	America/Denver
+Kikolo	Quicolo	-8.781	13.334	AO	Luanda	728205	Africa/Luanda
+Glasgow	Glascho|Glaschu|Glasgovo|Glasgua|Glaskobe|Glazga|Glazgas|Glazgo|Glazgos|Glazgou|Glazgov|Glazgova|Glazgua|Glesga|Kak-la-su-ko|Qlazqo|格拉斯哥	55.865	-4.258	GB	Scotland	626410	Europe/London
+Kermanshah	Bahtaran|Bakhtaran|Kermansah|Kermansaho|Kermanschah|Kermanshahan|Kermanshakh|Kirmansah|Kirmasan|Province de Kermanshah|Provincia de Kermanshah|Provinco Kermansah|Qahremanshahr|克尔曼沙赫	34.314	47.065	IR	Kermanshah	621100	Asia/Tehran
+Shekhupura	Qila Sheikhupura|Sekhupura|Sheikhu Pura|Sheikkhupura|Shekkhupura|謝胡布爾	31.713	73.986	PK	Punjab	591424	Asia/Karachi
+Québec	Altepetl Quebec|Bandaraya Quebec|Cathair Quebec|Ciutat de Quebec|Jiji la Quebec|Kebec Vile|Kebek|Kebeko|Kebeku|Kebekurbo|Kempek|Kevek tava|Kota Quebec|Kuehbehk|Kvebek|Kvebeka|Kvebekas|Kwebek|Kwebek Shehiri|Lungsod ng Quebec|Quebec Ceety|Quebec City|Quebec Hiria|Quebec llaqta|Quebec-chhi|Quebec-su|Quebecborg|Quebecceaster|Quebecstad|Quebecum urbs|Siudad ti Quebec|Tchubec|Thanh pho Quebec|Vila de Quebec|Ville de Quebec|魁北克	46.812	-71.215	CA	Quebec	531902	America/Toronto
+Qionghai	Ch'iung-hai|Ch'iung-tung|Ch'iung-tung-hsien|Chia-chi|Chia-chi-chen|Chia-chi-shih|Jiaji|Jiaji Zhen|Kachek|Katchek|Qionghai Shi|嘉积|琼海|瓊海	19.242	110.464	CN	Hainan	528238	Asia/Shanghai
+Kandahār	Candahar|Kandagar|Kandaharo|Kandehar|Kandhar|Qandahar|Qandahor|坎大哈	31.613	65.71	AF	Kandahar	523300	Asia/Kabul
+Qui Nhon	Ki N'on|Kin-hon|Kui Nkhon|Kuinjon|Kwinhon|Qui Nhan|Quinn Yan|Quinton|Quy Nhon|歸仁	13.776	109.224	VN	Binh Dinh	519208	Asia/Ho_Chi_Minh
+Guangyuan	Guangjuen|Guanujuan'|Guong-nguong|Jialing|Kong-goan-chhi|Kuan-yuan|Kuang-juean|Kuang-jüan|Kuang-yuan|Kuang-yuan-hsien|Kwangyuan|Kwangyuanhsien|Quang Nguyen|广元|広元|廣元	32.442	105.823	CN	Sichuan	516424	Asia/Shanghai
+Kashgar	K'a-shih|K'o-shih|Kachgar|Kaixgar|Kaschgar|Kasgar|Kasgara|Kasgaras|Kash|Kashgar Kona Shahr|Kashgar Kone Shahr|Kashi|Kashi Shi|Kashkar|Kasjgar|Kaszgar|Kaxgar|Kona Shahr|Qashqar|Qasqar|Qeshqer|Qeshqer Shehiri|Shu-fu|Su-fu|カシュガル|喀什	39.467	75.987	CN	Xinjiang	506640	Asia/Urumqi
+Karagandy	Karaganda|Karagandi|Karganda|Qaraganda|Qaragandi|Qaraghandy|Qarağandı	49.802	73.102	KZ	Qaraghandy	497777	Asia/Almaty
+Gdańsk	Danceke|Dancigo|Dantsic|Danzica|Danzig|Gdanjsk|Gdanska|Gdanskas|Gdunsk|Gedanum|Gothiscandza|Gudan'sku|Gydanysg|Nkntansk|Qdansk|格但斯克	54.352	18.649	PL	Pomeranian Voivodeship	487371	Europe/Warsaw
+Kima Kieza	Quima Quieza	-8.834	13.295	AO	Luanda	428855	Africa/Luanda
+Cusco	Ciudad del Cuzco|Cosco|Cuschum|Cuscu|Cuzco|Kousko|Kuska|Kuskas|Kusko|Qusqu|庫斯科	-13.532	-71.967	PE	Cusco	428450	America/Lima
+Oakland	Oakland i California|Okland|Oklandas|Oklend|Oklenda|Oouklant|Oukland|Ouklend|Quercupolis|奥克兰|奧克蘭	37.804	-122.271	US	California	419267	America/Los_Angeles
+Quận Mười		10.768	106.666	VN	Ho Chi Minh City	399000	Asia/Ho_Chi_Minh
+Kollam	Coilum|Coulao|Desinganadu|Kolam|Kolamo|Kullamalai|Kvilon|Quilon|奎隆	8.881	76.585	IN	Kerala	367107	Asia/Kolkata
+Kyzylorda	Ak-Mechet|Fort Perovskij|Fort Perovsky|Khizilorda|Kizilorda|Kizilornta|Kozolorda|Kuzulorda|Kyzylarda|Kyzyłorda|Kzyl-Orda|Kızılorda|Perovsk|Qizilo'rda|Qysylorda|Qyzylorda|Qızılorda|克孜勒奧爾達	44.853	65.509	KZ	Qyzylorda	354800	Asia/Qyzylorda
+Quelimane	Kelimane|Kelimaneh|克利馬內	-17.879	36.888	MZ	Zambezia	349842	Africa/Maputo
+Qitaihe	Ch'i-ho-ho|Ch'i-t'ai-ho|Taihe|Taihecun|七台河|太和|太河	45.768	130.995	CN	Heilongjiang	345033	Asia/Shanghai
+Ḩadā’iq al Qubbah	Garden City|Qubba Garden City|Qubba Gardens|Qubbah Gardens	30.088	31.284	EG	Muhafazat al Qahirah	339612	Africa/Cairo
+Qazvin	Dakbayan sa Qazvin|Gazvin|Kazvin|Kazvinas|Kazwin|Kuazvin|Qazwen|加兹温	36.269	50.004	IR	Qazvin	333635	Asia/Tehran
+Quận Mười Một		10.764	106.644	VN	Ho Chi Minh City	332536	Asia/Ho_Chi_Minh
+Cincinnati	Cincinnatopolis|Covalts Station|Cyncynaci|Fort Washington|Losantiville|Porkopolis|Queen City|Queen City of the West|Sinsinati|Sinsinatis|Sinsinato|Sinsinatti|Sinsinnati|辛辛那提	39.127	-84.514	US	Ohio	311097	America/New_York
+Qods	Karaj|Qal'eh Hasan|Qal'eh-ye Hasan Khan|Shahr-e Qods|Shahrak-e Qods	35.721	51.109	IR	Tehran	309605	Asia/Tehran
+Kashan	Cassan|Kasan|Qashan	33.982	51.428	IR	Isfahan	304487	Asia/Tehran
+Graz	Grac|Graca|Gracas|Graco|Gradac|Gradec|Graecia|Gratz|Nkrats|Qras|Styrsky Hradec|格拉茨	47.067	15.442	AT	Styria	303270	Europe/Vienna
+Grozny	Dzhokhar|Dzhokhargala|Dzohar|Dzohhar|Dƶohargala|Dƶoxar|Grosni|Grosnij|Grosny|Grozna|Groznai|Groznas|Grozni|Groznii|Groznij|Grozniy|Grozno|Groznoi|Groznyi|Groznyj|Groznyy|Groznıy|Nasongi|Nkrozny|Novyj Hutor|Qrozni|Qroznı|So'lzh-GIala|So'lzha-GIala|Soelz-Ghala|Soelƶ-Gala|Soelƶa-Gala|Sölž-Ghala|Sölƶ-Ġala|Sölƶa-Ġala|Ƶovhar-Gala	43.312	45.689	RU	Chechnya	297137	Europe/Moscow
+Anchorage	Alaska City|An'koreitz|Ancoraria|Angits|Ankoric|Ankoridz|Ankoridza|Ankoridzas|Ankoridzh|Ankorigo|Ankorij|Ankorydzh|Ankuridzh|Brownville|Dgheyay Kaq'|Enkoridz|Kisagvik|Port Woodrow|Qatuk'e'usht|Ship Creek|Tan|Ves Dnaghildeqt|Woodrow|安克拉治	61.218	-149.9	US	Alaska	289600	America/Anchorage
+Greensboro	Grijnsburo|Grinsboras|Grinsboro|Grynsbara|Qrinsboro|格林斯伯勒	36.073	-79.792	US	North Carolina	285342	America/New_York
+Qibao	Ch'i-pao|Ch'i-pao-chen|七宝	31.153	121.357	CN	Shanghai	283352	Asia/Shanghai
+Quảng Ngãi	Kang Ngei|Kong-ngi-su|Kuang Ngaj|Kvang Ngaj|Kwang Ngai|Thanh pho Quang Ngai|Vilojati Kuang Ngaj|廣義	15.12	108.792	VN	Quang Ngai	278496	Asia/Ho_Chi_Minh
+Qarshi	Bek Budi|Karaki|Karchi|Karshi|Karshy|Karsi|Karsio|Karsis|Karsji|Karszy|Kharsh khot|Qarsi|Qarşı|卡爾希	38.861	65.789	UZ	Qashqadaryo	278300	Asia/Samarkand
+Quận Sáu		10.747	106.649	VN	Ho Chi Minh City	271050	Asia/Ho_Chi_Minh
+Quilmes	Kil'mes|Kilmesas|基尔梅斯	-34.721	-58.255	AR	Buenos Aires	262379	America/Argentina/Buenos_Aires
+Qo‘qon	Kokand|Kokandas|Qo'qon|Quqon	40.529	70.942	UZ	Fergana	259700	Asia/Tashkent
+Gdynia	Civitas Gdinensis|Gdina|Gdingen|Gdinio|Gdinja|Gdinya|Gdyna|Gdyne|Gdynja|Gotenhafen|Gothenhafen|Kak-ten-ni-a|Nkntinia|Qdinya|Qdınya|格丁尼亚	54.519	18.532	PL	Pomeranian Voivodeship	257000	Europe/Warsaw
+Qina	Caene|Kena|Keneh|Qana|Qena	26.164	32.727	EG	Qina	252883	Africa/Cairo
+Qarchak		35.429	51.578	IR	Tehran	251834	Asia/Tehran
+Hami	Chamil|Ha-mi-ch'eng-chen|Ha-mi-chen|Ha-mi-hsien|Ha-mi-shih|Kamil|Kha-mi|Khamil|Komul|Koumoul|Kumul|Qomul|Qumul|クムル|哈密地|哈密	42.834	93.506	CN	Xinjiang	246373	Asia/Urumqi
+Gaborone	Gabaroneh|Gaberones|Gaberones Village|Gaberono|Gaboron|Gaboronas|IGaborone|Nkamporone|Qaborone|嘉柏隆里|嘉波隆里	-24.655	25.909	BW	South East	246325	Africa/Gaborone
+Groningen	Chronin'nken|Greunienge|Grins|Groninga|Groninge|Groningena|Groningenas|Groningue|Grunneng|Qroningen|Vilojati Groningen|フローニンゲン|格罗宁根	53.219	6.567	NL	Groningen	244807	Europe/Amsterdam
+Glendale	Glendehjl|Glendeilas|Glendejl|Nklenteil|Qlendeyl|格蘭岱爾	33.539	-112.186	US	Arizona	240126	America/Phoenix
+Horlivka	Gorlauka|Gorlivka|Gorlovk|Gorlovka|Gorlovko|Gorlowka|Gorłówka|Horliwka|Qorlivka|戈爾洛夫卡	48.3	38.017	UA	Donetsk	239828	Europe/Kyiv
+Qingzhou	Ch'ing-chou|Cinchzhou|I-tu|I-tu-hsien|Tsingchow|Tsingchowfu|Yidu|Yitu	36.697	118.48	CN	Shandong	236406	Asia/Shanghai
+Granada	Girnata|Grana|Granado|Granata|Grenada|Grenade|Grenado|Grenayd|Gırnata|Lungsod ng Granada|Qranada|格拉纳达|格林纳达	37.188	-3.607	ES	Andalusia	233532	Europe/Madrid
+Điện Bàn	Dien Ban|Kwang Nam|Quang Nam|Vinh Dien|Vĩnh Điện	15.889	108.254	VN	Quang Nam	226564	Asia/Ho_Chi_Minh
+Cà Mau	Camo|Cu Mau|Ka Mau|Kamao|Quan Long|Quang Long|Song Kualon	9.177	105.152	VN	Ca Mau	226372	Asia/Ho_Chi_Minh
+Quthbullapur	Qutubullapur|库特布尔拉普尔|庫特布爾拉普爾	17.501	78.458	IN	Telangana	225816	Asia/Kolkata
+Quận Ba		10.775	106.686	VN	Ho Chi Minh City	220375	Asia/Ho_Chi_Minh
+Quevedo	Kevedas|Kevedo|克韋多	-1.029	-79.463	EC	Los Rios	213842	America/Guayaquil
+Quilicura	Kilikura|基利库拉	-33.368	-70.714	CL	Santiago Metropolitan	210410	America/Santiago
+Kostanay	Kostanai|Kostanaj|Kostanajus|Kustanai|Kustanaisk|Kustanaj|Kustanay|Nikolayevsk|Qo'stanay|Qostanai|Qostanaj|庫斯塔奈	53.214	63.625	KZ	Qostanay	210000	Asia/Qostanay
+Gunan	Ch'i-chiang|Ch'i-chiang-hsien|Chi-kiang|Gunan Zhen|Kikiang|Kikianghsien|Qijiang|Qijiang Xian|古南|綦江	29.023	106.648	CN	Chongqing	208010	Asia/Shanghai
+Qā’em Shahr	Shahabad|Shahi	36.467	52.868	IR	Mazandaran	204953	Asia/Tehran
+Al Khums	Al Hums|Al Jums|Al-Chums|Ehl'-Khums|El Choms|El Hums|El Xums|Homs|Humsas|Khoms|Khums|Kums|Labdah|Lebda|Qabilat al Khums|Əl-Khums|胡姆斯	32.649	14.262	LY	Al Marqab	201943	Africa/Tripoli
+Cajamarca	Caxamarca|Kachamarka|Kajamarka|Kakhamarka|Kasamarko|Kashamarka|Qajamarka|Qashamarka|卡哈馬卡	-7.164	-78.5	PE	Cajamarca	201329	America/Lima
+Petropavl	Kazakh|Kizilyar|Kızılyar|Petropavel|Petropavla|Petropavlas|Petropavlovs'k|Petropawl|Petropawlowsk|Petropawł|Pietropawlowsk|Pietropawłowsk|Qizilzhar|Qyzyljar|彼得罗巴甫尔	54.873	69.151	KZ	Soltustik Qazaqstan	200920	Asia/Almaty
+Qadirpur Ran		30.292	71.672	PK	Punjab	200000	Asia/Karachi
+Quận Bốn		10.767	106.706	VN	Ho Chi Minh City	199329	Asia/Ho_Chi_Minh
+Quận Năm		10.756	106.667	VN	Ho Chi Minh City	187510	Asia/Ho_Chi_Minh
+Kırıkkale	Kirikale|Kirikkale|Kurukkale|Kyrykale|Kyrykkale|Qirixqele|Qırıxqele|克勒克卡萊	39.845	33.506	TR	Kirikkale	186960	Europe/Istanbul
+Al Qāmishlī	Al-Kamishly|Ehl'-Kamyshly|El Qamishliye|Kamechlie|Kamichlieh|Kamischli|Kamishli|Kamishlie|Kamisli|Qameshli|Qamichli|Qamichliyah|Qamichliye|Qamischli|Qamishliyah|Qamisli|Qamislo|Qamışlı	37.052	41.231	SY	Al-Hasakah	184231	Asia/Damascus
+Quarto Oggiaro	Oggiaro	45.513	9.143	IT	Lombardy	182118	Europe/Rome
+Quetzaltenango	Kecaltenangas|Kecaltenango|Kesal'tenango|Ketsaltenan'nko|Ketzaltenango|Quetzaltenanco|Quexaltenango|Quezaltenango|克薩爾特南戈	14.845	-91.523	GT	Quetzaltenango	180706	America/Guatemala
+Qianjiang	Ch'ien-chiang|Ch'ien-chiang-hsien|Chien-kou|Juan'lin'|Tsienkiang|Yuanlin|Yuanlin Jiedao|园林	30.421	112.892	CN	Hubei	179079	Asia/Shanghai
+Gulu	Gul|Nkoulou|Qulu|古盧	2.775	32.299	UG	Northern Region	177400	Africa/Kampala
+Karaman	Ak Yokus|Darende|Garaman|Karamana|Karamanas|Kuaraman|Laranda|Laranta|Qereman|卡拉曼	37.181	33.215	TR	Karaman	175390	Europe/Istanbul
+Quillacollo	Ciudad Quillacollo|Ciudad de quillacollo|Kijakolo|Kil'jakol'o|Kiljakoljas|Kiljakoljo|Killaqullu|Kouilakolo|Kviljakoljo|基亞科約	-17.392	-66.278	BO	Cochabamba	172405	America/La_Paz
+Ouargla	Quargla|Uargla|Varcla|Warkala|Warqla|瓦尔格拉	31.949	5.325	DZ	Ouargla	169928	Africa/Algiers
+Kunduz	Kondoz|Konduz|Kundus|Kunduz khot|Kunduzas|Qonduz|Qunduz|Shahr-e Qondoz|昆都士	36.729	68.857	AF	Kunduz	161902	Asia/Kabul
+Tacheng	Ch'ukuchak|Chochek|Chuguchak|Chuguchalk|Chuguchuk|Qoqek|T'a-ch'eng-chen|T'a-ch'eng-hsien|T'a-erh-pa-ha|T'a-erh-pa-ha-t'ai|Tachen|Tacheng Xiang|Tachzn|Tahcheng|Tancheng|Tarbagatai|Tchougoutchak|Tchuruchak|塔城	46.745	82.958	CN	Xinjiang	161037	Asia/Urumqi
+Grenoble	Gratianopolis|Grehnobl'|Grelibre|Grenobel|Grenobl|Grenoblis|Grenoblo|Grenobul|Nkrenompl|Qroenobl|Qrönobl|格勒诺布尔	45.179	5.715	FR	Isère	158552	Europe/Paris
+Qalyub	Kal'jub|Kalyub|Qaliub	30.179	31.206	EG	Muhafazat al Qalyubiyah	156363	Africa/Cairo
+Yizhou	Ch'ing-yuan|Ch'ing-yuan-chen|I-shan|I-shan-hsien|I-shan-hsien-ch'eng|Kingyuan|Qingyuan|Yishan|宜州	24.5	108.667	CN	Guangxi	155872	Asia/Shanghai
+Kırşehir	Justinianopolis|Kirsechir|Kirsehir|Kirshahr|Kirshehr|Kirshekhir|Kurshekhir|Kyrshehkhir|Kyrshekhir|Kyryshekhir|Mocissus|Mokissus|Qirseher|Qırşeher|克爾謝希爾	39.146	34.164	TR	Kirsehir	150700	Europe/Istanbul
+Queimados		-22.716	-43.555	BR	Rio de Janeiro	149093	America/Sao_Paulo
+Melitopol	Kiz-Jar|Kyzyl-Yar|Melitopil'|Melitopoli|Melitopolj|Novoalexandrovka|Novooleksandrivka|Qiz Yar|Qız Yar	46.847	35.382	UA	Zaporizhia	148851	Europe/Kyiv
+Pécs	Cinquechiese|Fuenfkirchen|Funfkirchen|Hird|Magyarurugy|Malom|Meced Sabolc|Mecek Sabolc|Mecsekalja|Mecsekszabolcs|Nadapipad|Nadarpad|Nagyarpad|Paetkostolie|Patacs|Pec|Peca|Pecas|Pech|Pechuj|Pechukh|Pecuh|Pecuj|Pecuy-|Pecz|Pets|Päťkostolie|Quinque Ecclesiae|Racvaros|Somogy|Sopianae|Vasas|佩奇	46.076	18.228	HU	Baranya	145347	Europe/Budapest
+Qianjiang	Chengxi|Chengxi Jiedao|城西|黔江	29.533	108.775	CN	Chongqing	143727	Asia/Shanghai
+Ghardaïa	Gardaia|Gardaja|Gardaya|Ghardaja|Jimbo ya Ghardaia|Qardaya|Rhardaia|Tagerdayt|盖尔达耶	32.491	3.673	DZ	Ghardaia	142913	Africa/Algiers
+Kamālshahr	Kamalabad|Qarantineh-ye Kamalabad	35.862	50.874	IR	Alborz	141669	Asia/Tehran
+Ghazni	Gazna|Gazni|Qazni|Shahr-e Ghazni	33.554	68.421	AF	Ghazni	141000	Asia/Kabul
+Qeładizê	Dizah|Qala Diza|Qala Dizeh|Qaladiz|Qaladizay|Qaladizi|Qaladza|Qeladize	36.183	45.13	IQ	As Sulaymaniyah	140688	Asia/Baghdad
+Al Hindīyah	Hindiya|Qada' al Hindiyah|Tuwairij|Tuwairji|Tuwayrij	32.542	44.225	IQ	Muhafazat Karbala'	139578	Asia/Baghdad
+Kairouan	Al Qayrawan|Al-Kayrawan|Cairuao|Kairuan|Kairuanas|Kairwan|Kajruan|Kajruano|Kayravan|Keruan|Qairawan|Qairouan|Qairwan|Qayravan|Qayrawan|Qayruvon|凯鲁万	35.678	10.096	TN	Al Qayrawan	139070	Africa/Tunis
+Xiayang	Qingpu Qu|Xiayang Jiedao|夏阳|青浦	31.15	121.116	CN	Shanghai	137321	Asia/Shanghai
+Shahreẕā	Qomisheh|Qomsheh|Qowmsheh|Qumisheh|Shahriza	32.009	51.864	IR	Isfahan	134952	Asia/Tehran
+Mīāndoāb	Meyandoab|Miandow Ab|Mianduab|Miyandoab|Miyanduab|Qosacay	36.967	46.11	IR	Azarbayjan-e Gharbi	134425	Asia/Tehran
+Al Qurnah	Al Qurna|Qurnah	31.015	47.434	IQ	Basra Governorate	134174	Asia/Baghdad
+Quận Đức Thịnh	GJuc Thinh Sa GJec|Đức Thịnh Sa Đéc	10.31	105.739	VN		132000	Asia/Ho_Chi_Minh
+New Haven	N'ju Khehven|N'ju-Gehjvehn|N'ju-Gejven|N'ju-Khehjven|N'ju-Khejven|Niou Cheiven|Niu Heivenas|Nju Khejvun|Novus Portus|Nuheivena|Nyu Heyven|Queenapick|Quillipiack|Quinnepyooghq|Quinnipiac|Quinnypiock|Quinopiocke|Rodeberg|Rodenburg|紐哈芬|紐希雲|紐黑文|纽黑文	41.308	-72.928	US	Connecticut	130322	America/New_York
+Quilpué	Kil'pueh|基爾普埃	-33.048	-71.442	CL	Valparaiso	130263	America/Santiago
+Zugló	Budapest XIV. keruelet|Budapest XIV. kerület|Budimpeshta XIV okrug|Lerchenfeld|Quan XIV|布达佩斯第十四	47.518	19.105	HU	Budapest	130000	Europe/Budapest
+Copiapó	Kop'japo|Kopiapo|Kopijapo|Kuopejapa|Qhupiyapu|科皮亞波	-27.367	-70.332	CL	Atacama	129280	America/Santiago
+Quibdó	Kibdo|Kimpdo|基布多	5.692	-76.658	CO	Choco	129237	America/Bogota
+Kastamonu	Castamena|Castamon|Castamoni|Castamonu|Castamuni|Kastambul|Kastamoni|Kastamouni|Kastamuni|Kastamuniyah|Qastamuni|Qestamonu|卡斯塔莫努	41.378	33.775	TR	Kastamonu	125622	Europe/Istanbul
+Karabük	Karabiukas|Karabjuk|Karabuek|Karampouk|Qarabuek|Qarabuk|Qerebuk|卡拉比克|卡拉比克省	41.205	32.628	TR	Karabuk	125403	Europe/Istanbul
+Ağrı	Aari|Aarı|Agiri|Agr|Agri|Agry|Agury|Agıri|Ahras|Garagilise|Karakilise|Karakose|Provinsi Agri|Provinsi Ağrı|Qerekose|阿勒	39.715	43.04	TR	Agri	124483	Europe/Istanbul
+Plaridel	Pandi|Quingua|Quinqua	14.887	120.857	PH	Central Luzon	120939	Asia/Manila
+Kwekwe	Hwe Hwe|Kvekve|Que Que|奎奎	-18.928	29.815	ZW	Midlands	119863	Africa/Harare
+Queenstown	EKomani|Kuinstaun|Kvinstaun|昆士敦	-31.898	26.875	ZA	Eastern Cape	118599	Africa/Johannesburg
+Kyzyl	Belotsarsk|Bielorsarsk|Chi-ch'i-erh|K'en-mu-pi-ch'i-erh|Kezelli|Khem Belder|Kizil|Kizil Khoto|Kizila|Kozol|Krasni|Krasnij|Krasny|Krasnyy|Kysyl|Kyzyl Khoro|Kyzyl Khoto|Kyzyl shaary|Kyzylas|Kyzył|Kızıl|Qizil|克孜勒	51.711	94.438	RU	Tyva	116983	Asia/Krasnoyarsk
+Balkh	Bactra|Bactresh|Bakhtar|Balch|Balchas|Balh|Balhika|Balho|Balj|Balx|Bamik|Bazirabad|Belh|Belx|Bkahdi|Daerah Balkh|Quan Balkh|Vazirabad|巴尔赫	36.756	66.897	AF	Balkh	114883	Asia/Kabul
+Qiaotou	Ch'iao-t'ou|Ch'iao-t'ou-chen|Datong Huizu Tuzu Zizhixian|Hsiang-shan|Ta-t'ung|Ta-t'ung-hsien|大通回族土族自治|桥头	36.935	101.674	CN	Qinghai	114712	Asia/Shanghai
+Quezon	Keson|Kiokong	7.73	125.099	PH	Northern Mindanao	114521	Asia/Manila
+Maba	Ch'u-chiang|Ma-pa|Ma-pa-hsu|Qujiang|马坝	24.684	113.598	CN	Guangdong	113609	Asia/Shanghai
+Qūchān	Gochan	37.106	58.51	IR	Razavi Khorasan	111752	Asia/Tehran
+Bokhtar	Kurgan Tjube|Kurgan-Tyube|Qurghan Tyube|Qurghonteppa	37.837	68.778	TJ	Khatlon	110800	Asia/Dushanbe
+Caen	Caam|Cadomum|Cadum|Cadumum|Caem|Cahem|Can|Canz|Caon|Cathim|Catomum|Caðum|Chaam|Chaem|Cham|Kadunum|Kaen|Kan|Kana|Kanas|Quaam|卡昂	49.186	-0.359	FR	Calvados	110624	Europe/Paris
+Gabès	Abes|Gabesas|Gabis|Kabis|Nkampes|Qabes|Qabis|Tacapae|Tacape|加貝斯	33.881	10.098	TN	Qabis	110075	Africa/Tunis
+Qingnian	Lin-ch'ing|Lin-ch'ing-hsien|Lin-ch'ing-shih|Linqing|Lintsing|Lintsingchow|临青|青年	36.841	115.711	CN	Shandong	110046	Asia/Shanghai
+Qal‘at Sukkar	Qalat Sukkar	31.863	46.073	IQ	Dhi Qar	110000	Asia/Baghdad
+Kufa	Al Kufa|Al-Kufah|Cufa|Ehl'-Kufa|Koefa|Koufa|Kufah|Kufe|Qada' al Kufah|库费	32.051	44.44	IQ	An Najaf	110000	Asia/Baghdad
+Sirte	Gasr Zaafran|Macomades-Euphranta|Qasr Sirt|Sert|Siirtee|Sirt|Sirta|Sirto|Surt|Surtaen|Surtas|Surtiaen|Surtiän|Surtän|Syrta|Syrte|Syrti|Szurt|Vilojati Surt|苏尔特|蘇爾特|蘇特	31.209	16.589	LY	Surt	106705	Africa/Tripoli
+Ba Đồn	Ba Don|Quang Trach	17.754	106.424	VN	Quang Binh	106413	Asia/Bangkok
+Jizan	Cizan|Cızan|Djayzan|Djazan|Dzhizan|Gazan|Gizan|Jaizan|Jazan|Jezan|Jizon|Qizan	16.889	42.551	SA	Jizan	105198	Asia/Riyadh
+Kara	Lama|Lama-Kara|Qora	9.551	1.186	TG	Kara	104207	Africa/Lome
+Queluz	Kelouz|Kelusas|Kelush|Keluzh|Queluz i Portugal|克盧什	38.757	-9.255	PT	Lisbon	103399	Europe/Lisbon
+Qurayyat	Al Qurayyat|An Nabk|An Nabk Abu Nakhlah|Gurayat|Nabek	31.332	37.343	SA	Al Jawf	102903	Asia/Riyadh
+Jishou	Ch'ien-ch'eng|Chi-shou|Chi-shou-hsien|Jishou Shi|Kishow|Qianzhou|So-li|乾州|吉首	28.319	109.733	CN	Hunan	102332	Asia/Shanghai
+Queenstown Estate	Queenstown|Queenstown New Town|女皇	1.294	103.802	SG		101480	Asia/Singapore
+Qaşr Bin Ghashīr		32.683	13.183	LY	Tripoli	100069	Africa/Tripoli
+Qincheng	Nan-feng-hsien|Nanfeng|Nanfeng Xian|Qincheng Zhen|南丰|琴城	27.213	116.53	CN	Jiangxi	99987	Asia/Shanghai
+Qubo Saeed Khan		27.874	67.709	PK	Sindh	99308	Asia/Karachi
+Quvasoy		40.297	71.98	UZ	Fergana	96900	Asia/Tashkent
+Xingguo	Ch'in-an|Ch'in-an-hsien|Ch'ing-ang|Qin'an|Qin'an Xian|Tsin'an'|Tsinanhsien|兴国|秦安	34.859	105.669	CN	Gansu	95211	Asia/Shanghai
+Quincy		42.253	-71.002	US	Massachusetts	93618	America/New_York
+Qonce		-32.881	27.394	ZA	Eastern Cape	93072	Africa/Johannesburg
+Quissecula		-11.392	15.092	AO	Cuanza Sul	90000	Africa/Luanda
+Qorveh		35.166	47.806	IR	Kordestan	87953	Asia/Tehran
+Qiongshan	Ch'iung-chou|Ch'iung-shan|Ch'iung-shan-hsien|Hoihow|Kiung chow fu|Kiungchow|Kiungshan|Kiungshan-hsien|Qiongshan Qu|Qiongzhou|琼山	20.009	110.354	CN	Hainan	87657	Asia/Shanghai
+Qaraçuxur		40.397	49.974	AZ	Baki	87349	Asia/Baku
+Qamdo	Ch'a-mu-to|Ch'ang-tu|Ch'ang-tu-hsien|Ch'ang-tu-tsung|Chamdo|Chamudo|Changdu|Chhamdo|昌都	31.13	97.18	CN	Tibet Autonomous Region	86280	Asia/Shanghai
+Qufu	Cchue-fu|Ch'u-fou|Ch'u-fou-hsien|Ch'u-fou-hsien-ch'eng|Ch'u-fu-hsien|Chu-fu|Cjujfu|Csuefu|Csüfu|Khuc Phu|Kinfowhsien|Kufow|Čchü-fu|曲阜	35.597	116.991	CN	Shandong	85144	Asia/Shanghai
+Qūş		25.915	32.763	EG	Qina	84386	Africa/Cairo
+Quixadá		-4.971	-39.015	BR	Ceara	84168	America/Fortaleza
+Qiaoguan	Ch'iao-kuan	36.564	118.884	CN	Shandong	82467	Asia/Shanghai
+Quixeramobim		-5.199	-39.293	BR	Ceara	82177	America/Fortaleza
+Qal‘at Bīshah		20.001	42.605	SA	Mintaqat `Asir	81828	Asia/Riyadh
+Qŭnghirot		43.043	58.839	UZ	Karakalpakstan	80090	Asia/Samarkand
+Zhuangyuan	Ch'i-hsia|Ch'i-hsia-hsien|Qixia|Qixia Shi|Tsisia|庄园|栖霞	37.306	120.827	CN	Shandong	79106	Asia/Shanghai
+Qinggang	Dazihao|Qinggang Jiedao|大字号|青杠	29.468	106.236	CN	Chongqing	78582	Asia/Shanghai
+Quatre Bornes		-20.264	57.479	MU	Plaines Wilhems	77308	Indian/Mauritius
+Qiuji	Ch'iu-chi	33.8	118	CN	Jiangsu	76343	Asia/Shanghai
+Qingquan	Ch'i-shui|Ch'i-shui-hsien-ch'eng|Cincjuan'|Hsi-shui|Hsi-shui-hsien|Kishui-hsien|Qingshui Zhen|Sishui|Xishui|Xishui Xian|浠水|清泉	30.451	115.256	CN	Hubei	76154	Asia/Shanghai
+Huilong	Ch'i-tung|Ch'i-tung-hsien|Chen-yang-shih|Huilong Zhen|Kvidonga|Qidong|Qidong Shi|Wei-tung-chen|Weidong|启动|汇龙	31.811	121.655	CN	Jiangsu	74818	Asia/Shanghai
+Qarasu	Chorgos|Gorgos|Ho-ch'eng|Ho-ch'eng-chen|Ho-ch'eng-hsien|Ho-erh-kuo-ssu|Hoerkwosze|Horgos|Huo'er Guosi|Huo-ch'eng|Huo-erh-kuo-ssu|Kalasu|Khorges|Khorgos|Korgas|Kung-ch'en|Kung-ch'en-ch'eng|Kurgash|Qorghas|卡拉苏|霍尔果斯	44.203	80.416	CN	Xinjiang	71446	Asia/Urumqi
+Quillota		-32.883	-71.249	CL	Valparaiso	67779	America/Santiago
+Caohe	Caohe Zhen|Caojiahe|Ch'i-ch'un|Qichun|Ts'ao-chia-ho|Ts'ao-ho|Ts'ao-ho-chen|Ts'ao-ho-cheng|Ts'ao-ho-chien|漕河	30.23	115.433	CN	Hubei	67370	Asia/Shanghai
+Quartu Sant'Elena		39.229	9.25	IT	Sardinia	66620	Europe/Rome
+Qaraqash	Ha-la-k'a-shih|Ha-la-k'o-shih|Halahashih|K'a-la-k'a-shih|K'o-la-k'o-shih|Kalakashi|Kalakashi Zhen|Kara kash|Kara-kasch|Karakax|Mo-yu-chen|Mo-yu-hsien|Moyu|Qarakash|Qaraqash Baziri|喀拉喀什	37.272	79.734	CN	Xinjiang	66541	Asia/Urumqi
+Wuxi	Ch'i-yang|Ch'i-yang-ch'eng|Ch'i-yang-hsien|Kiyang|Kiyang-hsien|Qiyang|Wuxi Zhen|浯溪	26.584	111.859	CN	Hunan	66442	Asia/Shanghai
+Qipan	Qipancun|棋盘	34.245	118.221	CN	Jiangsu	66419	Asia/Shanghai
+Qionghu	Yuan-chiang|Yuan-chiang-hsien|Yuanjiang Shi|Yuankiang|Yuankiang-hsien|Yuen Kong|沅江|琼湖	28.841	112.355	CN	Hunan	66145	Asia/Shanghai
+Qiantang	Qiantang Zhen|钱塘	30.184	106.317	CN	Chongqing	65894	Asia/Shanghai
+Quwaysinā		30.565	31.158	EG	Muhafazat al Minufiyah	65690	Africa/Cairo
+Qingyang	Fu-shan-hsien|Fushan|Fushan Qu|Qingyang Jiedao|清洋|福山	37.496	121.258	CN	Shandong	65622	Asia/Shanghai
+Qinggang	Ch'ing-kang|Ch'ing-kang-chen|Ch'ing-kang-hsien|Qinggang Xian|Qinggang Zhen|Tsingkang|Tso-shu-kang|青冈	46.698	126.092	CN	Heilongjiang	64182	Asia/Shanghai
+Quimper		47.996	-4.098	FR	Finistère	63849	Europe/Paris
+Qurayyāt		23.263	58.92	OM	Muhafazat Masqat	63133	Asia/Muscat
+Qingshuping	Ch'ing-shu-p'ing|Tsingshuping	27.381	112.021	CN	Hunan	62000	Asia/Shanghai
+Qiryat Ata		32.811	35.113	IL	Haifa	59030	Asia/Jerusalem
+Hongqiao	Ch'i-tung|Hung-ch'iao|Hung-ch'iao-chen|Hung-ch'iao-shih|Hungkiao|Khuncjao|Qidong|洪桥	26.768	112.108	CN	Hunan	58287	Asia/Shanghai
+Qingfu	Ch'ing-fu|Ch'ing-fu-hsien|Kingfu-hsien|庆符	28.437	104.516	CN	Sichuan	56650	Asia/Shanghai
+Qinnan	Ch'in-nan|Ch'in-nan-ts'ang|Qinnancang	33.253	119.913	CN	Jiangsu	55975	Asia/Shanghai
+Yongqing	Ch'ing-shui|Ch'ing-shui-hsien|Ch'ing-shui-hui-tsu-tzu-chih-chen|Qingshui|Qingshui Xian|Tsinshuy|永清|清水	34.748	106.127	CN	Gansu	55595	Asia/Shanghai
+Linqiong	Ch'iung-lai|Chiung-lai-hsien|Chiungchou|Kiungchow|Kiunglaihsien|Kung-lai|Qionglai|Tsyunlay|临邛	30.416	103.461	CN	Sichuan	55587	Asia/Shanghai
+Qishan	Ch'i-men|Ch'i-men-hsien|Kimen|Kimenhsien|Qimen|Qishan Zhen|祁山	29.844	117.719	CN	Anhui	55500	Asia/Shanghai
+Anjiang	An-chiang|An-chiang-chen|Ankiang|Ch'ien-yang|Ch'ien-yang-hsien|Qianyang	27.319	110.103	CN	Hunan	55421	Asia/Shanghai
+Qingxichang	Qingxichang Zhen|清溪场	28.404	108.904	CN	Chongqing	53552	Asia/Shanghai
+Qabula		30.178	73.065	PK	Punjab	52495	Asia/Karachi
+Queens Village		40.727	-73.742	US	New York	51919	America/New_York
+Qishan	Ch'i-shan|Hsi-shan	34.633	116.8	CN	Jiangsu	51750	Asia/Shanghai
+Qoryooley		1.788	44.53	SO	Lower Shabeelle	51720	Africa/Mogadishu
+Quíbor		9.929	-69.62	VE	Lara	51377	America/Caracas
+Qulsary		46.953	54.02	KZ	Atyrau	51216	Asia/Atyrau
+Qaşr al Qarabūllī		32.745	13.715	LY	Tripoli	49610	Africa/Tripoli
+Qayroqqum		40.266	69.796	TJ	Viloyati Sughd	49200	Asia/Dushanbe
+Quirinópolis		-18.448	-50.452	BR	Goias	48447	America/Sao_Paulo
+Qing’an		33.969	117.881	CN	Jiangsu	48234	Asia/Shanghai
+Qillīn		31.047	30.855	EG	Kafr ash Shaykh	48233	Africa/Cairo
+Qianliu	Ch'ien-liu	22.9	100.2	CN	Yunnan	48090	Asia/Shanghai
+Quimistán		15.348	-88.405	HN	Santa Barbara	47993	America/Tegucigalpa
+Yuexi	Qiuxi|Yuexi Zhen|岳溪	30.911	108.159	CN	Chongqing	47802	Asia/Shanghai
+Queimadas		-7.358	-35.898	BR	Paraiba	47658	America/Fortaleza
+Qabqa	Ch'ia-pai-t'a-leng|Ch'ia-pu-ch'ia|Ch'ia-pu-ch'ia-chen|Ch'ia-pu-ch'ia-kou|Gabadalen|Gonghe|Gonghe Xian|K'a-pai-t'a-la|K'a-pu-k'a|Kaba Talen|Kaba-tala|Kung-ho|Kung-ho-hsien|Qiabuqia|共和|恰卜恰	36.281	100.613	CN	Qinghai	46907	Asia/Shanghai
+Quva		40.522	72.073	UZ	Fergana	46400	Asia/Tashkent
+Qisha	Ch'i-sha|Ch'i-sha-hsu	21.575	108.479	CN	Guangxi	44561	Asia/Shanghai
+Qingshanquan	Ch'ing-shan-ch'uan|Ch'ing-shan-ch'uan-chi	34.416	117.363	CN	Jiangsu	44314	Asia/Shanghai
+Qiryat Bialik		32.828	35.086	IL	Haifa	43955	Asia/Jerusalem
+Quinte West		44.183	-77.566	CA	Ontario	43577	America/Toronto
+Qiryat Motsqin		32.837	35.078	IL	Haifa	43303	Asia/Jerusalem
+Qalqīlyah		32.19	34.971	PS	West Bank	43212	Asia/Hebron
+Qushi	Ch'u-shih|Ch'u-shih-lien|Qushilian	25.217	98.6	CN	Yunnan	42380	Asia/Shanghai
+Quxu	Ch'u-shui|Chhushu|Chu-shul|Chushul Dzong|Qushui|Qushui Xian|曲水	29.355	90.732	CN	Tibet Autonomous Region	41851	Asia/Shanghai
+Yinggen	Ch'iung-chung|Qiongzhong|Qiongzhong Lizu Miaozu Zizhixian|Ying-ken|Ying-ken-chen|Ying-ken-p'u|Yinggen Zhen|琼中黎族苗族自治|营根	19.038	109.84	CN	Hainan	41835	Asia/Shanghai
+Quincy		39.936	-91.41	US	Illinois	40780	America/Chicago
+Qā’en		33.727	59.184	IR	Khorasan-e Jonubi	40157	Asia/Tehran
+Qiryat Yam		32.85	35.07	IL	Haifa	39897	Asia/Jerusalem
+Qal‘at Şāliḩ		31.528	47.294	IQ	Maysan	39698	Asia/Baghdad
+Qaşr-e Qand		26.248	60.752	IR	Sistan and Baluchestan	37722	Asia/Tehran
+Quarto		40.878	14.144	IT	Campania	37683	Europe/Rome
+Jincheng	Chin-ch'eng|Chin-men|Chin-men-hsien|Chin-men-hsien-ch'eng|Czin'chehn|Hou-p'u|Kinmen|Quemoy|Quemoyhsien|晋城|金城	24.434	118.317	TW	Fukien	37507	Asia/Taipei
+Qorof		6.582	46.433	ET	Somali	37080	Africa/Addis_Ababa
+Qina		26.309	100.625	CN	Yunnan	36823	Asia/Shanghai
+Qīāmdasht		35.524	51.651	IR	Tehran	36446	Asia/Tehran
+Qahā		30.28	31.205	EG	Muhafazat al Qalyubiyah	36225	Africa/Cairo
+Quán Hàu		17.404	106.641	VN	Quang Binh	36210	Asia/Bangkok
+Quimbaya		4.623	-75.763	CO	Quindio	35350	America/Bogota
+Gero	Gero-chhi|Qero|下呂	35.8	137.233	JP	Gifu	35000	Asia/Tokyo
+Qīdar		36.115	48.591	IR	Zanjan	34921	Asia/Tehran
+Queen Creek		33.249	-111.634	US	Arizona	34614	America/Phoenix
+Quinchía		5.34	-75.73	CO	Risaralda	34069	America/Bogota
+Quthing		-30.4	27.7	LS	Quthing	33910	Africa/Maseru
+Qorasuv		40.728	72.886	UZ	Andijon	33000	Asia/Tashkent
+Futian	Futian Zhen|Qiaotouxi|桥头溪|福田	31.222	109.711	CN	Chongqing	32340	Asia/Shanghai
+Quiapo		14.6	120.983	PH	Metro Manila	32236	Asia/Manila
+Quitilipi		-26.871	-60.215	AR	Chaco	32083	America/Argentina/Cordoba
+Quţūr		30.972	30.956	EG	Muhafazat al Gharbiyah	32043	Africa/Cairo
+Quedas do Iguaçu		-25.453	-52.905	BR	Parana	30738	America/Sao_Paulo
+Qarek	Ch'ia-je-k'o|Charek|Qarak|Qiareke|恰热克	38.372	76.99	CN	Xinjiang	29946	Asia/Urumqi
+Querência		-12.597	-52.2	BR	Mato Grosso	29820	America/Cuiaba
+Qahderījān		32.577	51.454	IR	Isfahan	29392	Asia/Tehran
+Qingxi	Qingxi Zhen|清溪	29.797	107.458	CN	Chongqing	29285	Asia/Shanghai
+Quelele		11.867	-15.633	GW	Bissau	28898	Africa/Bissau
+Quezaltepeque		13.831	-89.272	SV	La Libertad	28886	America/El_Salvador
+Qingshizui	Ch'ing-shih-tsui|Qingshizui Zhen|青石嘴	37.467	101.433	CN	Qinghai	28561	Asia/Shanghai
+Qibray		41.39	69.465	UZ	Toshkent	27750	Asia/Tashkent
+Queensbury		43.377	-73.613	US	New York	27703	America/New_York
+Quesada		10.327	-84.432	CR	Alajuela	27310	America/Costa_Rica
+Quibala		-10.734	14.98	AO	Cuanza Sul	27128	Africa/Luanda
+Qinglian	青莲	31.191	109.237	CN	Chongqing	26969	Asia/Shanghai
+Qā’emīyeh		29.852	51.588	IR	Fars	26918	Asia/Tehran
+Quakers Hill		-33.733	150.883	AU	New South Wales	26904	Australia/Sydney
+Qarah Ẕīā’ od Dīn		38.892	45.026	IR	Azarbayjan-e Gharbi	26767	Asia/Tehran
+Quảng Phú		12.82	108.077	VN	Dac Lak	26733	Asia/Ho_Chi_Minh
+Quinze-Vingts		48.847	2.374	FR	Paris	26265	Europe/Paris
+Queimadas		-10.978	-39.626	BR	Bahia	25988	America/Bahia
+Qo‘rg‘ontepa		40.732	72.762	UZ	Andijon	25861	Asia/Tashkent
+Quinta Do Conde		38.565	-9.043	PT	Setubal	25606	Europe/Lisbon
+Qilian	Babao|Bayuy|Pa-pao|八宝|祁连	38.181	100.24	CN	Qinghai	25603	Asia/Shanghai
+Qacha’s Nek		-30.115	28.689	LS	Qacha's Nek	25573	Africa/Maseru
+Quart de Poblet		39.481	-0.439	ES	Valencia	25499	Europe/Madrid
+Quintana		40.437	-3.645	ES	Madrid	25469	Europe/Madrid
+Querecotillo		-4.838	-80.646	PE	Piura	25396	America/Lima
+Qiryat Mal’akhi		31.729	34.746	IL	Southern District	25362	Asia/Jerusalem
+Quillabamba		-12.863	-72.693	PE	Cusco	25300	America/Lima
+Quijingue		-10.752	-39.209	BR	Bahia	25272	America/Bahia
+Lushan	Ch'ing-p'ing|Lu-shan-hsien|Lu-shan-hsien-ch'eng|Lu-shan-miao-tsu-tzu-chih-hsien|Qingping	26.65	107.783	CN	Guizhou	25074	Asia/Shanghai
+Qiryat HaYovel		31.767	35.167	IL	Jerusalem	25000	Asia/Jerusalem
+Qeshm		26.949	56.269	IR	Hormozgan	25000	Asia/Tehran
+Quang Minh		21.189	105.773	VN	Ha Noi	25000	Asia/Ho_Chi_Minh
+Qarāwul		37.22	68.78	AF	Kunduz	24544	Asia/Kabul
+Quarteira		37.069	-8.101	PT	Faro	24420	Europe/Lisbon
+Quatro Barras		-25.366	-49.077	BR	Parana	24191	America/Sao_Paulo
+Qifţ		25.998	32.818	EG	Qina	24010	Africa/Cairo
+Qualiano		40.919	14.154	IT	Campania	23752	Europe/Rome
+Qadian		31.822	75.377	IN	Punjab	23632	Asia/Kolkata
+Kax	Kashen|Kashen Xiang|Kashi|Kax Xiang|Qash|喀什	43.641	81.87	CN	Xinjiang	23543	Asia/Urumqi
+Quaraí		-30.387	-56.451	BR	Rio Grande do Sul	23500	America/Sao_Paulo
+Quedlinburg		51.788	11.15	DE	Saxony-Anhalt	23139	Europe/Berlin
+Quissamã		-22.107	-41.472	BR	Rio de Janeiro	23126	America/Sao_Paulo
+Quipungo		-14.819	14.535	AO	Huila	23014	Africa/Luanda
+Quattromiglia		39.345	16.238	IT	Calabria	22889	Europe/Rome
+Qīr Moāv		31.182	35.7	JO	Ma'an	22581	Asia/Amman
+Qiryat Shmona		33.212	35.57	IL	Northern District	22512	Asia/Jerusalem
+Quba		41.361	48.513	AZ	Quba	22405	Asia/Baku
+Quintero		-32.786	-71.532	CL	Valparaiso	22174	America/Santiago
+Qingnian	Qingnian Zhen|青年	28.865	106.838	CN	Chongqing	22162	Asia/Shanghai
+Chapchal	Ch'a-pu-ch'a-erh|Ch'a-pu-ch'a-erh-ch'eng|Ch'a-pu-ch'a-erh-hsi-po-tsu-tzu-chih-hsien|Ch'a-pu-ch'a-erh-hsi-po-tzu-chih-hsien|Chabucha'er|Ho-nan|K'uo-chi-ko-erh|Kochiger|Kodjiger|Kodziger|Kojiger|Kuo-chi-lo|Ning-hsi|Ning-hsi-hsien|Qapqal|Qapqal Xibe Zizhixian|Qapqal Zizhixian|Turgen-sumun|察布查尔|察布查尔自治	43.836	81.148	CN	Xinjiang	22111	Asia/Urumqi
+Quellón		-43.118	-73.617	CL	Los Lagos	21823	America/Santiago
+Querenburg		51.452	7.266	DE	North Rhine-Westphalia	21294	Europe/Berlin
+Qiaotou	桥头	33.108	104.812	CN	Gansu	21273	Asia/Shanghai
+Qitang	七塘	29.779	106.285	CN	Chongqing	21185	Asia/Shanghai
+Qingping	Qingping Zhen|清平	29.977	106.521	CN	Chongqing	21160	Asia/Shanghai
+Quixeré		-5.074	-37.989	BR	Ceara	20874	America/Fortaleza
+Qaisumah		28.311	46.127	SA	Eastern Province	20685	Asia/Riyadh
+Qārah		34.156	36.743	SY	Rif-dimashq	20656	Asia/Damascus
+Quickborn		53.728	9.911	DE	Schleswig-Holstein	20410	Europe/Berlin
+Quiterianópolis		-5.844	-40.702	BR	Ceara	20213	America/Fortaleza
+Qīr		28.483	53.035	IR	Fars	20010	Asia/Tehran
+Queensdale		-31.871	26.979	ZA	Eastern Cape	20009	Africa/Johannesburg
+Qaryat Sulūq		31.668	20.252	LY	Banghazi	19918	Africa/Tripoli
+Qingfeng	Qingfeng Zhen|青锋	29.339	105.827	CN	Chongqing	19627	Asia/Shanghai
+Qandala		11.472	49.873	SO	Bari	19300	Africa/Mogadishu
+Qabāţīyah		32.41	35.281	PS	West Bank	19127	Asia/Hebron
+Qiemo	Ch'e-erh-ch'eng|Ch'ieh-mo|Ch'ieh-mo-ch'eng|Ch'ieh-mo-hsien|Ch'ien-mo|Charchan|Charchan Bazar|Cherchen|Cherchen Bazar|Qarqan|Qiemo Xian|Tchertchen|Tergen|Tjertjen|Tschertschen|且末	38.134	85.53	CN	Xinjiang	18893	Asia/Urumqi
+Quispamsis		45.421	-65.951	CA	New Brunswick	18768	America/Moncton
+Qaţanā		33.438	36.079	SY	Rif-dimashq	18511	Asia/Damascus
+Qianhu	千户	34.805	105.578	CN	Gansu	18501	Asia/Shanghai
+Quaregnon		50.441	3.865	BE	Wallonia	18491	Europe/Brussels
+Qaşr-e Shīrīn		34.516	45.579	IR	Kermanshah	18473	Asia/Tehran
+Quezon		15.551	120.815	PH	Central Luzon	18451	Asia/Manila
+Quitandinha		-25.872	-49.498	BR	Parana	18398	America/Sao_Paulo
+Quankou	泉口	37.352	101.739	CN	Qinghai	18308	Asia/Shanghai
+Qiryat Tiv‘on		32.712	35.125	IL	Haifa	18130	Asia/Jerusalem
+Quipapá		-8.828	-36.012	BR	Pernambuco	17928	America/Recife
+Qo’shko’pir		41.533	60.347	UZ	Xorazm	17800	Asia/Samarkand
+Quisqueya		18.555	-69.408	DO	San Pedro de Macoris	17694	America/Santo_Domingo
+Quillón		-36.746	-72.475	CL	Biobio	17485	America/Santiago
+Qarqūzah		32.746	12.842	LY	Az Zawiyah	17350	Africa/Tripoli
+Quelfes		37.06	-7.822	PT	Faro	17253	Europe/Lisbon
+Qalansuwa		32.285	34.981	IL	Central District	16898	Asia/Jerusalem
+Qormi		35.876	14.472	MT	Qormi	16801	Europe/Malta
+Qaşr Khiyār		32.697	13.846	LY	Tripoli	16708	Africa/Tripoli
+Qingyang	An-chen|Anzhenba|Qingyang Zhen|安镇坝|青羊	29.527	107.201	CN	Chongqing	16197	Asia/Shanghai
+Qusar		41.428	48.43	AZ	Qusar	16022	Asia/Baku
+Quartiere Otto		45.486	9.139	IT	Lombardy	16000	Europe/Rome
+Quixelô		-6.254	-39.202	BR	Ceara	15910	America/Fortaleza
+Queenstown		51.478	-0.147	GB	England	15599	Europe/London
+Qinglong	Qinglong Zhen|青龙	30.78	109.256	CN	Chongqing	15335	Asia/Shanghai
+Qarqīn		37.419	66.044	AF	Jowzjan	15018	Asia/Kabul
+Quadrilatero		45.076	7.672	IT	Piedmont	15000	Europe/Rome
+Qingshui		24.939	98.46	CN	Yunnan	14986	Asia/Shanghai
+Qāderābād		30.278	53.266	IR	Fars	14973	Asia/Tehran
+Quỳnh Lôi		20.983	105.867	VN	Ha Noi	14970	Asia/Bangkok
+Qishan		34.233	105.395	CN	Gansu	14945	Asia/Shanghai
+Quepem		15.213	74.077	IN	Goa	14795	Asia/Kolkata
+Quiroga		19.665	-101.523	MX	Michoacan	14669	America/Mexico_City
+Quierschied		49.317	7.05	DE	Saarland	14545	Europe/Berlin
+Quixico		-7.986	14.42	AO	Bengo	14531	Africa/Luanda
+Quartier du Port		43.7	7.285	FR	Alpes-Maritimes	14456	Europe/Paris
+Qukou	Qukou Zhen|渠口	31.138	108.479	CN	Chongqing	14437	Asia/Shanghai
+Karaki	Ha-lang-kou|Kalake'er|Karki|Qarqi|喀拉克尔	36.981	81.225	CN	Xinjiang	14294	Asia/Urumqi
+Qianhai Bay Area		22.536	113.887	CN	Guangdong	14239	Asia/Shanghai
+Quatis		-22.407	-44.258	BR	Rio de Janeiro	14158	America/Sao_Paulo
+Qarazhal		48.011	70.801	KZ	Qaraghandy	13807	Asia/Almaty
+Quicunzo		-8.182	14.451	AO	Bengo	13761	Africa/Luanda
+Quilenda		-11.467	14.133	AO	Cuanza Sul	13726	Africa/Luanda
+Qingsheng	Huoshaodian|Qingsheng Zhen|清升|火烧店	29.318	105.511	CN	Chongqing	13636	Asia/Shanghai
+Quilalí		13.567	-86.026	NI	Nueva Segovia	13590	America/Managua
+Gaoping	Gaoping Xiang|Qinglongchang|青龙场|高坪	29.841	105.667	CN	Chongqing	13523	Asia/Shanghai
+Qinting	秦亭	34.733	106.354	CN	Gansu	13478	Asia/Shanghai
+Qobustan		40.082	49.412	AZ	Baki	13398	Asia/Baku
+Quatá		-22.247	-50.698	BR	Sao Paulo	13163	America/Sao_Paulo
+Quimoh		33.722	75.086	IN	Kashmir	13138	Asia/Kolkata
+Qia'erbage	恰尔巴格	38.342	77.305	CN	Xinjiang	12972	Asia/Urumqi
+Quivicán		22.823	-82.356	CU		12919	America/Havana
+Queen's Park		51.529	-0.209	GB	England	12756	Europe/London
+Quemado de Güines		22.788	-80.253	CU	Villa Clara	12736	America/Havana
+Quintanar de la Orden		39.594	-3.042	ES	Castille-La Mancha	12736	Europe/Madrid
+Quchi	Quchi Xiang|Taping|塔坪|曲尺	31.036	109.749	CN	Chongqing	12728	Asia/Shanghai
+Quakenbrück		52.674	7.949	DE	Lower Saxony	12727	Europe/Berlin
+Qiaotou	桥头	34.139	105.032	CN	Gansu	12649	Asia/Shanghai
+Quzhang		21.85	109.567	CN	Guangxi	12441	Asia/Shanghai
+Qarah Bāgh		34.94	61.776	AF	Herat	12412	Asia/Kabul
+Quimperlé		47.872	-3.55	FR	Finistère	12312	Europe/Paris
+Qiziltepa		40.033	64.85	UZ	Navoiy	12200	Asia/Samarkand
+Qalāt		32.106	66.908	AF	Zabul	12191	Asia/Kabul
+Quissico		-24.72	34.742	MZ	Inhambane	12070	Africa/Maputo
+Queenswood Heights		45.471	-75.506	CA	Ontario	12000	America/Toronto
+Qabbāsīn		36.308	38.156	SY	Aleppo	12000	Asia/Damascus
+Qax		41.418	46.92	AZ	Qakh Rayon	11992	Asia/Baku
+Qorqī-ye Soflá		36.393	59.673	IR	Razavi Khorasan	11952	Asia/Tehran
+Qabala		40.981	47.846	AZ		11867	Asia/Baku
+Qongkur	Ch'iung-k'u-erh|Chonghu'er|Chongqur	48.122	87.112	CN	Xinjiang	11850	Asia/Urumqi
+Quezon		10.436	123.26	PH	Western Visayas	11681	Asia/Manila
+Qanavāt		34.613	51.026	IR	Qom	11667	Asia/Tehran
+Qugaona	曲告纳	33.433	104.627	CN	Gansu	11581	Asia/Shanghai
+Quatipuru		-0.897	-47.005	BR	Para	11524	America/Belem
+Qibah		27.403	44.328	SA	Al-Qassim	11506	Asia/Riyadh
+Quartucciu		39.253	9.178	IT	Sardinia	11347	Europe/Rome
+Quebrangulo		-9.319	-36.471	BR	Alagoas	11305	America/Maceio
+Quarry Bay	Zeiyuchong|鰂魚涌|鲗鱼涌	22.288	114.213	HK		11198	Asia/Hong_Kong
+Quilombo		-26.726	-52.721	BR	Santa Catarina	11022	America/Sao_Paulo
+Qiryat ‘Eqron		31.861	34.823	IL	Central District	11001	Asia/Jerusalem
+Queensborough		49.183	-122.933	CA	British Columbia	11000	America/Vancouver
+Quisao		14.435	121.334	PH	Calabarzon	10989	Asia/Manila
+Quimilí		-27.646	-62.417	AR	Santiago del Estero	10959	America/Argentina/Cordoba
+Qunli	Lixiangsi|Qunli Zhen|利相寺|群力	30.301	105.838	CN	Chongqing	10951	Asia/Shanghai
+Quartz Hill		34.645	-118.218	US	California	10912	America/Los_Angeles
+Quicabo		-8.309	13.832	AO	Bengo	10852	Africa/Luanda
+Qoroq		36.591	53.055	IR	Mazandaran	10704	Asia/Tehran
+Querência do Norte		-23.084	-53.484	BR	Parana	10685	America/Sao_Paulo
+Qulukay	Chuluqay|Quluhai|Qulukay Xiang|曲鲁海	43.956	81.662	CN	Xinjiang	10447	Asia/Urumqi
+Queenstown		-45.03	168.663	NZ	Otago	10442	Pacific/Auckland
+Quetigny		47.317	5.117	FR	Côte-d'Or	10372	Europe/Paris
+Qushui	Ch'u-shui|Ch'u-shui-ch'ang|Qushui Xiang|曲水	30.683	108.021	CN	Chongqing	10359	Asia/Shanghai
+Qiushan		34.355	104.898	CN	Gansu	10310	Asia/Shanghai
+Qashar		53.368	62.868	KZ	Qostanay	10285	Asia/Qostanay
+Quecholac		18.955	-97.659	MX	Puebla	10216	America/Mexico_City
+Qâna		33.209	35.299	LB	Liban-Sud	10000	Asia/Beirut
+Qingjiang	Qingjiang Zhen|清江	29.283	105.473	CN	Chongqing	9928	Asia/Shanghai
+Quesnel		52.978	-122.493	CA	British Columbia	9879	America/Vancouver
+Ruoqiang	Ch'o-ch'iang|Ch'o-ch'iang-hsien|Chaklik|Chakliq|Chaqiliq|Charkhik|Charkhlig|Charkhlik|Charkhliq|Charkhlok|Charkhlyk|Charklig|Charklik|Charkliq|Charklyk|Charlik|Charlyk|Charrlik|Chohchiang|Chohkiang|Er-ch'iang|Erh-ch'iang|Erh-ch'iang hsien|Ertsyan|Jo-ch'iang|Jo-ch'iang-ch'eng|Jo-ch'ien|K'a-k'o-li-k'o|Qakilik|Qarkilik|Rechiang|Ruoqiang Zhen|Tcharghalyk|Tjarchlik|Tscharklik|Zhotszyan'|若羌	39.02	88.166	CN	Xinjiang	9872	Asia/Urumqi
+Qāzigund		33.638	75.143	IN	Kashmir	9871	Asia/Kolkata
+Qarabalyq		53.75	62.058	KZ	Qostanay	9838	Asia/Qostanay
+Quarrata		43.848	10.979	IT	Tuscany	9805	Europe/Rome
+Qahjāvarestān		32.702	51.839	IR	Isfahan	9712	Asia/Tehran
+Qorveh-ye Dargazīn		35.31	49.1	IR	Hamadan	9540	Asia/Tehran
+Quezon		17.313	121.607	PH	Cagayan Valley	9485	Asia/Manila
+Quixabeira		-11.412	-40.128	BR	Bahia	9461	America/Bahia
+Runxi	Qianxichang|Runxi Xiang|千溪场|润溪	29.08	107.918	CN	Chongqing	9441	Asia/Shanghai
+Qinglong	Qinglong Xiang|Taipingchang|太平场|青龙	30.167	107.785	CN	Chongqing	9327	Asia/Shanghai
+Quéven		47.789	-3.416	FR	Morbihan	9316	Europe/Paris
+Qualicum Beach		49.348	-124.442	CA	British Columbia	9303	America/Vancouver
+Qiancheng	Ch'ien-ch'eng|Ch'ien-ch'eng-chen|Ch'ien-yang|Ch'ien-yang-hsien|Chiu-ch'ien-yang|Kienyang|Kienyang-hsien|Tsyan'chen|黔城	27.185	109.765	CN	Hunan	9260	Asia/Shanghai
+Quiruvilca		-7.967	-78.2	PE	La Libertad	9226	America/Lima
+Qorovulbozor		39.501	64.794	UZ	Bukhara	9200	Asia/Samarkand
+Qingliu	Qingliu Zhen|Tonggu|清流|铜鼓	29.591	105.327	CN	Chongqing	9172	Asia/Shanghai
+Queluz		-22.539	-44.774	BR	Sao Paulo	9159	America/Sao_Paulo
+Quinta do Anjo		38.568	-8.942	PT	Setubal	9124	Europe/Lisbon
+Queréndaro		19.81	-100.885	MX	Michoacan	9105	America/Mexico_City
+Qinglong	Qinglong Xiang|庆隆	29.778	106.137	CN	Chongqing	9087	Asia/Shanghai
+Querfurt		51.381	11.6	DE	Saxony-Anhalt	9019	Europe/Berlin
+Qala i Naw		34.987	63.129	AF	Badghis	9000	Asia/Kabul
+Queensferry		55.991	-3.398	GB	Scotland	8960	Europe/London
+Qarchī Gak		37.04	66.789	AF	Balkh	8942	Asia/Kabul
+Queensbury		53.767	-1.849	GB	England	8912	Europe/London
+Quakertown		40.442	-75.342	US	Pennsylvania	8855	America/New_York
+Queijas		38.719	-9.263	PT	Lisbon	8828	Europe/Lisbon
+Qiaozi	Hexinchang|Qiaozi Xiang|合心场|桥梓	29.412	108.391	CN	Chongqing	8773	Asia/Shanghai
+Queimada Nova		-8.579	-41.419	BR	Piaui	8738	America/Fortaleza
+Qamīnis		31.658	20.017	LY	Banghazi	8688	Africa/Tripoli
+Quesería		19.387	-103.572	MX	Colima	8611	America/Mexico_City
+Qaffīn		32.433	35.083	PS	West Bank	8489	Asia/Hebron
+Quinns Rocks		-31.674	115.704	AU	Western Australia	8442	Australia/Perth
+Qanawāt		32.754	36.614	SY	As-Suwayda	8324	Asia/Damascus
+Quibaxe		-8.501	14.586	AO	Bengo	8268	Africa/Luanda
+Qarqaraly		49.412	75.472	KZ	Qaraghandy	8195	Asia/Almaty
+Quatiguá		-23.567	-49.914	BR	Parana	8099	America/Sao_Paulo
+Qusmuryn		52.451	64.617	KZ	Qostanay	8049	Asia/Qostanay
+Qaryat ‘Umar al Mukhtār		32.63	21.677	LY	Al Jabal al Akhdar	8031	Africa/Tripoli
+Quinta do Gato		40.63	-8.621	PT	Aveiro	8026	Europe/Lisbon
+Quirihue		-36.28	-72.541	CL	Biobio	8000	America/Santiago
+Huangying	Huangying Xiang|Qiaoshang|桥上|黄莺	29.214	107.685	CN	Chongqing	7955	Asia/Shanghai
+Quezon		9.241	118.031	PH	Mimaropa	7860	Asia/Manila
+Quincy		30.587	-84.583	US	Florida	7830	America/New_York
+Quepos		9.431	-84.162	CR	Puntarenas	7810	America/Costa_Rica
+Quincy-sous-Sénart		48.673	2.534	FR	Essonne	7808	Europe/Paris
+Qixing	Qixing Zhen|七星	30.68	107.482	CN	Chongqing	7804	Asia/Shanghai
+Qidu	Ch'i-tu	26.765	119.547	CN	Fujian	7770	Asia/Shanghai
+Qandūlah		32.538	21.575	LY	Al Jabal al Akhdar	7760	Africa/Tripoli
+Qal‘ah-ye Shahr		35.547	65.568	AF	Sar-e Pol	7756	Asia/Kabul
+Qiaotou	Qiaotou Xiang|Qiaotouba|桥头	30.109	108.258	CN	Chongqing	7744	Asia/Shanghai
+Qarne Shomeron		32.167	35.083	PS	West Bank	7713	Asia/Jerusalem
+Quévy-le-Petit		50.369	3.936	BE	Wallonia	7689	Europe/Brussels
+Quail Hill		33.651	-117.776	US	California	7651	America/Los_Angeles
+Qalaqayın		39.984	48.484	AZ	Sabirabad	7631	Asia/Baku
+Quinta de Tilcoco		-34.355	-70.965	CL	O'Higgins	7626	America/Santiago
+Quintanar del Rey		39.333	-1.933	ES	Castille-La Mancha	7539	Europe/Madrid
+Qoţbābād		28.641	53.638	IR	Fars	7476	Asia/Tehran
+Qingguang	Ch'ing-kuang|Qingguang Zhen|青光	39.199	117.033	CN	Tianjin	7448	Asia/Shanghai
+Qingyuan	Qingyuan Xiang|庆元	28.95	107.357	CN	Chongqing	7407	Asia/Shanghai
+Queen Mary Park		53.555	-113.517	CA	Alberta	7365	America/Edmonton
+Quincy		47.234	-119.853	US	Washington	7365	America/Los_Angeles
+Shengli	Qianchangba|Shengli Xiang|堑场坝|胜利	31.434	109.447	CN	Chongqing	7328	Asia/Shanghai
+Qaţanah		31.834	35.119	PS	West Bank	7274	Asia/Hebron
+Quinpool District		44.643	-63.598	CA	Nova Scotia	7228	America/Halifax
+Quilo-quilo		13.864	121.221	PH	Calabarzon	7126	Asia/Manila
+Quebo		11.333	-14.933	GW	Tombali	7072	Africa/Bissau
+Qabalān		32.102	35.289	PS	West Bank	7043	Asia/Hebron
+Quintana		-22.073	-50.307	BR	Sao Paulo	7038	America/Sao_Paulo
+Qīrah		27.586	14.354	LY	Sha`biyat Wadi ash Shati'	6997	Africa/Tripoli
+Qubadlı		39.344	46.582	AZ	Qubadli	6890	Asia/Baku
+Queula		15.39	73.986	IN	Goa	6852	Asia/Kolkata
+Quezon		14.006	122.184	PH	Calabarzon	6804	Asia/Manila
+Quinto di Treviso		45.644	12.165	IT	Veneto	6796	Europe/Rome
+Qoroq		36.89	54.713	IR	Golestan	6701	Asia/Tehran
+Quinhámel		11.887	-15.856	GW	Biombo	6602	Africa/Bissau
+Quiévrain		50.407	3.684	BE	Wallonia	6560	Europe/Brussels
+Quixabá		-7.72	-37.848	BR	Pernambuco	6554	America/Recife
+Queens Park		-32.003	115.946	AU	Western Australia	6520	Australia/Perth
+Quesnoy-sur-Deûle		50.714	3	FR	Nord	6496	Europe/Paris
+Qabilanbek		41.494	69.276	KZ	Ongtustik Qazaqstan	6447	Asia/Almaty
+Quilmaná		-12.949	-76.381	PE	Lima	6442	America/Lima
+Quartier Militaire		-20.248	57.597	MU	Moka	6424	Indian/Mauritius
+Questembert		47.661	-2.453	FR	Morbihan	6392	Europe/Paris
+Queanbeyan		-35.355	149.232	AU	New South Wales	6296	Australia/Sydney
+Qilong	Qilong Xiang|骑龙	29.355	107.221	CN	Chongqing	6249	Asia/Shanghai
+Quiévrechain		50.392	3.668	FR	Nord	6201	Europe/Paris
+Qeshlāq-e Pā’īn		35.397	51.579	IR	Tehran	6177	Asia/Tehran
+Qiryat Ye‘arim		31.803	35.102	IL	Jerusalem	6128	Asia/Jerusalem
+Quang Lộc		18.404	105.769	VN	Ha Tinh	6084	Asia/Bangkok
+Queen Village		39.934	-75.149	US	Pennsylvania	6077	America/New_York
+Quinzano d'Oglio		45.314	10.008	IT	Lombardy	6062	Europe/Rome
+Quadrivio		40.625	15.104	IT	Campania	6061	Europe/Rome
+Qiaotou Community		22.687	113.805	CN	Guangdong	6018	Asia/Shanghai
+Quesada		37.843	-3.066	ES	Andalusia	5987	Europe/Madrid
+Qaşr Lībiyā		32.633	21.417	LY	Al Jabal al Akhdar	5975	Africa/Tripoli
+Qumbu		-31.163	28.871	ZA	Eastern Cape	5904	Africa/Johannesburg
+Quarto d'Altino		45.579	12.373	IT	Veneto	5880	Europe/Rome
+Quinto Barrio (Ejido Cahuacán)		19.622	-99.418	MX	Mexico	5795	America/Mexico_City
+Quilá		24.423	-107.221	MX	Sinaloa	5793	America/Mazatlan
+Quatre Cocos		-20.202	57.774	MU	Flacq	5724	Indian/Mauritius
+Quechultenango		17.414	-99.242	MX	Guerrero	5720	America/Mexico_City
+Quinta del Cedro		32.438	-117.066	MX	Baja California	5704	America/Tijuana
+Quilchena		49.243	-123.151	CA	British Columbia	5692	America/Vancouver
+Querqueville		49.663	-1.691	FR	Manche	5670	Europe/Paris
+Qihama	Qihama Xiang|Qukama|齐哈玛	33.381	101.986	CN	Gansu	5658	Asia/Shanghai
+Quiage		-8.507	14.95	AO	Bengo	5635	Africa/Luanda
+Quebradillas		18.474	-66.939	PR	Quebradillas	5620	America/Puerto_Rico
+Qaryat al Bayyāḑah		32.565	21.254	LY	Al Marj	5538	Africa/Tripoli
+Qingquan	Qingquan Xiang|Qingshui|Qingshui Xiang|清水|清泉	28.799	108.386	CN	Chongqing	5459	Asia/Shanghai
+Qiongkulecun	琼库勒	38.093	85.538	CN	Xinjiang	5455	Asia/Urumqi
+Quiberon		47.484	-3.12	FR	Morbihan	5430	Europe/Paris
+Qal‘eh Now Khāleseh		35.513	51.515	IR	Tehran	5352	Asia/Tehran
+Quintana de la Serena		38.746	-5.672	ES	Extremadura	5242	Europe/Madrid
+Quintín Arauz		18.367	-93.214	MX	Tabasco	5178	America/Merida
+Ganfeng	Ganfeng Zhen|Qianfeng|Qianfeng Xiang|乾丰	29.417	107.007	CN	Chongqing	5174	Asia/Shanghai
+Quinta de Santo António		38.653	-9.235	PT	Setubal	5154	Europe/Lisbon
+Quiindy		-25.976	-57.234	PY	Paraguari	5137	America/Asuncion
+Quán Hành		18.779	105.646	VN	Nghe An	5114	Asia/Bangkok
+Qumaym		32.572	35.735	JO	Irbid	5111	Asia/Amman
+Qeshlāq		35.642	50.978	IR	Tehran	5110	Asia/Tehran
+Quezon		16.5	121.267	PH	Cagayan Valley	5080	Asia/Manila
+Quorndon		52.745	-1.173	GB	England	5071	Europe/London
+Quincy-Voisins		48.901	2.876	FR	Seine-et-Marne	5018	Europe/Paris
+Quinta do Sol		-23.852	-52.13	BR	Parana	5001	America/Sao_Paulo
+Qaşr al Farāfirah		27.057	27.97	EG	Muhafazat al Wadi al Jadid	5000	Africa/Cairo
+Qasr Abu Hadi		31.059	16.659	LY	Surt	4890	Africa/Tripoli
+Qibyah		31.977	35.01	PS	West Bank	4761	Asia/Hebron
+Queen Alexandra		53.508	-113.508	CA	Alberta	4679	America/Edmonton
+Qedumim		32.212	35.157	PS	West Bank	4596	Asia/Jerusalem
+Queensland		50.939	-114.022	CA	Alberta	4585	America/Edmonton
+Quilino		-30.214	-64.499	AR	Cordoba	4534	America/Argentina/Cordoba
+Quảng Nhâm		16.231	107.184	VN	Thua Thien-Hue	4527	Asia/Ho_Chi_Minh
+Quatro Pontes		-24.575	-53.977	BR	Parana	4480	America/Sao_Paulo
+Qafqafā		32.349	35.939	JO	Irbid	4402	Asia/Amman
+Quwa	曲瓦	33.919	103.993	CN	Gansu	4370	Asia/Shanghai
+Kostik	Kostik Xiang|Kuositeke|Kuositeke Xiang|Qostiq|阔斯特克	47.787	87.331	CN	Xinjiang	4324	Asia/Urumqi
+Quşrah		32.085	35.33	PS	West Bank	4316	Asia/Hebron
+Qaraçala		39.816	48.938	AZ	Salyan	4211	Asia/Baku
+Qirnādah		32.732	21.904	LY	Al Jabal al Akhdar	4206	Africa/Tripoli
+Quarto Centenário		-24.279	-53.076	BR	Parana	4201	America/Sao_Paulo
+Qiandengyingcun	Dengying|Dengyingcun|前登瀛|登瀛	36.139	120.574	CN	Shandong	4140	Asia/Shanghai
+Quezaltepeque		14.636	-89.442	GT		4126	America/Guatemala
+Quiroga		42.477	-7.275	ES	Galicia	4122	Europe/Madrid
+Quemú Quemú		-36.055	-63.566	AR	La Pampa	4075	America/Argentina/Salta
+Queanbeyan East		-35.346	149.246	AU	New South Wales	4027	Australia/Sydney
+Querum -  Wabenkamp		52.295	10.568	DE	Lower Saxony	3974	Europe/Berlin
+Quirijnstok		51.584	5.098	NL	North Brabant	3970	Europe/Amsterdam
+Qalāt		28.369	53.155	IR	Fars	3959	Asia/Tehran
+Quinze de Novembro		-28.748	-53.094	BR	Rio Grande do Sul	3910	America/Sao_Paulo
+Quillan		42.875	2.181	FR	Aude	3893	Europe/Paris
+Qamşar		33.75	51.432	IR	Isfahan	3877	Asia/Tehran
+Quitman		30.785	-83.56	US	Georgia	3871	America/New_York
+Quilaco		-37.684	-71.999	CL	Biobio	3850	America/Santiago
+Qaryat al Qī‘ān		32.056	11.543	LY	Sha`biyat Nalut	3797	Africa/Tripoli
+Qarāwat Banī Ḩasan		32.126	35.101	PS	West Bank	3761	Asia/Hebron
+Quistello		45.008	10.984	IT	Lombardy	3720	Europe/Rome
+Quart d'Onyar		41.94	2.841	ES	Catalonia	3640	Europe/Madrid
+Quartzsite		33.664	-114.23	US	Arizona	3626	America/Phoenix
+Quipot		13.956	121.319	PH	Calabarzon	3616	Asia/Manila
+Quessoy		48.421	-2.659	FR	Côtes-d'Armor	3600	Europe/Paris
+Quípama		5.519	-74.178	CO	Boyaca	3571	America/Bogota
+Quiling		18.068	120.544	PH	Ilocos	3570	Asia/Manila
+Quarona		45.76	8.267	IT	Piedmont	3558	Europe/Rome
+Queenborough		51.418	0.744	GB	England	3548	Europe/London
+Quatre Soeurs		-20.299	57.771	MU	Flacq	3515	Indian/Mauritius
+Quinipot		7.18	122.22	PH	Zamboanga Peninsula	3508	Asia/Manila
+Qalansīyah		12.69	53.487	YE	Soqatra Governorate	3500	Asia/Aden
+Queromarca		-14.184	-71.383	PE	Cusco	3496	America/Lima
+Qquea		-14.183	-71.358	PE	Cusco	3482	America/Lima
+Quinapundan		11.158	125.522	PH	Eastern Visayas	3471	Asia/Manila
+Qeshlāq-e Chelqā’ī		37.32	46.101	IR	East Azerbaijan	3412	Asia/Tehran
+Quimichis		22.361	-105.539	MX	Nayarit	3409	America/Mazatlan
+Quadra		-23.299	-48.055	BR	Sao Paulo	3405	America/Sao_Paulo
+Quruqsoy		40.576	69.38	TJ	Viloyati Sughd	3400	Asia/Dushanbe
+Qizilcha		40.711	66.137	UZ	Navoiy	3400	Asia/Samarkand
+Quartier d’Orléans		18.069	-63.035	MF		3385	America/Marigot
+Quarouble		50.386	3.623	FR	Nord	3369	Europe/Paris
+Quirindi		-31.508	150.679	AU	New South Wales	3360	Australia/Sydney
+Qāẕī Jahān		37.776	45.941	IR	East Azerbaijan	3359	Asia/Tehran
+Qiagai	恰盖	34.845	103.459	CN	Gansu	3353	Asia/Shanghai
+Quevaucamps		50.519	3.681	BE	Wallonia	3330	Europe/Brussels
+Quévert		48.464	-2.087	FR	Côtes-d'Armor	3325	Europe/Paris
+Qiaojiang	Ch'iao-chiang	27.937	110.676	CN	Hunan	3290	Asia/Shanghai
+Queenscliff		-33.783	151.285	AU	New South Wales	3267	Australia/Sydney
+Queiroz		-21.799	-50.24	BR	Sao Paulo	3265	America/Sao_Paulo
+Quenast		50.67	4.157	BE	Wallonia	3226	Europe/Brussels
+Qaqortoq		60.718	-46.036	GL		3224	America/Nuuk
+Quartel Geral		-19.274	-45.557	BR	Minas Gerais	3179	America/Sao_Paulo
+Quilahuani		-17.318	-70.258	PE	Tacna	3176	America/Lima
+Qaraxanlı		41.044	45.655	AZ	Tovuz	3166	Asia/Baku
+Quintong		15.956	120.322	PH	Ilocos	3162	Asia/Manila
+Qrendi		35.834	14.458	MT		3148	Europe/Malta
+Qibu	Ch'i-pu	26.508	119.545	CN	Fujian	3110	Asia/Shanghai
+Queanbeyan West		-35.355	149.204	AU	New South Wales	3105	Australia/Sydney
+Quart		45.741	7.415	IT	Aosta Valley	3103	Europe/Rome
+Qal‘eh Sheykh		35.503	51.366	IR	Tehran	3078	Asia/Tehran
+Queen Victoria		-20.22	57.708	MU	Flacq	3025	Indian/Mauritius
+Queens Park		-33.899	151.247	AU	New South Wales	3023	Australia/Sydney
+Quetchehueca		27.264	-109.95	MX	Sonora	3001	America/Hermosillo
+Quintin		48.403	-2.91	FR	Côtes-d'Armor	2994	Europe/Paris
+Qaxbaş		41.433	46.965	AZ	Qakh Rayon	2983	Asia/Baku
+Qinglang	Ch'ing-hsi|Chiu-ch'ing-ch'i|Qingxi	27.125	108.733	CN	Guizhou	2895	Asia/Shanghai
+Quipot		11.283	123	PH	Western Visayas	2883	Asia/Manila
+Qu’ao	曲奥	35.394	102.924	CN	Gansu	2868	Asia/Shanghai
+Quebracho		-31.935	-57.901	UY		2853	America/Montevideo
+Qāẕīān Bālā Maḩalleh		37.085	49.684	IR	Gilan	2836	Asia/Tehran
+Queidersbach		49.367	7.633	DE	Rheinland-Pfalz	2834	Europe/Berlin
+Quincieux		45.914	4.777	FR	Rhône	2828	Europe/Paris
+Quiliano		44.292	8.414	IT	Liguria	2801	Europe/Rome
+Quattro Castella		44.635	10.474	IT	Emilia-Romagna	2800	Europe/Rome
+Queen Elizabeth		52.105	-106.657	CA	Saskatchewan	2798	America/Regina
+Queens Park		49.216	-122.907	CA	British Columbia	2781	America/Vancouver
+Quincampoix		49.527	1.188	FR	Seine-Maritime	2777	Europe/Paris
+Quipot		13.779	121.397	PH	Calabarzon	2764	Asia/Manila
+Qazānchī		34.442	47.024	IR	Kermanshah	2755	Asia/Tehran
+Qax İngiloy		41.424	46.939	AZ	Qakh Rayon	2747	Asia/Baku
+Quarryville		39.897	-76.164	US	Pennsylvania	2736	America/New_York
+Qarah Qāshlī		36.897	54.174	IR	Golestan	2731	Asia/Tehran
+Quebrada de Arena		15.767	-85.917	HN	Colon	2723	America/Tegucigalpa
+Quarten		47.107	9.242	CH	Saint Gallen	2715	Europe/Zurich
+Qala		40.443	50.168	AZ	Baki	2709	Asia/Baku
+Quinceo		19.594	-101.999	MX	Michoacan	2692	America/Mexico_City
+Qarāwat Banī Zayd		32.055	35.129	PS	West Bank	2673	Asia/Hebron
+Qiaogu		39.312	117.725	CN	Tianjin	2635	Asia/Shanghai
+Queenwood		-37.749	175.266	NZ	Waikato	2610	Pacific/Auckland
+Quinabigan		12.994	121.478	PH	Mimaropa	2575	Asia/Manila
+Queen's Terrace		22.287	114.147	HK	Central and Western	2573	Asia/Hong_Kong
+Qahurt	Qiaku'erte|Qiaku'erte Zhen|恰库尔特	46.334	89.592	CN	Xinjiang	2567	Asia/Urumqi
+Quinarayan		17.444	120.472	PH	Ilocos	2558	Asia/Manila
+Qendër Skrapar		40.508	20.234	AL	Berat	2545	Europe/Tirane
+Qal‘eh-ye Ḩoseynīyeh		36.247	49.17	IR	Zanjan	2534	Asia/Tehran
+Quatretonda		38.95	-0.4	ES	Valencia	2529	Europe/Madrid
+Quevedos		-29.352	-54.072	BR	Rio Grande do Sul	2507	America/Sao_Paulo
+Quissac		43.911	4.001	FR	Gard	2477	Europe/Paris
+Queue-du-Bois		50.638	5.68	BE	Wallonia	2461	Europe/Brussels
+Quanah		34.298	-99.74	US	Texas	2438	America/Chicago
+Quime		-16.983	-67.217	BO	La Paz	2404	America/La_Paz
+Qaryūt		32.07	35.294	PS	West Bank	2399	Asia/Hebron
+Qigang	企岗	22.64	113.826	CN	Guangdong	2392	Asia/Shanghai
+Quibal		17.716	121.811	PH	Cagayan Valley	2376	Asia/Manila
+Queniborough		52.706	-1.047	GB	England	2307	Europe/London
+Qogham		42.828	68.281	KZ	Ongtustik Qazaqstan	2276	Asia/Almaty
+Quebrantadero		18.524	-98.79	MX	Morelos	2273	America/Mexico_City
+Quarry Hill		-36.776	144.28	AU	Victoria	2270	Australia/Melbourne
+Quartier Latin		-22.275	166.447	NC	South Province	2267	Pacific/Noumea
+Quatrième Kilomètre		-22.246	166.462	NC	South Province	2267	Pacific/Noumea
+Querumer Forst		52.305	10.564	DE	Lower Saxony	2252	Europe/Berlin
+Quesada		14.27	-90.04	GT	Jutiapa	2250	America/Guatemala
+Quebrada Seca		15.661	-87.949	HN	Cortes	2248	America/Tegucigalpa
+Qingshancun	Cinshan'|Qingshan|青山	36.154	120.683	CN	Shandong	2233	Asia/Shanghai
+Qaramanlı		40.481	46.993	AZ	Yevlax	2230	Asia/Baku
+Quebrada Bonita Adentro		9.296	-79.706	PA	Colon	2229	America/Panama
+Quitman		32.04	-88.728	US	Mississippi	2209	America/Chicago
+Querétaro		15.838	-92.758	MX	Chiapas	2203	America/Mexico_City
+Quezon		12.6	123.95	PH	Bicol	2198	Asia/Manila
+Qānqarmeh		37.013	54.506	IR	Golestan	2197	Asia/Tehran
+Qey‘araq		38.064	47.229	IR	East Azerbaijan	2155	Asia/Tehran
+Quinagaringan		11.122	122.588	PH	Western Visayas	2153	Asia/Manila
+Quijorna		40.428	-4.057	ES	Madrid	2127	Europe/Madrid
+Qebchāq		35.658	50.916	IR	Tehran	2117	Asia/Tehran
+Quitang		13.551	123.053	PH	Bicol	2055	Asia/Manila
+Quilleco		-37.47	-71.982	CL	Biobio	2043	America/Santiago
+Quinto		41.424	-0.496	ES	Aragon	2020	Europe/Madrid
+Quel		42.23	-2.052	ES	La Rioja	2018	Europe/Madrid
+Quimiac		47.406	-2.481	FR	Loire-Atlantique	2000	Europe/Paris
+Quarto Inferiore		44.908	8.285	IT	Piedmont	2000	Europe/Rome
+Querobabi		30.051	-111.028	MX	Sonora	1988	America/Hermosillo
+Quinto Vicentino		45.575	11.628	IT	Veneto	1984	Europe/Rome
+Quezalguaque		12.507	-86.903	NI	Leon	1974	America/Managua
+Qarnābād		36.822	54.592	IR	Golestan	1961	Asia/Tehran
+Quartier de Mont-Boron		43.694	7.303	FR	Alpes-Maritimes	1935	Europe/Paris
+Qala		36.036	14.309	MT	Il-Qala	1929	Europe/Malta
+Queenland		38.805	-76.791	US	Maryland	1929	America/New_York
+Qāsemābād-e Gorjī		35.831	50.742	IR	Alborz	1928	Asia/Tehran
+Qingxi	Ch'ing-ch'i|Choulin|Tsintsi|清溪	26.431	110.355	CN	Hunan	1910	Asia/Shanghai
+Quinsac		44.755	-0.488	FR	Gironde	1907	Europe/Paris
+Quattro Strade		45.696	9.377	IT	Lombardy	1904	Europe/Rome
+Qāsemābād-e Kūchak		35.912	50.672	IR	Alborz	1901	Asia/Tehran
+Quipile		4.745	-74.534	CO	Cundinamarca	1896	America/Bogota
+Quadrelle		40.949	14.639	IT	Campania	1893	Europe/Rome
+Quem-Quem		-16.004	-43.533	BR	Minas Gerais	1882	America/Sao_Paulo
+Queenstown		-34.861	138.51	AU	South Australia	1865	Australia/Adelaide
+Qarājeh-ye Feyẕollāh		38.478	45.528	IR	East Azerbaijan	1842	Asia/Tehran
+Quintanar de la Sierra		41.983	-3.038	ES	Castille and Leon	1831	Europe/Madrid
+Quitman		32.796	-95.451	US	Texas	1827	America/Chicago
+Quelaines-Saint-Gault		47.933	-0.8	FR	Mayenne	1813	Europe/Paris
+Qareh Kheẕer		37.026	46.164	IR	East Azerbaijan	1813	Asia/Tehran
+Quero		45.921	11.932	IT	Veneto	1807	Europe/Rome
+Queenstown		-42.081	145.556	AU	Tasmania	1800	Australia/Hobart
+Quarnbek		54.33	9.985	DE	Schleswig-Holstein	1798	Europe/Berlin
+Quechulac		19.373	-97.348	MX	Puebla	1787	America/Mexico_City
+Qahrīzjān		32.815	50.901	IR	Isfahan	1779	Asia/Tehran
+Queluzito		-20.74	-43.884	BR	Minas Gerais	1770	America/Sao_Paulo
+Quiévy		50.168	3.428	FR	Nord	1757	Europe/Paris
+Questa		36.704	-105.595	US	New Mexico	1753	America/Denver
+Quixaba		-7.031	-37.149	BR	Paraiba	1743	America/Fortaleza
+Quindici		40.865	14.647	IT	Campania	1731	Europe/Rome
+Quincy		39.937	-120.946	US	California	1728	America/Los_Angeles
+Quitzdorf		51.283	14.767	DE	Saxony	1702	Europe/Berlin
+Qūşīn		32.238	35.183	PS	West Bank	1691	Asia/Hebron
+Querrien		47.959	-3.537	FR	Finistère	1689	Europe/Paris
+Quarto Inferiore		44.531	11.417	IT	Emilia-Romagna	1685	Europe/Rome
+Qarsaqbay		47.837	66.726	KZ	Qaraghandy	1668	Asia/Almaty
+Qandax		41.475	46.541	AZ	Zaqatala	1654	Asia/Baku
+Quetzalapa		16.786	-98.503	MX	Guerrero	1640	America/Mexico_City
+Quincy		41.944	-84.884	US	Michigan	1640	America/Detroit
+Quail Creek		28.776	-97.082	US	Texas	1628	America/Chicago
+Quaderni		45.329	10.79	IT	Veneto	1618	Europe/Rome
+Qalaikhumb		38.454	70.789	TJ	Gorno-Badakhshan	1611	Asia/Dushanbe
+Quintero		22.663	-99.036	MX	Tamaulipas	1608	America/Monterrey
+Qidron		31.814	34.797	IL	Central District	1607	Asia/Jerusalem
+Quidi Vidi		47.58	-52.682	CA	Newfoundland and Labrador	1600	America/St_Johns
+Qedar		31.754	35.311	PS	West Bank	1565	Asia/Jerusalem
+Quiamoloapan		18.059	-94.995	MX	Veracruz	1564	America/Mexico_City
+Quatro Irmãos		-27.828	-52.414	BR	Rio Grande do Sul	1552	America/Sao_Paulo
+Quitupan		19.927	-102.873	MX	Mexico	1551	America/Mexico_City
+Qafëmal		42.093	20.091	AL	Shkoder	1548	Europe/Tirane
+Quail Valley		33.707	-117.245	US	California	1538	America/Los_Angeles
+Querendas		18.343	-100.634	MX	Guerrero	1537	America/Mexico_City
+Qal‘eh Now		28.294	55.207	IR	Fars	1530	Asia/Tehran
+Quismondo		40.105	-4.324	ES	Castille-La Mancha	1525	Europe/Madrid
+Queis		51.476	12.135	DE	Saxony-Anhalt	1518	Europe/Berlin
+Quettehou		49.593	-1.304	FR	Manche	1508	Europe/Paris
+Quinton Heights		45.252	-66.12	CA	New Brunswick	1493	America/Moncton
+Quarante		43.347	2.963	FR	Hérault	1490	Europe/Paris
+Qūdejān		33.282	50.316	IR	Isfahan	1472	Asia/Tehran
+Qūrūq		38.464	44.93	IR	Azarbayjan-e Gharbi	1471	Asia/Tehran
+Qadīmābād		36.181	49.974	IR	Qazvin	1469	Asia/Tehran
+Queen City		33.149	-94.15	US	Texas	1468	America/Chicago
+Qayah Bāshī		39.11	47.218	IR	East Azerbaijan	1456	Asia/Tehran
+Quinlan		32.91	-96.136	US	Texas	1439	America/Chicago
+Qandhār		37.034	46.189	IR	East Azerbaijan	1436	Asia/Tehran
+Qal‘eh Bīn		37.941	48.913	IR	Gilan	1436	Asia/Tehran
+Quebradas		14.5	-87.35	HN	Francisco Morazan	1405	America/Tegucigalpa
+Quartell		39.738	-0.265	ES	Valencia	1395	Europe/Madrid
+Quartiano		45.358	9.418	IT	Lombardy	1389	Europe/Rome
+Quetame		4.332	-73.861	CO	Cundinamarca	1374	America/Bogota
+Qimeng	Ch'i-meng	26.485	108.999	CN	Guizhou	1362	Asia/Shanghai
+Qeshlāq-e Charkhlū		35.801	49.801	IR	Qazvin	1360	Asia/Tehran
+Quern		54.759	9.721	DE	Schleswig-Holstein	1344	Europe/Berlin
+Quintenas		45.189	4.687	FR	Ardèche	1339	Europe/Paris
+Quattro Strade		43.709	10.658	IT	Tuscany	1338	Europe/Rome
+Quistinic		47.905	-3.135	FR	Morbihan	1337	Europe/Paris
+Qarah Moşallá		37.559	56.878	IR	Khorasan-e Shomali	1311	Asia/Tehran
+Quindalup		-33.636	115.149	AU	Western Australia	1302	Australia/Perth
+Quartier Morin		19.697	-72.157	HT	Nord	1299	America/Port-au-Prince
+Qilong		22.601	113.896	CN	Guangdong	1294	Asia/Shanghai
+Qabaqçöl		41.753	46.271	AZ	Balakan Rayon	1293	Asia/Baku
+Quarata		43.499	11.827	IT	Tuscany	1282	Europe/Rome
+Queen Anne		38.899	-76.678	US	Maryland	1280	America/New_York
+Queenton		-20.075	146.282	AU	Queensland	1279	Australia/Brisbane
+Quaregna		45.581	8.164	IT	Piedmont	1276	Europe/Rome
+Quirós		-28.786	-65.111	AR	Catamarca	1275	America/Argentina/Catamarca
+Quettreville-sur-Sienne		48.968	-1.468	FR	Manche	1261	Europe/Paris
+Quintana Roo		16.607	-93.562	MX	Chiapas	1243	America/Mexico_City
+Qal‘eh-ye Nāz̧er		32.884	50.817	IR	Isfahan	1241	Asia/Tehran
+Quero		39.511	-3.247	ES	Castille-La Mancha	1240	Europe/Madrid
+Queenscliff		-38.268	144.662	AU	Victoria	1239	Australia/Melbourne
+Quend		50.316	1.636	FR	Somme	1235	Europe/Paris
+Quattro Strade		43.741	11.081	IT	Tuscany	1233	Europe/Rome
+Qorūq		37.829	48.958	IR	Gilan	1223	Asia/Tehran
+Quebrada Larga		14.1	-86.367	HN	El Paraiso	1217	America/Tegucigalpa
+Quincié-en-Beaujolais		46.119	4.616	FR	Rhône	1202	Europe/Paris
+Queimada Guincho		15.041	-24.334	CV	Mosteiros	1194	Atlantic/Cape_Verde
+Quinnesec		45.806	-87.988	US	Michigan	1191	America/Menominee
+Quorn		-32.347	138.042	AU	South Australia	1190	Australia/Adelaide
+Qalandiyā		31.863	35.208	PS	West Bank	1169	Asia/Hebron
+Quattordio		44.899	8.405	IT	Piedmont	1166	Europe/Rome
+Questelles		13.176	-61.249	VC		1163	America/St_Vincent
+Quéménéven		48.114	-4.122	FR	Finistère	1157	Europe/Paris
+Quintanilla de Onésimo		41.625	-4.363	ES	Castille and Leon	1147	Europe/Madrid
+Québriac		48.345	-1.827	FR	Ille-et-Vilaine	1141	Europe/Paris
+Quinebaug		42.024	-71.95	US	Connecticut	1133	America/New_York
+Qalqas		31.492	35.095	PS	West Bank	1132	Asia/Hebron
+Qīrah		32.122	35.172	PS	West Bank	1131	Asia/Hebron
+Quebrada		18.357	-66.832	PR	Camuy	1130	America/Puerto_Rico
+Quaëdypre		50.935	2.454	FR	Nord	1124	Europe/Paris
+Quezailica		14.877	-88.727	HN	Copan	1115	America/Tegucigalpa
+Quamila		20.166	-97.919	MX	Puebla	1107	America/Mexico_City
+Qereshnik		40.763	20.01	AL	Berat	1105	Europe/Tirane
+Qingjiangqiao	Ch'ing-chiang-ch'iao|Qingjiang|Qingjiang Xiang	26.604	110.985	CN	Hunan	1090	Asia/Shanghai
+Quingey		47.102	5.883	FR	Doubs	1088	Europe/Paris
+Quincey		47.612	6.186	FR	Haute-Saône	1085	Europe/Paris
+Qasigiannguit		68.819	-51.192	GL	Qaasuitsup	1081	America/Nuuk
+Quetzalapa		18.941	-99.597	MX	Mexico	1080	America/Mexico_City
+Quemper-Guézennec		48.704	-3.106	FR	Côtes-d'Armor	1074	Europe/Paris
+Quédillac		48.25	-2.142	FR	Ille-et-Vilaine	1074	Europe/Paris
+Qeshlāq		30.563	53.023	IR	Fars	1072	Asia/Tehran
+Quiriego		27.519	-109.252	MX	Sonora	1064	America/Hermosillo
+Quillebeuf-sur-Seine		49.469	0.528	FR	Eure	1059	Europe/Paris
+Quarantoli		44.92	11.103	IT	Emilia-Romagna	1059	Europe/Rome
+Quartesana		44.805	11.739	IT	Emilia-Romagna	1054	Europe/Rome
+Quinicuena		16.531	-97.524	MX	Oaxaca	1053	America/Mexico_City
+Quargnento		44.946	8.488	IT	Piedmont	1042	Europe/Rome
+Quail Ridge		28.349	-82.555	US	Florida	1040	America/New_York
+Quiers-sur-Bézonde		47.996	2.441	FR	Loiret	1039	Europe/Paris
+Quercianella		43.46	10.368	IT	Tuscany	1039	Europe/Rome
+Quinssaines		46.327	2.51	FR	Allier	1038	Europe/Paris
+Quelové		15.983	-96.679	MX	Oaxaca	1037	America/Mexico_City
+Quarryville		46.833	-65.782	CA	New Brunswick	1036	America/Moncton
+Quevauvillers		49.824	2.084	FR	Somme	1036	Europe/Paris
+Quincinetto		45.562	7.808	IT	Piedmont	1036	Europe/Rome
+Quellendorf		51.749	12.128	DE	Saxony-Anhalt	1033	Europe/Berlin
+Quéntar		37.193	-3.467	ES	Andalusia	1022	Europe/Madrid
+Quintana del Castillo		42.66	-6.05	ES	Castille and Leon	1018	Europe/Madrid
+Queen Square		45.956	-66.639	CA	New Brunswick	1016	America/Moncton
+Quinton		35.123	-95.371	US	Oklahoma	1009	America/Chicago
+Quer		40.605	-3.275	ES	Castille-La Mancha	1008	Europe/Madrid
+Quilly		47.462	-1.954	FR	Loire-Atlantique	1001	Europe/Paris
+Quandeba		15.509	38.878	ER	Maekel Region	1000	Africa/Asmara
+Qaţār Qū’ī		35.332	48.098	IR	Hamadan	1000	Asia/Tehran
+Qaşr al Ḩallābāt		32.096	36.332	JO	Zarqa	1000	Asia/Amman
+Quart de les Valls		39.733	-0.267	ES	Valencia	992	Europe/Madrid
+Quogue		40.823	-72.61	US	New York	991	America/New_York
+Qeqertarsuaq		62.117	-49.783	GL	Sermersooq	986	America/Nuuk
+Qoltūq		36.496	48.07	IR	Zanjan	986	Asia/Tehran
+Quintal		45.843	6.084	FR	Haute-Savoie	983	Europe/Paris
+Quartiere Repubblica		45.467	8.916	IT	Lombardy	978	Europe/Rome
+Qvutsat Yavne		31.816	34.721	IL	Central District	964	Asia/Jerusalem
+Quadring		52.882	-0.183	GB	England	961	Europe/London
+Quiringüicharo		16.425	-90.712	MX	Chiapas	948	America/Mexico_City
+Quinter		39.069	-100.232	US	Kansas	948	America/Chicago
+Quévreville-la-Poterie		49.355	1.19	FR	Seine-Maritime	945	Europe/Paris
+Quinby		34.237	-79.735	US	South Carolina	943	America/New_York
+Quintana Roo		20.869	-88.631	MX	Yucatan	942	America/Merida
+Quin		52.819	-8.867	IE	Munster	935	Europe/Dublin
+Qohūrd-e ‘Olyā		35.44	48.074	IR	Hamadan	934	Asia/Tehran
+Quarndon		52.965	-1.504	GB	England	933	Europe/London
+Qoranit		32.844	35.253	IL	Northern District	927	Asia/Jerusalem
+Quingentole		45.038	11.046	IT	Lombardy	927	Europe/Rome
+Quiruelas de Vidriales		42.018	-5.829	ES	Castille and Leon	926	Europe/Madrid
+Quequeña		-16.557	-71.451	PE	Arequipa	924	America/Lima
+Quainton		51.874	-0.917	GB	England	913	Europe/London
+Quarto		44.997	9.664	IT	Emilia-Romagna	911	Europe/Rome
+Quapaw		36.955	-94.788	US	Oklahoma	906	America/Chicago
+Quintano		45.42	9.619	IT	Lombardy	903	Europe/Rome
+Quartiere Sarmazzano		45.366	9.339	IT	Lombardy	902	Europe/Rome
+Querocotillo		-6.274	-79.038	PE	Cajamarca	901	America/Lima
+Quija		16.273	-92.147	MX	Chiapas	898	America/Mexico_City
+Quebrada de Yoro		15.433	-87.783	HN	Yoro	896	America/Tegucigalpa
+Qilā‘ Zaytā		31.553	35.121	PS	West Bank	889	Asia/Hebron
+Quenstedt		51.696	11.456	DE	Saxony-Anhalt	883	Europe/Berlin
+Querévalo		8.372	-82.52	PA	Chiriqui	882	America/Panama
+Qudula		41.151	47.042	AZ	Shaki Rayon	870	Asia/Baku
+Queropalca		-10.182	-76.803	PE	Huanuco	863	America/Lima
+Quishuar		-12.244	-74.777	PE	Huancavelica	854	America/Lima
+Quetzalapa		18.335	-99.187	MX	Guerrero	848	America/Mexico_City
+Quinzanello		45.419	10.098	IT	Lombardy	841	Europe/Rome
+Quérénaing		50.286	3.513	FR	Nord	839	Europe/Paris
+Qeqertarsuaq		69.247	-53.537	GL	Qaasuitsup	839	America/Nuuk
+Quadri		41.924	14.288	IT	Abruzzo	839	Europe/Rome
+Quibou		49.067	-1.2	FR	Manche	825	Europe/Paris
+Qomīābād		35.493	51.518	IR	Tehran	823	Asia/Tehran
+Quattropani		38.5	14.917	IT	Sicily	821	Europe/Rome
+Qārnā		36.925	45.309	IR	Azarbayjan-e Gharbi	816	Asia/Tehran
+Quiogue		40.82	-72.629	US	New York	816	America/New_York
+Quetzal Edzná		19.458	-90.105	MX	Campeche	813	America/Merida
+Quintela de Leirado		42.14	-8.101	ES	Galicia	812	Europe/Madrid
+Quesera de Cortés		20.398	-102.02	MX	Guanajuato	811	America/Mexico_City
+Quinches		-12.307	-76.143	PE	Lima	809	America/Lima
+Quaix-en-Chartreuse		45.25	5.717	FR	Isère	805	Europe/Paris
+Queige		45.719	6.459	FR	Savoie	800	Europe/Paris
+Quiéry-la-Motte		50.366	2.978	FR	Pas-de-Calais	798	Europe/Paris
+Quincy		47.133	2.157	FR	Cher	789	Europe/Paris
+Queen Valley		33.299	-111.29	US	Arizona	788	America/Phoenix
+Qaraçı		41.444	48.836	AZ	Xacmaz	785	Asia/Baku
+Qunaba		-24.834	152.421	AU	Queensland	774	Australia/Brisbane
+Qāsemābād-e Bālā		37.012	50.461	IR	Gilan	771	Asia/Tehran
+Qom Tappeh		38.217	46.014	IR	East Azerbaijan	768	Asia/Tehran
+Quyquyhó		-26.231	-56.987	PY	Paraguari	756	America/Asuncion
+Quarré-les-Tombes		47.369	3.997	FR	Yonne	754	Europe/Paris
+Quebradanegra		5.117	-74.479	CO	Cundinamarca	753	America/Bogota
+Quarter		55.738	-4.032	GB	Scotland	750	Europe/London
+Quarrier's Village		55.866	-4.623	GB	Scotland	750	Europe/London
+Qaryat Al kudshi al Ra'inah		13.691	43.872	YE	Ta'izz	750	Asia/Aden
+Quévy-le-Grand		50.361	3.949	BE	Wallonia	746	Europe/Brussels
+Quesa		39.12	-0.74	ES	Valencia	745	Europe/Madrid
+Quitman		35.384	-92.216	US	Arkansas	742	America/Chicago
+Qoţlū		37.507	45.138	IR	Azarbayjan-e Gharbi	736	Asia/Tehran
+Quispe		-6.21	-78.286	PE	Amazonas	734	America/Lima
+Quiñota		-14.312	-72.139	PE	Cusco	726	America/Lima
+Quirnheim		49.584	8.126	DE	Rheinland-Pfalz	724	Europe/Berlin
+Quatzenheim		48.627	7.574	FR	Bas-Rhin	720	Europe/Paris
+Quio		-10.216	-76.372	PE	Huanuco	719	America/Lima
+Qal‘eh Boland		35.211	51.786	IR	Tehran	713	Asia/Tehran
+Qojar		35.746	47.029	IR	Kordestan	708	Asia/Tehran
+Quinhagak		59.749	-161.916	US	Alaska	706	America/Anchorage
+Qeshlāq		37.773	45.871	IR	East Azerbaijan	705	Asia/Tehran
+Quilamula		18.51	-99.019	MX	Morelos	703	America/Mexico_City
+Querrieu		49.939	2.431	FR	Somme	697	Europe/Paris
+Quincy		40.299	-83.969	US	Ohio	687	America/New_York
+Quintanares		20.525	-100.139	MX	Queretaro	679	America/Mexico_City
+Qaşşāb Kotī		36.549	52.301	IR	Mazandaran	678	Asia/Tehran
+Quiriceo		20.438	-101.312	MX	Guanajuato	678	America/Mexico_City
+Quetzalcóatl (Cuatro Poblados)		17.829	-91.056	MX	Tabasco	677	America/Mexico_City
+Quintana y Congosto		42.256	-6.036	ES	Castille and Leon	673	Europe/Madrid
+Quattro Strade		43.605	10.57	IT	Tuscany	671	Europe/Rome
+Quadroni-Fontolfi-Impicciaturo-Maligni		42.109	14.376	IT	Abruzzo	666	Europe/Rome
+Quins		44.233	2.374	FR	Aveyron	662	Europe/Paris
+Quilcata		-15.246	-73.451	PE	Ayacucho	662	America/Lima
+Quichuas		-12.469	-74.771	PE	Huancavelica	661	America/Lima
+Quechee		43.646	-72.418	US	Vermont	656	America/New_York
+Quiestède		50.681	2.333	FR	Pas-de-Calais	654	Europe/Paris
+Quichas		-10.577	-76.767	PE	Lima	654	America/Lima
+Qualso		46.177	13.243	IT	Friuli Venezia Giulia	652	Europe/Rome
+Queenstown		38.991	-76.158	US	Maryland	652	America/New_York
+Qūrūq		35.026	47.063	IR	Kordestan	651	Asia/Tehran
+Qukës-Shkumbin		41.093	20.448	AL	Elbasan	650	Europe/Tirane
+Qaanaaq		77.467	-69.232	GL		646	America/Thule
+Quilpie		-26.613	144.269	AU	Queensland	645	Australia/Brisbane
+Quiers		48.607	2.97	FR	Seine-et-Marne	641	Europe/Paris
+Queaux		46.327	0.667	FR	Vienne	639	Europe/Paris
+Quairading		-32.012	117.396	AU	Western Australia	635	Australia/Perth
+Quillupampa		-8.188	-78.053	PE	La Libertad	633	America/Lima
+Quevillon		49.42	0.954	FR	Seine-Maritime	631	Europe/Paris
+Quiches		-8.395	-77.491	PE	Ancash	627	America/Lima
+Querobal		-7.841	-77.935	PE	La Libertad	626	America/Lima
+Qūdjānak		32.895	50.302	IR	Isfahan	622	Asia/Tehran
+Queenstown		38.951	-76.965	US	Maryland	615	America/New_York
+Quipran		-9.496	-76.773	PE	Huanuco	606	America/Lima
+Quenington		51.737	-1.791	GB	England	603	Europe/London
+Quistajito		16.232	-92.01	MX	Chiapas	602	America/Mexico_City
+Quebrada Pastor		9.208	-82.367	PA	Bocas del Toro	602	America/Panama
+Quillo		-9.329	-78.042	PE	Ancash	596	America/Lima
+Quilcene		47.822	-122.876	US	Washington	596	America/Los_Angeles
+Qanāt-e Kīfteh Gīvsīn		31.059	51.642	IR	Isfahan	594	Asia/Tehran
+Quentin		40.28	-76.44	US	Pennsylvania	594	America/New_York
+Queen City		40.409	-92.568	US	Missouri	593	America/Chicago
+Quintanilla-Vivar		42.416	-3.688	ES	Castille and Leon	592	Europe/Madrid
+Quemazon		-6.525	-79.975	PE	Lambayeque	588	America/Lima
+Quinton		39.546	-75.412	US	New Jersey	588	America/New_York
+Quendorf		52.333	7.183	DE	Lower Saxony	581	Europe/Berlin
+Querenhorst		52.333	10.967	DE	Lower Saxony	577	Europe/Berlin
+Quettetot		49.487	-1.667	FR	Manche	574	Europe/Paris
+Quesques		50.704	1.933	FR	Pas-de-Calais	574	Europe/Paris
+Queen Camel		51.019	-2.577	GB	England	574	Europe/London
+Qarābā		37.462	49.271	IR	Gilan	566	Asia/Tehran
+Quesnoy-le-Montant		50.111	1.689	FR	Somme	563	Europe/Paris
+Quintana Redonda		41.639	-2.614	ES	Castille and Leon	559	Europe/Madrid
+Quéant		50.179	2.982	FR	Pas-de-Calais	559	Europe/Paris
+Quittebeuf		49.11	1.016	FR	Eure	554	Europe/Paris
+Quasqueton		42.394	-91.761	US	Iowa	547	America/Chicago
+Quirla		50.867	11.767	DE	Thuringia	546	Europe/Berlin
+Qingtuozi		39.123	117.748	CN	Tianjin	538	Asia/Shanghai
+Queienfeld		50.45	10.456	DE	Thuringia	538	Europe/Berlin
+Quelneuc		47.824	-2.066	FR	Morbihan	537	Europe/Paris
+Quattro Strade		41.593	13.286	IT	Latium	533	Europe/Rome
+Quirnbach		49.475	7.42	DE	Rheinland-Pfalz	527	Europe/Berlin
+Quartes		50.651	3.512	BE	Wallonia	524	Europe/Brussels
+Quinistaquillas		-16.749	-70.88	PE	Moquegua	524	America/Lima
+Queenzieburn		55.973	-4.091	GB	Scotland	520	Europe/London
+Quilate Nuevo		19.875	-96.984	MX	Veracruz	517	America/Mexico_City
+Quathiaski Cove		50.052	-125.22	CA	British Columbia	516	America/Vancouver
+Quarto		44.908	8.287	IT	Piedmont	515	Europe/Rome
+Qeyşarābād		35.518	51.313	IR	Tehran	511	Asia/Tehran
+Querciagrossa		44.312	10.828	IT	Emilia-Romagna	509	Europe/Rome
+Quilcate		-6.819	-78.724	PE	Cajamarca	509	America/Lima
+Querco		-13.98	-74.977	PE	Huancavelica	505	America/Lima
+Quirnbach		50.521	7.797	DE	Rheinland-Pfalz	503	Europe/Berlin
+Quintana del Marco		42.207	-5.85	ES	Castille and Leon	503	Europe/Madrid
+Qarabaldır		40.98	47.44	AZ	Oguz	502	Asia/Baku
+Queyssac		44.905	0.549	FR	Dordogne	501	Europe/Paris
+Quebrada Honda		8.636	-78.112	PA	Darien	501	America/Panama
+Quebrada de Piedra		8.095	-81.683	PA	Chiriqui	455	America/Panama
+Quarnstedt		53.955	9.787	DE	Schleswig-Holstein	444	Europe/Berlin
+Quernheim		52.464	8.395	DE	Lower Saxony	429	Europe/Berlin
+Quarna Sotto		45.869	8.363	IT	Piedmont	420	Europe/Rome
+Querocoto		-6.359	-79.035	PE	Cajamarca	417	America/Lima
+Quiaca		-14.422	-69.345	PE	Puno	369	America/Lima
+Quinto Vercellese		45.379	8.362	IT	Piedmont	367	Europe/Rome
+Quassolo		45.523	7.833	IT	Piedmont	350	Europe/Rome
+Querol		41.423	1.397	ES	Catalonia	327	Europe/Madrid
+Quicacha		-15.626	-73.798	PE	Arequipa	312	America/Lima
+Quiddelbach		50.35	6.933	DE	Rheinland-Pfalz	308	Europe/Berlin
+Quasano		40.967	16.574	IT	Apulia	305	Europe/Rome
+Quarna Sopra		45.873	8.374	IT	Piedmont	289	Europe/Rome
+Quebrada Tula		8.84	-81.997	PA		283	America/Panama
+Quincod		45.715	7.735	IT	Aosta Valley	278	Europe/Rome
+Quicena		42.148	-0.36	ES	Aragon	271	Europe/Madrid
+Quemada		41.701	-3.575	ES	Castille and Leon	257	Europe/Madrid
+Quehue		-14.38	-71.455	PE	Cusco	257	America/Lima
+Quagliuzzo		45.427	7.781	IT	Piedmont	244	Europe/Rome
+Quintana del Puente		42.085	-4.206	ES	Castille and Leon	243	Europe/Madrid
+Quintanilla de Arriba		41.62	-4.218	ES	Castille and Leon	230	Europe/Madrid
+Quinocay		-12.367	-76.233	PE	Lima	227	America/Lima
+Quintanilla de Onsoña		42.469	-4.664	ES	Castille and Leon	220	Europe/Madrid
+Quickborn		54.011	9.209	DE	Schleswig-Holstein	209	Europe/Berlin
+Quilca		-16.717	-72.425	PE	Arequipa	207	America/Lima
+Quintanas de Gormaz		41.509	-2.976	ES	Castille and Leon	196	Europe/Madrid
+Quintana del Pidio		41.759	-3.751	ES	Castille and Leon	181	Europe/Madrid
+Quintanavides		42.481	-3.424	ES	Castille and Leon	165	Europe/Madrid
+Quintanaortuño		42.45	-3.683	ES	Castille and Leon	158	Europe/Madrid
+Quintanilla de la Mata		41.989	-3.768	ES	Castille and Leon	153	Europe/Madrid
+Quinjalca		-6.092	-77.678	PE	Amazonas	143	America/Lima
+Quintanilla de Urz		42.033	-5.849	ES	Castille and Leon	139	Europe/Madrid
+Quaranti		44.751	8.449	IT	Piedmont	138	Europe/Rome
+Quintanilla del Monte		41.868	-5.349	ES	Castille and Leon	129	Europe/Madrid
+Quebrada del Rosario		7.712	-80.742	PA		123	America/Panama
+Quintanilla de Trigueros		41.854	-4.659	ES	Castille and Leon	120	Europe/Madrid
+Quintanapalla		42.409	-3.533	ES	Castille and Leon	116	Europe/Madrid
+Quebro		7.439	-80.886	PA	Veraguas	111	America/Panama
+Quintanilla del Coco		41.983	-3.517	ES	Castille and Leon	104	Europe/Madrid
+Quintanilla del Molar		41.989	-5.449	ES	Castille and Leon	86	Europe/Madrid
+Quintanaélez		42.669	-3.299	ES	Castille and Leon	81	Europe/Madrid
+Quebrada de Oro		8.035	-81.387	PA	Veraguas	73	America/Panama
+Quaschwitz		50.683	11.7	DE	Thuringia	69	Europe/Berlin
+Quintanilla del Olmo		41.906	-5.407	ES	Castille and Leon	47	Europe/Madrid
+Quintanabureba		42.587	-3.367	ES	Castille and Leon	37	Europe/Madrid
+Qāshqāl		35.04	69.007	AF	Parvan	0	Asia/Kabul
+Qurghān		36.919	65.065	AF	Faryab	0	Asia/Kabul
+Quchanghī		34.062	66.278	AF	Daykundi	0	Asia/Kabul
+Qaīşār		35.687	64.293	AF	Faryab	0	Asia/Kabul
+Qarghah’ī		34.554	70.243	AF	Laghman	0	Asia/Kabul
+Qarah Bāgh		33.198	68.108	AF	Ghazni	0	Asia/Kabul
+Qal‘ah-ye Kūf		38.041	70.473	AF	Badakhshan	0	Asia/Kabul
+Qal‘ah-ye Kuhnah		32.616	63.667	AF	Farah	0	Asia/Kabul
+Qal‘ah-ye Shāhī		34.649	70.591	AF	Nangarhar	0	Asia/Kabul
+Qādis		34.809	63.43	AF	Badghis	0	Asia/Kabul
+Qal‘ah-ye Fārsī		33.785	63.247	AF	Herat	0	Asia/Kabul
+Qarah Bāgh Bāzār		34.853	69.171	AF	Kabul	0	Asia/Kabul
+Qaranghū Tōghaī		37.215	67.64	AF	Balkh	0	Asia/Kabul
+Qaram Qōl		36.83	65.043	AF	Faryab	0	Asia/Kabul
+Qal‘ah-ye Na‘īm		34.4	69.167	AF	Kabul	0	Asia/Kabul
+Qukës-Skënderbe		41.084	20.438	AL	Elbasan	0	Europe/Tirane
+Qestorat		40.117	20.2	AL	Gjirokaster	0	Europe/Tirane
+Qerret		42.053	19.837	AL	Shkoder	0	Europe/Tirane
+Qelëz		42.09	19.895	AL	Shkoder	0	Europe/Tirane
+Quisseque		-7.879	15.216	AO	Uige	0	Africa/Luanda
+Quiquiemba		-8.338	14.907	AO	Cuanza Norte	0	Africa/Luanda
+Quipedro		-6.896	15.879	AO	Uige	0	Africa/Luanda
+Quinzau		-6.869	12.757	AO	Zaire	0	Africa/Luanda
+Quinguengue		-7.64	16.958	AO	Malanje	0	Africa/Luanda
+Quimbele		-6.523	16.216	AO	Uige	0	Africa/Luanda
+Quilombo quía Puto		-9.083	14.713	AO	Cuanza Norte	0	Africa/Luanda
+Quilombo dos Dembos		-8.91	14.725	AO	Cuanza Norte	0	Africa/Luanda
+Quihuhu		-7.754	16.592	AO	Malanje	0	Africa/Luanda
+Quifangondo		-8.765	13.433	AO	Luanda	0	Africa/Luanda
+Quiculungo		-8.519	15.312	AO	Cuanza Norte	0	Africa/Luanda
+Quibocolo		-6.274	15.067	AO	Uige	0	Africa/Luanda
+Quiangombe		-9.077	15.253	AO	Cuanza Norte	0	Africa/Luanda
+Quêssua		-9.471	16.293	AO	Malanje	0	Africa/Luanda
+Quêlo		-6.445	12.741	AO	Zaire	0	Africa/Luanda
+Quela		-9.262	17.071	AO	Malanje	0	Africa/Luanda
+Quindeje		-7.156	13.637	AO	Zaire	0	Africa/Luanda
+Quitexe		-7.94	15.041	AO	Uige	0	Africa/Luanda
+Quitapa		-10.301	18.199	AO	Lunda Norte	0	Africa/Luanda
+Quissongo		-10.043	15.08	AO	Cuanza Sul	0	Africa/Luanda
+Quirimbo		-10.674	14.258	AO	Cuanza Sul	0	Africa/Luanda
+Quirima		-10.895	18.084	AO	Malanje	0	Africa/Luanda
+Quipeio		-12.433	15.5	AO	Huambo	0	Africa/Luanda
+Quimbango		-10.964	17.575	AO	Malanje	0	Africa/Luanda
+Quilengues		-14.075	14.076	AO	Huila	0	Africa/Luanda
+Quihita		-15.38	13.964	AO	Huila	0	Africa/Luanda
+Quenha		-10.146	15.454	AO	Cuanza Sul	0	Africa/Luanda
+Quicombo		-11.319	13.817	AO	Cuanza Sul	0	Africa/Luanda
+Quivuenga		-7.092	14.854	AO	Uige	0	Africa/Luanda
+Quixinge		-9.961	14.424	AO	Bengo	0	Africa/Luanda
+Quilenda		-10.641	14.336	AO	Cuanza Sul	0	Africa/Luanda
+Quibala Norte		-7.187	13.86	AO	Zaire	0	Africa/Luanda
+Qaghiliq	Ha-erh-ka-li-k'o|K'a-ko-li-ko|K'o-erh-ka-li-k'o|Kageleke|Kageleke Zhen|Kargalik|Kargalyk|Karghalik|Kargilik|Kerghalyk|Khargalik|Qaghiliq Baziri|Qarghalig|Qarghalik|Qarghaliq|Qarghlig|Qarkhalik|Yechen|Yecheng|Yeh-ch'eng|Yeh-ch'eng-chen|Yeh-ch'eng-hsien|Yeh-ch'ieng|叶城|喀格勒克	37.883	77.413	CN	Xinjiang	0	Asia/Urumqi
+Shule	Jangi-schahr|K'o-shih-ka-erh|K'o-shih-ka-erh-hsin-ch'eng|K'o-shih-ko-erh-hsin-ch'eng|Kashgar|Kashgar Yangi Shahr|Ko-shih-ka-erh-hui-ch'eng|New Kashgar|Qeshqer Yengisheher|Sheleh|Shu-lo|Shuleh|Shulen|Su-lo|Su-lo-chen|Su-lo-hsien|Yangi-shaar|Yangi-shahr|Yangishar|Yengisheher|疏勒	39.401	76.053	CN	Xinjiang	0	Asia/Urumqi
+Shinaihai	Qiecha|Senag|Shinaihai Xiang|切查|石乃亥	36.982	99.629	CN	Qinghai	0	Asia/Shanghai
+Quxar	Ch'u-hsia|La-tzu|Lazi Xian|Lhaze|Quxia|T'u-chiao|T'u-lin|拉孜|曲下	29.1	87.65	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qümong	Ju Gompa|Jumang|Nixia|Serxu|Shih-ch'u|Shihchi|Tsa-ch'u-k'a|尼呷	32.978	98.098	CN	Sichuan	0	Asia/Shanghai
+Chira	Cele|Chira-Bazar|Qira|Qira Zhen|Tjira|Ts'e-le|Ts'e-lo|Ts'e-lo-chen|Ts'e-lo-hsien|Ts'e-lo-shih-ch'ang|Ts'e-lo-ts'un|Tsehleh|Tsehletsun|策勒	37	80.79	CN	Xinjiang	0	Asia/Urumqi
+Qiqing	Qiqing Zangzu Xiang|祁青|祁青藏族	39.183	98	CN	Gansu	0	Asia/Shanghai
+Qingshui	Ch'ing-shui|Ch'ing-shui-ch'uan|Ch'ing-shui-ch'uan-pao|Ch'ing-shui-p'u|Ch'ing-shui-pao|Chingshuichwan|Qingshui Zhen|Qingshuipu|Ts'ing-schui-p'u|Tsanshuypu|Tsinshuypu|清水	39.383	99.133	CN	Gansu	0	Asia/Shanghai
+Qingshuihe	Ch'ing-shui-ho|Ch-ing Sui-Ho|Domda|Qingshuihe Zhen|清水河	33.804	97.136	CN	Qinghai	0	Asia/Shanghai
+Qinglung	Qinglong|Qinglong Xiang|青龙	31.162	90.666	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qilanbulak	Chilanbulaq|Yitunbulake|Yitunbulake Zhen|依吞布拉克	38.386	90.157	CN	Xinjiang	0	Asia/Shanghai
+Qigzhi	Badi Longren|Qiuzhi|Qiuzhi Xiang|巴地陇仁|秋智	34.568	95.658	CN	Qinghai	0	Asia/Shanghai
+Qiangqinxue	Jen-pang|Jen-pang-tsung|Jen-pu|Lun-p'eng-tsung|Qamqenxoi|Renbu Xian|Rinphung Dzong|Rinpung Dzong|Rinpung-dsong|仁布|强钦雪	29.267	89.9	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Jiajuedibu	Hsiang-sha|Hsiang-sha-tsung|Qajortebu|Schen-ssa-dsong|Senja-dsong|Senja-dzong|Shansa-dzong|Shen-cha|Shen-cha-hsiang|Shen-cha-tsung|Shensa Dzong|Shentsa|Shentsa Dzong|Shenzha Xian|Xainza|甲觉底布|申扎	30.933	88.633	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qiaze	Gaqingai|Qagze|Qiaze Xiang|嘎钦改|恰则	31.709	93.174	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qagan Us	Ch'a-han-wu-su|Dulan|Dulan Xian|Tu-lan|察汗乌苏|都兰	36.397	98.012	CN	Qinghai	0	Asia/Shanghai
+Kugri	Gouli|Gouli Xiang|Qurina|曲日纳|沟里	35.659	98.41	CN	Qinghai	0	Asia/Shanghai
+Kizilsu	Kezilesu|Kezilesu Xiang|Qizilsu|克孜勒苏	39.876	76.446	CN	Xinjiang	0	Asia/Urumqi
+Kezilei	Chia-tzu-erh|Hei-tzu-erh|Hei-tzu-erh-shih|K'a-shih-erh|K'o-shih-erh|K'o-shih-erh-shih|K'o-shih-ko-mu-pa-shih|Kezilei Xiang|Kizil|Kizil Bazar|Kizol-bazar|Kizyl-Bazar|Qizil Bazar|克孜勒	38.651	76.468	CN	Xinjiang	0	Asia/Urumqi
+Kangxung	Kangxiong|Kangxiong Xiang|Qianggongba|康雄|强贡巴	29.291	90.082	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Dongxi	Dongxe|Dongxi Xiang|Qiangri|Te-ch'ing|东喜|强日	28.649	89.12	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qiezha	Baiza|Beca|Kama|Qiezha Xiang|卡麻|白扎|癿扎	32.075	96.514	CN	Qinghai	0	Asia/Shanghai
+Yuli	Ha-la-k'u-mu|Ha-la-k'u-mu-hsin-ch'eng|Hsin-p'ing|K'ung-ch'i|Kara-kum|Kara-kum Yangi-shahr|Konche|Lopnur|Qaraqum|Sinping|Wei-li|Wei-li-hsien|Yangi-shar|Yu-li-hsien|Yuli Xian|尉犁	41.337	86.257	CN	Xinjiang	0	Asia/Urumqi
+Yining	Ghulja|Gulja|I-li|I-ning|I-ning-hsien|I-ning-shih|Kaldja|Khouldja|Kol'dzhat|Kuldja|Kuldscha|Kuldzha|Kulja|Ning-yuan|Ning-yuen|Ningyuanhsien|Qulja|Yining Xian|Ƣulja|伊宁	43.978	81.518	CN	Xinjiang	0	Asia/Urumqi
+Yanqi	Ha-la-sha-erh|K'a-la-sha-erh|K'o-la-sha-erh|Kara-schahr|Karachahr|Karashahr|Karashar|Khara Shar|Kurashar'|Qara Shahr|Qarasheher|Yan'tsy|Yanqi Zhen|Yen-ch'i|Yen-ch'i-chen|Yen-ch'i-hsien|Yen-ch'i-hui-tsu-tzu-chih-ch'u|Yen-ch'i-hui-tsu-tzu-chih-hsien|Yenki|Yinki|焉耆	42.063	86.572	CN	Xinjiang	0	Asia/Urumqi
+Xirikxiy	Qie'erkeqi|Qie'erkeqi Xiang|切尔克齐	47.356	88.018	CN	Xinjiang	0	Asia/Urumqi
+Xemirxek	Qiemu'erqieke|Qiemu'erqieke Xiang|切木尔切克	47.796	87.966	CN	Xinjiang	0	Asia/Urumqi
+Qinghe	Ch'ing-ho|Ch'ing-ho-ch'eng|Ch'ing-ho-hsien|Ch'ing-ko-li-ho|Chinggil|Chingil'|Qinggil|Qinghe Zhen|青河	46.668	90.38	CN	Xinjiang	0	Asia/Urumqi
+Qiman	Chimen|Qiman Zhen|齐满	41.538	82.911	CN	Xinjiang	0	Asia/Urumqi
+Qili	Ch'i-li-chen|Qili Zhen|七里	40.115	94.609	CN	Gansu	0	Asia/Shanghai
+Qilan	Chilan|Qilang|Qilang Xiang|启浪	40.567	79.617	CN	Xinjiang	0	Asia/Urumqi
+Qarqi	Ch'a-erh-ch'i|Cha'erqi|Cha'erqi Zhen|Chakchi|Charkchi|Gakshe|Yakrik|察尔齐	41.584	81.366	CN	Xinjiang	0	Asia/Urumqi
+Qagan Gol	Chagangol|Chaganguole|Chaganguole Xiang|Chaghanghol|Qaƣanƣol|查干郭勒	46.48	90.746	CN	Xinjiang	0	Asia/Urumqi
+Kizil	Hei-tzu-erh|Ho-se-erh|Kezi'er|Kezi'er Xiang|Kizil Ortang|Kizil-urtang|Kizol|Kysyl|Qizil Urtang|Qizil-ortang|克孜尔	41.821	82.435	CN	Xinjiang	0	Asia/Urumqi
+Keyi	Hei-ying-shan|Heiyingshan Xiang|Keyir|Keyir Xiang|Qeyir|黑英山	42.161	82.635	CN	Xinjiang	0	Asia/Urumqi
+Karjaw	Ka'erjiao|Ka'erjiao Xiang|Qarjaw|喀尔交	47.191	86.398	CN	Xinjiang	0	Asia/Urumqi
+Karabulak	Kalabulage|Kalabulage Xiang|Qarabulaq|喀拉布拉克	40.731	77.542	CN	Xinjiang	0	Asia/Urumqi
+Hutubi	Ching-hua|Ching-hua-i|Hu-t'u-pi|Hu-t'u-pi-chen|Hu-t'u-pi-hsien|Hutubi Zhen|Khotubi|Khutubi|Kutubi|Qutubi|呼图壁	44.19	86.9	CN	Xinjiang	0	Asia/Urumqi
+Hoboksar	Hebukesai'er|Hebukesai'er Zhen|Ho-pu-k'o|Ho-pu-k'o-sai-erh|Ho-pu-k'o-sai-erh-ch'eng|Ho-pu-k'o-sai-erh-meng-ku-tsu-tzu-chih-hsien|Huo-pu-k'o|K'o-pu-k'o|Khobuk|Kobuk|Kobuksar|Qobuqsar|T'e-pu-k'o|和布克赛尔	46.795	85.727	CN	Xinjiang	0	Asia/Urumqi
+Aqchi	Akeqi|Ha-pa-ho|Ha-pa-ho-ch'eng|Ha-pa-ho-hsien|Habahe|Kaba|Khaba|Khabakha|Khabakhe|Khahakhe|Qaba|哈巴河|阿克齐	48.058	86.416	CN	Xinjiang	0	Asia/Urumqi
+Shuimogou	Bulaqtagh|Qifang|Shui-mo-kou|Shuimogou Qu|Shuimogoucun|七坊|水磨沟	43.836	87.655	CN	Xinjiang	0	Asia/Urumqi
+Karakabak	Kalahabake|Kalahabake Xiang|Karakabak Xiang|Qaraqa Baq|咯拉哈巴克	46.768	83.147	CN	Xinjiang	0	Asia/Urumqi
+Qaxa	Chasha|Qaxa Xiang|Qiaxia|Qiaxia Xiang|恰夏	46.689	83.405	CN	Xinjiang	0	Asia/Urumqi
+Qagan Hol	Chagangol|Chagankule|Chagankule Xiang|Chaghanghol|Qagan Hol Xiang|Qaƣanƣol|查干库勒	46.817	85.955	CN	Xinjiang	0	Asia/Urumqi
+Xalxikay	Qialeshihai|Qialeshihai Xiang|Shalshiqay|Xalxikay Xiang|恰勒什海	47.523	86.216	CN	Xinjiang	0	Asia/Urumqi
+Qong Bora	Qiongbola|Qiongbola Xiang|Qong Bora Xiang|琼博拉	43.545	80.999	CN	Xinjiang	0	Asia/Urumqi
+Karasu	Kalasu|Kalasu Xiang|Karasu Xiang|Qarasu|喀拉苏	43.847	82.19	CN	Xinjiang	0	Asia/Urumqi
+Karatobe	Kalatuobie|Kalatuobie Xiang|Karatobe Xiang|Qaratobe|喀拉托别	43.749	82.636	CN	Xinjiang	0	Asia/Urumqi
+Jingouhe	Jingouhe Zhen|Korgas|Qorqis|Qorqıs|金沟河	44.314	85.685	CN	Xinjiang	0	Asia/Urumqi
+Qingyanghu	Qingyanghu Xiang|庆阳湖	44.083	88.965	CN	Xinjiang	0	Asia/Urumqi
+Qoren	Choren|Qiren|Qiren Hasakezu|Qiren Hasakezu Xiang|Qoren Xiang|齐仁|齐仁哈萨克族	44.064	90.058	CN	Xinjiang	0	Asia/Urumqi
+Qiaotou	Qiaotou Zhen|桥头	32.55	120.069	CN	Jiangsu	0	Asia/Shanghai
+Qingshan	Qingshan Zhen|青山	32.252	119.073	CN	Jiangsu	0	Asia/Shanghai
+Qianjia	Qianjia Tujiazu Xiang|Waduanliang|挖断梁|钱家|钱家土家族	28.297	108.076	CN	Guizhou	0	Asia/Shanghai
+Qinglong	Dejiang Xian|德江|青龙	28.263	108.112	CN	Guizhou	0	Asia/Shanghai
+Quanba	Quanba Xiang|泉坝	28.521	108.191	CN	Guizhou	0	Asia/Shanghai
+Sanlidian	Qingxi|三里店|清溪	30.883	119.4	CN	Anhui	0	Asia/Shanghai
+Qinxi	Qinxi Xiang|琴溪	30.729	118.491	CN	Anhui	0	Asia/Shanghai
+Qiucun	Ch'iu-ts'un|Menkoutang|Qiucun Zhen|邱村|门口塘	31.009	119.436	CN	Anhui	0	Asia/Shanghai
+Nanfeng	Nanfeng Zhen|Quantoushan|南丰|拳头山	31.069	119.215	CN	Anhui	0	Asia/Shanghai
+Sanyuan	Qifangdong|Sanyuan Zhen|七房董|三元	31.08	118.619	CN	Anhui	0	Asia/Shanghai
+Xianbao	Qiangwan|Xianbao Zhen|咸保|强湾	31.275	118.529	CN	Anhui	0	Asia/Shanghai
+Qinglong	Qinglong Xiang|Qinglongqiao Xiang|青龙|青龙桥	30.621	118.9	CN	Anhui	0	Asia/Shanghai
+Quedian	Quedian Xiang|阙店	31.303	116.839	CN	Anhui	0	Asia/Shanghai
+Qianyou	Hsiao-i|Siaoyi|Siaoyiting|Syaoi|Tso-shui|Tso-shui-hsien|Tso-shui-hsien-ch'eng|Zhashui|Zhashui Xian|乾佑|柞水	33.678	109.123	CN	Shaanxi	0	Asia/Shanghai
+Zhaoge	Ch'ao-ko|Ch'ao-ko-chen|Ch'i|Ch'i-hsien|Chaoge|Qixian|朝歌	35.608	114.194	CN	Henan	0	Asia/Shanghai
+Yujin	Chien-wei|Chien-wei-hsien|Kienwei|Kienwei-hsien|Qianwei|玉津	29.209	103.946	CN	Sichuan	0	Asia/Shanghai
+Yaohua	Qixia Qu|Yaohua Jiedao|Yaohuamen|尧化|栖霞	32.122	118.872	CN	Jiangsu	0	Asia/Shanghai
+Yanjiao	Qiyunshan|Qiyunshan Zhen|岩脚|齐云山	29.82	118.041	CN	Anhui	0	Asia/Shanghai
+Qihe	Ch'i-ho|Yancheng|Yancheng Jiedao|Yen-ch'eng|Yen-ch'eng-chen|晏城|齐河	36.802	116.758	CN	Shandong	0	Asia/Shanghai
+Xinhua	Ch'ao-chia|Ch'iao-chia|Ch'iao-chia-hsien|Kiaokia|Kiaokia-hsien|Qiaojia|Qiaojia Xian|巧家|新华	26.888	102.933	CN	Yunnan	0	Asia/Shanghai
+Xiashan	Ho-shan-chen|Qiangjiao|Qiangjiao Zhen|Xiashanzhen|峡山|强蛟	29.465	121.531	CN	Zhejiang	0	Asia/Shanghai
+Xiaqiaotou	Ch'iao-t'ou|Hutiaoxia|Hutiaoxia Zhen|Qiaotou|下桥头|虎跳峡	27.185	100.043	CN	Yunnan	0	Asia/Shanghai
+Xiangzhu	Hsiang-chu|Hsiang-chu-shih|Qingweijie|Xiangzhu Zhen|清渭街|象珠	28.99	120.082	CN	Zhejiang	0	Asia/Shanghai
+Qixian	Hsia-fang-ch'iao|Qixian Zhen|Xiafangqiao|齐贤	30.122	120.537	CN	Zhejiang	0	Asia/Shanghai
+Qingyuan	Veyyuan'|Wei-yuan-hien|Wei-yuan-hsien|Weiyuan|Weiyuan Xian|清源|渭源	35.137	104.222	CN	Gansu	0	Asia/Shanghai
+Qincheng	Ch'in-chou|Qincheng Qu|Qinzhou Qu|T'ien-shui|T'ien-shui-chen|Tianshui|Tianshui Shi|Tianshuizhen|Tsin'chzhou|Tsinchow|Tyan'shuy|天水|秦城|秦州	34.58	105.727	CN	Gansu	0	Asia/Shanghai
+Sumdo	Quguoqiongwa|Senduo|Senduo Xiang|曲果琼哇|森多	35.519	100.933	CN	Qinghai	0	Asia/Shanghai
+Suiping	Quyang|Sui-an|Sui-p'ing-hsien|灈阳|遂平	33.147	114.004	CN	Henan	0	Asia/Shanghai
+Songyuan	Ch'ing-yuan|Ch'ing-yuan-hsien|Kingyuan|Kingyuanhsien|Qingyuan|Qingyuan Xian|Songyuan Zhen|庆元|松源	27.622	119.059	CN	Zhejiang	0	Asia/Shanghai
+Qili	Ch'i-li|Shih-t'ai|Shitai|Shitai Xian|七里|石台	30.199	117.478	CN	Anhui	0	Asia/Shanghai
+Qingquan	Shan'dan'|Shan-tan|Shan-tan-hsien|Shandan Chengguanzhen|Shandan Xian|Tan-shan|山丹|山丹城关|清泉	38.793	101.089	CN	Gansu	0	Asia/Shanghai
+Rongcheng	Ch'ing-yang|Ch'ing-yang-hsien|Qingyang|Qingyang Xian|Tsingyang|Tsingyanghsien|蓉城|青阳	30.643	117.835	CN	Anhui	0	Asia/Shanghai
+Quzi	Ch'u-tzu|Ch'u-tzu-chen|Huan|Huan-hsien|Quzi Zhen|Tsyuytszochzhen|曲子	36.293	107.512	CN	Gansu	0	Asia/Shanghai
+Quzi	Ch'u-tzu|Liu-tzu|渠子	34.866	108.188	CN	Shaanxi	0	Asia/Shanghai
+Quzhou	Ch'u-chou|Ch'u-chou-ch'eng-kuan|Ch'u-chou-hsien|Kuchow|曲周	36.774	114.95	CN	Hebei	0	Asia/Shanghai
+Quyangqiao	Ch'u-yang|Ch'u-yang-ch'iao-chen|Ch'u-yang-chi|Ch'u-yang-chiao|Quyangqiao Xiang|Tsuyangchi|曲阳桥	38.237	114.477	CN	Hebei	0	Asia/Shanghai
+Hengzhou	Ch'u-yang|Ch'u-yang-ch'eng-kuan|Chu-yang-hsien|Kuyang|Kuyanghsien|Quyang|Tsyuyyan|恒州	38.621	114.704	CN	Hebei	0	Asia/Shanghai
+Quyang	Ching|Ching-chou|Ching-hsien|Ching-hsien-ch'eng|Jingxian|Tsingchow|Tsinghsien|Tszinsyan'|渠阳	26.575	109.638	CN	Hunan	0	Asia/Shanghai
+Quxia	Ch'u-hsia-chen|Hsia-ma-yu|Hsia-ma-yu-chen|Hsia-mu-yu|Quxia Zhen|曲霞	32.1	120.157	CN	Jiangsu	0	Asia/Shanghai
+Qu	Quxianzhan|渠	30.841	106.969	CN	Sichuan	0	Asia/Shanghai
+Quxi	Quxi Xiang|曲溪	25.654	116.915	CN	Fujian	0	Asia/Shanghai
+Quxi	Quxi Jiedao|曲溪	23.571	116.432	CN	Guangdong	0	Asia/Shanghai
+Lechang	Ch'iu-ch'u-wo|Ch'u-wu|Ch'u-wu-hsien|Kuwo|Kuwohsien|Lechang Zhen|Quwo Xian|Tsyuyvo|乐昌|曲沃	35.642	111.467	CN	Shanxi	0	Asia/Shanghai
+Qutang	Ch'u-t'ang|Ch'u-t'ang-chen|Kutang|Qutang Zhen|曲塘	32.496	120.327	CN	Jiangsu	0	Asia/Shanghai
+Qunke	Gucheng|Qunke Zhen|古城|群科	36.049	101.982	CN	Qinghai	0	Asia/Shanghai
+Qulai	Ch'u-lai|Qulai Xiang|曲濑	27.06	114.86	CN	Jiangxi	0	Asia/Shanghai
+Qujie	Ch'u-chieh|Ch'u-chieh-shih|Kukkai|Qujie Zhen|曲界	20.486	110.326	CN	Guangdong	0	Asia/Shanghai
+Qujiang	Ch'u|Ch'u-hsien|Quxian|Tsyuysyan'|渠江	30.842	106.968	CN	Sichuan	0	Asia/Shanghai
+Qujiang	Ch'u-chiang|Ch'u-chiang-chen|Qujiang Zhen|曲江	28.247	115.791	CN	Jiangxi	0	Asia/Shanghai
+Panlong	Ch'ueh-shan|Ch'ueh-shan-hsien|Chiu-shan|Kioshan|Kioshan-hsien|Queshan|盘龙	32.807	114.024	CN	Henan	0	Asia/Shanghai
+Qucun	Ch'u-ts'un|Ch'u-ts'un-chen|Qucun Zhen|曲村	35.733	111.545	CN	Shanxi	0	Asia/Shanghai
+Quanzhou	Ch'uan|Ch'uan-chou|Ch'uan-chou-chen|Ch'uan-hsien|Ch'uan-hsien-ch'eng|Chuanchow|全州	25.935	111.068	CN	Guangxi	0	Asia/Shanghai
+Quanzhai	Ch'uan-chai|Kuan-chai|Quanzhai Zhen|权寨	33.442	113.858	CN	Henan	0	Asia/Shanghai
+Quanxi	Ch'uan-hsi|Quanxi Zhen|泉溪	32.035	109.69	CN	Hubei	0	Asia/Shanghai
+Quanshang	Ch'uan-shang|Quanshang Zhen|泉上	26.419	116.962	CN	Fujian	0	Asia/Shanghai
+Chengxiang	Ch'eng-hsiang-chen|Ch'ien-nan-hsien|Ch'uan-nan|Chengxiang Zhen|Kien-nan|Kiennan-hsien|Quannan Xian|全南|城厢	24.747	114.525	CN	Jiangxi	0	Asia/Shanghai
+Quankou	Quankou Tujiazu Xiang|泉口|泉口土家族	28.551	108.136	CN	Guizhou	0	Asia/Shanghai
+Quanjiang	Lung-ch'uan|Sui-ch'uan-hsien|Suichuan|Suichuan Xian|Suichwan|Suichwan-hsien|泉江|遂川	26.31	114.513	CN	Jiangxi	0	Asia/Shanghai
+Quangang	Ch'uan-chiang|Ch'uan-chiang-chieh|Quangang Zhen|泉港	28.156	115.597	CN	Jiangxi	0	Asia/Shanghai
+Qizili	Ch'i-tzu-li|Qizili Zhen|杞梓里	30.002	118.741	CN	Anhui	0	Asia/Shanghai
+Anguo	An-ku|An-kuo|An-kuo-ch'eng|An-kuo-ch'eng-kuan|An-kuo-hsien|Ankwo|Ankwohsien|Ch'i-chou|Qizhou|安国	38.42	115.324	CN	Hebei	0	Asia/Shanghai
+Qizhou	Ch'i-ch'un|Ch'i-ch'un-hsien|Ch'i-chou|Kichau|Kichow|Kichow-fu|Kichowhup|Kichun|Kichun-hsien|Qizhou Zhen|蕲州	30.07	115.342	CN	Hubei	0	Asia/Shanghai
+Qizhen	Ch'i-chen|Ch'i-chia-chai|Tsitszyachay|齐镇	34.211	107.714	CN	Shaanxi	0	Asia/Shanghai
+Qiying	Ch'i-ying|Qiying Zhen|七营	36.503	106.149	CN	Ningxia	0	Asia/Shanghai
+Qixia	Ch'i-hsia|Ch'i-hsia-chieh|Ch'i-hsia-shan|Hsi-hsia-shan|Qixia Jiedao|Qixiashan|栖霞	32.139	118.942	CN	Jiangsu	0	Asia/Shanghai
+Zhaoyu	Ch'i|Ch'i-hsien|Ch'i-hsien-ch'eng|Kihsien|Qi Xian|Zhaoyu Zhen|昭余|祁县	37.355	112.317	CN	Shanxi	0	Asia/Shanghai
+Qi Xian	Ch'i|Ch'i-hsien|Kihsien|Qi Xian Chengguanzhen|杞县|杞县城关	34.555	114.77	CN	Henan	0	Asia/Shanghai
+Qiuxi	Qiuxi Zhen|秋溪	27.849	116.272	CN	Jiangxi	0	Asia/Shanghai
+Qiulu	Qiulu Zhen|萩芦	25.526	119.089	CN	Fujian	0	Asia/Shanghai
+Qiukou	Ch'iu-k'ou|Qiukou Zhen|秋口	29.347	117.9	CN	Jiangxi	0	Asia/Shanghai
+Qiujin	Ch'iu-chin|Ch'iu-ching|Ch'iu-ching-chieh|Chiu-ching-shih|Qiujin Zhen|虬津	29.169	115.679	CN	Jiangxi	0	Asia/Shanghai
+Qiucun	Ch'iu-ts'un|Ch'iu-ts'un-chen|Ch'iu-ts'un-ling|Qiucun Zhen|裘村	29.604	121.621	CN	Zhejiang	0	Asia/Shanghai
+Qiuchuan	Ch'iu-ch'uan|Ch'iu-chuan-chen|Qiuchuan Zhen|球川	28.867	118.317	CN	Zhejiang	0	Asia/Shanghai
+Qiu’ai	Ch'iu-ai|Ch'iu-chieh|Ch'iu-i|Ch'iu-yai|Ch'iu-yai-chen|Qiu'ai Zhen|Yin-hsien|邱隘	29.852	121.632	CN	Zhejiang	0	Asia/Shanghai
+Qiting	Ch'i-t'ing-ch'iao|Ch'i-t'ing-ch'iao-chen|Hsien-t'ing-ch'iao-chen|Hsien-ting-ch'iao|Qiting Jiedao|Qitingqiao|屺亭	31.437	119.86	CN	Jiangsu	0	Asia/Shanghai
+Qiting	Ch'i-t'ing|Kiting|Qiting Zhen|岐亭	31.014	114.742	CN	Hubei	0	Asia/Shanghai
+Qitao	Ch'i-t'ao|Qitao Xiang|七套	34.167	119.85	CN	Jiangsu	0	Asia/Shanghai
+Qitan	Ch'i-t'an|Qitan Zhen|淇滩	28.48	108.456	CN	Guizhou	0	Asia/Shanghai
+Qishuyan	Ch'i-shu|Ch'i-shu-yen|Ch'i-shu-yen-chen|Qishuyan Jiedao|Shu Ch'ang-chou-shih|Tsihuyen|戚墅堰	31.728	120.054	CN	Jiangsu	0	Asia/Shanghai
+Qishui	Ch'i-shui|Qishui Zhen|企水	20.754	109.778	CN	Guangdong	0	Asia/Shanghai
+Qishi	Ch'i-shih|Qishi Zhen|企石	23.072	114.022	CN	Guangdong	0	Asia/Shanghai
+Qiqin	Ch'i-ch'in|Ch'i-ch'in-chieh|Qiqin Zhen|七琴	27.706	115.605	CN	Jiangxi	0	Asia/Shanghai
+Qiqiao	Ch'i-ch'iao|Qiqiao Zhen|漆桥	31.388	118.987	CN	Jiangsu	0	Asia/Shanghai
+Qiping	Ch'i-p'ing|Ch'i-p'ing-ao|Qiping Zhen|棋坪	28.665	114.204	CN	Jiangxi	0	Asia/Shanghai
+Qiping	Ch'i-p'ing|Qiping Miaozu Xiang|棋坪|棋坪苗族	28.433	110.183	CN	Hunan	0	Asia/Shanghai
+Qiongxi	Ha-la-ma|Hongyuan|Hung-yuan|Hurama|Li Hsien|邛溪	32.793	102.543	CN	Sichuan	0	Asia/Shanghai
+Qinzao	Ch'in-tsao|Ch'in-tsao-chen|Qinzao Jiedao|Qinzao Zhen|秦灶	32.064	120.862	CN	Jiangsu	0	Asia/Shanghai
+Qinhe	Ch'in-yuan|Ch'in-yuan-hsien|Qinhe Zhen|Qinyuan|Qinyuan Xian|Tsin'yuan'|沁河|沁源	36.501	112.325	CN	Shanxi	0	Asia/Shanghai
+Qinyang	Ch'in-yang|Ch'in-yang-hsien|Huai-ching|Hwai-king-fu|Hwaiking|Tanbei|Tsinyang-hsien|沁阳|覃杯	35.091	112.928	CN	Henan	0	Asia/Shanghai
+Dingchang	Ch'in-hsien|Dingchang Zhen|Qin Xian|定昌|沁县	36.763	112.687	CN	Shanxi	0	Asia/Shanghai
+Qintong	Ch'in-t'ung|Ch'in-t'ung-chen|Chen-t'ung|Chen-t'ung-chen|Qintong Zhen|Tsintung|溱潼	32.65	120.092	CN	Jiangsu	0	Asia/Shanghai
+Qinting	Lianhua|Lianhua Xian|Lien-hua|Lien-hua-chen|Lien-hua-hsien|Lienhwa|Lienhwa-hsien|Qinshui|琴亭|莲花	27.124	113.949	CN	Jiangxi	0	Asia/Shanghai
+Longgang	Ch'in-shui|Ch'in-shui-hsien|Longgang Zhen|Qinshui|Qinshui Xian|Tsin'shuy|沁水|龙港	35.689	112.158	CN	Shanxi	0	Asia/Shanghai
+Qinlan	Ch'in-lan|Ch'in-lan-chen|Qinlan Zhen|秦栏	32.601	119.166	CN	Anhui	0	Asia/Shanghai
+Qingzhou	Ch'ing-chou|Qingzhou Zhen|Tsingchow|青州	26.532	117.977	CN	Fujian	0	Asia/Shanghai
+Qingyundian	Ch'ing-yu-tien|Ch'ing-yun-tien|Qingyundian Zhen|青云店	39.677	116.507	CN	Beijing	0	Asia/Shanghai
+Qingyuan	Ch'ing-hsu|Ch'ing-hsu-hsien|Ch'ing-yuan|Ch'ing-yuan-ch'eng|Ch'ing-yuan-hsien|Qingxu|Qingxu Xian|Qingyuan Zhen|Sukowhsien|T'sinyuan'|Tsingyuanhsien|清徐|清源	37.617	112.326	CN	Shanxi	0	Asia/Shanghai
+Qingyang	Ch'ing-yang|Ch'ing-yang-chen|Qingyang Zhen|青阳	31.765	120.252	CN	Jiangsu	0	Asia/Shanghai
+Qingyangyi	Ch'ing-yang-i|Qingyangyi Zhen|青羊驿	33.084	106.39	CN	Shaanxi	0	Asia/Shanghai
+Qingcheng	An-hua|Qingcheng Zhen|Qingyang|Tsinyan|庆城	35.999	107.885	CN	Gansu	0	Asia/Shanghai
+Qingzhou	Ch'ing|Ch'ing-chen|Ch'ing-hsien|Ch'ing-hsien-ch'eng-kuan|Qingxian|清州	38.579	116.828	CN	Hebei	0	Asia/Shanghai
+Qingxi	Ch'ing-ch'i|Ch'ing-ch'i-hsu|Qingxi Xiang|清溪	25.229	115.614	CN	Jiangxi	0	Asia/Shanghai
+Qingxi	Ch'ing-ch'i|Ch'ing-ch'i-hsu|Ch'ing-ch'i-t'ang|Ch'ing-hsi|Ch'ing-hsi-hsu|Qingxi Zhen|Tsyang-kai|清溪	22.837	114.165	CN	Guangdong	0	Asia/Shanghai
+Qingu	Qingu Zhen|秦古	32.426	109.828	CN	Hubei	0	Asia/Shanghai
+Qingtangpu	Ch'ing-t'ang-p'u|Qingtang|Qingtangpu Zhen|清塘铺	28.052	111.763	CN	Hunan	0	Asia/Shanghai
+Qingtang	Ch'ing-t'ang|Ch'ing-t'ang-hsu|Qingtang Zhen|青塘	24.215	113.845	CN	Guangdong	0	Asia/Shanghai
+Qingtaiping	Ch'ing-t'ai-p'ing|Qingtaiping Zhen|清太坪	30.483	110.217	CN	Hubei	0	Asia/Shanghai
+Chengguan	Ch'ing-shui-ho|Ch'ing-shui-ho-hsien|Ch'ung-shui-ho|Chengguan Zhen|Qingshuihe|Tsingshuiho|城关|清水河	39.907	111.673	CN	Inner Mongolia	0	Asia/Shanghai
+Qingshuihe	Ch'in-ho|Ch'ing-shui-ho|Qinhe|Qinhe Xiang|亲和|清水河	39.722	113.108	CN	Shanxi	0	Asia/Shanghai
+Qingshui	Ch'ing-shui|Qingshui Zhen|Shang-ch'ing-shui-ts'un|清水	39.944	115.615	CN	Beijing	0	Asia/Shanghai
+Qingshui	Ch'ing-shui-chen|Ch'ing-shui-ho|Qingshui Jiedao|Qingshuizhen|清水	31.318	118.477	CN	Anhui	0	Asia/Shanghai
+Qingshan	Ch'ing-shan|Ch'ing-shan-ch'iao|Qingshan Xiang|Qingshanqiao|青山	29.694	116.698	CN	Anhui	0	Asia/Shanghai
+Qingshanhu	Ch'ing-shan|Qingshan|Qingshanhu Jiedao|青山|青山湖	30.251	119.812	CN	Zhejiang	0	Asia/Shanghai
+Qingqu	Qingqu Zhen|青曲	32.877	110.628	CN	Hubei	0	Asia/Shanghai
+Qingqiaoyi	Ch'ing-ch'iao-ho|Ch'ing-ch'iao-i|Ch'ing-ch'iao-p'u|青桥驿	33.329	106.976	CN	Shaanxi	0	Asia/Shanghai
+Qingshuitang	Ch'ing-p'ing|Qingping|Qingping Zhen|青坪|青水塘	29.798	109.069	CN	Hubei	0	Asia/Shanghai
+Qingping	Ch'ing-p'ing|Ch'ing-ping-hsu|Qingping Zhen|青平	21.625	109.919	CN	Guangdong	0	Asia/Shanghai
+Qingmuguan	Ch'ing-mu-kuan|Chingmukwan|Qingmuguan Zhen|青木关	29.675	106.295	CN	Chongqing	0	Asia/Shanghai
+Qinglong	Qinglong Zhen|Qinglongjie|青龙|青龙街	24.443	102.983	CN	Yunnan	0	Asia/Shanghai
+Qinglian	Ch'ing-lien|Ch'ing-lien-hsu|Chinglienchu|Qinglian Zhen|Tsinglin|青莲	24.464	112.755	CN	Guangdong	0	Asia/Shanghai
+Qingkou	Ch'ing-k'ou|Ch'ing-k'ou-chen|Ganyu Xian|Kan-yu|Kan-yu-hsien|Qingkou Zhen|Tsingkow|赣榆|青口	34.848	119.108	CN	Jiangsu	0	Asia/Shanghai
+Qingjiang	Ch'ing-chiang|Qingjiang Xiang|清江	29.192	114.787	CN	Jiangxi	0	Asia/Shanghai
+Qingjiang	Ch'ing-chiang|Ch'ing-chiang-tu|Ch'ing-chiang-tu-shih|Qingjiang Zhen|清江	28.276	121.101	CN	Zhejiang	0	Asia/Shanghai
+Qinghuazhen	Bo'ai|Ch'ing-hua|Ch'ing-hua-chen|Po-ai|Po-ai-hsien|Qinghua|Tsinghwachen|清化	35.172	113.065	CN	Henan	0	Asia/Shanghai
+Qinghua	Ch'ing-hua|Ch'ing-hua-chen|Qinghua Zhen|青化	34.426	107.836	CN	Shaanxi	0	Asia/Shanghai
+Qinghua	Ch'ing-feng-chen|Ch'ing-hua|Ch'ing-hua-chen|Hsia-ch'ing-hua|青化	34.184	108.029	CN	Shaanxi	0	Asia/Shanghai
+Qinghua	Ch'ing-hua|Qinghua Zhen|清华	29.419	117.774	CN	Jiangxi	0	Asia/Shanghai
+Qinghaihu	Qinghaihu Xiang|青海湖	36.838	100.821	CN	Qinghai	0	Asia/Shanghai
+Qinggang	Ch'ing-chiang|Ch'ing-chiang-shih|Ch'ing-kang|Ch'ing-kang-shih|Qinggang Zhen|清港	28.252	121.285	CN	Zhejiang	0	Asia/Shanghai
+Qingfeng	Ch'ing-feng|Ch'ing-feng-hsien|Qingfeng Chengguanzhen|Tsingfenghsien|清丰|清丰城关	35.904	115.105	CN	Henan	0	Asia/Shanghai
+Qingfeng	Ch'ing-feng|Ch'ing-feng-chen|Qingfeng Zhen|青峰	32.046	110.967	CN	Hubei	0	Asia/Shanghai
+Qingcun	Ch'ing-ts'un|Ch'ing-ts'un-chiang|Ch'ing-ts'un-chiang-chen|Ch'ing-ts'un-kang|Ch'ing-ts'un-kang-chen|Qingcungang|青村	30.925	121.58	CN	Shanghai	0	Asia/Shanghai
+Qingciyao	Ch'ing-tz'u-yao|Qingciyao Zhen|青磁窑	39.62	113.768	CN	Shanxi	0	Asia/Shanghai
+Qingban	Ch'ing-pan-ch'iao|Qingban Xiang|青板	28.517	117.533	CN	Jiangxi	0	Asia/Shanghai
+Qindu	Ch'in-tu|Ch'in-tu-chen|Qindu Zhen|秦度	34.102	108.751	CN	Shaanxi	0	Asia/Shanghai
+Qiliping	Ch'i-li-p'ing|Qiliping Zhen|七里坪	31.465	114.649	CN	Hubei	0	Asia/Shanghai
+Qilin	Ch'i-lin|Ch'i-lin-chen|Qilin Zhen|麒麟	31.937	121.349	CN	Jiangsu	0	Asia/Shanghai
+Qiling	Ch'i-ling|Jingxia|Qiling Xiang|井下|岐岭	24.676	116.888	CN	Fujian	0	Asia/Shanghai
+Qiling	Ch'i-ling|Ch'i-ling-shih|Kiling|Qiling Zhen|岐岭	24.091	115.448	CN	Guangdong	0	Asia/Shanghai
+Qilidian	Ch'i-li-tien|Qilidian Jiedao|Runzhou Qu|七里甸|润州	32.182	119.401	CN	Jiangsu	0	Asia/Shanghai
+Qili	Qili Xiang|七里	28.448	116.268	CN	Jiangxi	0	Asia/Shanghai
+Qijing	Ch'i-ching|Chi-ching-hsu|Qijing Zhen|Tsatking|七径	21.569	110.994	CN	Guangdong	0	Asia/Shanghai
+Qijiaxi	Qijiaxi Xiang|七甲溪	28.869	110.648	CN	Hunan	0	Asia/Shanghai
+Qijiaping	Ch'i-chia-p'ing|Qijiaping Zhen|七甲坪	28.885	110.854	CN	Hunan	0	Asia/Shanghai
+Qihe	Ch'i-chia-ho|Qihe Zhen|Qijiahe|漆家河|漆河	29.133	111.375	CN	Hunan	0	Asia/Shanghai
+Qihong	Ch'a-k'ou|Ch'ang-t'ou|Ch'i-hung|Qihong Xiang|祁红	29.695	117.669	CN	Anhui	0	Asia/Shanghai
+Qigong	Ch'i-kung|Ch'i-kung-hsu|Qigong Zhen|七拱	24.302	112.558	CN	Guangdong	0	Asia/Shanghai
+Qietong	Qietong Xiang|茄通	28.71	109.877	CN	Hunan	0	Asia/Shanghai
+Pingxiang	Ch'i-tsun|Fengzhou|P'ing-hsiang|Qicun|平乡	37.067	115.028	CN	Hebei	0	Asia/Shanghai
+Xiumei	Ch'i-ch'ung-yen|Qichongyan|Xiumei Zhen|七重堰|修梅	29.514	111.626	CN	Hunan	0	Asia/Shanghai
+Qibu	Qibu Xiang|齐埠	28.722	116.864	CN	Jiangxi	0	Asia/Shanghai
+Qibu	Ch'i-pu|Qibu Zhen|七步	27.076	119.343	CN	Fujian	0	Asia/Shanghai
+Qiawan	Ch'ia-wan|Qiawan Zhen|洽湾	27.274	116.575	CN	Jiangxi	0	Asia/Shanghai
+Qiashui	Qiashui Zhen|洽水	24.088	112.332	CN	Guangdong	0	Asia/Shanghai
+Qiaozhuang	Ch'iao-ch'un|Ch'iao-chuang|Ch'iao-chuang-chen|Ch'ing-ch'uan|Qingchuan|Qingchuan Xian|Qingchuan Zhen|乔庄|青川	32.59	105.233	CN	Sichuan	0	Asia/Shanghai
+Qiaozhen	Ch'iao-chen|Ch'iao-shang-chen|Tsyaoshanchzhen'|桥镇	34.487	107.139	CN	Shaanxi	0	Asia/Shanghai
+Qiaoxu	Ch'iao-hsu|Qiaoxu Zhen|桥圩	22.956	109.761	CN	Guangxi	0	Asia/Shanghai
+Qiaoxia	Ch'iao-hsia|Ch'iao-hsia-chieh|Ch'iao-hsia-chien|Ch'iao-hsia-ts'un|Qiaoxia Zhen|Qiaoxiajie|桥下	28.169	120.555	CN	Zhejiang	0	Asia/Shanghai
+Qiaowa	Bowa|Jiaowu|Mu-li-tsang-tsu-tzu-chih-hsien|Muli|乔瓦	27.931	101.278	CN	Sichuan	0	Asia/Shanghai
+Qiaotou	Ch'iao-t'ou|Ch'iao-tzu-t'ou|Qiaotou Zhen|桥头	37.319	122.281	CN	Shandong	0	Asia/Shanghai
+Qiaotou	桥头	33.754	104.814	CN	Gansu	0	Asia/Shanghai
+Qiaotou	Ch'iao-t'ou|Ch'iao-t'ou-chen|Qiaotou Zhen|桥头	33.055	112.81	CN	Henan	0	Asia/Shanghai
+Qiaotou	Qiaotou Zhen|桥头	19.965	109.926	CN	Hainan	0	Asia/Shanghai
+Qiaoting	Ch'iao-t'ing|Qiaoting Xiang|乔亭	30.389	118.547	CN	Anhui	0	Asia/Shanghai
+Qiaosi	Ch'iao-ssu|Ch'iao-ssu-chen|Kiaosze|Qiaosi Zhen|乔司	30.352	120.286	CN	Zhejiang	0	Asia/Shanghai
+Qiaoshe	Ch'iao-she|Qiaoshe Zhen|樵舍	28.85	115.983	CN	Jiangxi	0	Asia/Shanghai
+Qiaonan	Ch'iao-nan|Qiaonan Zhen|桥南	34.343	109.593	CN	Shaanxi	0	Asia/Shanghai
+Qiaomu	Ch'iao-mu|Ch'iao-mu-wan|Ch'iao-wan|Qiaomu Xiang|Qiaomuwan|乔木	30.704	118.077	CN	Anhui	0	Asia/Shanghai
+Qiaolin	Ch'iao-lin|Ch'iao-lin-chen|Qiaolin Zhen|桥林	31.947	118.526	CN	Jiangsu	0	Asia/Shanghai
+Qiaojia	Ch'iao-chia-p'u|Qiaojia Zhen|Qiaojiapu|谯家|谯家铺	28.303	108.447	CN	Guizhou	0	Asia/Shanghai
+Qiaodong	Ch'iao-tung|Qiaodong Zhen|桥东	28.058	115.82	CN	Jiangxi	0	Asia/Shanghai
+Wanrongjiang	Ch'ien-ch'eng|Ch'ien-ch'eng-hsien|Ch'ien-chou|Ch'ien-chou-chen|Chiu-ch'ien-ch'eng|Kiencheng|Kiencheng-hsien|Kienchow|Qianzhouzhen|Wanrongjiang Xiang|万溶江	28.257	109.693	CN	Hunan	0	Asia/Shanghai
+Qianzhou	Ch'ien-chou|Chien-chou-chen|Qianzhou Zhen|前洲	31.692	120.213	CN	Jiangsu	0	Asia/Shanghai
+Qi’an	Ch'i-an|Ch'i-an-chen|Qi'an Zhen|骑岸	32.178	121.049	CN	Jiangsu	0	Asia/Shanghai
+Yuqian	Ch'ien-yang|Qianyang|Yu-ch'ien|Yu-ch'ien-hsien|Yu-ch'ien-hsien-chih|Yuqian Zhen|Yutsien|Yutsien-hsien|於潜	30.188	119.393	CN	Zhejiang	0	Asia/Shanghai
+Qianxiang	Qianxiang Zhen|千祥	29.043	120.314	CN	Zhejiang	0	Asia/Shanghai
+Qianwu	Ch'ien-wu|Qianwu Zhen|乾务	22.164	113.231	CN	Guangdong	0	Asia/Shanghai
+Qiansuo	Ch'ien-so|Qiansuo Jiedao|Qiansuozhen|Tsienso|前所	28.699	121.447	CN	Zhejiang	0	Asia/Shanghai
+Qianshan	Ch'ien-shan|Qianshan Xiang|钱山	27.348	114.134	CN	Jiangxi	0	Asia/Shanghai
+Qianshan	Ch'ien-shan|Ch'ien-shan-chai|Qianshan Jiedao|Tsinshan|前山	22.243	113.521	CN	Guangdong	0	Asia/Shanghai
+Qianshan	Ch'ien-shan|Ch'ien-shan-hsu|Ch'ien-shan-shih|Qianshan Zhen|前山	20.427	110.461	CN	Guangdong	0	Asia/Shanghai
+Qianqiu	Ch'ien-ch'iu|Ch'ien-ch'iu-chen|I-ma|Qianqiu Zhen|Yima|千秋	34.742	111.872	CN	Henan	0	Asia/Shanghai
+Qianqing	Ch'ien-ch'ing|Ch'ien-ch'ing-chen|Qianqing Zhen|钱清	30.125	120.405	CN	Zhejiang	0	Asia/Shanghai
+Qianqiao	Ch'ien-ch'iao-chen|钱桥	31.601	120.225	CN	Jiangsu	0	Asia/Shanghai
+Qianping	前坪	25.845	117.864	CN	Fujian	0	Asia/Shanghai
+Qianpai	Ch'ien-p'ai|Ch'ien-p'ai-hsu|Qianpai Zhen|钱排	22.365	111.261	CN	Guangdong	0	Asia/Shanghai
+Qianling	Baojing|Baojing Xian|Pao-ching|Pao-ching-hsien|Paotsing|Paotsing-hsien|保靖|迁陵	28.712	109.646	CN	Hunan	0	Asia/Shanghai
+Qiankou	Ch'ien-k'ou|Ch'ien-k'ou-chen|Qiankou Zhen|Tsienkow|潜口	29.871	118.295	CN	Anhui	0	Asia/Shanghai
+Qianjia	Ch'ien-chia|Ch'ien-chia-tung|Qianjia Zhen|千家	18.569	109.082	CN	Hainan	0	Asia/Shanghai
+Qianhuang	Ch'ien-huang|Ch'ien-huang-chen|Qianhuang Zhen|前黄	31.597	119.961	CN	Jiangsu	0	Asia/Shanghai
+Qianguan	Ch'ien-kuan|Ch'ien-kuan-hsu|Qianguan Zhen|千官	22.867	111.583	CN	Guangdong	0	Asia/Shanghai
+Qiangtou	Ch'iang-t'ou|Ch'iang-t'ou-chen|Qiangtou Zhen|墙头	29.464	121.781	CN	Zhejiang	0	Asia/Shanghai
+Qiangbai	Ch'iang-pai|Ch'iang-pai-chen|Qiangbai Zhen|羌白	34.747	109.81	CN	Shaanxi	0	Asia/Shanghai
+Qianfang	Ch'ien-fang|Qianfang Zhen|前坊	28.524	116.234	CN	Jiangxi	0	Asia/Shanghai
+Qiandong	Ch'ien-tung|Ch'ien-tung-chen|Qiandong Zhen|阡东	34.521	108.638	CN	Shaanxi	0	Asia/Shanghai
+Qiandong	Ch'ien-tung|Ch'ien-tung-hsu|Qiandong Zhen|钱东	23.678	116.906	CN	Guangdong	0	Asia/Shanghai
+Qiandeng	Qiandeng Zhen|千灯	31.267	120.997	CN	Jiangsu	0	Asia/Shanghai
+Dayang	Ch'ien-ts'un|Dayang Zhen|Qiancun|前村|大洋	28.509	120.258	CN	Zhejiang	0	Asia/Shanghai
+Zixiao	Ch'ia-ts'un|Qiacun|Zixiao Zhen|洽村|紫霄	27.018	116.283	CN	Jiangxi	0	Asia/Shanghai
+Qabqir	Qabqir Jiedao|Qiabuqi|卡布其	39.616	106.874	CN	Inner Mongolia	0	Asia/Shanghai
+Qingyang	P'ing-shun-hsien|Pingshun|Pingshun Xian|Pinshun'|Qingyang Zhen|平顺|青羊	36.207	113.417	CN	Shanxi	0	Asia/Shanghai
+Qingnianlu	P'an-ch'i|P'an-hsi|P'o-hsi|P'o-hsi-chieh|Panki|Panxi|Panxi Zhen|Posi|盘溪|青年路	24.223	103.098	CN	Yunnan	0	Asia/Shanghai
+Quanfu	Nan-ma-shih|Nanma|Nanma Zhen|南马|泉府	29.104	120.22	CN	Zhejiang	0	Asia/Shanghai
+Qingyuan	Ch'ing-yuan|Nan-ta-jan|Nandaran|清苑	38.769	115.485	CN	Hebei	0	Asia/Shanghai
+Qingpingjie	Mi-hsien|Mixian|Xinmi|青屏街	34.537	113.373	CN	Henan	0	Asia/Shanghai
+Meicheng	Ch'ien-shan|Qianshan|Qianshan Xian|Tsienshanhsien|梅城|潜山	30.634	116.58	CN	Anhui	0	Asia/Shanghai
+Xinmatou	Ch'iu-hsien|Ma-t'ou-chen|Matou|Qiuxian|新马头|邱县	36.815	115.171	CN	Hebei	0	Asia/Shanghai
+Quedantang	Guinan|Guynan'|Kuei-nan|Mang-la|Mangla Xiang|Mangra|却旦塘|茫拉	35.65	100.6	CN	Qinghai	0	Asia/Shanghai
+Lucheng	Lu-ch'eng-chen|Lucheng Jiedao|Qishuyan Qu|戚墅堰|潞城	31.763	120.046	CN	Jiangsu	0	Asia/Shanghai
+Longjin	Ch'ing-liu|Ch'ing-liu-hsien|Donghua|Longjin Zhen|Qingliu|东华|清流|龙津	26.182	116.815	CN	Fujian	0	Asia/Shanghai
+Kyinzhi	Qingzhen|Qingzhen Xiang|清珍	34.147	100.188	CN	Qinghai	0	Asia/Shanghai
+Jinping	Ch'iu-pei|Ch'iu-pei-hsien|Kiupehhsien|Qiubei|锦屏	24.031	104.227	CN	Yunnan	0	Asia/Shanghai
+Jingzhou	Jingzhou Zhen|Qingzhou Zhen|汫洲	23.633	116.932	CN	Guangdong	0	Asia/Shanghai
+Zhangping	Chang-p'ing|Chang-p'ing-hsien|Chang-p'ing-hsien-ch'eng|Jingcheng|Qingcheng Jiedao|Zhangping Shi|漳平|青城	25.295	117.415	CN	Fujian	0	Asia/Shanghai
+Jinchuan	Chin-ch'uan|Ching-hua|Ching-hua-hsien|Jinchuan Xian|Quqen|Sui-ching|Sui-ching-t'un|Suytszin|Ta-chin|Ta-chin-hsien|Tszinkhua|金川	31.476	102.059	CN	Sichuan	0	Asia/Shanghai
+Hekou	Ch'ien-shan|Hekou Zhen|Ho-k'ou|Ho-k'ou-chen|Hokow|Hokowchen|Qianshan Xian|Yanshan|Yen-shan|河口|铅山	28.312	117.708	CN	Jiangxi	0	Asia/Shanghai
+Hecheng	Ch'ing-t'ien|Ch'ing-t'ien-hsien|Ch'ing-t'ien-hsien-ch'eng|Hecheng Zhen|Qingtian Xian|Tsing-tien|Tsingtienhsien|青田|鹤城	28.139	120.288	CN	Zhejiang	0	Asia/Shanghai
+Gexianzhuang	Ch'ing-ho|Ko-chuang|Ko-hsien-chuang|Qinghe|葛仙庄	37.071	115.662	CN	Hebei	0	Asia/Shanghai
+Fuxing	Fuxing Tujiazu Miaozu Xiang|Qixingchang|七星场|复兴|复兴土家族苗族	28.093	107.887	CN	Guizhou	0	Asia/Shanghai
+Fengming	Ch'i-shan|Ch'i-shan-hsien|Ch'i-shan-hsien-ch'eng|Fengming Zhen|Qishan|Tsishan'|岐山|风鸣	34.441	107.618	CN	Shaanxi	0	Asia/Shanghai
+Qukuhu	Dowa|Duowa|Qukuhu Xiang|多哇|曲库乎	35.408	101.962	CN	Qinghai	0	Asia/Shanghai
+Dimda	Dengta|Dengta Xiang|Qingmuda|灯塔|青木达	32.687	100.934	CN	Qinghai	0	Asia/Shanghai
+Dêrnang	De'ang|De'ang Xiang|Qulazhi|德昂|曲拉直	33.433	100.167	CN	Qinghai	0	Asia/Shanghai
+Qiaobian	Daqiaobian|Qiaobian Zhen|Ta-ch'iao-pien|桥边	30.682	111.187	CN	Hubei	0	Asia/Shanghai
+Qushan	Daodou|Daodou'ao|Daodouzhen|Qushan Zhen|Ta-ch'u|Tao-tou-ao|岛斗|衢山	30.45	122.284	CN	Zhejiang	0	Asia/Shanghai
+Chaodi	Ch'ao-ti|Chaodi Zhen|Qinglongzui|潮砥|青龙咀	28.102	108.232	CN	Guizhou	0	Asia/Shanghai
+Qiantong	Ch'ien-t'ung|Qiantong Zhen|前童	29.225	121.353	CN	Zhejiang	0	Asia/Shanghai
+Qiaotou	Ch'iao-t'ou-ts'un|Qiaotou Zhen|桥头	28.17	120.474	CN	Zhejiang	0	Asia/Shanghai
+Qianlu	Ch'ien-lu|Qianlu Xiang|前路	28.768	120.261	CN	Zhejiang	0	Asia/Shanghai
+Oubei	Ch'ing-shui-fou|Oubei Zhen|Qingshuibu|Qingshuibuzhen|清水埠|瓯北	28.047	120.653	CN	Zhejiang	0	Asia/Shanghai
+Qidu	Ch'i-tu-t'u|Laotu|Qidu Zhen|Qidutou|七都|老涂	28.008	120.764	CN	Zhejiang	0	Asia/Shanghai
+Quantang	Quantangzhen|全塘	30.682	121.224	CN	Zhejiang	0	Asia/Shanghai
+Qiaotou	桥头	30.161	121.357	CN	Zhejiang	0	Asia/Shanghai
+Qingjiangyi	Qingjiang|青江驿	35.677	105.439	CN	Gansu	0	Asia/Shanghai
+Shixiang	Ching-shui-kung|Qingshui|Qingshui Xiang|清水|石巷	35.833	102.54	CN	Qinghai	0	Asia/Shanghai
+Qiangezhai	Guxian|Guxian Xiang|Ta-ko-chai|前葛寨|固献	36.964	115.378	CN	Hebei	0	Asia/Shanghai
+Qutun	Qutun Zhen|曲屯	33.04	112.025	CN	Henan	0	Asia/Shanghai
+Xin’an	Qin'an|Xin'an Zhen|辛安	33.446	113.679	CN	Henan	0	Asia/Shanghai
+Qiaodi	Qiaodi Zhen|桥底	34.606	108.716	CN	Shaanxi	0	Asia/Shanghai
+Qianwei	Qianwei Zhen|前卫	34.126	109.224	CN	Shaanxi	0	Asia/Shanghai
+Qinling Jieban	Qinling|秦陵街办	34.387	109.249	CN	Shaanxi	0	Asia/Shanghai
+Qingtang	Qingtang Zhen|青塘	26.441	115.863	CN	Jiangxi	0	Asia/Shanghai
+Heshan	Heshan Zhen|Qingshan|荷山	37.284	122.067	CN	Shandong	0	Asia/Shanghai
+Qiantang	Qiantang Zhen|乾塘	21.232	110.612	CN	Guangdong	0	Asia/Shanghai
+Qianshui	Qianshui Zhen|浅水	21.586	110.752	CN	Guangdong	0	Asia/Shanghai
+Qifang	Qifang Zhen|七坊	19.3	109.236	CN	Hainan	0	Asia/Shanghai
+Qicha	Qicha Xiang|七差	19.115	109.067	CN	Hainan	0	Asia/Shanghai
+Qiuchang	Qiuchang Jiedao|秋长	22.821	114.423	CN	Guangdong	0	Asia/Shanghai
+Qishi	Qishi Zhen|歧石	22.916	116.136	CN	Guangdong	0	Asia/Shanghai
+Qiaochong	Qiaochong Zhen|桥冲	22.921	115.798	CN	Guangdong	0	Asia/Shanghai
+Qianzhan	Qianzhan Zhen|前詹	22.945	116.434	CN	Guangdong	0	Asia/Shanghai
+Qintang	Qintang Xiang|钦堂	29.715	119.564	CN	Zhejiang	0	Asia/Shanghai
+Qiantan	Qiantan Zhen|乾潭	29.62	119.539	CN	Zhejiang	0	Asia/Shanghai
+Datou	Qili|七里|大头	29.153	118.758	CN	Zhejiang	0	Asia/Shanghai
+Qingshandi	Qingshandi Xiang|青山底	29.084	118.394	CN	Zhejiang	0	Asia/Shanghai
+Qingxi	Qingxi Zhen|青溪	23.538	114.954	CN	Guangdong	0	Asia/Shanghai
+Qixia	Qixia Zhen|磜下	24.189	114.034	CN	Guangdong	0	Asia/Shanghai
+Qiaotou	Qiaotou Zhen|桥头	24.254	113.771	CN	Guangdong	0	Asia/Shanghai
+Qingzhou	Qingzhou Zhen|青州	24.355	114.803	CN	Guangdong	0	Asia/Shanghai
+Quan’an	Quan'an Zhen|全安	25.13	114.259	CN	Guangdong	0	Asia/Shanghai
+Qingyun	Qingyun Zhen|庆云	25.39	113.176	CN	Guangdong	0	Asia/Shanghai
+Qunying	Qunying Xiang|群英	18.601	109.835	CN	Hainan	0	Asia/Shanghai
+Dongyingcun	Dongying|Qianlou Zhen|东英	23.689	117.386	CN	Fujian	0	Asia/Shanghai
+Xingxi	Qiaodong Zhen|兴溪|桥东	23.705	117.191	CN	Fujian	0	Asia/Shanghai
+Qiulu	Qiulu Xiang|秋炉	27.726	119.346	CN	Zhejiang	0	Asia/Shanghai
+Qingxi	Qingxi Zhen|青溪	24.524	116.585	CN	Guangdong	0	Asia/Shanghai
+Qiankeng	Qiankeng Zhen|钱坑	23.389	115.993	CN	Guangdong	0	Asia/Shanghai
+Qilin	Qilin Zhen|麒麟	23.423	116.285	CN	Guangdong	0	Asia/Shanghai
+Qiaotou	Qiaotou Zhen|桥头	23.745	111.97	CN	Guangdong	0	Asia/Shanghai
+Qingkeng	Qingkeng Zhen|青坑	24.42	112.906	CN	Guangdong	0	Asia/Shanghai
+Yanshan	Qinyuan|Yanshan Xiang|岩山|芹园	25.159	117.178	CN	Fujian	0	Asia/Shanghai
+Qingliang	Qingliang Zhen|清凉	25.902	118.921	CN	Fujian	0	Asia/Shanghai
+Wufeng	Qiaotoupu|Wufeng Zhen|吾峰|桥头埔	25.392	118.241	CN	Fujian	0	Asia/Shanghai
+Qifang	Chengxiang|Chengxiang Xiang|七坊|城厢	25.1	116.099	CN	Fujian	0	Asia/Shanghai
+Qingkou	Qingkou Zhen|青口	25.894	119.386	CN	Fujian	0	Asia/Shanghai
+Qingyuan	Jiangcuo|Qingyuan Xiang|姜厝|清源	27.402	119.49	CN	Fujian	0	Asia/Shanghai
+Qinyang	Qinyang Xiang|芹洋	27.385	119.391	CN	Fujian	0	Asia/Shanghai
+Qitao	Qitao Zhen|奇韬	26.053	117.869	CN	Fujian	0	Asia/Shanghai
+Qilushan	Qilushan Zhen|祁禄山	25.696	115.298	CN	Jiangxi	0	Asia/Shanghai
+Qianshan	Qianshan Xiang|千善	26.931	116.47	CN	Jiangxi	0	Asia/Shanghai
+Qiaole	Qiaole Xiang|乔乐	28.644	115.564	CN	Jiangxi	0	Asia/Shanghai
+Qidu	Qidu XIang|七都	27.276	115.556	CN	Jiangxi	0	Asia/Shanghai
+Qiligang	Qiligang Xiang|七里岗	28.01	116.424	CN	Jiangxi	0	Asia/Shanghai
+Qingyun	Qingyun Zhen|青云	28.662	116.925	CN	Jiangxi	0	Asia/Shanghai
+Quanling	Quanling Xiang|泉岭	28.378	116.072	CN	Jiangxi	0	Asia/Shanghai
+Qiaokou	Qiaokou Zhen|乔口	28.503	112.733	CN	Hunan	0	Asia/Shanghai
+Qiaoyi	Qiaoyi Zhen|桥驿	28.417	112.92	CN	Hunan	0	Asia/Shanghai
+Qingtan	Qingtan Xiang|Shangshan|青潭	28.86	112.844	CN	Hunan	0	Asia/Shanghai
+Zhangjiaqiao	Qiaoziwan Xiang|张家桥|桥自湾	29.507	110.142	CN	Hunan	0	Asia/Shanghai
+Qiaotou	Qiaotou Xiang|桥头	29.347	110.283	CN	Hunan	0	Asia/Shanghai
+Qing’anping	Qing'anping Xiang|青安坪	29.281	110.155	CN	Hunan	0	Asia/Shanghai
+Qingshui	Hebian|Qingshui Xiang|清水	28.6	109.482	CN	Hunan	0	Asia/Shanghai
+Qiaoxikou	Paodongtan|Qiaoxikou Xiang|桥溪口|泡洞潭	28.043	109.683	CN	Hunan	0	Asia/Shanghai
+Qiangongping	Mashanxia|Qiangongping Xiang|千工坪|马山下	28.03	109.502	CN	Hunan	0	Asia/Shanghai
+Qinglin	Maocaojie|Qinglin Huizu Weiwu'erzuxiang|茅草街|青林|青林回族维吾尔族	28.954	111.469	CN	Hunan	0	Asia/Shanghai
+Qianjiaping	Qianjiaping Xiang|钱家坪	28.661	111.704	CN	Hunan	0	Asia/Shanghai
+Qidi	Chongtou|Qidi Xiang|七地|冲头	26.956	113.661	CN	Hunan	0	Asia/Shanghai
+Hetian	Hetian Xiang|Qinglongqiao|荷田|青龙桥	27.347	110.972	CN	Hunan	0	Asia/Shanghai
+Qijiang	Qijiang Xiang|Shibei|七江|石背	27.449	110.973	CN	Hunan	0	Asia/Shanghai
+Qujiang	Qujiang Jieban|曲江|曲江街办	34.193	108.988	CN	Shaanxi	0	Asia/Shanghai
+Qinhe	秦河	34.92	108.593	CN	Shaanxi	0	Asia/Shanghai
+Qicun	齐村	34.823	109.109	CN	Shaanxi	0	Asia/Shanghai
+Jingcheng	Jingcheng Jiedao|Qingcheng|菁城|青城	25.297	117.408	CN	Fujian	0	Asia/Shanghai
+Qianxi	Ch'ien-hsi|Hsing-ch'eng|Hsing-ch'eng-chen|Xingcheng|迁西	40.144	118.301	CN	Hebei	0	Asia/Shanghai
+Woken	Qijia|Woken Zhen|倭肯|祁家	45.999	130.512	CN	Heilongjiang	0	Asia/Shanghai
+Togrog Ul	Ch'a-ha-erh-yu-ch'ien-ch'i|Ch'a-ha-erh-yu-i-ch'ien-ch'i|Ch'a-yu-ch'ien-ch'i|Chaha'eryouyiqian Qi|Kuan-ts'un|Qahar Youyi Qianqi|T'u-kuei-wu-la|Togrog Ul Xiang|Tuguiwula|Tuguiwula Zhen|土贵乌拉|察哈尔右翼前旗	40.787	113.205	CN	Inner Mongolia	0	Asia/Shanghai
+Qitai	Ch'i-t'ai|Qitai Zhen|Shandu|Shang Tou|Shang-tu|Shang-tu-ch'eng-kuan|Shang-tu-hsien|Shang-tu-hsien-ch'eng|Shangdu|Shangdu Xian|七台|商都	41.549	113.534	CN	Inner Mongolia	0	Asia/Shanghai
+Qujiadian	Ch'u-chia-tien|Qujiadian Xiang|曲家店	43.222	123.929	CN	Liaoning	0	Asia/Shanghai
+Quanyang	Ch'uan-yang|Ch'uan-yang-ho-tzu|Quanyang Zhen|泉阳	42.352	127.545	CN	Jilin	0	Asia/Shanghai
+Quantou	Ch'uan-t'ou|Quantou Zhen|泉头	42.865	124.17	CN	Liaoning	0	Asia/Shanghai
+Qiqian	Ch'i-ch'ien|Ch'i-ch'ien-hsien|Ch'i-kan|Chechinchan|Chghuergankhe|Chi-ju-mu-t'u|Chi-lo-mu-t'u|Chikanhsien|Chikeen|Chikien|Chu-erh-kan|Chu-erh-kan-ho|Chzhurgan|Hsi-o-ch'i|Ki-kien|Kilemotu|Qiqian Xiang|Tsigan|Tszilemutu|奇乾	52.184	120.763	CN	Inner Mongolia	0	Asia/Shanghai
+Qinlao	Qinlao Zhen|勤劳	47.033	127.556	CN	Heilongjiang	0	Asia/Shanghai
+Qinjia	Ch'in-chia|Qinjia Zhen|秦家	46.796	127	CN	Heilongjiang	0	Asia/Shanghai
+Qingyang	Ch'ing-yang|Qingyang Zhen|庆阳	45.366	128.792	CN	Heilongjiang	0	Asia/Shanghai
+Qingxi	Ch'ing-hsi|Qingxi Xiang|清溪	49.325	127.14	CN	Heilongjiang	0	Asia/Shanghai
+Qingshiling	Qingshiling Zhen|青石岭	40.475	122.414	CN	Liaoning	0	Asia/Shanghai
+Qingshi	Qingshi Zhen|青石	41.359	126.513	CN	Jilin	0	Asia/Shanghai
+Qingshan	Ch'ing-shan|Ch'ing-shan-p'u|Ch'ing-shan-pao|Qingshan Xiang|青山	45.089	126.899	CN	Jilin	0	Asia/Shanghai
+Qinglong	Ch'ing-lung|Ch'ing-lung-ch'eng-kuan|Ta-chang-tzu|Ting-tu|Tu-shan|Tu-shan-she-chih-chu|青龙	40.403	118.946	CN	Hebei	0	Asia/Shanghai
+Qingkenpao	Qingkenpao Xiang|青肯泡	46.408	125.441	CN	Heilongjiang	0	Asia/Shanghai
+Qinghecheng	Ch'ing-ho-ch'eng|Qinghecheng Zhen|Tsinghocheng|Tsinkhechen|清河城	41.455	124.225	CN	Liaoning	0	Asia/Shanghai
+Qinghe	Ch'ing-ho|Qinghe Zhen|清河	46.182	129.311	CN	Heilongjiang	0	Asia/Shanghai
+Qinghe	Ch'ing-ho|Qinghe Zhen|清河	41.439	125.929	CN	Jilin	0	Asia/Shanghai
+Qinghe	Ch'ing-ho|Ch'ing-ho-chen|Qinghe Jiedao|Tsinkhe|清河	40.03	116.333	CN	Beijing	0	Asia/Shanghai
+Qinggis Han	Ch'ang-ch'i-ssu-hau|Ch'eng-chi-ssu-han|Chengjisihan|Chengjisihan Zhen|Chiang-ch'i-ssu-hsu|Chingghis-Khan|Hsin-chan|成吉思汗	47.75	122.833	CN	Inner Mongolia	0	Asia/Shanghai
+Qingduizi	Ch'ing-tui-tzu|Qingduzi Zhen|青堆子	41.446	121.908	CN	Liaoning	0	Asia/Shanghai
+Qingchengzi	Ch'ing-ch'eng|Ch'ing-ch'eng-tzu|Qingchengzi Zhen|青城子	40.73	123.605	CN	Liaoning	0	Asia/Shanghai
+Qing’an	Ch'ing-an|Ch'ing-an-chen|Ch'ing-ch'eng|Kingcheng|Qing'an Xian|Qing'an Zhen|Yu-ch'ing|Yu-ch'ing-chieh|Yu-ching-kai|Yuking|庆安	46.878	127.501	CN	Heilongjiang	0	Asia/Shanghai
+Qikou	Ch'i-k'ou|Lan-ch'i-k'ou-ts'un|Lan-ch'i-p'u|Qikou Zhen|旗口	40.855	122.423	CN	Liaoning	0	Asia/Shanghai
+Qikeshu	Qikeshu Zhen|七棵树	47.525	123.258	CN	Heilongjiang	0	Asia/Shanghai
+Xunke	Ch'i-k'o|Ch'i-k'o-chen|Ch'i-k'o-hsien|Ch'i-k'o-t'e-tun|Chika|Chike|Cike|Hsun-k'o|Qike|逊克	49.563	128.471	CN	Heilongjiang	0	Asia/Shanghai
+Qiezihe	茄子河	45.783	131.06	CN	Heilongjiang	0	Asia/Shanghai
+Qidaogou	Ch'i-tao-kou|Qidaogou Zhen|七道沟	41.547	126.303	CN	Jilin	0	Asia/Shanghai
+Guta	Ch'ien-t'un-we|Ch'ien-t'un-wei|Ch'ien-wei|Qianwei|Qianwei Zhen|前卫|古塔	40.191	120.098	CN	Liaoning	0	Asia/Shanghai
+Qiansuo	Chung-ch'ien-so|Qiansuo Zhen|前所	40.095	119.948	CN	Liaoning	0	Asia/Shanghai
+Qiaozi	Qiaozi Zhen|桥梓	40.29	116.573	CN	Beijing	0	Asia/Shanghai
+Qianjiadian	Ch'ien-chia-tien|Qianjiadian Zhen|千家店	40.695	116.342	CN	Beijing	0	Asia/Shanghai
+Qianfeng	Ch'ien-feng|Qianfeng Zhen|乾丰	47.778	126.246	CN	Heilongjiang	0	Asia/Shanghai
+Qian’an	Ch'ang-fa-t'un|Ch'ien-an|Ch'ien-an-chen|Tsyan'an|乾安	45.007	124.016	CN	Jilin	0	Asia/Shanghai
+Qian’an	Ch'ien-an|Ch'ien-an-ch'eng-kuan|Ch'ien-an-hsien|Tsienan|迁安	40.006	118.697	CN	Hebei	0	Asia/Shanghai
+Qasq	Ch'a-su-ch'i|T'u-mo-t'e-tso-ch'i|Tu-mo-t'e-ch'i|Tumd Zuoqi|Tumoteyou Qi|土默特右旗|察素齐	40.712	111.129	CN	Inner Mongolia	0	Asia/Shanghai
+Qagan Obo	Chagan Aobao|Chagan Aobao Sumu|查干敖包|查干敖包苏木	44.248	111.739	CN	Inner Mongolia	0	Asia/Shanghai
+Ming’antu	Ch'a-han-nao|Ch'a-han-nao-erh|Chagannao'er|Cheng-hsiang-pai-ch'i|Ho-shih-miao|Ming'antu Zhen|Qagan Nur|Zhengxiangbai Qi|和硕庙|明安图|查干淖尔|正镶白旗	42.303	114.993	CN	Inner Mongolia	0	Asia/Shanghai
+Quangou	Laosiping|Laosiping Zhen|泉沟|老四平	43.182	124.261	CN	Liaoning	0	Asia/Shanghai
+Hobor	Ch'a-ha-erh-yu-chung-ch'i|Ch'a-ha-erh-yu-i-chung-ch'i|Ch'a-yu-chung-ch'i|Chaha'eryouyizhong Qi|Chakhar''yuchzhuntsi|Chiu-t'ao-lin|K'o-pu-erh|Kebu'er|Kebu'er Zhen|Qahar Youyi Zhongqi|T'ao-lin|Tao-lin-hsien|察哈尔右翼中旗|科布尔	41.272	112.627	CN	Inner Mongolia	0	Asia/Shanghai
+Dongshangen	Qiuzigou Xiang|东山根|秋子沟	40.376	119.772	CN	Liaoning	0	Asia/Shanghai
+Qiujia	Chaoyang|Chaoyang Zhen|朝阳|邱家	43.117	124.073	CN	Liaoning	0	Asia/Shanghai
+Baiyin Chagan	Baiyin Chagan Zhen|Bayan Qagan|Ch'a-ha-erh-yu-i-hou-ch'i|Ch'a-yu-hou-ch'i|Chaha'ershi Yihou Qi|Pai-yin-ch'a-kan|Qahar Youyi Houqi|察哈尔石翼后旗|白音岔干	41.453	113.183	CN	Inner Mongolia	0	Asia/Shanghai
+Qiandian	Kaoshan|Qiandian Chaoxianzu|Qiandian Zhen|前甸|前甸朝鲜族|靠山	41.895	124.002	CN	Liaoning	0	Asia/Shanghai
+Qianjiadong	Qianjiadong Yaozuxiang|千家峒|千家峒瑶族	25.372	111.324	CN	Hunan	0	Asia/Shanghai
+Qiaotou	Qiaotou Zhen|桥头	25.293	111.537	CN	Hunan	0	Asia/Shanghai
+Qidou	Qidou Zhen|七都	30.953	120.388	CN	Jiangsu	0	Asia/Shanghai
+Qianwei	Qianwei Zhen|前卫	24.341	102.729	CN	Yunnan	0	Asia/Shanghai
+Qidian	Qidian Xiang|七甸	24.96	102.947	CN	Yunnan	0	Asia/Shanghai
+Qifo	Qifo Xiang|七佛	32.304	105.285	CN	Sichuan	0	Asia/Shanghai
+Qianfeng	前锋	30.5	106.888	CN	Sichuan	0	Asia/Shanghai
+Qinglin	Qinglin Xiang|青林	32.776	106.035	CN	Sichuan	0	Asia/Shanghai
+Qianjin	Qianjin Zhen|前进	26.543	101.697	CN	Sichuan	0	Asia/Shanghai
+Qiujima	Qiujima Xiang|求吉玛	33.459	101.628	CN	Sichuan	0	Asia/Shanghai
+Qianying	Qianying Zhen|前营	40.158	123.181	CN	Liaoning	0	Asia/Shanghai
+Qiaotou	Qiaotou Zhen|桥头	23.025	114.092	CN	Guangdong	0	Asia/Shanghai
+Qiaoting	Qiaoting Xiang|桥亭	32.465	106.898	CN	Sichuan	0	Asia/Shanghai
+Qiaodong	Qiaodong Jiedao|桥东	23.664	116.656	CN	Guangdong	0	Asia/Shanghai
+Qingping	Qingping Zhen|青坪	29.028	110.228	CN	Hunan	0	Asia/Shanghai
+Qindu	Qindu Qu|秦都	34.342	108.708	CN	Shaanxi	0	Asia/Shanghai
+Qingban	Qingban Xiang|青板	28.51	117.572	CN	Jiangxi	0	Asia/Shanghai
+Qinghu	Qinghu Xiang|清湖	28.345	117.352	CN	Jiangxi	0	Asia/Shanghai
+Qingxi	Qingxi Zhen|青溪	28.304	117.864	CN	Jiangxi	0	Asia/Shanghai
+Qingshui	Qingshui Xiang|清水	28.546	117.885	CN	Jiangxi	0	Asia/Shanghai
+Quanbo	Quanbo Zhen|泉波|泉破	28.381	118.334	CN	Jiangxi	0	Asia/Shanghai
+Qinghe	清河	33.251	112.905	CN	Henan	0	Asia/Shanghai
+Qianying	前营	33.98	112.909	CN	Henan	0	Asia/Shanghai
+Quanshui	铨水	33.85	104.787	CN	Gansu	0	Asia/Shanghai
+Qinxu	秦许	34.368	103.994	CN	Gansu	0	Asia/Shanghai
+Qingshui	Qingshuicun|青水	34.46	103.903	CN	Gansu	0	Asia/Shanghai
+Qianhe	Qianhe Zhen|千河	34.394	107.302	CN	Shaanxi	0	Asia/Shanghai
+Qiecha	Shinaihai Xiang|切查|石乃亥	36.995	99.599	CN	Qinghai	0	Asia/Shanghai
+Dongke	Qieji Xiang|东科|切吉	36.335	99.667	CN	Qinghai	0	Asia/Shanghai
+Qushi’an	Dongda Mitan|Qushi'an Xiang|东大米滩|曲什安	35.326	100.233	CN	Qinghai	0	Asia/Shanghai
+Taxiu	Qubucangka|Taxiu Xiang|塔秀|曲布藏卡	35.598	100.441	CN	Qinghai	0	Asia/Shanghai
+Qingshu	Qingshu Zhen|青树	32.936	106.903	CN	Shaanxi	0	Asia/Shanghai
+Qishuba	漆树坝	32.958	106.593	CN	Shaanxi	0	Asia/Shanghai
+Qili	Qili Zhen|七里	33.079	107.056	CN	Shaanxi	0	Asia/Shanghai
+Wangjia	Qianhexiang|前河|王家	36.008	102.812	CN	Qinghai	0	Asia/Shanghai
+Qianyang Chengguanzhen	Qianyang|Qianyang Xian|千阳|千阳城关	34.642	107.13	CN	Shaanxi	0	Asia/Shanghai
+Qiujiang	Qiujiang Xiang|虬江	26.393	117.775	CN	Fujian	0	Asia/Shanghai
+Que’ershan	Que'ershan Zhen|鹊儿山	40.119	112.943	CN	Shanxi	0	Asia/Shanghai
+Qiaochuan	Qiaochuan Xiang|乔川	36.764	107.67	CN	Gansu	0	Asia/Shanghai
+Qianfoling	Qianfoling Zhen|千佛岭	39.535	113.825	CN	Shanxi	0	Asia/Shanghai
+Qianxu Zhen	钱圩	30.777	121.242	CN	Shanghai	0	Asia/Shanghai
+Qixu	Dongtouxu|Qixu Zhen|七圩|东头圩	32.027	120.015	CN	Jiangsu	0	Asia/Shanghai
+Qiaoshan	Qiaoshan Xiang|乔山	29.764	117.719	CN	Anhui	0	Asia/Shanghai
+Qingminghe	Qingminghe Xiang|清明河	31.035	113.689	CN	Hubei	0	Asia/Shanghai
+Qianhong	Qianhong Xiang|千洪	30.261	119.396	CN	Zhejiang	0	Asia/Shanghai
+Qingliangfeng	清凉峰	30.139	119.028	CN	Zhejiang	0	Asia/Shanghai
+Qianchuan	潜川	30.091	119.39	CN	Zhejiang	0	Asia/Shanghai
+Qiaoxi	Qiaoxi Xiang|桥西	28.388	114.77	CN	Jiangxi	0	Asia/Shanghai
+Qixingtai	Qixingtai Zhen|七星台	30.414	111.887	CN	Hubei	0	Asia/Shanghai
+Qianjin	Qianjin Zhen|千金	30.678	120.238	CN	Zhejiang	0	Asia/Shanghai
+Qinshan	Qinshan Zhen|秦山	30.435	120.923	CN	Zhejiang	0	Asia/Shanghai
+Qixing	Qixing Xiang|七星	30.814	120.812	CN	Zhejiang	0	Asia/Shanghai
+Qiaodong	Qiaodong Jiedao|Yangzhou Zhen|桥东|洋洲	28	116.362	CN	Jiangxi	0	Asia/Shanghai
+Qingyun	Qingyun Jiedao|清云	27.985	116.356	CN	Jiangxi	0	Asia/Shanghai
+Qingshan	Qingshan Zhen|青山	29.439	114.019	CN	Hubei	0	Asia/Shanghai
+Quanfeng	Quanfeng Zhen|全丰	29.129	114.07	CN	Jiangxi	0	Asia/Shanghai
+Quankou	Quankou Zhen|泉口	29.499	115.028	CN	Jiangxi	0	Asia/Shanghai
+Yongxing	Qilong|Yongxing Zhen|启隆|永兴	31.776	121.454	CN	Jiangsu	0	Asia/Shanghai
+Qianliu	Qianliu Jiedao|前柳	40.842	122.634	CN	Liaoning	0	Asia/Shanghai
+Qinghua	Qinghua Jiedao|清华	40.664	122.212	CN	Liaoning	0	Asia/Shanghai
+Qianquan	Huangbei|Huangbei Qu|Qianquan Jiedao|前川|黄陂	30.871	114.373	CN	Hubei	0	Asia/Shanghai
+Shilipu	Qianduankou Jiedao|Qinduankou|十里铺|琴断口	30.562	114.214	CN	Hubei	0	Asia/Shanghai
+Car	Cha'er|Cha'er Xiang|Quelong|确隆|茶尔	29.389	89.314	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Jiaqin	Gyaiqen|Jiaqin Xiang|Qiongkuoxue|加勤|琼括学	31.645	94.274	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qinggou	Qinggou Zhen|青沟	33.704	119.399	CN	Jiangsu	0	Asia/Shanghai
+Qiewa	Qecun|Qiewa Xiang|切娃	29.326	89.741	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qum	Baiduo|Qiumu|Qiumu Xiang|白多|秋木	29.635	89.016	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qumudi	Qumode|Sangang|三岗|曲木底	32.201	79.184	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qianfeng	Qianfeng Jiedao|Wanbailin Qu|万柏林|千峰	37.849	112.521	CN	Shanxi	0	Asia/Shanghai
+Dongjiang	Dongjiang Xiang|Qingnian Beilu|东江|青年北路	29.034	111.747	CN	Hunan	0	Asia/Shanghai
+Qinhong	Qinhong Jiedao|Qinhuai Qu|秦淮|秦虹	32.011	118.797	CN	Jiangsu	0	Asia/Shanghai
+Qinglong	Qinglong Jiedao|青龙	31.787	120.007	CN	Jiangsu	0	Asia/Shanghai
+Qiaonan	Qiaonan Jiedao|桥南	22.925	113.367	CN	Guangdong	0	Asia/Shanghai
+Qiubin	Qiubin Zhen|秋滨	29.073	119.612	CN	Zhejiang	0	Asia/Shanghai
+Qinglonghu	Qinglonghu Zhen|青龙湖	39.774	116.034	CN	Beijing	0	Asia/Shanghai
+Qiancang	Qiancang Zhen|前仓	28.802	120.088	CN	Zhejiang	0	Asia/Shanghai
+Qili	Qili Xiang|七里	28.68	120.059	CN	Zhejiang	0	Asia/Shanghai
+Qiushan	Qiushan Xiang|Xikouhu|溪口湖|秋山	28.698	120.416	CN	Zhejiang	0	Asia/Shanghai
+Quma	Quma Zhen|渠马	31.135	108.616	CN	Chongqing	0	Asia/Shanghai
+Qinglong	Qinglong Jiedao|青龙	30.933	108.697	CN	Chongqing	0	Asia/Shanghai
+Qingshui	Qingshui Tujiazu Xiang|清水|清水土家族	30.705	108.968	CN	Chongqing	0	Asia/Shanghai
+Qianqiao	Qianqiao Xiang|Shuitianchang|水田场|迁乔	29.356	108.32	CN	Chongqing	0	Asia/Shanghai
+Quanyechang	Quanyechang Jiedao|劝业场	39.121	117.193	CN	Tianjin	0	Asia/Shanghai
+Qukou	Qukou Xiang|渠口	28.265	120.721	CN	Zhejiang	0	Asia/Shanghai
+Dongqinggou	Dongqinggou Xiang|Quru Matang|东倾沟|曲如麻堂	34.524	99.968	CN	Qinghai	0	Asia/Shanghai
+Qiakeri	Qiakeri Xiang|Xiaderi|夏德日|恰科日	35.042	101.472	CN	Qinghai	0	Asia/Shanghai
+Zhexiao	Quguo Chawu|Zhexiao Xiang|曲果岔吾|着晓	32.52	95.733	CN	Qinghai	0	Asia/Shanghai
+Jianzhatan	Jianzhatan Xiang|Qiazang|尖扎滩|恰藏	35.767	101.866	CN	Qinghai	0	Asia/Shanghai
+Qiaozi	Qiaozi Xiang|桥子	40.324	96.201	CN	Gansu	0	Asia/Shanghai
+Qianjin	Qianjin Xiang|前进	47.397	126.812	CN	Heilongjiang	0	Asia/Shanghai
+Qiaoshi	Qiaoshi Zhen|桥市	29.707	113.176	CN	Hubei	0	Asia/Shanghai
+Qipan	Qipan Xiang|棋盘	29.75	113.152	CN	Hubei	0	Asia/Shanghai
+Qujiawan	Qujiawan Zhen|瞿家湾	29.968	113.189	CN	Hubei	0	Asia/Shanghai
+Qinshi	Qinshi Xiang|秦市	29.969	112.6	CN	Hubei	0	Asia/Shanghai
+Qianchang	Qianchang Zhen|钱场	30.84	113.094	CN	Hubei	0	Asia/Shanghai
+Quyuan	Quyuan Zhen|屈原	30.936	110.829	CN	Hubei	0	Asia/Shanghai
+Xiangyang	Qiaonan|Qiaonan Jiedao|Xiangyang Qu|向阳|桥南	46.806	130.357	CN	Heilongjiang	0	Asia/Shanghai
+Qianjin	Qianjin Qu|Zhanqian|Zhanqian Jiedao|前进|站前	46.812	130.367	CN	Heilongjiang	0	Asia/Shanghai
+Qunsheng	Qunsheng Xiang|群胜	46.649	130.15	CN	Heilongjiang	0	Asia/Shanghai
+Qingfa	Qingfa Xiang|庆发	46.336	130.114	CN	Heilongjiang	0	Asia/Shanghai
+Qiangken	Qiangken Xiang|抢垦	45.892	130.662	CN	Heilongjiang	0	Asia/Shanghai
+Qingshan	Qingshan Xiang|青山	45.826	130.692	CN	Heilongjiang	0	Asia/Shanghai
+Qifang	Qifang Zhen|七方	32.204	112.563	CN	Hubei	0	Asia/Shanghai
+Qingchuan	Qingchuan Zhen|青川	45.444	128.105	CN	Heilongjiang	0	Asia/Shanghai
+Qingshan	Qingshan Xiang|青山	48.642	129.895	CN	Heilongjiang	0	Asia/Shanghai
+Qia’erlong	Qia'erlong Xiang|恰尔隆	38.046	75.957	CN	Xinjiang	0	Asia/Urumqi
+Qiaoleipan	Qiaoleipan Xiang|乔勒潘	38.936	76.116	CN	Xinjiang	0	Asia/Urumqi
+Qingsong	Qingsong Xiang|青松	44.414	127.357	CN	Heilongjiang	0	Asia/Shanghai
+Qingshuiping	Qingshuiping Zhen|清水坪	28.773	109.285	CN	Hunan	0	Asia/Shanghai
+Qinjiang	Qinjiang Zhen|Shicheng Xian|琴江|石城	26.33	116.335	CN	Jiangxi	0	Asia/Shanghai
+Qianyingzi	Qianyingzi Zhen|前营子	40.203	123.183	CN	Liaoning	0	Asia/Shanghai
+Quchomo	Quzhuomu|Quzhuomu Xiang|曲卓木	28.257	91.765	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qianjin	Qianjin Zhen|前进	49.1	125.209	CN	Heilongjiang	0	Asia/Shanghai
+Qingshan	Qingshan Zhen|青山	32.731	110.914	CN	Hubei	0	Asia/Shanghai
+Qunshan	Qunshan Xiang|群山	49.217	127.575	CN	Heilongjiang	0	Asia/Shanghai
+Qingyuan	Tianxin Qu|天心|青园	28.117	112.998	CN	Hunan	0	Asia/Shanghai
+Queren	Queren Xiang|雀仁	44.133	90.135	CN	Heilongjiang	0	Asia/Urumqi
+Qiganjidie	Qiganjidie Xiang|齐干吉迭	46.864	87.716	CN	Heilongjiang	0	Asia/Urumqi
+Qimantage	祁曼塔格	37.306	90.342	CN	Heilongjiang	0	Asia/Urumqi
+Qisumu	七苏木	41.226	112.481	CN	Inner Mongolia	0	Asia/Shanghai
+Qingshan	Qingshan Zhen|青山	45.737	122.862	CN	Jilin	0	Asia/Shanghai
+Cuijiu	Cai'gyu|Cuijiu Xiang|Qiongguojie|催久|崔久|琼果介	29.447	92.712	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Sechang	Qianggen|Sechang Xiang|Sercham|强根|色昌	31.487	94.659	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Zhongyu	Chongyu|Qiayu|Zhongyu Xiang|忠玉|恰玉	30.49	94.006	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qiangdui	Qiangdui Xiang|强堆	29.088	89.366	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Qingtong	Qingtong Zhen|青同	38.383	114.35	CN	Henan	0	Asia/Shanghai
+Qicun	Qicun Xiang|齐村	38.695	114.503	CN	Henan	0	Asia/Shanghai
+Qinglong	Qinglong Xiang|青龙	38.882	99.696	CN	Gansu	0	Asia/Shanghai
+Qiwen	Qiwen Zangzu Xiang|祁文|祁文藏族	39.626	98.327	CN	Gansu	0	Asia/Shanghai
+Qingshi	Qingshi Zhen|青石	30.311	115.692	CN	Hubei	0	Asia/Shanghai
+Qijia	Qijia Zhen|七甲	37.537	120.593	CN	Shandong	0	Asia/Shanghai
+Qicai	Qicai Zhen|齐才	37.244	120.353	CN	Shandong	0	Asia/Shanghai
+Qiangma	Qiangma Zhen|强玛	31.976	90.845	CN	Hebei	0	Asia/Shanghai
+Qijiazuo	Qijiazuo Xiang|齐家佐	38.931	114.839	CN	Henan	0	Asia/Shanghai
+Xihu	Qilihe Qu|七里河|西湖	36.067	103.777	CN	Gansu	0	Asia/Shanghai
+Qintang	Tantang|Tantang Zhen|覃塘	23.131	109.448	CN	Guangxi	0	Asia/Shanghai
+Nahaping	Qingsheng|Qingsheng Xiang|哪哈坪|青胜	28.432	103.858	CN	Yunnan	0	Asia/Shanghai
+Xiaohebian	Qinglong|Qinglong Xiang|小河边|青龙	27.728	103.995	CN	Yunnan	0	Asia/Shanghai
+Qiaoshang	Gaotian|Gaotian Xiang|桥上|高田	27.943	105.165	CN	Yunnan	0	Asia/Shanghai
+Qingfenglin	Shikan|Shikan Xiang|石坎|青枫林	27.788	105.146	CN	Yunnan	0	Asia/Shanghai
+Hujirti	Huji'erte Mengguzu Xiang|Qujirti|Qujırtı|呼吉尔特蒙古族	43.227	81.892	CN	Xinjiang	0	Asia/Urumqi
+Qinnanqu	钦南	21.943	108.654	CN	Guangxi	0	Asia/Shanghai
+Qinbeiqu	钦北	22.005	108.635	CN	Guangxi	0	Asia/Shanghai
+Qinnan	钦南	21.942	108.654	CN	Guangxi	0	Asia/Shanghai
+Qingxiu	青秀	22.789	108.492	CN	Guangxi	0	Asia/Shanghai
+Qixing	七星	25.255	110.314	CN	Guangxi	0	Asia/Shanghai
+Qiaoxi	桥西	38.024	114.446	CN	Hebei	0	Asia/Shanghai
+Qibin	淇滨	35.739	114.286	CN	Henan	0	Asia/Shanghai
+Qarabura	Halabula|哈拉布拉	46.205	82.985	CN	Xinjiang	0	Asia/Urumqi
+Qingdeli	青得里	44.903	82.076	CN	Xinjiang	0	Asia/Urumqi
+Quisapincha		-1.235	-78.685	EC	Tungurahua	0	America/Guayaquil
+Quiroga		0.283	-78.285	EC	Imbabura	0	America/Guayaquil
+Quingue		0.718	-80.094	EC	Esmeraldas	0	America/Guayaquil
+Quimiag		-1.658	-78.567	EC		0	America/Guayaquil
+Quero		-1.381	-78.608	EC	Tungurahua	0	America/Guayaquil
+Quinsaloma		-1.206	-79.314	EC	Los Rios	0	America/Guayaquil
+Queensferry		53.2	-3.033	GB	Wales	0	Europe/London
+Qeredagh		35.307	45.391	IQ	As Sulaymaniyah	0	Asia/Baghdad
+Qushtepe		36.009	44.032	IQ	Arbil	0	Asia/Baghdad
+Qarah Āghāj		37.219	47.217	IR	East Azerbaijan	0	Asia/Tehran
+Qal‘eh Ganj		27.524	57.881	IR	Kerman	0	Asia/Tehran
+Qal‘eh-ye Khvājeh		32.206	49.445	IR	Khuzestan	0	Asia/Tehran
+Qaşr-e Qand		26.232	60.739	IR	Sistan and Baluchestan	0	Asia/Tehran
+Qā’em Shahr		36.481	52.891	IR	Mazandaran	0	Asia/Tehran
+Quickstep		18.253	-77.704	JM	Trelawny	0	America/Jamaica
+Qobda		50.149	55.669	KZ	Aqtoebe	0	Asia/Aqtobe
+Qasym Qaysenov		49.874	82.495	KZ	East Kazakhstan	0	Asia/Almaty
+Qorghalzhyn		50.584	70.019	KZ	Aqmola	0	Asia/Almaty
+Qamysty		51.964	61.786	KZ	Qostanay	0	Asia/Qostanay
+Qaramengdi		51.657	64.225	KZ	Qostanay	0	Asia/Qostanay
+Quebrada del Rosario Arriba		7.718	-80.739	PA		0	America/Panama
+Quebrada de Loro		8.354	-81.918	PA		0	America/Panama
+Quivilla		-9.599	-76.725	PE	Huanuco	0	America/Lima
+Quinuabamba		-8.697	-77.399	PE	Ancash	0	America/Lima
+Quito-Arma		-13.529	-75.328	PE	Huancavelica	0	America/Lima
+Quiquijana		-13.823	-71.542	PE	Cusco	0	America/Lima
+Quinua		-13.049	-74.139	PE	Ayacucho	0	America/Lima
+Quince Mil		-13.231	-70.754	PE	Cusco	0	America/Lima
+Querobamba		-14.013	-73.84	PE	Ayacucho	0	America/Lima
+Quellouno		-12.637	-72.559	PE	Cusco	0	America/Lima
+Quebrada Honda		-12.682	-72.278	PE	Cusco	0	America/Lima
+Quilcas		-11.936	-75.26	PE	Junin	0	America/Lima
+Quichuay		-11.89	-75.286	PE	Junin	0	America/Lima
+Quilcapuncu		-14.893	-69.73	PE	Puno	0	America/Lima
+Quirino		17.156	120.67	PH	Ilocos	0	Asia/Manila
+Quirino		17.133	121.7	PH	Cagayan Valley	0	Asia/Manila
+Qila Saifullah		30.701	68.36	PK	Balochistan	0	Asia/Karachi
+Qila Abdullah		30.728	66.661	PK	Balochistan	0	Asia/Karachi
+Qūrqīnā		36.138	36.612	SY	Idlib	0	Asia/Damascus
+Qasţal Ma‘āf		35.824	35.952	SY	Latakia	0	Asia/Damascus
+Qal‘at al Maḑīq		35.415	36.391	SY	Hama	0	Asia/Damascus
+Qadsayyā		33.548	36.216	SY	Rif-dimashq	0	Asia/Damascus
+Qenterê		36.563	36.728	SY	Aleppo	0	Asia/Damascus
+Qubodiyon		37.41	68.186	TJ	Khatlon	0	Asia/Dushanbe
+Qanliko‘l		42.84	59.001	UZ	Karakalpakstan	0	Asia/Samarkand
+Qozonketkan		43.019	59.364	UZ	Karakalpakstan	0	Asia/Samarkand
+Qo‘ng‘irot Shahri		43.052	58.846	UZ	Karakalpakstan	0	Asia/Samarkand
+Qorako‘l Shahri		39.507	63.849	UZ	Bukhara	0	Asia/Samarkand
+Qorovulbozor Shahri		39.503	64.811	UZ	Bukhara	0	Asia/Samarkand
+Qorashina		38.342	66.563	UZ	Qashqadaryo	0	Asia/Samarkand
+Qamashi Shahri		38.82	66.464	UZ	Qashqadaryo	0	Asia/Samarkand
+Qorao‘zak		43.022	60.017	UZ	Karakalpakstan	0	Asia/Samarkand
+Qorovul		41.554	60.582	UZ	Xorazm	0	Asia/Samarkand
+Qiziltepa Shahri		40.025	64.829	UZ	Navoiy	0	Asia/Samarkand
+Qo’shrabod		40.254	66.688	UZ	Samarqand	0	Asia/Samarkand
+Quiriquire		9.979	-63.22	VE	Monagas	0	America/Caracas
+Queniquea		7.918	-72.016	VE	Tachira	0	America/Caracas
+Quebrada Seca		8.7	-70.319	VE	Barinas	0	America/Caracas
+Quỳnh Côi		20.662	106.327	VN	Thai Binh	0	Asia/Bangkok
+Quỳ Hợp		19.325	105.183	VN	Nghe An	0	Asia/Bangkok
+Quy Đạt		17.805	105.97	VN	Quang Binh	0	Asia/Bangkok
+Quỳ Châu		19.552	105.094	VN	Nghe An	0	Asia/Bangkok
+Quan Hóa		20.385	105.1	VN	Thanh Hoa	0	Asia/Bangkok
+Quảng Yên		20.942	106.803	VN	Quang Ninh	0	Asia/Bangkok
+Quận Bảy		10.712	106.736	VN	Ho Chi Minh City	0	Asia/Ho_Chi_Minh
+Quảng Xương		19.729	105.783	VN	Thanh Hoa	0	Asia/Bangkok
+Quan Sơn		20.259	104.945	VN	Thanh Hoa	0	Asia/Bangkok
+Quán Lào		19.972	105.651	VN	Thanh Hoa	0	Asia/Bangkok
+Quế		20.581	105.873	VN	Ha Nam	0	Asia/Bangkok
+Quảng Hà		21.451	107.756	VN	Quang Ninh	0	Asia/Bangkok
+Quốc Oai		20.99	105.641	VN	Ha Noi	0	Asia/Bangkok
+Quận Hai		10.792	106.749	VN	Ho Chi Minh City	0	Asia/Ho_Chi_Minh
+Quận Chín		10.84	106.771	VN	Ho Chi Minh City	0	Asia/Ho_Chi_Minh
+Quận Một		10.781	106.699	VN	Ho Chi Minh City	0	Asia/Ho_Chi_Minh
+Quận Phú Nhuận		10.795	106.676	VN	Ho Chi Minh City	0	Asia/Ho_Chi_Minh
+Quận Tân Phú		10.784	106.637	VN	Ho Chi Minh City	0	Asia/Ho_Chi_Minh
+Quận Bình Thạnh		10.803	106.697	VN	Ho Chi Minh City	0	Asia/Ho_Chi_Minh
+Quận Lấp Vò		10.356	105.581	VN	Dong Thap	0	Asia/Ho_Chi_Minh
+Qishn		15.424	51.678	YE	Al Mahrah	0	Asia/Aden
+Qa‘ţabah		13.855	44.706	YE	Ad Dali'	0	Asia/Aden
+Qaryat al Qābil		15.45	44.128	YE	Amanat Al Asimah	0	Asia/Aden
+Qaryat ad Da‘īs		13.988	44.275	YE	Ibb	0	Asia/Aden

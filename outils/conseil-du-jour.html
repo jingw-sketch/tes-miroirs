@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conseil du jour Wu Xing</title>
+<meta name="claude:search" content="Outil de conseil du jour fondé sur les cinq phases chinoises (Wu Xing) et le BaZi. On saisit sa date, son heure et son lieu de naissance ; la page calcule les quatre piliers et donne la couleur, le chiffre, l'organe, l'émotion et l'action bien-être du jour. Façon page d'almanach chinois, avec la roue des cinq éléments et l'horloge des méridiens.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, bienveillant, une page qu'on lit en 10 secondes le matin.
+   IDEA: une feuille d'almanach chinois (Tong Shu) du jour, dont le papier prend la couleur conseillée.
+   PICTURE: la roue des cinq phases, cycle d'engendrement en arc, cycle de contrôle en étoile, l'élément du jour plein.
+   COLOUR and TYPE: le bandeau prend la couleur de l'élément ; papier blanc / encre nuit ; Figtree + Noto Serif SC pour les caractères.
+   LAYOUT: bandeau couleur (date, couleur, roue) puis lignes d'almanach à caractère suspendu, profil BaZi, horloge des méridiens. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#12151a);--ink:light-dark(#1c2027,#e9ebee);--mut:light-dark(#5d6470,#a3aab5);--card:light-dark(#ffffff,#1b2028);--line:light-dark(#e4e1db,#2c323c);--el:#3e8e5c;--elink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+#top{background:var(--el);color:var(--elink);transition:background .6s}
+@media(prefers-reduced-motion:reduce){#top{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.nav button{background:color-mix(in srgb,var(--elink) 14%,transparent);color:inherit;border:1px solid color-mix(in srgb,var(--elink) 35%,transparent);border-radius:999px;min-height:44px;min-width:44px;padding:0 14px;font:inherit;cursor:pointer}
+.nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#date{font-weight:600;text-transform:capitalize}
+.gz{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+#daygz{font:600 clamp(44px,8vw,72px)/1 "Noto Serif SC",serif;letter-spacing:.06em}
+#dayname{opacity:.85}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:22px 0 6px;text-wrap:balance}
+#elname{font-weight:600;font-size:18px}
+#rel{margin-top:14px;max-width:44ch;opacity:.92}
+#wheel svg{width:100%;max-width:400px;display:block;margin:0 auto;height:auto}
+.ctl{stroke:color-mix(in srgb,var(--elink) 35%,transparent);stroke-width:1.2;stroke-dasharray:4 5}
+.gen{fill:none;stroke:color-mix(in srgb,var(--elink) 75%,transparent);stroke-width:2}
+.arh{fill:color-mix(in srgb,var(--elink) 75%,transparent)}
+.hz{font:600 26px "Noto Serif SC",serif;text-anchor:middle}
+.nd.on .hz{font-size:32px}
+.tag{fill:currentColor;font:600 15px Figtree,sans-serif;text-anchor:middle}
+.nd circle{filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.rows{display:grid;gap:0}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.hm{font:600 34px/1 "Noto Serif SC",serif;color:var(--el);filter:brightness(.85)}
+:root[data-theme=dark] .hm{filter:none}
+.lb{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.big{font:700 40px/1 Figtree,sans-serif;margin-right:10px;vertical-align:-6px}
+.muted{color:var(--mut)}
+#why{background:var(--card);border-inline-start:4px solid var(--el);padding:14px 18px;border-radius:6px;margin-top:22px;max-width:70ch}
+h2{font-size:24px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.sec{border-top:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding-bottom:18px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;grid-column:1/-1}
+.chk input{min-height:auto;width:20px;height:20px}
+.acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#err{color:#c0392b;grid-column:1/-1;margin:0}
+.pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 6px;text-align:center}
+.pl.dm{border:2px solid var(--ink)}
+.pk{font-size:13px;color:var(--mut);font-weight:600}
+.pz{font:600 34px/1.2 "Noto Serif SC",serif}
+.pf{font-size:13px;color:var(--mut);margin-top:4px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px}
+#dmtext{margin-top:14px}
+#solar{font-size:14px;color:var(--mut)}
+.clock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mc{border-top:4px solid var(--c);background:var(--card);padding:8px;border-radius:4px;font-size:13px}
+.mc b{display:block;white-space:nowrap}.mc span{color:var(--mut)}
+.mc.now{background:var(--c);color:#fff}.mc.now span{color:inherit}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.clock{grid-template-columns:repeat(3,minmax(0,1fr))}#wheel svg{max-width:320px}}
+@media(max-width:420px){.pz{font-size:28px}.row{grid-template-columns:44px minmax(0,1fr);gap:12px}.hm{font-size:28px}}
+</style><script src="lieu.js"></script>
+</head><body>
+<header id="top" class="band"><div class="wrap hero">
+ <div>
+  <div class="nav"><button id="prev" aria-label="Jour précédent">‹</button><span id="date"></span><button id="next" aria-label="Jour suivant">›</button><button id="today" hidden>Aujourd’hui</button></div>
+  <div class="gz"><span id="daygz"></span><span id="dayname"></span></div>
+  <h1 id="color"></h1>
+  <div id="elname"></div>
+  <p id="rel"></p>
+ </div>
+ <div id="wheel"></div>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+ <div class="rows" id="rows"></div>
+ <p id="why"></p>
+</div></section>
+<section class="band sec"><div class="wrap">
+ <details id="fd"><summary>Tes données de naissance</summary>
+ <form id="f" novalidate>
+  <label>Date de naissance<input type="date" id="bd" min="1900-01-01" max="2100-12-31"></label>
+  <label>Heure (si tu la connais)<input type="time" id="bt"></label>
+  <label>Lieu de naissance <small>facultatif</small><input id="pl" autocomplete="off"><input type="hidden" id="lat"><input type="hidden" id="lon"><input type="hidden" id="tz"></label>
+  <label class="chk"><input type="checkbox" id="sol" checked> Utiliser l’heure solaire vraie du lieu (recommandé en BaZi)</label>
+  <p id="err" role="alert"></p>
+  <div class="acts"><button class="btn" type="submit">Calculer mon conseil</button><button class="btn ghost" type="button" id="clear">Effacer</button></div>
+ </form></details>
+ <p id="nobirth" class="muted">Pour l’instant, le conseil suit seulement l’énergie du jour. Ajoute ta date de naissance pour qu’il tienne compte de ton thème. Elle reste sur cet appareil.</p>
+ <div id="prof" hidden>
+  <div class="grid2" style="margin-top:28px">
+   <div><h2>Tes quatre piliers (BaZi)</h2><div class="pills" id="pillars"></div><p id="solar"></p></div>
+   <div><h2>Ton équilibre des cinq éléments</h2><div id="bars"></div><p id="dmtext"></p></div>
+  </div>
+ </div>
+</div></section>
+<section class="band sec"><div class="wrap">
+ <h2>L’horloge des méridiens</h2>
+ <p id="clocknow"></p>
+ <div class="clock" id="clock"></div>
+</div></section>
+<footer class="band sec"><div class="wrap foot">
+ <p><b>Réflexion personnelle, ni médicale ni prédictive.</b> Ces repères viennent de la tradition chinoise des cinq phases. Ils invitent à prendre soin de toi, sans remplacer l’avis d’un professionnel de santé.</p>
+ <p>Calculs : piliers selon les termes solaires (précision de l’ordre de la minute), jour qui change à 23 h (heure Zi), équilibre pondéré avec les tiges cachées et un poids renforcé pour le mois. Prototype.</p>
+</div></footer>
+<script>
+/* ===ENGINE=== */
+const mod=(a,n)=>((a%n)+n)%n;
+const XL0=[10000000000,20,578,920,1100,1124,1136,1148,1217,1226,1229,1229,1229,1229,1937,2363,2618,2633,2660,2666,17534704567,0,0,334165646,4.669256804,6283.075849991,3489428,4.6261024,12566.1517,349706,2.744118,5753.384885,341757,2.828866,3.523118,313590,3.62767,77713.771468,267622,4.418084,7860.419392,234269,6.135162,3930.209696,132429,0.742464,11506.76977,127317,2.037097,529.690965,119917,1.109629,1577.343542,99025,5.23268,5884.92685,90186,2.04505,26.29832,85722,3.50849,398.149,77979,1.17883,5223.69392,75314,2.53339,5507.55324,50526,4.58293,18849.22755,49238,4.20507,775.52261,35666,2.91954,0.06731,31709,5.84902,11790.62909,28413,1.89869,796.29801,27104,0.31489,10977.0788,24281,0.34481,5486.77784,20616,4.80647,2544.31442,20539,1.86948,5573.1428,20226,2.45768,6069.77675,15552,0.83306,213.2991,13221,3.41118,2942.46342,12618,1.08303,20.7754,11513,0.64545,0.98032,10285,0.636,4694.00295,10190,0.97569,15720.83878,10172,4.2668,7.11355,9921,6.2099,2146.1654,9761,0.681,155.4204,8580,5.9832,161000.6857,8513,1.2987,6275.9623,8471,3.6708,71430.6956,7964,1.8079,17260.1547,7876,3.037,12036.4607,7465,1.7551,5088.6288,7387,3.5032,3154.6871,7355,4.6793,801.8209,6963,0.833,9437.7629,6245,3.9776,8827.3903,6115,1.8184,7084.8968,5696,2.7843,6286.599,5612,4.3869,14143.4952,5558,3.4701,6279.5527,5199,0.1891,12139.5535,5161,1.3328,1748.0164,5115,0.2831,5856.4777,4900,0.4874,1194.447,4104,5.3682,8429.2413,4094,2.3985,19651.0485,3920,6.1683,10447.3878,3677,6.0413,10213.2855,3660,2.5696,1059.3819,3595,1.7088,2352.8662,3557,1.776,6812.7668,3329,0.5931,17789.8456,3041,0.4429,83996.8473,3005,2.7398,1349.8674,2535,3.1647,4690.4798,2474,0.2148,3.5904,2366,0.4847,8031.0923,2357,2.0653,3340.6124,2282,5.222,4705.7323,2189,5.5559,553.5694,2142,1.4256,16730.4637,2109,4.1483,951.7184,2030,0.3713,283.8593,1992,5.2221,12168.0027,1986,5.7747,6309.3742,1912,3.8222,23581.2582,1889,5.3863,149854.4001,1790,2.2149,13367.9726,1748,4.5605,135.0651,1622,5.9884,11769.8537,1508,4.1957,6256.7775,1442,4.1932,242.7286,1435,3.7236,38.0277,1397,4.4014,6681.2249,1362,1.8893,7632.9433,1250,1.1305,5.5229,1205,2.6223,955.5997,1200,1.0035,632.7837,1129,0.1774,4164.312,1083,0.3273,103.0928,1052,0.9387,11926.2544,1050,5.3591,1592.596,1033,6.1998,6438.4962,1001,6.0291,5746.2713,980,0.999,11371.705,980,5.244,27511.468,938,2.624,5760.498,923,0.483,522.577,922,4.571,4292.331,905,5.337,6386.169,862,4.165,7058.598,841,3.299,7234.794,836,4.539,25132.303,813,6.112,4732.031,812,6.271,426.598,801,5.821,28.449,787,0.996,5643.179,776,2.957,23013.54,769,3.121,7238.676,758,3.974,11499.656,735,4.386,316.392,731,0.607,11513.883,719,3.998,74.782,706,0.323,263.084,676,5.911,90955.552,663,3.665,17298.182,653,5.791,18073.705,630,4.717,6836.645,615,1.458,233141.314,612,1.075,19804.827,596,3.321,6283.009,596,2.876,6283.143,555,2.452,12352.853,541,5.392,419.485,531,0.382,31441.678,519,4.065,6208.294,513,2.361,10973.556,494,5.737,9917.697,450,3.272,11015.106,449,3.653,206.186,447,2.064,7079.374,435,4.423,5216.58,421,1.906,245.832,413,0.921,3738.761,402,0.84,20.355,387,1.826,11856.219,379,2.344,3.881,374,2.954,3128.389,370,5.031,536.805,365,1.018,16200.773,365,1.083,88860.057,352,5.978,3894.182,352,2.056,244287.6,351,3.713,6290.189,340,1.106,14712.317,339,0.978,8635.942,339,3.202,5120.601,333,0.837,6496.375,325,3.479,6133.513,316,5.089,21228.392,316,1.328,10873.986,309,3.646,10.637,303,1.802,35371.887,296,3.397,9225.539,288,6.026,154717.61,281,2.585,14314.168,262,3.856,266.607,262,2.579,22483.849,257,1.561,23543.231,255,3.949,1990.745,251,3.744,10575.407,240,1.161,10984.192,238,0.106,7.046,236,4.272,6040.347,234,3.577,10969.965,211,3.714,65147.62,210,0.754,13521.751,207,4.228,5650.292,202,0.814,170.673,201,4.629,6037.244,200,0.381,6172.87,199,3.933,6206.81,199,5.197,6262.3,197,1.046,18209.33,195,1.07,5230.807,195,4.869,36.028,194,4.313,6244.943,192,1.229,709.933,192,5.595,6282.096,192,0.602,6284.056,189,3.744,23.878,188,1.904,15.252,188,0.867,22003.915,182,3.681,15110.466,181,0.491,1.484,179,3.222,39302.097,179,1.259,12559.038,62833196674749,0,0,20605886,2.67823456,6283.07584999,430343,2.635127,12566.1517,42526,1.59047,3.52312,11926,5.79557,26.29832,10898,2.96618,1577.34354,9348,2.5921,18849.2275,7212,1.1385,529.691,6777,1.8747,398.149,6733,4.4092,5507.5532,5903,2.888,5223.6939,5598,2.1747,155.4204,4541,0.398,796.298,3637,0.4662,775.5226,2896,2.6471,7.1135,2084,5.3414,0.9803,1910,1.8463,5486.7778,1851,4.9686,213.2991,1729,2.9912,6275.9623,1623,0.0322,2544.3144,1583,1.4305,2146.1654,1462,1.2053,10977.0788,1246,2.8343,1748.0164,1188,3.258,5088.6288,1181,5.2738,1194.447,1151,2.075,4694.003,1064,0.7661,553.5694,997,1.303,6286.599,972,4.239,1349.867,945,2.7,242.729,858,5.645,951.718,758,5.301,2352.866,639,2.65,9437.763,610,4.666,4690.48,583,1.766,1059.382,531,0.909,3154.687,522,5.661,71430.696,520,1.854,801.821,504,1.425,6438.496,433,0.241,6812.767,426,0.774,10447.388,413,5.24,7084.897,374,2.001,8031.092,356,2.429,14143.495,350,4.8,6279.553,337,0.888,12036.461,337,3.862,1592.596,325,3.4,7632.943,322,0.616,8429.241,318,3.188,4705.732,297,6.07,4292.331,295,1.431,5746.271,290,2.325,20.355,275,0.935,5760.498,270,4.804,7234.794,253,6.223,6836.645,228,5.003,17789.846,225,5.672,11499.656,215,5.202,11513.883,208,3.955,10213.286,208,2.268,522.577,206,2.224,5856.478,206,2.55,25132.303,203,0.91,6256.778,189,0.532,3340.612,188,4.735,83996.847,179,1.474,4164.312,178,3.025,5.523,177,3.026,5753.385,159,4.637,3.286,157,6.124,5216.58,155,3.077,6681.225,154,4.2,13367.973,143,1.191,3894.182,138,3.093,135.065,136,4.245,426.598,134,5.765,6040.347,128,3.085,5643.179,127,2.092,6290.189,125,3.077,11926.254,125,3.445,536.805,114,3.244,12168.003,112,2.318,16730.464,111,3.901,11506.77,111,5.32,23.878,105,3.75,7860.419,103,2.447,1990.745,96,0.82,3.88,96,4.08,6127.66,91,5.42,206.19,91,0.42,7079.37,88,5.17,11790.63,81,0.34,9917.7,80,3.89,10973.56,78,2.4,1589.07,78,2.58,11371.7,77,3.98,955.6,77,3.36,36.03,76,1.3,103.09,75,5.18,10969.97,75,4.96,6496.37,73,5.21,38.03,72,2.65,6309.37,70,5.61,3738.76,69,2.6,3496.03,69,0.39,15.25,69,2.78,20.78,65,1.13,7058.6,64,4.28,28.45,61,5.63,10984.19,60,0.73,419.48,60,5.28,10575.41,58,5.55,17298.18,58,3.19,4732.03,5291887,0,0,871984,1.072097,6283.07585,30913,0.86729,12566.1517,2734,0.053,3.5231,1633,5.1883,26.2983,1575,3.6846,155.4204,954,0.757,18849.228,894,2.057,77713.771,695,0.827,775.523,506,4.663,1577.344,406,1.031,7.114,381,3.441,5573.143,346,5.141,796.298,317,6.053,5507.553,302,1.192,242.729,289,6.117,529.691,271,0.306,398.149,254,2.28,553.569,237,4.381,5223.694,208,3.754,0.98,168,0.902,951.718,153,5.759,1349.867,145,4.364,1748.016,134,3.721,1194.447,125,2.948,6438.496,122,2.973,2146.165,110,1.271,161000.686,104,0.604,3154.687,100,5.986,6286.599,92,4.8,5088.63,89,5.23,7084.9,83,3.31,213.3,76,3.42,5486.78,71,6.19,4690.48,68,3.43,4694,65,1.6,2544.31,64,1.98,801.82,61,2.48,10977.08,50,1.44,6836.65,49,2.34,1592.6,46,1.31,4292.33,46,3.81,149854.4,43,0.04,7234.79,40,4.94,7632.94,39,1.57,71430.7,38,3.17,6309.37,35,0.99,6040.35,35,0.67,1059.38,31,3.18,2352.87,31,3.55,8031.09,30,1.92,10447.39,30,2.52,6127.66,28,4.42,9437.76,28,2.71,3894.18,27,0.67,25132.3,26,5.27,6812.77,25,0.55,6279.55,23,1.38,4705.73,22,0.64,6256.78,20,6.07,640.88,28923,5.84384,6283.07585,3496,0,0,1682,5.4877,12566.1517,296,5.196,155.42,129,4.722,3.523,71,5.3,18849.23,64,5.97,242.73,40,3.79,553.57,11408,3.14159,0,772,4.134,6283.076,77,3.84,12566.15,42,0.42,155.42,88,3.14,0,17,2.77,6283.08,5,2.01,155.42,3,2.21,12566.15];
+const NUTB=[2.1824,-33.75705,3.6e-05,-1720,920,3.5069,1256.66393,1.1e-05,-132,57,1.3375,16799.4182,-5.1e-05,-23,10,4.3649,-67.5141,7.2e-05,21,-9,0.04,-628.302,0,-14,0,2.36,8328.691,0,7,0,3.46,1884.966,0,-5,2,5.44,16833.175,0,-4,2,3.69,25128.11,0,-3,0,3.55,628.362,0,2,0];
+function sunLonPrecise(jde){const SR=206264.80624709636;let t=(jde-2451545)/36525;
+ // Earth heliocentric longitude (VSOP87 truncated, ShouXing)
+ let tt=t/10,v=0,tn=1;for(let i=0;i<6;i++){const n1=XL0[1+i],n2=XL0[2+i];if(n2===n1)continue;let c=0;for(let j=n1;j<n2;j+=3)c+=XL0[j]*Math.cos(XL0[j+1]+tt*XL0[j+2]);v+=c*tn;tn*=tt}
+ v/=XL0[0];const t2=tt*tt,t3=t2*tt;v+=(-0.0728-2.7702*tt-1.1019*t2-0.0996*t3)/SR;
+ let dl=0;for(let i=0;i<NUTB.length;i+=5){dl+=(NUTB[i+3]+(i===0?-1.742*t:0))*Math.sin(NUTB[i]+NUTB[i+1]*t+NUTB[i+2]*t*t)}dl=dl/100/SR;
+ const gv=-0.043126+628.301955*t-0.000002732*t*t,ge=0.016708634-0.000042037*t-0.0000001267*t*t;const gxc=-20.49552*(1+ge*Math.cos(gv))/SR;
+ return mod((v+dl+gxc+Math.PI)*180/Math.PI,360)}
+
+const STEMS=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const STEMS_FR=['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'];
+const BRANCHES=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const BRANCHES_FR=['Zi','Chou','Yin','Mao','Chen','Si','Wu','Wei','Shen','You','Xu','Hai'];
+const ANIMALS=['Rat','Buffle','Tigre','Lapin','Dragon','Serpent','Cheval','Chèvre','Singe','Coq','Chien','Cochon'];
+const EL=['bois','feu','terre','metal','eau'];
+const stemEl=s=>Math.floor(s/2);
+const BR_EL=[4,2,0,0,2,1,1,2,3,3,2,4];
+const HIDDEN=[[[9,1]],[[5,.6],[9,.3],[7,.1]],[[0,.6],[2,.3],[4,.1]],[[1,1]],[[4,.6],[1,.3],[9,.1]],[[2,.6],[6,.3],[4,.1]],[[3,.7],[5,.3]],[[5,.6],[3,.3],[1,.1]],[[6,.6],[8,.3],[4,.1]],[[7,1]],[[4,.6],[7,.3],[3,.1]],[[8,.7],[0,.3]]];
+const D2R=Math.PI/180;
+function jdFromMs(ms){return ms/86400000+2440587.5}
+function deltaT(y){const t=y-2000;if(y>=2005&&y<2050)return 62.92+0.32217*t+0.005589*t*t;if(y>=1986&&y<2005)return 63.86+0.3345*t-0.060374*t*t+0.0017275*t**3+0.000651814*t**4+0.00002373599*t**5;if(y>=1961&&y<1986){const u=y-1975;return 45.45+1.067*u-u*u/260-u**3/718}if(y>=1941&&y<1961){const u=y-1950;return 29.07+0.407*u-u*u/233+u**3/2547}if(y>=1920&&y<1941){const u=y-1920;return 21.2+0.84493*u-0.0761*u*u+0.0020936*u**3}if(y>=1900&&y<1920){const u=y-1900;return -2.79+1.494119*u-0.0598939*u*u+0.0061966*u**3-0.000197*u**4}const u=(y-1820)/100;return -20+32*u*u}
+function sunCalc(msUTC){
+  const y=new Date(msUTC).getUTCFullYear();
+  const jde=jdFromMs(msUTC)+deltaT(y)/86400, T=(jde-2451545)/36525;
+  const L0=mod(280.46646+36000.76983*T+0.0003032*T*T,360);
+  const M=(357.52911+35999.05029*T-0.0001537*T*T)*D2R;
+  const e=0.016708634-0.000042037*T;
+  const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+  const Om=(125.04452-1934.136261*T)*D2R, Ls=280.4665+36000.7698*T, Lm=218.3165+481267.8813*T;
+  const dpsi=(-17.2*Math.sin(Om)-1.32*Math.sin(2*Ls*D2R)-0.23*Math.sin(2*Lm*D2R)+0.21*Math.sin(2*Om))/3600;
+  // perturbations (Venus, Jupiter, Moon) small terms
+  const lam=mod(L0+C+dpsi-20.4898/3600/(1.000001018*(1-e*e)/(1+e*Math.cos(M+C*D2R))),360);
+  const eps=(23.439291-0.0130042*T+0.00256*Math.cos(Om))*D2R, yy=Math.tan(eps/2)**2, L=L0*D2R;
+  const eot=(yy*Math.sin(2*L)-2*e*Math.sin(M)+4*e*yy*Math.sin(M)*Math.cos(2*L)-0.5*yy*yy*Math.sin(4*L)-1.25*e*e*Math.sin(2*M))/D2R*4; // minutes
+  return {lam:sunLonPrecise(jde),eot};
+}
+// find UTC ms when sun longitude == target, near guess
+function termTime(target,guessMs){let t=guessMs;for(let i=0;i<8;i++){let d=mod(target-sunCalc(t).lam+180,360)-180;t+=d/360*365.2422*86400000;if(Math.abs(d)<1e-7)break}return t}
+function tzOffsetMin(zone,ms){const p={};new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value);return (Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(ms/1000)*1000)/60000}
+function localToUTC(y,mo,d,h,mi,zone){const w=Date.UTC(y,mo-1,d,h,mi);let u=w-tzOffsetMin(zone,w)*60000;u=w-tzOffsetMin(zone,u)*60000;return u}
+function dayIndexFromYMD(y,m,d){const jdn=Math.floor(Date.UTC(y,m-1,d)/86400000)+2440588;return mod(jdn+49,60)}
+const gz=i=>({s:i%10,b:i%12,i});
+const combo=(s,b)=>{for(let i=0;i<60;i++)if(i%10===s&&i%12===b)return i};
+// opts: lon (deg E) for true solar time; useSolar
+function bazi(y,mo,d,h,mi,zone,lon,useSolar,lateZiNextDay=true){
+  const utc=localToUTC(y,mo,d,h,mi,zone);
+  const {lam,eot}=sunCalc(utc);
+  // year: count from Li Chun (315°)
+  const gy=new Date(utc+8*3600000).getUTCFullYear();
+  const lc=termTime(315,Date.UTC(gy,1,4));
+  const ly=utc<lc?gy-1:gy;
+  const yi=mod(ly-4,60), ys=yi%10;
+  const mIdx=Math.floor(mod(lam-315,360)/30); // 0 = Yin month
+  const ms=mod((ys%5)*2+2+mIdx,10), mb=(mIdx+2)%12;
+  // local (solar) time for day/hour
+  let lt=utc+tzOffsetMin(zone,utc)*60000;
+  if(useSolar&&lon!=null) lt=utc+(lon*4+eot)*60000;
+  const L=new Date(lt);
+  let Y=L.getUTCFullYear(),M=L.getUTCMonth()+1,D=L.getUTCDate(),H=L.getUTCHours(),Mi=L.getUTCMinutes();
+  let di=dayIndexFromYMD(Y,M,D);
+  if(H===23&&lateZiNextDay) di=(di+1)%60;
+  const hb=Math.floor((H+1)/2)%12, hs=mod((di%10%5)*2+hb,10);
+  const P=[gz(yi),gz(combo(ms,mb)),gz(di),gz(combo(hs,hb))];
+  // closeness to term boundary
+  const nextB=termTime(315+30*mIdx+30,utc+15*86400000), prevB=termTime(315+30*mIdx,utc-15*86400000);
+  const nearTerm=Math.min(Math.abs(utc-nextB),Math.abs(utc-prevB))<45*60000;
+  return {P,utc,solarTime:{Y,M,D,H,Mi},nearTerm};
+}
+function balance(P,known=4){const w=[0,0,0,0,0];P.slice(0,known).forEach((p,k)=>{w[stemEl(p.s)]+=1;const f=k===1?1.6:1;HIDDEN[p.b].forEach(([s,x])=>w[stemEl(s)]+=x*f)});const t=w.reduce((a,b)=>a+b);return w.map(x=>x/t)}
+const gen=e=>(e+1)%5, ctl=e=>(e+2)%5, mother=e=>(e+4)%5, ctrlBy=e=>(e+3)%5;
+function strength(P,bal){const dm=stemEl(P[2].s);const sup=bal[dm]+bal[mother(dm)];return {dm,sup,strong:sup>=0.5}}
+function usefulEl(st,bal){const dm=st.dm;if(!st.strong){return bal[mother(dm)]<bal[dm]?mother(dm):dm}
+  const cands=[gen(dm),ctl(dm),ctrlBy(dm)];return cands.sort((a,b)=>bal[a]-bal[b])[0]}
+{
+const ELD=[
+ {k:'bois',n:'Bois',h:'木',c:'#3e8e5c',ink:'#fff',shades:['vert sauge','vert jade','turquoise'],nums:[3,8],org:'Foie',fu:'Vésicule biliaire',hrs:'1 h – 3 h',hrs2:'23 h – 1 h',sens:'les yeux',tis:'les tendons',emo:'la colère, l’irritation',vert:'la bienveillance et l’élan',saison:'printemps',sav:'acide',food:'légumes verts, citron, germes, radis vert',
+  act:['Dix minutes d’étirements sur les côtés du corps, là où passent les méridiens du foie et de la vésicule biliaire.','Marcher dehors parmi les arbres, même un quart d’heure.','Écrire trois intentions pour la semaine : le bois aime faire des plans.']},
+ {k:'feu',n:'Feu',h:'火',c:'#d6402f',ink:'#fff',shades:['rouge','corail','rose vif'],nums:[2,7],org:'Cœur',fu:'Intestin grêle',hrs:'11 h – 13 h',hrs2:'13 h – 15 h',sens:'la langue',tis:'les vaisseaux',emo:'l’agitation, l’excès d’excitation',vert:'la joie sereine',saison:'été',sav:'amer',food:'tomate, betterave, poivron rouge, thé vert',
+  act:['Appeler quelqu’un qui te fait rire.','Cohérence cardiaque : 5 minutes, inspirer 5 secondes, expirer 5 secondes.','Prendre dix minutes de lumière du jour sur le visage.']},
+ {k:'terre',n:'Terre',h:'土',c:'#d8a23c',ink:'#2a1d05',shades:['jaune moutarde','ocre','beige sable'],nums:[5,10],org:'Rate-pancréas',fu:'Estomac',hrs:'9 h – 11 h',hrs2:'7 h – 9 h',sens:'la bouche',tis:'les muscles',emo:'la rumination, les soucis',vert:'la confiance et l’ancrage',saison:'fin d’été',sav:'doux',food:'courge, patate douce, carotte, millet',
+  act:['Prendre un repas chaud et cuisiné, assise, sans écran.','Poser les pieds bien à plat au sol et respirer deux minutes.','Quand une pensée tourne en boucle, l’écrire, puis noter une seule action concrète.']},
+ {k:'metal',n:'Métal',h:'金',c:'#c9cfd6',ink:'#1b2027',shades:['blanc','gris perle','argent'],nums:[4,9],org:'Poumons',fu:'Gros intestin',hrs:'3 h – 5 h',hrs2:'5 h – 7 h',sens:'le nez',tis:'la peau',emo:'la tristesse, la nostalgie',vert:'le lâcher-prise et le courage',saison:'automne',sav:'piquant',food:'poire, radis blanc, oignon, riz',
+  act:['Dix longues expirations, épaules relâchées.','Désencombrer un tiroir ou un coin de bureau.','Nommer une chose que tu laisses partir aujourd’hui.']},
+ {k:'eau',n:'Eau',h:'水',c:'#1f3b6b',ink:'#fff',shades:['bleu marine','noir','bleu nuit'],nums:[1,6],org:'Reins',fu:'Vessie',hrs:'17 h – 19 h',hrs2:'15 h – 17 h',sens:'les oreilles',tis:'les os',emo:'la peur, l’inquiétude',vert:'la volonté tranquille',saison:'hiver',sav:'salé',food:'haricots noirs, sésame noir, algues, poisson',
+  act:['Te coucher trente minutes plus tôt ce soir.','Boire de l’eau tiède tout au long de la journée.','Frotter le bas du dos avec les paumes chaudes, une minute, zone des reins.']}];
+const CITIES=[['Paris','Europe/Paris',2.35],['Lyon','Europe/Paris',4.84],['Marseille','Europe/Paris',5.37],['Toulouse','Europe/Paris',1.44],['Bordeaux','Europe/Paris',-0.58],['Nantes','Europe/Paris',-1.55],['Lille','Europe/Paris',3.06],['Strasbourg','Europe/Paris',7.75],['Nice','Europe/Paris',7.26],['Montpellier','Europe/Paris',3.88],['Rennes','Europe/Paris',-1.68],['Bruxelles','Europe/Brussels',4.35],['Genève','Europe/Zurich',6.14],['Luxembourg','Europe/Luxembourg',6.13],['Londres','Europe/London',-0.13],['Montréal','America/Toronto',-73.57],['Québec','America/Toronto',-71.21],['New York','America/New_York',-74.0],['Fort-de-France','America/Martinique',-61.07],['Pointe-à-Pitre','America/Guadeloupe',-61.53],['Saint-Denis (Réunion)','Indian/Reunion',55.45],['Casablanca','Africa/Casablanca',-7.59],['Alger','Africa/Algiers',3.06],['Tunis','Africa/Tunis',10.18],['Dakar','Africa/Dakar',-17.45],['Abidjan','Africa/Abidjan',-4.01],['Pékin','Asia/Shanghai',116.4],['Shanghai','Asia/Shanghai',121.47],['Canton','Asia/Shanghai',113.26],['Wenzhou','Asia/Shanghai',120.67],['Hong Kong','Asia/Hong_Kong',114.17],['Taipei','Asia/Taipei',121.56],['Singapour','Asia/Singapore',103.82],['Kuala Lumpur','Asia/Kuala_Lumpur',101.69],['Ho Chi Minh-Ville','Asia/Ho_Chi_Minh',106.7],['Tokyo','Asia/Tokyo',139.69]];
+const MER=[['Vésicule biliaire',0,'de la vésicule biliaire'],['Foie',0,'du foie'],['Poumons',3,'des poumons'],['Gros intestin',3,'du gros intestin'],['Estomac',2,'de l’estomac'],['Rate-pancréas',2,'de la rate-pancréas'],['Cœur',1,'du cœur'],['Intestin grêle',1,'de l’intestin grêle'],['Vessie',4,'de la vessie'],['Reins',4,'des reins'],['Maître du cœur',1,'du maître du cœur'],['Triple réchauffeur',1,'du triple réchauffeur']];
+const REL={same:['Jour miroir','L’énergie du jour ressemble à la tienne : bon pour t’affirmer, attention à l’entêtement.'],mother:['Jour ressource','L’énergie du jour te nourrit : bon pour apprendre, recevoir et te reposer.'],child:['Jour d’expression','Tu donnes de ton énergie : bon pour créer, parler, partager. Pense à te recharger.'],wealth:['Jour de concrétisation','Bon pour organiser, gérer, avancer sur du concret. Ça demande de l’effort.'],power:['Jour d’exigence','Une pression extérieure est possible : bon pour la discipline, pas pour forcer.']};
+const YIN=s=>s%2?'yin':'yang';
+const LE=['le bois','le feu','la terre','le métal','l’eau'],DU=['du bois','du feu','de la terre','du métal','de l’eau'],DE=['de bois','de feu','de terre','de métal','d’eau'],FEM=[0,0,1,0,1],cap=t=>t[0].toUpperCase()+t.slice(1);
+const SH=[['du vert sauge','du vert jade','du turquoise'],['du rouge','du corail','du rose vif'],['du jaune moutarde','de l’ocre','du beige sable'],['du blanc','du gris perle','de l’argent'],['du bleu marine','du noir','du bleu nuit']];
+const $=id=>document.getElementById(id);
+const KEY='wx-naissance-v1';
+let birth=null; try{birth=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+let offset=0;
+/* lieu : nouveau format {pl,lat,lon,tz} ; ancien format {city:index|'tz'} encore lu */
+function placeOf(b){if(!b)return null;const lo=parseFloat(String(b.lon??'').replace(',','.'));if(b.tz&&isFinite(lo))return {zone:b.tz,lon:lo};if(b.city!=null&&b.city!=='tz'&&b.city!=='geo'&&CITIES[+b.city]){const c=CITIES[+b.city];return {zone:c[1],lon:c[2]}}return null}
+function relation(t,dm){if(t===dm)return'same';if(t===mother(dm))return'mother';if(t===gen(dm))return'child';if(t===ctl(dm))return'wealth';return'power'}
+function todayInfo(){const n=new Date();n.setDate(n.getDate()+offset);const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+ const r=bazi(n.getFullYear(),n.getMonth()+1,n.getDate(),12,0,z,null,false);return {date:n,day:r.P[2],month:r.P[1],year:r.P[0]}}
+function natal(){if(!birth)return null;const [y,m,d]=birth.date.split('-').map(Number);const hasT=!!birth.time;const [h,mi]=hasT?birth.time.split(':').map(Number):[12,0];
+ const c=placeOf(birth);const zone=c?c.zone:(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+ const r=bazi(y,m,d,h,mi,zone,c?c.lon:null,!!c&&birth.solar!==false);const known=hasT?4:3;const bal=balance(r.P,known);const st=strength(r.P,bal);return {...r,bal,st,known,hasT}}
+function advise(N,T){const te=stemEl(T.day.s);const k=T.day.i;
+ if(!N){return {el:te,why:`Aujourd’hui est un jour ${STEMS_FR[T.day.s]} ${BRANCHES_FR[T.day.b]}, ${DE[te]} ${YIN(T.day.s)}. Sans ta date de naissance, le conseil s’accorde simplement à l’énergie du jour.`,k}}
+ const dm=N.st.dm, rel=relation(te,dm);const comb=N.bal.map(x=>x*8);
+ comb[te]+=1;HIDDEN[T.day.b].forEach(([s,w])=>comb[stemEl(s)]+=w);comb[stemEl(T.month.s)]+=.5;
+ const head=`Aujourd’hui est un jour ${STEMS_FR[T.day.s]} ${BRANCHES_FR[T.day.b]}, ${DE[te]} ${YIN(T.day.s)}. Ton élément maître est ${LE[dm]}`;let el,why;
+ if(rel==='power'&&!N.st.strong){el=mother(dm);why=`${head}. ${cap(LE[te])} contrôle ${LE[dm]} : ${LE[el]} fait le pont, car ${LE[te]} nourrit ${LE[el]}, qui nourrit à son tour ${LE[dm]}.`}
+ else{const c=N.st.strong?[gen(dm),ctl(dm),ctrlBy(dm)]:[mother(dm),dm];el=c.sort((a,b)=>comb[a]-comb[b])[0];
+  why=`${head}, plutôt ${N.st.strong?(FEM[dm]?'forte':'fort'):'en manque de soutien'} dans ton thème. Avec l’énergie du jour, c’est ${LE[el]} qui rééquilibre le mieux : il ${N.st.strong?'canalise ton énergie':'te soutient'}.`}
+ return {el,why,rel,k}}
+function wheel(dm,te,ad){const pos=[198,270,342,54,126].map(a=>[150+100*Math.cos(a*Math.PI/180),150+100*Math.sin(a*Math.PI/180)]);let s='';
+ for(let i=0;i<5;i++){const [x1,y1]=pos[i],[x2,y2]=pos[(i+2)%5];s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ctl"/>`}
+ for(let i=0;i<5;i++){const a1=[198,270,342,414,486][i]+24,a2=[198,270,342,414,486][i]+48;const p=a=>[150+100*Math.cos(a*Math.PI/180),150+100*Math.sin(a*Math.PI/180)];const [x1,y1]=p(a1),[x2,y2]=p(a2);s+=`<path d="M${x1} ${y1}A100 100 0 0 1 ${x2} ${y2}" class="gen" marker-end="url(#ar)"/>`}
+ pos.forEach(([x,y],i)=>{const D=ELD[i],on=i===ad;s+=`<g class="nd${on?' on':''}"><circle cx="${x}" cy="${y}" r="${on?38:30}" fill="${on?D.c:'var(--card)'}" stroke="${D.c}" stroke-width="${i===dm?5:2.5}"/><text x="${x}" y="${y+8}" class="hz" fill="${on?D.ink:D.c}">${D.h}</text></g>`;
+  const tags=[];if(i===dm)tags.push('toi');if(i===te)tags.push('jour');if(tags.length){const a=Math.atan2(y-150,x-150);const tx=150+152*Math.cos(a),ty=150+152*Math.sin(a)+5;s+=`<text x="${tx}" y="${ty}" class="tag">${tags.join(' · ')}</text>`}});
+ return `<svg viewBox="-30 -20 360 340" role="img" aria-label="Cycle des cinq phases"><defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arh"/></marker></defs>${s}</svg>`}
+/* biorythmes : même calcul que l'outil « Tes biorythmes » (cycles 23, 28, 33 jours) ; lien avec le Wu Xing = notre choix */
+function bioRow(date){let bd=birth&&birth.date;if(!bd){try{const b=JSON.parse(localStorage.getItem('biorythmes-v1')||'null');bd=b&&b.bd}catch(e){}}
+ if(!bd||!/^\d{4}-\d{2}-\d{2}$/.test(bd))return '<span class="muted">Ajoute ta date de naissance pour voir tes trois vagues du jour (corps, cœur, esprit).</span>';
+ const [y,m,d]=bd.split('-').map(Number),t=Math.round((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-Date.UTC(y,m-1,d))/864e5);if(t<0)return null;
+ const C=[['ton corps',23],['ton cœur',28],['ton esprit',33]].map(([n,p])=>{const v=Math.sin(2*Math.PI*t/p),h=p/2,ph=((t%h)+h)%h,ch=ph<0.5||ph>=h-0.5;return {n,v,ch}});
+ const mm=C.reduce((a,c)=>a+c.v,0)/3,en=mm>0.45?'pleine':mm>0.12?'claire':mm>-0.12?'mêlée':mm>-0.45?'douce':'au repos';
+ const ch=C.filter(c=>c.ch),hi=C.slice().sort((a,b)=>b.v-a.v)[0];
+ return `Énergie <b>${en}</b>. ${ch.length?`Jour charnière pour ${ch.map(c=>c.n).join(' et ')} : va doucement.`:hi.v>=0.5?`C’est ${hi.n} qui te porte aujourd’hui.`:'Une journée à suivre à ton rythme.'} <span class="muted">Les biorythmes ne sont pas validés par la recherche : prends-les comme une question à te poser. Lecture complète dans l’outil « Tes biorythmes ».</span>`}
+function render(){const T=todayInfo(),N=natal(),A=advise(N,T),D=ELD[A.el];const te=stemEl(T.day.s);
+ document.documentElement.style.setProperty('--el',D.c);document.documentElement.style.setProperty('--elink',D.ink);
+ $('date').textContent=T.date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('daygz').textContent=STEMS[T.day.s]+BRANCHES[T.day.b];
+ $('dayname').textContent=`${STEMS_FR[T.day.s]} ${BRANCHES_FR[T.day.b]} · ${ELD[te].n} ${YIN(T.day.s)} · jour du ${ANIMALS[T.day.b]}`;
+ const shade=D.shades[A.k%3];$('color').textContent=shade[0].toUpperCase()+shade.slice(1);
+ $('elname').textContent=`Élément à cultiver : ${D.n} ${D.h}`;
+ $('wheel').innerHTML=wheel(N?N.st.dm:-1,te,A.el);
+ $('rel').innerHTML=N&&A.rel?`<b>${REL[A.rel][0]}.</b> ${REL[A.rel][1]}`:'';
+ const num=D.nums[A.k%2];
+ const rows=[['色','Couleur',`Porte <b>${SH[A.el].join(', ')}</b>, ou garde un objet de cette couleur près de toi.`],
+  ['数','Chiffre',`<span class="big">${num}</span> Le ${D.nums[0]} et le ${D.nums[1]} sont les nombres ${DU[A.el]} dans le He Tu.`],
+  ['脏','Organe et méridien',`<b>${D.org}</b> et <b>${D.fu.toLowerCase()}</b>. Ils s’ouvrent sur ${D.sens} et nourrissent ${D.tis}. Leur heure forte : ${D.hrs} et ${D.hrs2}.`],
+  ['情','Émotion',`À surveiller : ${D.emo}. À cultiver : ${D.vert}.`],
+  ['养','Bien-être',`${D.act[A.k%3]} <span class="muted">Saveur ${D.sav} : ${D.food}.</span>`]];
+ {const br=bioRow(T.date);if(br)rows.push(['律','Biorythmes · rituel de réflexion',br])}
+ $('rows').innerHTML=rows.map(r=>`<div class="row"><div class="hm">${r[0]}</div><div><div class="lb">${r[1]}</div><div>${r[2]}</div></div></div>`).join('');
+ $('why').textContent=A.why;
+ $('prof').hidden=!N;$('nobirth').hidden=!!N;if(birth)fillForm();
+ if(N){const L=['Année','Mois','Jour','Heure'];
+  $('pillars').innerHTML=N.P.map((p,i)=>{if(i===3&&!N.hasT)return`<div class="pl"><div class="pk">Heure</div><div class="pz muted">?</div><div class="pf muted">heure inconnue</div></div>`;const se=stemEl(p.s),be=BR_EL[p.b];return`<div class="pl${i===2?' dm':''}"><div class="pk">${L[i]}${i===2?' · toi':''}</div><div class="pz" style="color:${ELD[se].c}">${STEMS[p.s]}</div><div class="pz" style="color:${ELD[be].c}">${BRANCHES[p.b]}</div><div class="pf">${STEMS_FR[p.s]} ${BRANCHES_FR[p.b]}<br>${ELD[se].n} ${YIN(p.s)} · ${ANIMALS[p.b]}</div></div>`}).join('');
+  $('bars').innerHTML=N.bal.map((v,i)=>`<div class="bar"><span>${ELD[i].h} ${ELD[i].n}</span><div class="tr"><i style="width:${Math.round(v*100)}%;background:${ELD[i].c}"></i></div><b>${Math.round(v*100)} %</b></div>`).join('');
+  const dm=N.st.dm;$('dmtext').innerHTML=`Ton élément maître est <b>${LE[dm]} ${YIN(N.P[2].s)} (${STEMS[N.P[2].s]} ${STEMS_FR[N.P[2].s]})</b>. ${cap(LE[dm])} et ce qui ${FEM[dm]?'la':'le'} nourrit (${LE[mother(dm)]}) pèsent ${Math.round(N.st.sup*100)} % de ton thème : ${FEM[dm]?'elle':'il'} est plutôt <b>${N.st.strong?(FEM[dm]?'forte':'fort'):'faible'}</b>. ${N.st.strong?'Ce qui te réussit : t’exprimer et canaliser ton énergie ('+[gen(dm),ctl(dm)].map(e=>ELD[e].n.toLowerCase()).join(', ')+').':'Ce qui te réussit : te ressourcer et t’entourer ('+[mother(dm),dm].map(e=>ELD[e].n.toLowerCase()).join(', ')+').'}`;
+  const st=N.solarTime;$('solar').textContent=(placeOf(birth)&&birth.solar!==false&&N.hasT?`Heure solaire vraie utilisée : ${String(st.H).padStart(2,'0')} h ${String(st.Mi).padStart(2,'0')}. `:'')+(N.nearTerm?'Ta naissance tombe à moins de 45 minutes d’un changement de mois solaire : vérifie bien ton heure.':'')+(N.hasT?'':' Sans heure de naissance, le pilier de l’heure est ignoré.')}
+ const h=new Date().getHours(),mi=Math.floor((h+1)/2)%12;
+ $('clock').innerHTML=MER.map((m,i)=>{const a=(i*2+23)%24;return`<div class="mc${i===mi?' now':''}" style="--c:${ELD[m[1]].c}"><b>${a} h–${(a+2)%24} h</b><span>${m[0]}</span></div>`}).join('');
+ $('clocknow').textContent=`En ce moment, c’est l’heure du méridien ${MER[mi][2]} (${ELD[MER[mi][1]].n.toLowerCase()}).`;
+ $('today').hidden=offset===0;}
+function fillForm(){$('bd').value=birth.date;$('bt').value=birth.time||'';const oc=birth.pl==null&&birth.city!=null&&birth.city!=='tz'?CITIES[+birth.city]:null;$('pl').value=birth.pl??(oc?oc[0]:'');$('lat').value=birth.lat??'';$('lon').value=birth.lon??'';$('tz').value=birth.tz??'';if(window.LIEU_PL)LIEU_PL.refresh();$('sol').checked=birth.solar!==false}
+$('f').addEventListener('submit',e=>{e.preventDefault();const d=$('bd').value;if(!d){$('err').textContent='Indique au moins ta date de naissance.';return}
+ const y=+d.slice(0,4);if(y<1900||y>2100){$('err').textContent='Choisis une année entre 1900 et 2100.';return}$('err').textContent='';
+ const pl=$('pl').value.trim(),tz=$('tz').value;if(pl&&!tz){$('err').textContent=`« ${pl} » n’a pas été trouvé : choisis une ligne dans la liste des lieux, ou laisse le champ vide pour utiliser le fuseau de cet appareil.`;return}
+ birth={date:d,time:$('bt').value,pl,lat:$('lat').value,lon:$('lon').value,tz,city:tz?'geo':'tz',solar:$('sol').checked};try{localStorage.setItem(KEY,JSON.stringify(birth))}catch(x){}
+ $('fd').open=false;render();$('top').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('clear').addEventListener('click',()=>{birth=null;try{localStorage.removeItem(KEY)}catch(x){}$('f').reset();if(window.LIEU_PL)LIEU_PL.refresh();$('fd').open=true;render()});
+$('prev').addEventListener('click',()=>{offset--;render()});$('next').addEventListener('click',()=>{offset++;render()});$('today').addEventListener('click',()=>{offset=0;render()});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;if(e.key==='ArrowLeft'){offset--;render()}if(e.key==='ArrowRight'){offset++;render()}});
+if(window.Lieu)window.LIEU_PL=Lieu.attach({input:'pl',lat:'lat',lon:'lon',tz:'tz',date:'bd',time:'bt'});
+$('fd').open=!birth;render();
+}
+
+</script></body></html>

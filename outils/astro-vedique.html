@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton ciel védique</title>
+<meta name="claude:search" content="Un calculateur d’astrologie védique (jyotish) en français. On saisit son prénom, sa date de naissance et, si on les connaît, l’heure et le lieu ; la page calcule le zodiaque sidéral (ayanamsa Lahiri), le signe lunaire, le nakshatra et son pada, l’ascendant, les périodes de dasha Vimshottari et le nakshatra du jour, puis les raconte dans une lettre. Carte de l’Inde du Sud, frise des saisons de vie, liens avec les autres outils.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE chaleureux et intime : une lettre d’amie, jamais une prédiction ; le jargon sanskrit et les degrés restent dans les « Pourquoi ? »
+   IDEA un almanach de veille de nuit : la Lune qui traverse ses 27 demeures, des saisons de vie gouvernées chacune par un astre
+   PICTURE la carte carrée de l’Inde du Sud, signes fixes, astres placés, Lune et ascendant marqués ; puis la frise des saisons
+   COLOUR nuit indigo #1c1838 en grand aplat, safran #f2a541, vermillon #d9472b en accent ; papier blanc / nuit #100e20
+   LAYOUT bandeau nuit : titre et formulaire à gauche, carte à droite ; phone : titre, carte, formulaire ; puis repères, lettre, saisons, astres, jour, croisements */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#100e20);--ink:light-dark(#1b1830,#ecebf5);--mute:light-dark(#5d5a72,#a9a6c2);--night:#1c1838;--night2:#262050;--on:#f5f2ff;--saf:#f2a541;--saf-ink:light-dark(#9a5a00,#f5b860);--acc:#d9472b;--rule:light-dark(#e2e0ec,#2c284a);--paper:light-dark(#f7f5fb,#17142c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(27px,3.3vw,36px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.paper{background:var(--paper)}
+.muted{color:var(--mute)}.small{font-size:14px}
+.top{background:var(--night);color:var(--on)}
+.top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:'head chart' 'form chart';gap:clamp(16px,3vw,36px) clamp(20px,4vw,56px);align-items:start}
+.head{grid-area:head}.chartcol{grid-area:chart;align-self:center}.formcol{grid-area:form}
+.lede{color:#d6d1f5;margin:10px 0 0;max-width:48ch}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+label{display:block;font-size:14px;font-weight:600;color:#e6e2ff}
+label small{font-weight:400;color:#b3acdf}
+input,select{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;margin-top:4px;border-radius:8px;border:1px solid #5a519c;background:#fff;color:#1b1830;min-height:44px}
+input:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.full{grid-column:1/-1}
+.manual{display:none;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.manual.on{display:grid}
+.btn{font:600 16px Figtree,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--saf);color:#1c1838;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #8a80d0;color:inherit}
+.paper .btn.ghost,.band:not(.top) .btn.ghost{border-color:var(--rule)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.top details{grid-column:1/-1;font-size:14px;color:#d6d1f5}
+.top details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.err{background:#ffe3dc;color:#7a1d0c;border-radius:8px;padding:10px 12px;font-size:14px;display:none;grid-column:1/-1;margin:0}
+.err.on{display:block}
+/* carte de l’Inde du Sud */
+.si{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));aspect-ratio:1/1;width:100%;max-width:540px;margin:0 auto;border:2px solid #b8afe8;background:var(--night2)}
+.cell{position:relative;border:1px solid #4b4390;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cell .sn{font-size:12px;color:#b3acdf;line-height:1.15}
+.cell .pl{display:flex;flex-wrap:wrap;gap:2px 6px;font:600 clamp(13px,2.2vw,17px)/1.2 Figtree,sans-serif;color:#fff}
+.cell .pl .mo{color:var(--saf)}
+.cell .pl i{font-style:normal;font-size:11px;color:#ffb3a3;vertical-align:super}
+.cell.moon{background:rgba(242,165,65,.16)}
+.cell.lag::before{content:'';position:absolute;left:0;top:0;width:34%;height:34%;background:linear-gradient(to bottom right,transparent 48%,#f2a541 49%,#f2a541 53%,transparent 54%)}
+.cell.lag .sn{padding-left:20%}
+.mid{grid-column:2/4;grid-row:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;gap:4px;border:1px solid #4b4390}
+.mid .big{font:600 clamp(20px,3.4vw,30px)/1.1 Literata,serif;color:var(--saf)}
+.mid .s{font-size:13px;color:#d6d1f5}
+.ccap{font-size:14px;color:#d6d1f5;text-align:center;margin:10px auto 0;max-width:52ch}
+/* repères */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px)}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card .k{font-size:14px;color:var(--mute);font-weight:600}
+.card .v{font:600 clamp(24px,3vw,30px)/1.1 Literata,serif;margin:4px 0}
+.card .v small{font:400 15px Figtree,sans-serif;color:var(--mute)}
+.card.moonc{border-color:var(--saf)}
+.why{margin-top:12px;border-top:1px solid var(--rule)}
+.why summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--saf-ink)}
+.why div{font-size:15px;color:var(--mute);max-width:75ch}
+.why b{color:var(--ink)}
+/* lettre */
+.nar{max-width:760px;margin:0 auto}
+.letter{font:500 clamp(18px,2vw,20px)/1.7 Literata,Georgia,serif}
+.letter p{margin-bottom:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,32px);margin:22px 0}
+.box{background:var(--paper);border-radius:12px;padding:16px 18px}
+.box ul{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+.cs{border-left:3px solid var(--saf);padding-left:14px;font-weight:600}
+.qq{font:italic 500 19px/1.5 Literata,serif;color:var(--saf-ink)}
+/* saisons */
+.tl{display:flex;height:58px;border-radius:10px;overflow:hidden;position:relative;margin:18px 0 6px}
+.tl span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#1c1838;border-right:2px solid var(--bg);white-space:nowrap;overflow:hidden}
+.tl .now{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
+.tlx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.season{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:22px}
+.season .tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;color:#1c1838;margin-bottom:8px}
+table{width:100%;border-collapse:collapse}
+th{font-size:14px;text-align:left;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td.nw{white-space:nowrap}
+tr.cur td{background:rgba(242,165,65,.14);font-weight:600}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:baseline}
+/* jour */
+.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.rit{background:var(--night);color:var(--on);border-radius:12px;padding:16px 18px}
+.rit .k{font-size:14px;color:#c9c2f0}
+.rit p{margin:6px 0 0;font-size:17px}
+/* croisements */
+.xgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,24px);margin-top:14px}
+.xc{border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.xc.off{opacity:.8}
+.vd{display:inline-block;font:600 13px Figtree,sans-serif;padding:2px 9px;border-radius:999px;vertical-align:middle;margin-left:6px;background:var(--paper);color:var(--mute)}
+.vd.c{background:#d7f0df;color:#1c5a33}.vd.d{background:#ffe3cf;color:#7a3a07}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:900px){.top .in{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'chart' 'form'}}
+@media(max-width:760px){.three,.two,.season,.today,.xgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.manual{grid-template-columns:minmax(0,1fr)}.cell{padding:4px}.cell .sn{font-size:11px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;background:none!important}}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.si .pl{animation:rise .7s ease both}
+@media(prefers-reduced-motion:reduce){.si .pl{animation:none}}
+</style>
+<script src="lieu.js"></script>
+</head>
+<body>
+<section class="band top">
+<div class="in">
+ <div class="head">
+  <h1 id="title">Ton ciel védique</h1>
+  <p class="lede">L’astrologie de l’Inde, le jyotish, lit le ciel à partir des étoiles et place ta Lune au centre. Ton prénom personnalise la lettre ; la date, l’heure et le lieu servent au calcul.</p>
+ </div>
+ <div class="chartcol">
+  <div class="si" id="si" role="img" aria-label="Carte du ciel de naissance, style de l’Inde du Sud"></div>
+  <p class="ccap" id="ccap">Chargement des éphémérides…</p>
+ </div>
+ <div class="formcol">
+  <form id="f" autocomplete="off" novalidate>
+   <label>Prénom<input id="fn" autocomplete="given-name"></label>
+   <label>Date de naissance<input id="bd" type="date" required min="1800-01-01" max="2100-12-31"></label>
+   <label>Heure <small>si tu la connais</small><input id="bt" type="time"></label>
+   <label>Lieu <small>si tu le connais</small><input id="pl" list="cities" placeholder="Commence à taper…"></label>
+   <datalist id="cities"></datalist>
+   <div class="manual" id="manual">
+    <label>Latitude<input id="lat" inputmode="decimal" placeholder="48,86"></label>
+    <label>Longitude <small>est positif</small><input id="lon" inputmode="decimal" placeholder="2,35"></label>
+    <label>Fuseau<input id="tz" list="tzs" placeholder="Europe/Paris"></label>
+    <datalist id="tzs"></datalist>
+   </div>
+   <details><summary>Réglages</summary>
+    <label style="max-width:320px">Ayanamsa <small>décalage entre les deux zodiaques</small>
+     <select id="aya"><option value="L">Lahiri (le plus courant)</option><option value="R">B. V. Raman</option><option value="K">Krishnamurti (KP)</option></select></label>
+   </details>
+   <p class="err" id="err" role="alert"></p>
+   <div class="acts full"><button class="btn" type="submit">Lire mon ciel</button><button type="button" class="btn ghost" id="other">Saisir les coordonnées à la main</button></div>
+  </form>
+ </div>
+</div>
+</section>
+
+<main>
+<section class="band"><div class="in">
+ <p class="muted" id="who"></p>
+ <h2>Tes trois repères</h2>
+ <div class="three" id="three"></div>
+ <details class="why"><summary>Pourquoi un autre zodiaque ?</summary><div id="whyZ"></div></details>
+</div></section>
+
+<section class="band paper"><div class="nar">
+ <div class="letter" id="letter"></div>
+ <div class="two"><div class="box" style="background:var(--bg)"><h3>Tes forces</h3><ul id="forces"></ul></div><div class="box" style="background:var(--bg)"><h3>Tes pièges</h3><ul id="pieges"></ul></div></div>
+ <p class="cs" id="conseil"></p>
+ <p class="qq" id="qq"></p>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Tes saisons de vie</h2>
+ <p class="muted" style="max-width:70ch">Le jyotish découpe une vie en grandes saisons, les dashas, chacune colorée par un astre. Leur ordre et leur longueur sont fixes ; c’est la position de ta Lune à la naissance qui dit où tu es entré·e dans le cycle.</p>
+ <div class="tl" id="tl" role="img"></div>
+ <div class="tlx" id="tlx"></div>
+ <div class="season">
+  <div id="cur"></div>
+  <div><h3>Les sous-périodes de cette saison</h3><table class="stack"><thead><tr><th>Sous-période</th><th>Du</th><th>Au</th></tr></thead><tbody id="subs"></tbody></table></div>
+ </div>
+ <details class="why"><summary>Pourquoi ces dates ?</summary><div id="whyD"></div></details>
+</div></section>
+
+<section class="band paper"><div class="in">
+ <h2>Les astres dans ton ciel</h2>
+ <p class="muted" style="max-width:70ch" id="plnote"></p>
+ <table class="stack"><thead><tr><th>Astre</th><th>Signe sidéral</th><th>Nakshatra</th><th>Maison</th></tr></thead><tbody id="ptab"></tbody></table>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2 id="dtitle">Le nakshatra du jour</h2>
+ <p class="muted" id="dsub"></p>
+ <div class="today" id="today"></div>
+ <details class="why"><summary>Pourquoi ce conseil du jour ?</summary><div><p>Chaque jour, la Lune traverse un nakshatra en un peu moins d’une journée. La tradition compte les nakshatras depuis celui de ta naissance et les range en neuf « étoiles » (tara bala) qui se répètent trois fois : naissance, richesse, obstacle, bien-être, frottement, accomplissement, ralentissement, amitié, grande amitié. Nous avons <b>adouci les noms</b> des jours difficiles : ce sont des invitations à ralentir, pas des menaces.</p></div></details>
+</div></section>
+
+<section class="band paper"><div class="in">
+ <h2>Avec tes autres outils</h2>
+ <p class="muted" style="max-width:72ch">Ce que ton ciel védique partage avec les autres méthodes. Certains liens sont des faits (le même ciel, deux zodiaques), d’autres sont <b>notre choix</b> : nous le disons à chaque fois.</p>
+ <div class="xgrid" id="xgrid"></div>
+ <details class="why"><summary>Pourquoi ces liens ?</summary><div id="whyX"></div></details>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+ <p><b>Réflexion personnelle, ni médicale ni prédictive.</b> Ce ciel est un miroir pour te poser des questions sur toi, pas un destin. Les saisons de vie décrivent des couleurs, pas des événements. Pour toute difficulté de santé ou psychologique, parle à un professionnel.</p>
+ <details class="why"><summary>Méthode de calcul</summary><div>
+  <p>Positions géocentriques calculées avec la bibliothèque astronomy-engine 2.1.19, ramenées à l’équinoxe moyen (sans nutation), puis décalées de l’ayanamsa. Lahiri : 23°15′ au 21 mars 1956 (définition du comité indien de réforme du calendrier), prolongé par la précession IAU 2006. Raman et Krishnamurti : décalages constants de −1°26′47″ et −5′49″ par rapport à Lahiri. Rahu et Ketu : nœuds moyens de la Lune. Ascendant à partir du temps sidéral vrai ; maisons en signes entiers (une maison = un signe), l’usage le plus courant en jyotish.</p>
+  <p>Vérifications : sur 2 000 dates entre 1900 et 2050, écart maximal de 18″ avec la Swiss Ephemeris (Lahiri, nœud moyen), ascendant compris. Thème d’Einstein publié par AstroSage (14 mars 1879, 11 h 30, Ulm, fuseau +1) : toutes les positions à moins d’une minute d’arc, Lune en Jyeshtha pada 2, ascendant Mithuna 15°15′ (publié 15°14′), solde de Mercure 9 ans 11 mois 29 jours (publié 9 ans 11 mois 26 jours). Thème de Gandhi sur le même site : dates des saisons à un jour près.</p>
+  <p>Dashas Vimshottari : 120 ans, années de 365,25 jours. Sans heure de naissance, la Lune est lue à midi ; elle avance d’environ 13° par jour, soit presque un nakshatra entier : la page te signale quand le nakshatra ou la saison en cours peuvent changer selon l’heure.</p>
+ </div></details>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+// Moteur védique (partagé page + tests)
+function makeVedic(A){
+const norm=x=>((x%360)+360)%360, R=Math.PI/180;
+const AYA={L:0,R:-1.446301,K:-0.096852};
+const pA=T=>(5028.796195*T+1.1054348*T*T+0.00007964*T**3-0.000023857*T**4)/3600;
+const T0=(2435553.5-2451545.0)/36525;
+// ayanamsa moyen (Lahiri, définition du Calendar Reform Committee, précession IAU 2006)
+function ayanamsa(date,sys){const t=A.MakeTime(date);const T=t.tt/36525;return 23.245524743+pA(T)-pA(T0)+(AYA[sys||'L']||0)}
+function nut(date){return A.e_tilt(A.MakeTime(date)).dpsi/3600}
+function tropLon(key,date){
+  if(key==='Sun')return A.SunPosition(date).elon;
+  if(key==='Moon')return A.EclipticGeoMoon(date).lon;
+  return A.Ecliptic(A.GeoVector(A.Body[key],date,true)).elon;
+}
+function meanNode(date){const T=A.MakeTime(date).tt/36525;return norm(125.0445479-1934.1362891*T+0.0020754*T*T+T**3/467441-T**4/60616000)}
+const GRAHAS=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
+function sidLon(key,date,sys){
+  const ay=ayanamsa(date,sys);
+  if(key==='Rahu')return norm(meanNode(date)-ay);
+  if(key==='Ketu')return norm(meanNode(date)+180-ay);
+  // positions apparentes du jour moins la nutation (équinoxe moyen), comme les logiciels de jyotish
+  return norm(tropLon(key,date)-nut(date)-ay);
+}
+function grahas(date,sys){
+  const d2=new Date(date.getTime()+864e5);
+  return GRAHAS.map(k=>{const l=sidLon(k,date,sys);let sp=sidLon(k,d2,sys)-l;if(sp>180)sp-=360;if(sp<-180)sp+=360;
+    return {key:k,lon:l,retro:(k==='Rahu'||k==='Ketu')?true:sp<0,speed:sp}});
+}
+function lagna(date,lat,lng,sys){
+  const t=A.MakeTime(date), tl=A.e_tilt(t), eps=tl.tobl*R;
+  const ramc=norm(A.SiderealTime(date)*15+lng)*R, phi=lat*R;
+  const asc=norm(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))/R);
+  const mc=norm(Math.atan2(Math.sin(ramc),Math.cos(ramc)*Math.cos(eps))/R);
+  const ay=ayanamsa(date,sys)+tl.dpsi/3600;
+  return {asc:norm(asc-ay),mc:norm(mc-ay)};
+}
+const NAK_LORDS=['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
+const YEARS={Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17};
+const NS=360/27;
+function nak(l){const i=Math.floor(norm(l)/NS),into=norm(l)-i*NS;return {i,pada:Math.floor(into/(NS/4))+1,lord:NAK_LORDS[i%9],frac:into/NS}}
+const YEAR=365.25*864e5;
+function dashas(moonLon,birth){
+  const n=nak(moonLon),start=NAK_LORDS.indexOf(n.lord);
+  const bal=(1-n.frac)*YEARS[n.lord];
+  let t=birth.getTime()-(YEARS[n.lord]-bal)*YEAR;
+  const out=[];
+  for(let k=0;k<18;k++){const lord=NAK_LORDS[(start+k)%9],y=YEARS[lord],s=t,e=t+y*YEAR;
+    const subs=[];let u=s;for(let j=0;j<9;j++){const l2=NAK_LORDS[(start+k+j)%9],d=y*YEARS[l2]/120*YEAR;subs.push({lord:l2,start:new Date(u),end:new Date(u+d)});u+=d}
+    out.push({lord,years:y,start:new Date(s),end:new Date(e),subs});t=e}
+  return {balance:bal,list:out};
+}
+function at(ds,date){const x=date.getTime();for(const m of ds.list)if(x>=m.start.getTime()&&x<m.end.getTime()){const a=m.subs.find(s=>x>=s.start.getTime()&&x<s.end.getTime());return {maha:m,antar:a}}return null}
+// heure locale -> UTC via Intl (gère l'historique des fuseaux)
+function tzOffsetMin(tz,utcMs){const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const p={};for(const x of f.formatToParts(new Date(utcMs)))p[x.type]=x.value;
+  return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-utcMs)/6e4}
+function localToUtc(y,m,d,h,mi,tz){const guess=Date.UTC(y,m-1,d,h,mi);let off=tzOffsetMin(tz,guess);let u=guess-off*6e4;const off2=tzOffsetMin(tz,u);if(off2!==off)u=guess-off2*6e4;return new Date(u)}
+return {ayanamsa,sidLon,grahas,lagna,nak,dashas,at,localToUtc,tropLon,norm,GRAHAS,NAK_LORDS,YEARS,NS};
+}
+if(typeof module!=='undefined')module.exports=makeVedic;
+
+const CITIES=[
+['Paris',48.857,2.352,'Europe/Paris'],['Marseille',43.296,5.370,'Europe/Paris'],['Lyon',45.764,4.836,'Europe/Paris'],['Toulouse',43.605,1.444,'Europe/Paris'],['Nice',43.710,7.262,'Europe/Paris'],['Nantes',47.218,-1.554,'Europe/Paris'],['Strasbourg',48.573,7.752,'Europe/Paris'],['Montpellier',43.611,3.877,'Europe/Paris'],['Bordeaux',44.838,-0.579,'Europe/Paris'],['Lille',50.629,3.057,'Europe/Paris'],['Rennes',48.117,-1.678,'Europe/Paris'],['Reims',49.258,4.032,'Europe/Paris'],['Le Havre',49.494,0.108,'Europe/Paris'],['Saint-Étienne',45.440,4.387,'Europe/Paris'],['Toulon',43.124,5.928,'Europe/Paris'],['Grenoble',45.188,5.724,'Europe/Paris'],['Dijon',47.322,5.041,'Europe/Paris'],['Angers',47.478,-0.563,'Europe/Paris'],['Nîmes',43.837,4.360,'Europe/Paris'],['Clermont-Ferrand',45.778,3.087,'Europe/Paris'],['Limoges',45.834,1.261,'Europe/Paris'],['Tours',47.394,0.685,'Europe/Paris'],['Amiens',49.894,2.296,'Europe/Paris'],['Metz',49.120,6.176,'Europe/Paris'],['Besançon',47.238,6.024,'Europe/Paris'],['Perpignan',42.699,2.895,'Europe/Paris'],['Orléans',47.903,1.909,'Europe/Paris'],['Rouen',49.443,1.099,'Europe/Paris'],['Caen',49.183,-0.371,'Europe/Paris'],['Nancy',48.692,6.184,'Europe/Paris'],['Brest',48.390,-4.486,'Europe/Paris'],['Pau',43.295,-0.371,'Europe/Paris'],['Avignon',43.949,4.806,'Europe/Paris'],['Poitiers',46.580,0.340,'Europe/Paris'],['La Rochelle',46.160,-1.151,'Europe/Paris'],['Ajaccio',41.919,8.739,'Europe/Paris'],['Bastia',42.697,9.451,'Europe/Paris'],
+['Fort-de-France',14.617,-61.059,'America/Martinique'],['Pointe-à-Pitre',16.241,-61.533,'America/Guadeloupe'],['Saint-Denis (La Réunion)',-20.882,55.450,'Indian/Reunion'],['Cayenne',4.922,-52.313,'America/Cayenne'],['Nouméa',-22.276,166.458,'Pacific/Noumea'],['Papeete',-17.535,-149.570,'Pacific/Tahiti'],['Mamoudzou',-12.781,45.228,'Indian/Mayotte'],
+['Bruxelles',50.850,4.352,'Europe/Brussels'],['Liège',50.633,5.567,'Europe/Brussels'],['Namur',50.467,4.867,'Europe/Brussels'],['Charleroi',50.411,4.444,'Europe/Brussels'],['Genève',46.204,6.143,'Europe/Zurich'],['Lausanne',46.520,6.633,'Europe/Zurich'],['Zurich',47.377,8.541,'Europe/Zurich'],['Luxembourg',49.612,6.130,'Europe/Luxembourg'],['Monaco',43.738,7.424,'Europe/Monaco'],
+['Montréal',45.502,-73.567,'America/Toronto'],['Québec',46.813,-71.208,'America/Toronto'],['Ottawa',45.421,-75.697,'America/Toronto'],['Toronto',43.653,-79.383,'America/Toronto'],['Vancouver',49.283,-123.121,'America/Vancouver'],
+['Casablanca',33.573,-7.590,'Africa/Casablanca'],['Rabat',34.020,-6.842,'Africa/Casablanca'],['Marrakech',31.629,-7.981,'Africa/Casablanca'],['Alger',36.754,3.059,'Africa/Algiers'],['Oran',35.697,-0.633,'Africa/Algiers'],['Tunis',36.806,10.182,'Africa/Tunis'],['Dakar',14.716,-17.467,'Africa/Dakar'],['Abidjan',5.360,-4.008,'Africa/Abidjan'],['Bamako',12.639,-8.003,'Africa/Bamako'],['Kinshasa',-4.441,15.266,'Africa/Kinshasa'],['Douala',4.051,9.768,'Africa/Douala'],['Yaoundé',3.848,11.502,'Africa/Douala'],['Antananarivo',-18.879,47.508,'Indian/Antananarivo'],['Beyrouth',33.894,35.502,'Asia/Beirut'],
+['Pékin',39.904,116.407,'Asia/Shanghai'],['Shanghai',31.230,121.474,'Asia/Shanghai'],['Canton (Guangzhou)',23.129,113.264,'Asia/Shanghai'],['Wenzhou',27.994,120.699,'Asia/Shanghai'],['Hong Kong',22.320,114.169,'Asia/Hong_Kong'],['Taipei',25.033,121.565,'Asia/Taipei'],['Tokyo',35.676,139.650,'Asia/Tokyo'],['Séoul',37.566,126.978,'Asia/Seoul'],['Hanoï',21.028,105.854,'Asia/Bangkok'],['Hô Chi Minh-Ville',10.823,106.630,'Asia/Ho_Chi_Minh'],['Phnom Penh',11.556,104.928,'Asia/Phnom_Penh'],['Bangkok',13.756,100.502,'Asia/Bangkok'],['Singapour',1.352,103.820,'Asia/Singapore'],['Mumbai',19.076,72.878,'Asia/Kolkata'],
+['Londres',51.507,-0.128,'Europe/London'],['Berlin',52.520,13.405,'Europe/Berlin'],['Madrid',40.417,-3.704,'Europe/Madrid'],['Barcelone',41.385,2.173,'Europe/Madrid'],['Rome',41.903,12.496,'Europe/Rome'],['Milan',45.464,9.190,'Europe/Rome'],['Lisbonne',38.722,-9.139,'Europe/Lisbon'],['Amsterdam',52.368,4.904,'Europe/Amsterdam'],['New York',40.713,-74.006,'America/New_York'],['Los Angeles',34.052,-118.244,'America/Los_Angeles'],['Mexico',19.433,-99.133,'America/Mexico_City'],['São Paulo',-23.551,-46.633,'America/Sao_Paulo'],['Buenos Aires',-34.604,-58.382,'America/Argentina/Buenos_Aires'],['Sydney',-33.869,151.209,'Australia/Sydney']];
+const RASHI=[
+{n:'Mesha',fr:'Bélier',el:0,lord:'Mars',
+ moon:"ton cœur s’apaise en bougeant. Une émotion te traverse vite et fort, puis elle retombe ; ce qui te pèse vraiment, c’est de rester coincé·e à attendre.",
+ lagna:"tu entres dans la vie par l’action. Ton corps et ton chemin te demandent de commencer, d’essayer, quitte à corriger ensuite.",
+ f:"Tu relances le mouvement quand tout le monde hésite.",p:"Décider sous le coup de la frustration, puis le regretter."},
+{n:'Vrishabha',fr:'Taureau',el:1,lord:'Vénus',
+ moon:"ton cœur s’apaise par le corps et la régularité. Un bon repas, un lieu familier, une routine douce te rendent ton calme mieux que mille raisonnements.",
+ lagna:"tu entres dans la vie avec patience. Tu as besoin de sentir le terrain sous tes pieds avant d’avancer, et ce que tu construis tient.",
+ f:"Ta constance rassure les gens qui t’entourent.",p:"Rester dans une situation qui ne te nourrit plus, par peur du changement."},
+{n:'Mithuna',fr:'Gémeaux',el:2,lord:'Mercure',
+ moon:"ton cœur s’apaise par les mots. Tant qu’une émotion n’est pas dite, elle tourne ; dès que tu en parles ou que tu l’écris, elle prend sa juste taille.",
+ lagna:"tu entres dans la vie par la curiosité. Tu explores plusieurs pistes à la fois et tu apprends en reliant les choses entre elles.",
+ f:"Tu trouves les mots qui débloquent une conversation.",p:"Penser une émotion au lieu de la ressentir."},
+{n:'Karka',fr:'Cancer',el:3,lord:'la Lune',
+ moon:"ta Lune est ici chez elle. Ton cœur est une maison : tu ressens l’ambiance avant les paroles, et tu as besoin d’un nid où personne ne te juge.",
+ lagna:"tu entres dans la vie par le lien. Tu prends soin, tu protèges, et tu as besoin de te sentir en sécurité pour montrer ta force.",
+ f:"Tu sais créer un lieu où les autres se sentent accueillis.",p:"Porter les émotions de tout le monde, sauf les tiennes."},
+{n:'Simha',fr:'Lion',el:0,lord:'le Soleil',
+ moon:"ton cœur s’apaise quand on te voit vraiment. Une attention sincère te réchauffe ; l’indifférence te blesse plus qu’une critique.",
+ lagna:"tu entres dans la vie avec présence. Tu as besoin d’un espace pour rayonner, et ta chaleur donne du courage aux autres.",
+ f:"Ta générosité allume quelque chose chez les autres.",p:"Attendre la reconnaissance au point d’oublier ta propre approbation."},
+{n:'Kanya',fr:'Vierge',el:1,lord:'Mercure',
+ moon:"ton cœur s’apaise quand les choses sont à leur place. Ranger, préparer, améliorer : c’est ta manière de calmer l’inquiétude.",
+ lagna:"tu entres dans la vie par le soin du détail. Tu observes, tu ajustes, tu veux être utile et faire bien.",
+ f:"Tu vois ce qui peut être amélioré, et tu le fais avec délicatesse.",p:"Être si exigeant·e avec toi-même que rien n’est jamais assez."},
+{n:'Tula',fr:'Balance',el:2,lord:'Vénus',
+ moon:"ton cœur s’apaise dans l’harmonie. Un conflit ouvert t’agite longtemps ; un lien apaisé, un lieu beau, et tu respires.",
+ lagna:"tu entres dans la vie par la relation. Tu cherches l’équilibre, le juste milieu, et tu te découvres beaucoup à travers l’autre.",
+ f:"Tu sais tenir compte de chacun et trouver un terrain d’entente.",p:"Te taire pour préserver la paix, au prix de tes propres besoins."},
+{n:'Vrishchika',fr:'Scorpion',el:3,lord:'Mars',
+ moon:"ton cœur vit en profondeur. Tu ressens tout fort et tu le gardes souvent pour toi ; la confiance se gagne lentement, puis elle engage tout.",
+ lagna:"tu entres dans la vie avec intensité. Tu ne te contentes pas de la surface, et chaque crise traversée te rend plus fort·e.",
+ f:"Tu restes présent·e quand les choses deviennent difficiles.",p:"Garder une blessure secrète si longtemps qu’elle devient une armure."},
+{n:'Dhanu',fr:'Sagittaire',el:0,lord:'Jupiter',
+ moon:"ton cœur s’apaise quand il voit un horizon. Te sentir enfermé·e te pèse ; une perspective, un voyage, une idée qui a du sens te remettent debout.",
+ lagna:"tu entres dans la vie comme on part en voyage. Tu as besoin de sens, d’espace, et tu apprends en allant voir plus loin.",
+ f:"Ton optimisme redonne du souffle aux autres.",p:"Fuir vers l’horizon suivant au lieu de regarder ce qui fait mal ici."},
+{n:'Makara',fr:'Capricorne',el:1,lord:'Saturne',
+ moon:"ton cœur se rassure par la responsabilité. Tu tiens bon, tu gères, et tu oublies parfois que toi aussi tu as le droit d’être porté·e.",
+ lagna:"tu entres dans la vie avec sérieux. Ton chemin se construit marche après marche, et il gagne en liberté avec les années.",
+ f:"On peut compter sur toi, vraiment.",p:"Confondre ta valeur avec ce que tu produis."},
+{n:'Kumbha',fr:'Verseau',el:2,lord:'Saturne',
+ moon:"ton cœur a besoin d’air. Tu prends du recul pour comprendre ce que tu ressens, et l’amitié compte autant pour toi que l’intimité.",
+ lagna:"tu entres dans la vie à ta façon, un peu à côté. Tu penses librement et tu aimes servir quelque chose de plus grand que toi.",
+ f:"Tu vois ce qui pourrait être autrement, et tu oses le dire.",p:"Te mettre à distance de tes émotions au point de ne plus les entendre."},
+{n:'Meena',fr:'Poissons',el:3,lord:'Jupiter',
+ moon:"ton cœur est une éponge. Tu absorbes les humeurs autour de toi ; la solitude, la musique, l’eau te rendent à toi-même.",
+ lagna:"tu entres dans la vie avec douceur et intuition. Tu t’adaptes, tu ressens, et ton imagination est une vraie boussole.",
+ f:"Ta compassion fait du bien sans avoir besoin de mots.",p:"Te dissoudre dans les besoins des autres jusqu’à ne plus savoir ce que tu veux."}];
+const EL4=['feu','terre','air','eau'];
+const NAK=[
+{n:'Ashvini',g:'les cavaliers',sym:'une tête de cheval',dv:'les Ashvins, jumeaux guérisseurs',gana:0,
+ p:"Tu as l’élan de ceux qui arrivent les premiers pour aider. Ton énergie est rapide, guérisseuse, et tu préfères agir maintenant que planifier longtemps.",
+ f:"Tu remets les choses en route avec une énergie contagieuse.",x:"Partir au galop avant d’avoir vérifié où tu vas.",d:"Un bon jour pour commencer quelque chose de neuf, même petit."},
+{n:'Bharani',g:'celle qui porte',sym:'un ventre, une matrice',dv:'Yama, gardien des limites',gana:1,
+ p:"Tu portes beaucoup, et tu sais tenir ce qui est lourd. Tu connais les passages, les fins et les recommencements, et tu les traverses avec une force tranquille.",
+ f:"Tu assumes ce que d’autres fuient.",x:"Tout porter seul·e, par fierté ou par habitude.",d:"Pose une limite claire à ce que tu acceptes de porter."},
+{n:'Krittika',g:'celle qui tranche',sym:'une lame, une flamme',dv:'Agni, le feu',gana:2,
+ p:"Il y a en toi une flamme qui nettoie. Tu vois vite ce qui est juste et ce qui ne l’est pas, et tu as le courage de le dire.",
+ f:"Ta franchise purifie les situations floues.",x:"Couper trop vite, et blesser là où tu voulais clarifier.",d:"Tranche une décision que tu repousses, avec douceur."},
+{n:'Rohini',g:'la rougeoyante',sym:'un char',dv:'Prajapati, le créateur',gana:1,
+ p:"Tu as un don pour faire pousser les choses : un jardin, une relation, un projet. Tu aimes la beauté, le confort, et tu attires naturellement.",
+ f:"Ce que tu touches devient plus beau et plus vivant.",x:"T’attacher au confort au point de ne plus oser bouger.",d:"Fais une chose belle, simplement pour le plaisir."},
+{n:'Mrigashira',g:'la tête du cerf',sym:'une tête de cerf',dv:'Soma, le nectar',gana:0,
+ p:"Tu es un·e chercheur·se. Ta curiosité flaire les pistes, tu explores, tu poses des questions, et la quête t’intéresse souvent plus que la réponse.",
+ f:"Ta curiosité ouvre des chemins que personne n’avait vus.",x:"Chercher toujours ailleurs, sans jamais t’arrêter pour goûter.",d:"Suis une curiosité : un livre, une rue, une question."},
+{n:'Ardra',g:'l’humide',sym:'une goutte, une larme',dv:'Rudra, la tempête',gana:1,
+ p:"Tu connais les orages intérieurs, et c’est justement ce qui te rend lucide. Après la pluie, tu vois plus clair que les autres.",
+ f:"Tu transformes les crises en compréhension.",x:"Rester dans la tempête parce qu’elle est familière.",d:"Laisse sortir une émotion retenue : écris-la, pleure-la, marche-la."},
+{n:'Punarvasu',g:'le retour de la lumière',sym:'un carquois de flèches',dv:'Aditi, la mère sans limites',gana:0,
+ p:"Tu as le don de revenir. Après une chute, tu retrouves ta bonne humeur et ta confiance, comme la lumière qui revient après la pluie.",
+ f:"Ta capacité à recommencer est une vraie force.",x:"Revenir toujours au même endroit, même quand il ne te fait plus de bien.",d:"Reprends un projet laissé de côté, avec un regard neuf."},
+{n:'Pushya',g:'celle qui nourrit',sym:'une fleur, une mamelle',dv:'Brihaspati, le maître de sagesse',gana:0,
+ p:"Tu nourris. Les gens se sentent soutenus près de toi, et tu as un sens naturel du soin, de la transmission et de la fidélité.",
+ f:"Tu prends soin des autres avec constance et sagesse.",x:"Nourrir tout le monde et oublier de te nourrir toi.",d:"Offre ton soutien à quelqu’un, puis à toi-même."},
+{n:'Ashlesha',g:'l’enlacement',sym:'un serpent enroulé',dv:'les Nagas, les serpents',gana:2,
+ p:"Tu lis entre les lignes. Ton intuition perçoit les non-dits, et tu sais créer des liens très forts, presque fusionnels.",
+ f:"Ton intuition voit ce que les autres cachent.",x:"Te protéger en contrôlant, ou en serrant trop fort.",d:"Écoute ton intuition, puis vérifie-la par une vraie question."},
+{n:'Magha',g:'la grandeur',sym:'un trône',dv:'les Pitris, les ancêtres',gana:2,
+ p:"Tu portes une histoire plus grande que toi : une lignée, des racines, une dignité. Tu as le sens de l’honneur et une présence qui inspire le respect.",
+ f:"Tu donnes de la dignité à ce que tu entreprends.",x:"Te sentir obligé·e d’être à la hauteur de ce qu’on attend de toi.",d:"Pense à une personne de ta famille dont tu as hérité une force."},
+{n:'Purva Phalguni',g:'la première figue',sym:'les pieds avant d’un lit',dv:'Bhaga, la part de bonheur',gana:1,
+ p:"Tu sais profiter de la vie, et c’est une sagesse. Le plaisir, le jeu, la création et l’amour te rechargent vraiment.",
+ f:"Ta joie de vivre est communicative.",x:"Remettre à plus tard ce qui demande de l’effort.",d:"Accorde-toi une vraie pause de plaisir, sans culpabilité."},
+{n:'Uttara Phalguni',g:'la seconde figue',sym:'les pieds arrière d’un lit',dv:'Aryaman, gardien des alliances',gana:1,
+ p:"Tu es fait·e pour les alliances solides. Tu tiens tes promesses, tu aides sans compter, et les gens savent qu’ils peuvent compter sur toi.",
+ f:"Ta loyauté rend les engagements solides.",x:"Rester dans un engagement par devoir, plus par choix.",d:"Remercie quelqu’un qui t’a soutenu·e."},
+{n:'Hasta',g:'la main',sym:'une main ouverte',dv:'Savitar, le soleil qui éveille',gana:0,
+ p:"Ton intelligence passe par les mains. Tu sais faire, réparer, fabriquer, et tu as un vrai talent pour transformer une idée en quelque chose de concret.",
+ f:"Ton habileté rend les idées réelles.",x:"T’agiter pour ne pas sentir ce qui t’inquiète.",d:"Fais quelque chose de tes mains : cuisiner, ranger, dessiner."},
+{n:'Chitra',g:'la brillante',sym:'un joyau qui brille',dv:'Tvashtar, l’artisan céleste',gana:2,
+ p:"Tu es un·e artisan·e de la beauté. Tu aimes ce qui est bien dessiné, bien construit, et tu as besoin de laisser ta marque.",
+ f:"Ton sens de la forme rend les choses inoubliables.",x:"Soigner l’apparence au point de cacher ce qui est fragile.",d:"Embellis un détail de ton espace ou de ta journée."},
+{n:'Swati',g:'l’indépendante',sym:'une jeune pousse dans le vent',dv:'Vayu, le vent',gana:0,
+ p:"Tu plies sans rompre. Tu as besoin de liberté pour grandir, et tu t’adaptes aux vents contraires avec une souplesse étonnante.",
+ f:"Ton indépendance te rend capable de grandir partout.",x:"Te disperser au gré du vent, sans racine.",d:"Prends une décision seul·e, rien que pour toi."},
+{n:'Vishakha',g:'aux deux branches',sym:'une arche de victoire',dv:'Indra et Agni',gana:2,
+ p:"Tu as un but, et tu y vas. Ta détermination est rare : quand tu as choisi ta cible, tu sais rester concentré·e longtemps.",
+ f:"Ta persévérance mène à bon port ce que d’autres abandonnent.",x:"Tellement viser le but que tu oublies le chemin.",d:"Avance d’un pas concret vers ton objectif principal."},
+{n:'Anuradha',g:'la suite de Radha',sym:'une fleur de lotus',dv:'Mitra, l’amitié',gana:0,
+ p:"Tu fais fleurir l’amitié, même dans un terrain difficile. Tu as le sens de la loyauté, et tu crées des liens qui traversent les épreuves.",
+ f:"Tu sais réunir et garder les gens ensemble.",x:"Rester fidèle à ceux qui ne le sont plus.",d:"Envoie un message à un·e ami·e que tu as perdu·e de vue."},
+{n:'Jyeshtha',g:'l’aînée',sym:'une boucle d’oreille, un talisman',dv:'Indra, le chef des dieux',gana:2,
+ p:"Tu as la responsabilité de l’aîné·e. Tu protèges, tu prends les choses en main, et tu as une vraie autorité quand il le faut.",
+ f:"Tu sais protéger et prendre la direction.",x:"Vouloir tout contrôler par peur de perdre ta place.",d:"Laisse quelqu’un d’autre décider, pour une fois."},
+{n:'Mula',g:'la racine',sym:'des racines liées',dv:'Nirriti, la dissolution',gana:2,
+ p:"Tu vas à la racine des choses. Tu ne te contentes pas des réponses toutes faites, et tu es capable de tout déraciner pour trouver le vrai.",
+ f:"Ta quête de vérité te mène au cœur des choses.",x:"Tout démolir quand une partie suffirait.",d:"Pose-toi la question « pourquoi, vraiment ? » sur un choix en cours."},
+{n:'Purva Ashadha',g:'l’invaincue d’avant',sym:'un éventail',dv:'Apas, les eaux',gana:1,
+ p:"Tu as une force tranquille qui ne se laisse pas abattre. Tu crois en ce que tu fais, et ton enthousiasme rafraîchit les autres comme l’eau.",
+ f:"Ta conviction donne de l’élan aux projets collectifs.",x:"Vouloir avoir raison à tout prix.",d:"Bois de l’eau, prends l’air, et redis-toi pourquoi tu fais ce que tu fais."},
+{n:'Uttara Ashadha',g:'l’invaincue d’après',sym:'une défense d’éléphant',dv:'les Vishvadevas, dieux universels',gana:1,
+ p:"Tu gagnes sur la durée. Ta victoire ne vient pas d’un coup d’éclat mais d’une intégrité tenue jour après jour.",
+ f:"Ton intégrité inspire la confiance.",x:"Porter des responsabilités trop lourdes trop tôt.",d:"Termine une chose commencée, même petite."},
+{n:'Shravana',g:'l’écoute',sym:'une oreille',dv:'Vishnu, celui qui préserve',gana:0,
+ p:"Tu sais écouter, vraiment. Tu apprends en écoutant, tu relies les gens, et ta parole a du poids parce que tu as d’abord entendu.",
+ f:"Ton écoute fait que les autres se sentent compris.",x:"Écouter tout le monde et ne plus entendre ta propre voix.",d:"Écoute quelqu’un jusqu’au bout, sans préparer ta réponse."},
+{n:'Dhanishtha',g:'la plus riche',sym:'un tambour',dv:'les Vasus, dieux de l’abondance',gana:2,
+ p:"Tu as le sens du rythme : de la musique, du groupe, du bon moment. Tu sais rassembler les gens et faire avancer les choses en cadence.",
+ f:"Tu donnes le rythme et l’énergie au groupe.",x:"Avancer si vite que ton cœur n’a pas le temps de suivre.",d:"Mets une musique qui te donne de l’élan."},
+{n:'Shatabhisha',g:'les cent guérisseurs',sym:'un cercle vide',dv:'Varuna, l’océan cosmique',gana:2,
+ p:"Tu es un·e guérisseur·se solitaire. Tu cherches des réponses que personne n’a trouvées, et tu as besoin de solitude pour te régénérer.",
+ f:"Tu soignes en comprenant ce que d’autres ignorent.",x:"T’isoler au point de ne plus laisser personne t’aider.",d:"Accorde-toi une heure de solitude choisie."},
+{n:'Purva Bhadrapada',g:'les pieds d’avant',sym:'une épée à deux tranchants',dv:'Aja Ekapada, le feu des profondeurs',gana:1,
+ p:"Il y a en toi un feu idéaliste. Tu peux te passionner pour une cause jusqu’à tout lui donner, et tu vois les deux faces des choses.",
+ f:"Ta passion peut transformer une cause en mouvement.",x:"Passer d’un extrême à l’autre.",d:"Mets ton énergie au service d’une chose qui compte pour toi."},
+{n:'Uttara Bhadrapada',g:'les pieds d’après',sym:'un serpent des profondeurs',dv:'Ahir Budhnya, le serpent des eaux profondes',gana:1,
+ p:"Tu as une profondeur calme. Tu sais garder ton sang-froid quand tout s’agite, et ta sagesse vient de ce que tu as vécu en silence.",
+ f:"Ta sérénité stabilise ceux qui paniquent.",x:"Rester trop longtemps immobile, par prudence.",d:"Prends dix minutes de silence complet."},
+{n:'Revati',g:'la prospère',sym:'un poisson',dv:'Pushan, le guide des voyageurs',gana:0,
+ p:"Tu es un·e guide doux·ce. Tu prends soin des plus fragiles, tu accompagnes les passages, et ta bonté est une forme de force.",
+ f:"Ta bienveillance accompagne les autres dans leurs passages.",x:"Être tellement tourné·e vers les autres que tu te perds.",d:"Prends soin d’un être fragile : un animal, une plante, toi."}];
+const GANA=['divin (deva)','humain (manushya)','sauvage (rakshasa)'];
+const GANA_T=["doux, idéaliste, porté vers l’harmonie","équilibré, réaliste, qui cherche son bonheur ici-bas","intense, indépendant, qui défend ses limites avec force"];
+const GR={
+Sun:{fr:'le Soleil',s:'So',sk:'Surya',c:'#e8a33d',wx:1,wxs:0,num:1,y:'ta place',
+ m:"La lumière se tourne vers toi. Ce temps te demande d’assumer qui tu es, de prendre ta place, de clarifier ton rapport à l’autorité, celle des autres et la tienne.",
+ a:"une envie de te montrer comme tu es, et la question de ta place",
+ c:"Choisis une chose où tu peux te montrer, et ose la signer de ton nom.",q:"Où as-tu encore besoin d’une permission que tu pourrais te donner toi-même ?"},
+Moon:{fr:'la Lune',s:'Lu',sk:'Chandra',c:'#b9c3d9',wx:4,wxs:0,num:2,y:'ton cœur',
+ m:"C’est un temps tourné vers le cœur et le foyer. Tes émotions prennent plus de place, la famille aussi, et tu as besoin d’un nid sûr pour traverser les vagues.",
+ a:"une sensibilité plus vive, et un besoin de douceur et de chez-soi",
+ c:"Fais de ton lieu de vie un refuge, même un seul coin suffit.",q:"De quoi ton cœur a-t-il besoin pour se sentir en sécurité en ce moment ?"},
+Mars:{fr:'Mars',s:'Ma',sk:'Mangala',c:'#d9472b',wx:1,wxs:1,num:9,y:'ton élan',
+ m:"C’est un temps d’élan et de courage. Il te pousse à décider, à défendre ce qui compte, à te servir de ton corps et de ton énergie plutôt que de ruminer.",
+ a:"de l’énergie, de l’impatience, et le courage d’oser une décision",
+ c:"Transforme une colère en action concrète, ou en mouvement physique.",q:"Quel combat vaut vraiment ton énergie, et lequel peux-tu laisser ?"},
+Mercury:{fr:'Mercure',s:'Me',sk:'Budha',c:'#3fa46a',wx:4,wxs:1,num:5,y:'tes idées',
+ m:"C’est un temps d’apprentissage et d’échanges. Il favorise les études, l’écriture, les négociations, et te rend plus vif·ve, plus curieux·se, plus joueur·se.",
+ a:"de la curiosité, des échanges, et l’envie d’apprendre",
+ c:"Apprends une chose nouvelle, ou écris ce que tu as compris de ta vie récemment.",q:"Quelle conversation attends-tu d’avoir depuis trop longtemps ?"},
+Jupiter:{fr:'Jupiter',s:'Ju',sk:'Guru',c:'#e3c34a',wx:0,wxs:1,num:3,y:'ta croissance',
+ m:"C’est un temps de croissance et de sens. Il ouvre la porte aux maîtres, aux enseignements, à la confiance, et te pousse à grandir dans ce que tu crois.",
+ a:"de la confiance, des rencontres qui guident, et un besoin de sens",
+ c:"Cherche quelqu’un qui a déjà fait le chemin que tu veux prendre.",q:"Qu’est-ce qui donnerait plus de sens à ta vie, cette année ?"},
+Venus:{fr:'Vénus',s:'Ve',sk:'Shukra',c:'#e58fb0',wx:3,wxs:1,num:6,y:'tes amours',
+ m:"C’est un temps de douceur. L’amour, la beauté, le plaisir et la création y prennent une grande place, et tu apprends ce qui te rend vraiment heureux·se.",
+ a:"le goût du beau, des liens plus tendres, et l’envie de plaisir",
+ c:"Mets de la beauté dans ta semaine : un lieu, un vêtement, une soirée avec quelqu’un que tu aimes.",q:"Qu’est-ce qui te fait du bien, sans que tu aies à le mériter ?"},
+Saturn:{fr:'Saturne',s:'Sa',sk:'Shani',c:'#5b6fb3',wx:2,wxs:1,num:8,y:'tes fondations',
+ m:"C’est un temps de bâtisseur. Il demande de la patience, des responsabilités, parfois des efforts lourds, mais ce que tu construis maintenant tiendra longtemps.",
+ a:"du sérieux, des responsabilités, et un appel à la patience",
+ c:"Choisis une habitude solide et tiens-la sans te juger, un jour à la fois.",q:"Qu’est-ce que tu construis, aujourd’hui, qui te rendra fier·e dans dix ans ?"},
+Rahu:{fr:'Rahu',s:'Ra',sk:'Rahu, nœud nord',c:'#7a5cc2',wx:-1,wxs:2,num:4,y:'ta soif',
+ m:"C’est un temps de faim et de nouveauté. Rahu attise le désir d’explorer des territoires inconnus, d’autres cultures, d’autres ambitions ; il peut aussi brouiller les repères.",
+ a:"une soif de nouveauté et des envies plus fortes, parfois troublantes",
+ c:"Fais la différence entre ce que tu veux vraiment et ce que tu veux parce que les autres l’ont.",q:"Quel désir te porte, et lequel te dévore ?"},
+Ketu:{fr:'Ketu',s:'Ke',sk:'Ketu, nœud sud',c:'#8a8f9c',wx:-1,wxs:2,num:7,y:'ton essentiel',
+ m:"C’est un temps de dépouillement. Ketu invite à lâcher ce qui n’a plus de sens, à regarder vers l’intérieur, et à retrouver l’essentiel sous les couches.",
+ a:"un besoin de recul, de silence, et de lâcher ce qui pèse",
+ c:"Allège : un objet, un engagement, une attente que tu peux laisser partir.",q:"Qu’est-ce que tu pourrais lâcher, et qui te rendrait plus léger·e ?"}};
+const TARA=[
+['Janma','naissance',"la Lune repasse sur ton nakshatra de naissance : un jour pour revenir à toi, sans te disperser."],
+['Sampat','richesse',"un jour qui favorise ce qui fait grandir : demander, proposer, semer."],
+['Vipat','obstacle',"un jour pour avancer prudemment, et garder les grandes décisions pour plus tard."],
+['Kshema','bien-être',"un jour pour prendre soin de toi et de ton corps."],
+['Pratyari','frottement',"les frottements sont possibles : choisis tes batailles avec soin."],
+['Sadhaka','accomplissement',"un jour qui soutient l’effort : avance sur ce qui compte."],
+['Naidhana','ralentissement',"le jour le plus délicat du cycle : ralentis, repose-toi, rien d’important ne presse."],
+['Mitra','amitié',"un jour tourné vers les liens : appelle, rencontre, partage."],
+['Parama Mitra','grande amitié',"un jour très favorable aux liens et à l’aide reçue."]];
+const WX=['bois','feu','terre','métal','eau'];
+const WXG=[1,2,3,4,0];
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const fd=d=>`${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`;
+const fdShort=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+const dm=l=>{const d=l%30;let a=Math.floor(d),m=Math.round((d-a)*60);if(m===60){a++;m=0}return a+'°'+String(m).padStart(2,'0')+'′'};
+const de=s=>/^[aeiouyéèêâîôûh]/i.test(s)?'d’':'de ';
+const deX=s=>s.startsWith('le ')?'du '+s.slice(3):de(s)+s;
+const AR_DU={bois:'du bois',feu:'du feu',terre:'de la terre','métal':'du métal',eau:'de l’eau'},AR_AU={bois:'au bois',feu:'au feu',terre:'à la terre','métal':'au métal',eau:'à l’eau'};
+const nkEnd=i=>{const e=(i+1)*V.NS,r=Math.floor((e-1e-9)/30);return dm(e-r*30-1e-9).replace('29°60′','30°00′')+' '+RASHI[r].n};
+const KEY='astro-vedique-v1';
+const NAMES_FR={Sun:'Soleil',Moon:'Lune',Mars:'Mars',Mercury:'Mercure',Jupiter:'Jupiter',Venus:'Vénus',Saturn:'Saturne',Rahu:'Rahu',Ketu:'Ketu'};
+const TROP=['Bélier','Taureau','Gémeaux','Cancer','Lion','Vierge','Balance','Scorpion','Sagittaire','Capricorne','Verseau','Poissons'];
+const SI_POS=[[0,1],[0,2],[0,3],[1,3],[2,3],[3,3],[3,2],[3,1],[3,0],[2,0],[1,0],[0,0]];
+let V;
+try{V=makeVedic(Astronomy)}catch(e){$('ccap').textContent='Les éphémérides n’ont pas pu se charger. Vérifie ta connexion et recharge la page.'}
+$('cities').innerHTML=CITIES.map(c=>`<option value="${esc(c[0])}">`).join('');
+try{$('tzs').innerHTML=Intl.supportedValuesOf('timeZone').map(z=>`<option value="${z}">`).join('')}catch(e){}
+const SAMPLE={fn:'Camille',bd:'1991-05-14',bt:'08:30',pl:'Lyon',lat:'',lon:'',tz:'',manual:false,aya:'L',sample:true};
+let st=LS(KEY);let from='';
+if(!st||!st.bd){st=null;
+ const occ=LS('theme-occidental-v1');if(occ&&occ.bd&&!occ.sample){st={fn:occ.fn||'',bd:occ.bd,bt:occ.bt||'',pl:occ.pl||'',lat:occ.lat||'',lon:occ.lon||'',tz:occ.tz||'',manual:!!occ.manual,aya:'L'};from='ton thème occidental'}
+ if(!st)for(const [k,f] of [['big-five-naissance-v1','ton test des 5 grands traits'],['attachement-naissance-v1','ton test d’attachement'],['enneagramme-naissance-v1','ton test des 9 visages'],['langages-amour-naissance-v1','ton test des langages de l’amour'],['seize-profils-naissance-v1','ton test 16 profils'],['disc-elans-naissance-v1','ton test des 4 élans'],['profil-croise-v1','ton profil croisé']]){const b=LS(k);if(b&&b.bd){st={fn:(b.fn||'').split(/\s+/)[0],bd:b.bd,bt:b.bt||'',pl:b.pl||'',lat:b.lat||'',lon:b.lon||'',tz:b.tz||'',manual:!!b.manual,aya:'L'};from=f;break}}
+ if(st&&!st.fn){for(const k of ['big-five-v1','attachement-v1','enneagramme-v1','seize-profils-v1','disc-elans-v1','langages-amour-v1']){const a=LS(k);if(a&&a.nm){st.fn=a.nm;break}}}
+}
+st=st||{...SAMPLE};
+for(const k of ['fn','bd','bt','pl','lat','lon','tz'])$(k).value=st[k]||'';
+$('aya').value=st.aya||'L';
+if(st.manual)$('manual').classList.add('on');
+$('other').onclick=()=>{$('manual').classList.toggle('on');if($('manual').classList.contains('on'))$('lat').focus()};
+if(window.Lieu)window.LIEU_PL=Lieu.attach({input:'pl',lat:'lat',lon:'lon',tz:'tz',manual:'manual',date:'bd',time:'bt'});
+
+function read(){return {fn:$('fn').value.trim(),bd:$('bd').value,bt:$('bt').value,pl:$('pl').value.trim(),lat:$('lat').value.trim(),lon:$('lon').value.trim(),tz:$('tz').value.trim(),manual:$('manual').classList.contains('on'),aya:$('aya').value}}
+function compute(v){
+ const errs=[];
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v.bd);if(!m)return {error:'Indique une date de naissance complète.'};
+ const [y,mo,d]=[+m[1],+m[2],+m[3]];if(y<1800||y>2100)return {error:'Choisis une date entre 1800 et 2100.'};
+ let place=null;
+ if(v.lat&&v.lon){const la=parseFloat(v.lat.replace(',','.')),lo=parseFloat(v.lon.replace(',','.'));let tz=v.tz||'UTC';
+  try{new Intl.DateTimeFormat('fr',{timeZone:tz})}catch(e){errs.push('Fuseau horaire inconnu : UTC utilisé.');tz='UTC'}
+  if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180)place={name:v.pl||`${la.toFixed(2)}, ${lo.toFixed(2)}`,lat:la,lon:lo,tz};else errs.push('Coordonnées invalides : latitude entre −90 et 90, longitude entre −180 et 180.')}
+ else if(v.pl){const c=CITIES.find(c=>fold(c[0])===fold(v.pl))||CITIES.find(c=>fold(c[0]).startsWith(fold(v.pl)));
+  if(c)place={name:c[0],lat:c[1],lon:c[2],tz:c[3]};else errs.push(`« ${v.pl} » n’a pas été trouvé : choisis une ligne dans la liste des lieux, ou saisis ses coordonnées.`)}
+ const tz=place?place.tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+ const hasT=!!v.bt;const [hh,mi]=hasT?v.bt.split(':').map(Number):[12,0];
+ const date=V.localToUtc(y,mo,d,hh,mi,tz);
+ const gs=V.grahas(date,v.aya);const g={};gs.forEach(x=>g[x.key]=x);
+ const moon=g.Moon,nk=V.nak(moon.lon),ds=V.dashas(moon.lon,date);
+ let alt=null;
+ if(!hasT){const a=V.sidLon('Moon',V.localToUtc(y,mo,d,0,0,tz),v.aya),b=V.sidLon('Moon',V.localToUtc(y,mo,d,23,59,tz),v.aya);
+  const now=new Date();const da=V.at(V.dashas(a,V.localToUtc(y,mo,d,0,0,tz)),now),db=V.at(V.dashas(b,V.localToUtc(y,mo,d,23,59,tz)),now);
+  alt={nkA:V.nak(a).i,nkB:V.nak(b).i,rA:Math.floor(a/30),rB:Math.floor(b/30),mA:da&&da.maha.lord,mB:db&&db.maha.lord}}
+ const lag=(hasT&&place)?V.lagna(date,place.lat,place.lon,v.aya):null;
+ const trop={sun:Math.floor(V.norm(V.tropLon('Sun',date))/30),moon:Math.floor(V.norm(V.tropLon('Moon',date))/30)};
+ if(lag){const t=V.lagna(date,place.lat,place.lon,v.aya);trop.asc=Math.floor(V.norm(t.asc+V.ayanamsa(date,v.aya)+Astronomy.e_tilt(Astronomy.MakeTime(date)).dpsi/3600)/30)}
+ return {v,y,mo,d,hasT,place,tz,date,gs,g,nk,ds,alt,lag,trop,errs,aya:V.ayanamsa(date,v.aya)};
+}
+let C=null;
+
+/* ---------- carte ---------- */
+function drawChart(){
+ const c=C;const by=Array.from({length:12},()=>[]);
+ c.gs.forEach(x=>by[Math.floor(x.lon/30)].push(x));
+ const mr=Math.floor(c.g.Moon.lon/30),lr=c.lag?Math.floor(c.lag.asc/30):-1;
+ let h='';
+ for(let r=0;r<12;r++){const [row,col]=SI_POS[r];
+  const pls=by[r].map((x,i)=>`<span class="${x.key==='Moon'?'mo':''}" style="animation-delay:${i*80}ms" title="${NAMES_FR[x.key]}">${GR[x.key].s}${x.retro&&x.key!=='Rahu'&&x.key!=='Ketu'?'<i>R</i>':''}</span>`).join('');
+  h+=`<div class="cell${r===mr?' moon':''}${r===lr?' lag':''}" style="grid-row:${row+1};grid-column:${col+1}"><span class="sn">${RASHI[r].n}${r===lr?' · Asc':''}</span><span class="pl">${pls}</span></div>`}
+ const N=NAK[c.nk.i];
+ h+=`<div class="mid"><span class="s">${esc(c.v.fn||'Ton ciel')}</span><span class="big">${N.n}</span><span class="s">Lune en ${RASHI[mr].n}, pada ${c.nk.pada}</span>${c.lag?`<span class="s">Ascendant ${RASHI[lr].n}</span>`:''}</div>`;
+ $('si').innerHTML=h;
+ $('ccap').textContent=`Carte de l’Inde du Sud : les signes ont une place fixe, Mesha (Bélier) en haut, deuxième case. Case dorée : ta Lune.${c.lag?' Trait doré : ton ascendant.':' Ajoute l’heure et le lieu pour placer ton ascendant.'} So Soleil, Lu Lune, Ma Mars, Me Mercure, Ju Jupiter, Ve Vénus, Sa Saturne, Ra Rahu, Ke Ketu ; R rétrograde.`;
+}
+
+/* ---------- rendu ---------- */
+function render(){
+ const c=C,v=c.v,fn=v.fn||'';const N=NAK[c.nk.i];const mr=Math.floor(c.g.Moon.lon/30),R=RASHI[mr];
+ const sr=Math.floor(c.g.Sun.lon/30);
+ $('err').textContent=c.errs.join(' ');$('err').classList.toggle('on',c.errs.length>0);
+ $('title').textContent=fn?`Le ciel védique ${de(fn)}${fn}`:'Ton ciel védique';
+ const when=`${c.d} ${MOIS[c.mo-1]} ${c.y}`+(c.hasT?` à ${v.bt.replace(':',' h ')}`:'')+(c.place?`, ${c.place.name}`:'');
+ $('who').textContent=(st.sample?'Exemple à remplacer par tes données : ':'')+(fn||'Ciel')+', né·e le '+when+(from&&!st.sample?` (données reprises de ${from})`:'');
+ drawChart();
+ // repères
+ const unsureNk=c.alt&&c.alt.nkA!==c.alt.nkB, unsureR=c.alt&&c.alt.rA!==c.alt.rB;
+ $('three').innerHTML=`
+ <div class="card moonc"><p class="k">Ta Lune (chandra rashi)</p><p class="v">${R.n} <small>${R.fr}</small></p><p class="small muted">${dm(c.g.Moon.lon)}${unsureR?` · selon l’heure, peut-être ${RASHI[c.alt.rA===mr?c.alt.rB:c.alt.rA].n}`:''}</p></div>
+ <div class="card moonc"><p class="k">Ton nakshatra</p><p class="v">${N.n} <small>pada ${c.nk.pada}</small></p><p class="small muted">« ${N.g} », ${N.sym}${unsureNk?` · selon l’heure, peut-être ${NAK[c.alt.nkA===c.nk.i?c.alt.nkB:c.alt.nkA].n}`:''}</p></div>
+ <div class="card"><p class="k">Ton ascendant (lagna)</p>${c.lag?`<p class="v">${RASHI[Math.floor(c.lag.asc/30)].n} <small>${RASHI[Math.floor(c.lag.asc/30)].fr}</small></p><p class="small muted">${dm(c.lag.asc)}, nakshatra ${NAK[V.nak(c.lag.asc).i].n}</p>`:`<p class="v">?</p><p class="small muted">Il faut l’heure${c.place?'':' et le lieu'} de naissance : l’ascendant change de signe toutes les deux heures environ.</p>`}</div>`;
+ $('whyZ').innerHTML=`<p>L’astrologie occidentale utilise le <b>zodiaque tropical</b>, calé sur les saisons : 0° Bélier = l’équinoxe de printemps. Le jyotish utilise le <b>zodiaque sidéral</b>, calé sur les étoiles. Comme l’axe de la Terre pivote lentement (la précession), les deux zodiaques glissent l’un par rapport à l’autre d’environ un degré tous les 72 ans. À ta naissance, l’écart (l’<b>ayanamsa</b> ${{L:'Lahiri',R:'Raman',K:'Krishnamurti'}[v.aya]}) valait <b>${dm(c.aya)}</b> : chaque astre recule d’autant, et souvent d’un signe.</p>
+ <p>Le jyotish donne la première place à la <b>Lune</b>, qui représente le mental et le cœur (manas), et la lit dans 27 « demeures lunaires », les <b>nakshatras</b>, de 13°20′ chacune, elles-mêmes coupées en 4 <b>padas</b>. Ton ${N.n} va de ${dm(c.nk.i*V.NS%30||0)} ${RASHI[Math.floor(c.nk.i*V.NS/30)].n} à ${nkEnd(c.nk.i)} ; ta Lune y est passée à ${Math.round(c.nk.frac*100)} %. Symbole : ${N.sym} ; divinité : ${N.dv} ; tempérament ${GANA[N.gana]}, ${GANA_T[N.gana]} ; astre maître : ${GR[c.nk.lord].fr}.</p>
+ ${c.hasT?'':'<p>Sans heure de naissance, la Lune est lue à midi. Elle parcourt presque un nakshatra entier en une journée : ton nakshatra et tes saisons restent incertains tant que l’heure manque.</p>'}`;
+ // lettre
+ const cur=V.at(c.ds,new Date()),M=cur&&cur.maha,A=cur&&cur.antar;
+ const ts=c.trop.sun;
+ const P=[];
+ P.push(`${fn?esc(fn)+',':'Bonjour,'}`);
+ P.push(ts===sr?`Le ciel védique part du même ciel que ton thème occidental, mais il le mesure à partir des étoiles. Ton Soleil, lui, reste en ${TROP[sr]} (${RASHI[sr].n}) dans les deux zodiaques : tu es né·e dans la seconde partie du signe, celle qui ne bouge pas.`:
+  `Le ciel védique part du même ciel que ton thème occidental, mais il le mesure à partir des étoiles. Ici, ton Soleil se lit en ${RASHI[sr].fr} (${RASHI[sr].n}) plutôt qu’en ${TROP[ts]}. Ce n’est pas une contradiction : c’est le même Soleil, vu depuis un autre repère. Si l’image du ${RASHI[sr].fr} te parle aussi, c’est peut-être une facette de toi que l’autre lecture laissait dans l’ombre.`);
+ P.push(`Mais le cœur du jyotish, c’est ta Lune. Elle se trouve en ${R.n}, le ${R.fr} : ${R.moon} Plus précisément, elle habite ${N.n}, « ${N.g} », dont le symbole est ${N.sym}. ${N.p}`+(unsureNk?` Comme ton heure de naissance manque, ta Lune pourrait aussi être en ${NAK[c.alt.nkA===c.nk.i?c.alt.nkB:c.alt.nkA].n} : lis les deux portraits et garde celui qui te ressemble.`:''));
+ if(c.lag){const L=RASHI[Math.floor(c.lag.asc/30)];P.push(`Ton ascendant, le lagna, se lève en ${L.n} (${L.fr}) : ${L.lagna}`)}
+ if(M){P.push(`Depuis le ${fd(M.start)}, tu traverses la saison ${deX(GR[M.lord].fr)}, pour ${M.years} ans en tout. ${GR[M.lord].m} `+(A?(A.lord===M.lord?`En ce moment, et jusqu’au ${fd(A.end)}, cette couleur est pure : c’est la sous-période du même astre.`:`Jusqu’au ${fd(A.end)}, la sous-période ${deX(GR[A.lord].fr)} y ajoute ${GR[A.lord].a}.`):'')+(c.alt&&c.alt.mA!==c.alt.mB?` Sans ton heure de naissance, cette saison est incertaine : selon l’heure, tu pourrais aussi être dans celle ${deX(GR[c.alt.mA===M.lord?c.alt.mB:c.alt.mA].fr)}.`:''))}
+ P.push(`Tu as peut-être déjà senti que tu fonctionnes par vagues, que certaines années t’appellent vers dehors et d’autres vers dedans. Le jyotish met des noms sur ces vagues. Prends-les comme une météo intérieure, pas comme un programme.`);
+ $('letter').innerHTML=P.map(p=>`<p>${p}</p>`).join('');
+ $('forces').innerHTML=[N.f,R.f].map(x=>`<li>${x}</li>`).join('');
+ $('pieges').innerHTML=[N.x,R.p].map(x=>`<li>${x}</li>`).join('');
+ const G=M?GR[(A||M).lord]:GR[c.nk.lord];
+ $('conseil').textContent='Pour cette période : '+G.c.charAt(0).toLowerCase()+G.c.slice(1);
+ $('qq').textContent=(M?GR[M.lord]:G).q;
+ // saisons
+ const L0=c.ds.list[0].start.getTime(),L1=L0+120*365.25*864e5,span=L1-L0;
+ const shown=c.ds.list.filter(x=>x.start.getTime()<L1);
+ $('tl').innerHTML=shown.map(x=>{const a=Math.max(x.start.getTime(),c.date.getTime()),b=Math.min(x.end.getTime(),c.date.getTime()+span);if(b<=a)return'';const w=(b-a)/span*100;return`<span style="width:${w}%;background:${GR[x.lord].c}" title="${esc(cap(GR[x.lord].fr))} : ${fdShort(x.start)} – ${fdShort(x.end)}">${w>6?NAMES_FR[x.lord]:''}</span>`}).join('')+
+  `<i class="now" style="left:calc(${Math.min(100,Math.max(0,(Date.now()-c.date.getTime())/span*100))}% - 1px)" title="Aujourd’hui"></i>`;
+ $('tl').setAttribute('aria-label','Frise des saisons de vie sur 120 ans, de la naissance');
+ $('tlx').innerHTML=`<span>naissance, ${c.y}</span><span>trait : aujourd’hui</span><span>${c.y+120}</span>`;
+ if(M){const nx=c.ds.list[c.ds.list.indexOf(M)+1];
+  $('cur').innerHTML=`<span class="tag" style="background:${GR[M.lord].c}">Saison ${deX(GR[M.lord].fr)}</span><h3>${fdShort(M.start)} – ${fdShort(M.end)}</h3><p>${GR[M.lord].m}</p>${A?`<p><b>Sous-période en cours :</b> ${GR[A.lord].fr}, jusqu’au ${fd(A.end)}. Elle apporte ${GR[A.lord].a}.</p>`:''}${nx?`<p class="muted">Ensuite : la saison ${deX(GR[nx.lord].fr)}, ${GR[nx.lord].a}, à partir de ${nx.start.getFullYear()}.</p>`:''}`;
+  $('subs').innerHTML=M.subs.map(s=>`<tr class="${s===A?'cur':''}"><td><span class="dot" style="background:${GR[s.lord].c}"></span>${cap(GR[s.lord].fr)}${s===A?' · en cours':''}</td><td class="nw">${fdShort(s.start)}</td><td class="nw">${fdShort(s.end)}</td></tr>`).join('')}
+ else{$('cur').innerHTML='<p>Ta date dépasse le cycle de 120 ans.</p>';$('subs').innerHTML=''}
+ const b=c.ds.balance,by=Math.floor(b),bm=Math.floor((b-by)*12),bd=Math.round(((b-by)*12-bm)*30.4375);
+ $('whyD').innerHTML=`<p>Le cycle <b>Vimshottari</b> (« les cent vingt ») enchaîne neuf saisons dans un ordre fixe : Ketu 7 ans, Vénus 20, Soleil 6, Lune 10, Mars 7, Rahu 18, Jupiter 16, Saturne 19, Mercure 17. Chaque nakshatra appartient à l’un de ces astres. Ta Lune était en ${N.n}, gouverné par ${GR[c.nk.lord].fr} : tu es entré·e dans la vie pendant sa saison, avec ${Math.round(c.nk.frac*100)} % déjà écoulés. Il en restait <b>${by} ans ${bm} mois ${bd} jours</b> (le « solde » à la naissance).</p><p>Chaque saison se découpe en neuf sous-périodes (antardashas), dans le même ordre, en commençant par l’astre de la saison ; leur durée est proportionnelle à celle de leur astre. Années de 365,25 jours. Les dates peuvent différer de quelques jours d’un logiciel à l’autre selon l’ayanamsa et la durée d’année choisis.</p>`;
+ // astres
+ $('plnote').textContent=c.lag?'Maisons comptées en signes entiers depuis ton ascendant, l’usage le plus courant en jyotish.':'Ajoute l’heure et le lieu pour obtenir les maisons.';
+ $('ptab').innerHTML=c.gs.map(x=>{const r=Math.floor(x.lon/30),n=V.nak(x.lon);const h=c.lag?((r-Math.floor(c.lag.asc/30)+12)%12)+1:null;
+  return`<tr><td><b>${NAMES_FR[x.key]}</b> <span class="muted small">${GR[x.key].sk}</span>${x.retro&&x.key!=='Rahu'&&x.key!=='Ketu'?' <span class="small" style="color:var(--acc)">rétrograde</span>':''}</td><td class="nw">${RASHI[r].n} ${dm(x.lon)}</td><td>${NAK[n.i].n}, pada ${n.pada}</td><td>${h?`Maison ${h}`:'<span class="muted">—</span>'}</td></tr>`}).join('');
+ renderToday();renderX();
+}
+function nextChange(now,aya){const i0=V.nak(V.sidLon('Moon',now,aya)).i;let lo=now.getTime(),hi=lo+36*36e5;
+ if(V.nak(V.sidLon('Moon',new Date(hi),aya)).i===i0)return null;
+ for(let k=0;k<30;k++){const m=(lo+hi)/2;if(V.nak(V.sidLon('Moon',new Date(m),aya)).i===i0)lo=m;else hi=m}return new Date(hi)}
+function renderToday(){
+ const c=C,now=new Date();const ml=V.sidLon('Moon',now,c.v.aya),n=V.nak(ml),N=NAK[n.i];const nc=nextChange(now,c.v.aya);
+ const t=((n.i-c.nk.i+27)%27)%9,T=TARA[t];
+ $('dtitle').textContent=`Aujourd’hui, la Lune traverse ${N.n}`;
+ $('dsub').textContent=`« ${N.g} », en ${RASHI[Math.floor(ml/30)].n}`+(nc?`, jusqu’à ${nc.getHours()} h ${String(nc.getMinutes()).padStart(2,'0')}${nc.getDate()!==now.getDate()?' demain':''} (heure de ton appareil).`:'.');
+ $('today').innerHTML=`<div class="rit"><span class="k">L’énergie du jour</span><p>${N.d}</p></div>
+ <div class="rit"><span class="k">Pour toi : étoile ${T[1]}</span><p>${cap(T[2])}</p></div>
+ <div class="rit"><span class="k">Ta saison</span><p>${(()=>{const cur=V.at(c.ds,now);return cur?`Saison ${deX(GR[cur.maha.lord].fr)}, sous-période ${deX(GR[cur.antar.lord].fr)} : garde en tête ${GR[cur.antar.lord].y}.`:'—'})()}</p></div>`;
+}
+/* ---------- croisements ---------- */
+const VD={c:'Ça converge',d:'Une question',n:'Neutre',p:'Fait'};
+function lifePath(y,m,d){const ds=n=>String(n).split('').reduce((a,b)=>a+ +b,0);const ms=[11,22,33];const red=n=>{while(n>9&&!ms.includes(n))n=ds(n);return n};return red(red(d)+red(m)+red(y))}
+function jdn(y,m,d){const a=Math.floor((14-m)/12),Y=y+4800-a,M=m+12*a-3;return d+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045}
+const STEMS=['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'];
+function rel(e,m){const E=WX[e],M=WX[m];if(e===m)return['c',`Même élément que ton élément maître : ta saison actuelle renforce ton ${M}.`];if(WXG[e]===m)return['c',`Dans le cycle d’engendrement, le ${E} nourrit le ${M} : ta saison actuelle te soutient.`];if(WXG[m]===e)return['n',`Dans le cycle d’engendrement, ton ${M} nourrit le ${E} : ta saison actuelle te demande surtout de donner, pense à te recharger.`];if(WXG[WXG[e]]===m)return['n',`Dans le cycle de contrôle, le ${E} tient le ${M} : ta saison actuelle te structure, parfois en te mettant au défi.`];return['n',`Dans le cycle de contrôle, ton ${M} tient le ${E} : dans ta saison actuelle, tu as la main.`]}
+function renderX(){
+ const c=C,out=[],now=new Date();const cur=V.at(c.ds,now);const N=NAK[c.nk.i];const mr=Math.floor(c.g.Moon.lon/30);
+ // 1 occidental
+ const sr=Math.floor(c.g.Sun.lon/30);
+ const rows=[['Soleil',c.trop.sun,sr],['Lune',c.trop.moon,mr]];if(c.lag)rows.push(['Ascendant',c.trop.asc,Math.floor(c.lag.asc/30)]);
+ const moved=rows.filter(r=>r[1]!==r[2]).length;
+ out.push(`<div class="xc"><h3>Ton thème occidental <span class="vd">${VD.p}</span></h3><p class="small muted">Même ciel, deux zodiaques</p><ul style="margin:6px 0 8px;padding-left:20px">${rows.map(r=>`<li>${r[0]} : ${TROP[r[1]]} en occidental, ${RASHI[r[2]].fr} (${RASHI[r[2]].n}) en védique${r[1]===r[2]?', inchangé':''}</li>`).join('')}</ul><p>${moved?`${moved===rows.length?'Tout recule':'Une partie recule'} d’un signe : c’est l’ayanamsa. Les deux lectures se complètent : l’occidentale parle plutôt de ta personnalité, la védique de ton cœur et de tes cycles.`:'Rien ne change de signe : tes deux lectures parlent le même langage.'}</p><p class="small muted">Lien <b>de fait</b> : le décalage se calcule.</p></div>`);
+ // 2 BaZi
+ const [hh]=c.hasT?c.v.bt.split(':').map(Number):[12];let J=jdn(c.y,c.mo,c.d);if(c.hasT&&hh>=23)J++;const stem=((J-1)%10+10)%10,dmE=Math.floor(stem/2);
+ if(cur){const Lr=cur.maha.lord,e=GR[Lr].wx;
+  if(e<0)out.push(`<div class="xc"><h3>Ton élément chinois <span class="vd n">${VD.n}</span></h3><p class="small muted">Élément maître : ${WX[dmE]} (${STEMS[stem]}, ${stem%2?'yin':'yang'})</p><p>Ta saison actuelle, celle ${deX(GR[Lr].fr)}, n’a pas d’élément chinois : Rahu et Ketu sont des points du ciel, pas des astres. Ton ${WX[dmE]} reste ton repère.</p><p class="small muted">Lien <b>de notre choix</b>.</p></div>`);
+  else{const [vb,why]=rel(e,dmE);out.push(`<div class="xc"><h3>Ton élément chinois <span class="vd ${vb}">${vb==='c'?'Ça converge':'Un équilibre'}</span></h3><p class="small muted">Élément maître : ${WX[dmE]} (${STEMS[stem]}, ${stem%2?'yin':'yang'}) · saison ${deX(GR[Lr].fr)} : ${WX[e]}</p><p>En chinois, ${GR[Lr].fr} ${GR[Lr].wxs?`s’appelle l’astre ${AR_DU[WX[e]]}`:`est associé${Lr==='Moon'?'e':''} ${AR_AU[WX[e]]}`}. ${why}</p><p class="small muted">${GR[Lr].wxs?'Le nom chinois de l’astre est <b>traditionnel</b> ; le rapprocher de ton élément maître est <b>notre choix</b>.':'Associer le Soleil au feu et la Lune à l’eau, puis à ton élément maître, est <b>notre choix</b>.'}</p></div>`)}}
+ // 3 numérologie
+ const lp=lifePath(c.y,c.mo,c.d),lp1=lp>9?lp%9||9:lp;const pk=Object.keys(GR).find(k=>GR[k].num===lp1);
+ const hits=[];if(pk===c.nk.lord)hits.push('le maître de ton nakshatra');if(cur&&pk===cur.maha.lord)hits.push('l’astre de ta saison actuelle');if(c.lag&&pk===({Mars:'Mars','Vénus':'Venus',Mercure:'Mercury','la Lune':'Moon','le Soleil':'Sun',Jupiter:'Jupiter',Saturne:'Saturn'})[RASHI[Math.floor(c.lag.asc/30)].lord])hits.push('le maître de ton ascendant');
+ out.push(`<div class="xc"><h3>Ta numérologie <span class="vd ${hits.length?'c':'n'}">${hits.length?VD.c:VD.n}</span></h3><p class="small muted">Chemin de vie ${lp}${lp>9?` (réduit à ${lp1})`:''} · astre ${GR[pk].fr}</p><p>${hits.length?`Ton nombre est gouverné par ${GR[pk].fr}, qui est aussi ${hits.join(' et ')} : le même astre revient, un fil à suivre.`:`Ton nombre est gouverné par ${GR[pk].fr}, un astre qui ne domine ni ton nakshatra (${GR[c.nk.lord].fr}) ni ta saison actuelle. Les deux lectures éclairent des côtés différents.`}</p><p class="small muted">Relier chaque nombre à un astre (1 Soleil, 2 Lune, 3 Jupiter, 4 Rahu, 5 Mercure, 6 Vénus, 7 Ketu, 8 Saturne, 9 Mars) est une <b>convention de la numérologie indienne</b> ; la comparer à ton ciel est <b>notre choix</b>.</p></div>`);
+ // 4 tests psy
+ const B5=LS('big-five-v1'),At=LS('attachement-v1');const b5=B5&&B5.res&&typeof B5.res.N==='number'?B5.res:null,at=At&&At.res&&typeof At.res.a==='number'?At.res:null;
+ const el=RASHI[mr].el;const exp=[`des émotions vives mais brèves`,`un cœur stable, peu inquiet`,`un besoin de recul et d’espace`,`une sensibilité profonde`][el];
+ if(!b5&&!at)out.push(`<div class="xc off"><h3>Tes tests de personnalité</h3><p class="small muted">Lune en ${RASHI[mr].n}, élément ${EL4[el]}</p><p>Ta Lune en signe ${['de feu','de terre','d’air','d’eau'][el]} laisse attendre ${exp}. Passe le test « Tes 5 grands traits » ou « Ta façon de t’attacher » dans ce navigateur pour voir si ton vécu le confirme.</p><p class="small muted">Lien <b>de notre choix</b>.</p></div>`);
+ else{const bits=[];let agree=0,dis=0;
+  if(b5){const n=b5.N;const hi=n>=60,lo=n<=40;bits.push(`ta sensibilité (test des 5 grands traits) est ${hi?'plutôt haute':lo?'plutôt basse':'moyenne'} (${n})`);
+   if(el===3){hi?agree++:lo?dis++:0}else if(el===1){lo?agree++:hi?dis++:0}else if(el===2){hi?dis++:0}}
+  if(at){const S=['le port','la veilleuse','l’île','la marée'][at.style];bits.push(`ton style d’attachement est ${S}`);
+   if(el===2){(at.style===2)?agree++:0}else if(el===3){(at.style===1||at.style===3)?agree++:0}else if(el===1){at.style===0?agree++:at.style===3?dis++:0}}
+  const vd=agree>dis?'c':dis>agree?'d':'n';
+  out.push(`<div class="xc"><h3>Tes tests de personnalité <span class="vd ${vd}">${VD[vd]}</span></h3><p class="small muted">Lune en ${RASHI[mr].n}, élément ${EL4[el]}</p><p>Ta Lune laisse attendre ${exp} ; ${bits.join(', et ')}. ${vd==='c'?'Ton vécu va dans le même sens : un miroir de plus.':vd==='d'?'Ton vécu dit autre chose : laquelle de ces deux images te ressemble le plus aujourd’hui ?':'Ni accord net, ni désaccord : ton test reste ton repère.'}</p><p class="small muted">Lien <b>de notre choix</b> : la Lune védique décrit le cœur ; la rapprocher de la sensibilité et de l’attachement n’a jamais été testé.</p></div>`)}
+ $('xgrid').innerHTML=out.join('');
+ $('whyX').innerHTML=`<p><b>Thème occidental.</b> Les deux astrologies observent le même ciel ; seul le point de départ du zodiaque change. Le décalage est un fait de calcul, pas une interprétation.</p>
+ <p><b>Élément chinois.</b> En chinois, les cinq planètes visibles portent le nom d’un élément : Mercure l’astre de l’eau, Vénus du métal, Mars du feu, Jupiter du bois, Saturne de la terre. C’est <b>traditionnel</b>. Associer aussi le Soleil au feu et la Lune à l’eau, et lire la saison védique avec les cycles d’engendrement et de contrôle face à ton élément maître du BaZi, est <b>notre choix</b>. L’élément maître est calculé ici sur ta date civile, avec un jour qui change à 23 h ; l’outil « conseil du jour » utilise l’heure solaire vraie, et peut différer pour une naissance proche de minuit.</p>
+ <p><b>Numérologie.</b> Chemin de vie calculé comme dans ton outil de numérologie (jour, mois et année réduits séparément, nombres maîtres gardés). La correspondance nombre-astre vient de la numérologie indienne.</p>
+ <p><b>Tests de personnalité.</b> Élément de la Lune et attentes (eau : sensibilité profonde ; terre : stabilité ; feu : émotions vives mais brèves ; air : recul) : table <b>de notre choix</b>. Les méthodes symboliques sont des miroirs sans validation scientifique : leur accord avec un test ne prouve rien, leur désaccord n’est pas une erreur.</p>`;
+}
+function run(save){
+ if(!V)return;
+ const v=read();let r;try{r=compute(v)}catch(e){r={error:'Le calcul n’a pas abouti. Vérifie tes données.'}}
+ if(r.error){$('err').textContent=r.error;$('err').classList.add('on');return}
+ if(save){st={...v,sample:false};from=''}
+ C=r;render();
+ if(save){const cur=V.at(r.ds,new Date());
+  try{localStorage.setItem(KEY,JSON.stringify({...st,res:{moonRashi:Math.floor(r.g.Moon.lon/30),nak:r.nk.i,pada:r.nk.pada,lagna:r.lag?Math.floor(r.lag.asc/30):null,sun:Math.floor(r.g.Sun.lon/30),maha:cur&&cur.maha.lord,antar:cur&&cur.antar.lord,sure:r.hasT}}))}catch(e){}
+  $('who').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();run(true)});
+$('aya').addEventListener('change',()=>{if(C)run(!st.sample)});
+run(false);
+}
+</script>
+</body></html>

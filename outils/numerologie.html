@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ton thème numérologique</title>
+<meta name="claude:search" content="Outil de numérologie pythagoricienne en français. On saisit ses prénoms, son nom de naissance et sa date de naissance ; la page calcule le chemin de vie, l'expression, le nombre intime, la réalisation, le jour de naissance, la grille d'inclusion et les nombres manquants, puis l'année, le mois et le jour personnels pour un conseil du jour. Façon carnet de nombres, avec une grande grille 3×3 et un bandeau qui prend la couleur du chemin de vie.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, bienveillant, nuancé ; une page qu'on lit en 10 secondes le matin, puis qu'on approfondit.
+   IDEA: un carnet de numérologue : le nom posé en lettres, chaque lettre devient un chiffre, la grille 3×3 se remplit.
+   PICTURE: la grille d'inclusion, neuf cases qui comptent les lettres ; les cases vides en pointillé (nombres manquants).
+   COLOUR and TYPE: le bandeau prend la couleur du chemin de vie ; papier blanc / encre nuit ; Figtree + DM Serif Display pour les nombres.
+   LAYOUT: bandeau (nom, chemin de vie, grille), le jour personnel pour le rituel, lignes à nombre suspendu, synthèse, saisie, méthode. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#12151a);--ink:light-dark(#1c2027,#e9ebee);--mut:light-dark(#5d6470,#a3aab5);--card:light-dark(#ffffff,#1b2028);--line:light-dark(#e4e1db,#2c323c);--el:#3d4e9e;--elink:#fff;--dc:#3e8e5c;--dcink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+#top{background:var(--el);color:var(--elink);transition:background .6s}
+@media(prefers-reduced-motion:reduce){#top,.cell{transition:none!important}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+.nf{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+#who{font-weight:600;font-size:18px;overflow-wrap:anywhere}
+#ex{font-size:14px;opacity:.85;margin:2px 0 0}
+#ex button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:44px}
+.lp{display:flex;align-items:center;gap:18px;margin:18px 0 6px;flex-wrap:wrap}
+#lpn{font-size:clamp(88px,16vw,148px);line-height:.85}
+.lpl{font-size:14px;font-weight:700;opacity:.85}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+#lpk{margin:12px 0 0;max-width:46ch;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:380px;margin:0 auto}
+.cell{aspect-ratio:1;border-radius:14px;background:color-mix(in srgb,var(--elink) 14%,transparent);border:1px solid color-mix(in srgb,var(--elink) 30%,transparent);display:grid;place-items:center;position:relative;transition:transform .5s}
+.cell.miss{background:transparent;border:2px dashed color-mix(in srgb,var(--elink) 55%,transparent)}
+.cell.dom{background:var(--elink);color:var(--el)}
+.cell .d{position:absolute;top:8px;left:12px;font-size:14px;font-weight:700;opacity:.8}
+.cell .c{font-size:clamp(34px,7vw,52px);line-height:1}
+.cell .t{position:absolute;bottom:7px;font-size:13px;font-weight:600;opacity:.85}
+.gcap{text-align:center;font-size:14px;margin:12px auto 0;max-width:380px;opacity:.9}
+h2{font-size:24px;margin:0 0 14px;text-wrap:balance}
+.sec{border-top:1px solid var(--line)}
+.muted{color:var(--mut)}
+.day{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;min-height:44px;min-width:44px;padding:0 14px;font:inherit;cursor:pointer}
+#dt{font-weight:600;text-transform:capitalize}
+.cyc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cy{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.cy.now{background:var(--dc);color:var(--dcink);border-color:var(--dc)}
+.cy b{display:block;font-size:44px;line-height:1.1}
+.cy span{font-size:13px;font-weight:600}
+.dcard{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--dc);border-radius:10px;padding:16px 20px}
+.dcard h3{margin:0 0 8px;font-size:22px}
+.kv{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;margin:0}
+.kv dt{font-size:13px;font-weight:700;color:var(--mut);padding-top:2px}.kv dd{margin:0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.rows{display:grid}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.hn{font-size:54px;line-height:1;color:var(--c);text-align:center}
+.lb{font-size:13px;font-weight:700;color:var(--mut)}
+.row h3{margin:0 0 4px;font-size:19px}
+.row p{margin:4px 0;max-width:70ch}
+.calc{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.note{font-size:14px;background:color-mix(in srgb,var(--el) 9%,var(--card));border-radius:8px;padding:8px 12px;margin-top:8px;max-width:70ch}
+#syn{background:var(--card);border-inline-start:4px solid var(--el);padding:16px 20px;border-radius:6px;max-width:72ch}
+#syn p{margin:0 0 10px}#syn p:last-child{margin:0}
+.miss-list{display:grid;gap:10px;margin-top:8px}
+.ml{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.ml b{font-size:30px;line-height:1;text-align:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding-bottom:18px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;align-content:start}
+label small{font-weight:400;color:var(--mut)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.full{grid-column:1/-1}
+.acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#err{color:#c0392b;grid-column:1/-1;margin:0}
+.place{grid-column:1/-1;font-size:14px;color:var(--mut);margin:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.method p,.method li{max-width:70ch}.method ul{padding-inline-start:20px}
+.tbl{border-collapse:collapse;font-variant-numeric:tabular-nums}.tbl td,.tbl th{border:1px solid var(--line);padding:4px 9px;text-align:center}
+.scroll{overflow-x:auto}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.hero,.day,.grid2{grid-template-columns:minmax(0,1fr)}.grid{max-width:300px}}
+@media(max-width:420px){.row{grid-template-columns:52px minmax(0,1fr);gap:12px}.hn{font-size:40px}.cy b{font-size:36px}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{padding-top:6px}}
+</style></head><body>
+<header id="top" class="band"><div class="wrap hero">
+ <div>
+  <div id="who"></div>
+  <p id="ex"></p>
+  <div class="lp"><span id="lpn" class="nf"></span><div><div class="lpl">Chemin de vie</div><h1 id="lpt"></h1></div></div>
+  <p id="lpk"></p>
+ </div>
+ <div><div class="grid" id="grid" role="img"></div><p class="gcap" id="gcap"></p></div>
+</div></header>
+<main>
+<section class="band"><div class="wrap day">
+ <div>
+  <h2>Ton jour personnel</h2>
+  <div class="nav"><button id="prev" aria-label="Jour précédent">‹</button><span id="dt"></span><button id="next" aria-label="Jour suivant">›</button><button id="today" hidden>Aujourd’hui</button></div>
+  <div class="cyc" id="cyc"></div>
+  <p class="calc" id="cyccalc"></p>
+ </div>
+ <div class="dcard" id="dcard"></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>Tes nombres clés</h2>
+ <div class="rows" id="rows"></div>
+</div></section>
+
+<section class="band sec"><div class="wrap grid2">
+ <div><h2>Synthèse</h2><div id="syn"></div></div>
+ <div><h2>Nombres manquants</h2><p class="muted" id="misshead"></p><div class="miss-list" id="miss"></div></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <details id="fd"><summary>Tes données de naissance</summary>
+ <form id="f" novalidate>
+  <label>Prénoms de naissance<input id="fn" autocomplete="given-name" placeholder="Tous, dans l’ordre de l’état civil"><small>Tous les prénoms de l’acte de naissance, séparés par un espace.</small></label>
+  <label>Nom de naissance<input id="ln" autocomplete="family-name"><small>Le nom reçu à la naissance.</small></label>
+  <label>Nom d’usage (facultatif)<input id="un" placeholder="Nom marital, nom choisi…"><small>Il colore la façon dont tu te montres aujourd’hui.</small></label>
+  <label>Date de naissance<input type="date" id="bd" min="1900-01-01" max="2100-12-31"></label>
+  <p class="place">Pas besoin du lieu ni de l’heure de naissance : la numérologie n’utilise que les lettres du nom et la date. Le lieu sert à l’astrologie et au BaZi.</p>
+  <label>La lettre Y compte comme…<select id="ym"><option value="v">Voyelle (usage français courant)</option><option value="a">Selon sa position (consonne près d’une voyelle)</option><option value="c">Consonne</option></select></label>
+  <label>Nombres maîtres<select id="mm"><option value="3">Garder 11, 22 et 33</option><option value="2">Garder 11 et 22 seulement</option><option value="0">Tout réduire de 1 à 9</option></select></label>
+  <p id="err" role="alert"></p>
+  <div class="acts"><button class="btn" type="submit">Calculer mon thème</button><button class="btn ghost" type="button" id="clear">Revenir à l’exemple</button></div>
+ </form></details>
+ <p class="muted" style="margin-top:10px">Tes données restent sur cet appareil.</p>
+</div></section>
+
+<section class="band sec method"><div class="wrap grid2">
+ <div>
+  <h2>Méthode</h2>
+  <p>Numérologie pythagoricienne, la plus répandue en France : chaque lettre reçoit un chiffre de 1 à 9 selon sa place dans l’alphabet. Les accents sont retirés (É = E, Ç = C), Œ compte pour O + E, les traits d’union et apostrophes sont ignorés.</p>
+  <div class="scroll"><table class="tbl"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td></tr><tr><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td></tr><tr><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td></td></tr></table></div>
+  <ul>
+   <li><b>Chemin de vie</b> : jour, mois et année réduits séparément, puis additionnés et réduits.</li>
+   <li><b>Expression</b> : toutes les lettres des prénoms et du nom de naissance. <b>Intime</b> : les voyelles. <b>Réalisation</b> : les consonnes.</li>
+   <li><b>Année personnelle</b> : jour + mois de naissance + année en cours. Puis mois personnel = année personnelle + mois ; jour personnel = mois personnel + jour.</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Là où les écoles divergent</h2>
+  <ul>
+   <li><b>La lettre Y.</b> Les auteurs français la comptent souvent comme voyelle ; d’autres la traitent en consonne quand elle s’appuie sur une voyelle (Yann, Maya), ou toujours en consonne. Le réglage change l’intime et la réalisation, pas l’expression.</li>
+   <li><b>Les nombres maîtres.</b> Certains gardent 11, 22 et 33, d’autres seulement 11 et 22, d’autres réduisent tout. La page affiche toujours la forme réduite à côté (11/2).</li>
+   <li><b>Le chemin de vie.</b> Additionner tous les chiffres d’un coup peut donner un autre résultat que réduire jour, mois et année séparément, surtout pour les nombres maîtres. La page te le signale quand c’est le cas.</li>
+   <li><b>Le nom.</b> La tradition prend le nom de naissance ; certains praticiens lisent aussi le nom d’usage comme une expression « actuelle ». Les deux sont montrés.</li>
+   <li><b>L’année personnelle</b> change au 1<sup>er</sup> janvier pour la plupart, à l’anniversaire pour d’autres.</li>
+  </ul>
+ </div>
+</div></section>
+</main>
+<footer class="band sec"><div class="wrap foot">
+ <p><b>Réflexion personnelle, ni médicale ni prédictive.</b> La numérologie est un système symbolique, sans validation scientifique. Ces nombres servent de miroir pour se poser des questions sur soi, pas de vérité sur qui tu es ni sur ce qui va t’arriver. Si tu traverses un moment difficile, parles-en à un professionnel.</p>
+</div></footer>
+
+<script>
+{
+const N={
+1:{t:"L’initiateur",c:"#c8432b",k:"Autonomie, élan, courage de commencer.",r:"Tu avances par l’initiative : décider, ouvrir une voie, assumer ton point de vue.",v:"Le revers possible : vouloir tout porter seul·e, avoir du mal à demander de l’aide."},
+2:{t:"Le lien",c:"#c9652a",k:"Écoute, coopération, sensibilité.",r:"Tu avances par la relation : sentir l’autre, accorder, créer la confiance.",v:"Le revers possible : t’effacer pour garder la paix, douter de ta propre voix."},
+3:{t:"L’expression",c:"#b8860b",ink:"#1c2027",k:"Communication, créativité, joie.",r:"Tu avances en partageant : mots, idées, humour, création.",v:"Le revers possible : te disperser, fuir ce qui pèse dans la légèreté."},
+4:{t:"Le bâtisseur",c:"#3e8e5c",k:"Structure, constance, fiabilité.",r:"Tu avances pas à pas : méthode, effort régulier, fondations solides.",v:"Le revers possible : rigidité, peur du changement, travail sans pause."},
+5:{t:"Le mouvement",c:"#2f7fb5",k:"Liberté, curiosité, adaptation.",r:"Tu avances par l’expérience : changer, voyager, tester.",v:"Le revers possible : instabilité, difficulté à t’engager dans la durée."},
+6:{t:"Le soin",c:"#3d4e9e",k:"Responsabilité, harmonie, attention aux proches.",r:"Tu avances en prenant soin : famille, beauté, sens du juste.",v:"Le revers possible : te sacrifier, vouloir que tout soit parfait pour les autres."},
+7:{t:"Le chercheur",c:"#6b4a9b",k:"Réflexion, intériorité, quête de sens.",r:"Tu avances en comprenant : analyser, apprendre, prendre du recul.",v:"Le revers possible : isolement, méfiance, tourner les choses en boucle dans ta tête."},
+8:{t:"La puissance",c:"#a63d63",k:"Ambition, concrétisation, rapport à l’argent et au pouvoir.",r:"Tu avances en réalisant : gérer, diriger, transformer une idée en résultat.",v:"Le revers possible : contrôle, tout mesurer à la réussite matérielle."},
+9:{t:"L’ouverture",c:"#8a6a2e",k:"Altruisme, idéal, vision large.",r:"Tu avances en donnant : transmettre, servir une cause, comprendre l’humain.",v:"Le revers possible : t’épuiser pour les autres, avoir du mal à clore un chapitre."},
+11:{t:"L’inspiré",c:"#4e6b80",k:"Intuition, idéal, sensibilité vive (vibre aussi en 2).",r:"Tu avances guidé·e par l’intuition et l’envie d’inspirer.",v:"Le revers possible : tension nerveuse, exigence d’idéal difficile à vivre au quotidien."},
+22:{t:"Le maître bâtisseur",c:"#2d6168",k:"Grande vision concrète (vibre aussi en 4).",r:"Tu avances en donnant forme à des projets plus grands que toi.",v:"Le revers possible : pression de « devoir » réussir quelque chose d’immense."},
+33:{t:"Le maître du soin",c:"#9c4538",k:"Dévouement, compassion, transmission (vibre aussi en 6).",r:"Tu avances en guidant et en soignant avec générosité.",v:"Le revers possible : porter le monde sur tes épaules, oublier tes besoins."}};
+const DAY={
+1:{e:"Départ",i:"J’ose commencer.",a:"Lance la petite chose que tu repousses : un mail, un premier pas, une décision.",col:"Rouge"},
+2:{e:"Accord",i:"J’écoute avant de trancher.",a:"Prends des nouvelles de quelqu’un, sans attendre de réponse précise.",col:"Orange"},
+3:{e:"Expression",i:"Je dis ce que je ressens, simplement.",a:"Écris trois lignes sur ce qui te fait plaisir en ce moment.",col:"Jaune"},
+4:{e:"Ancrage",i:"Je construis à mon rythme.",a:"Range ou planifie une seule chose concrète, jusqu’au bout.",col:"Vert"},
+5:{e:"Mouvement",i:"Je m’autorise à changer de chemin.",a:"Change une habitude aujourd’hui : un trajet, un lieu, une façon de faire.",col:"Bleu"},
+6:{e:"Soin",i:"Je prends soin sans m’oublier.",a:"Fais un geste pour un proche, puis un autre pour toi.",col:"Indigo"},
+7:{e:"Recul",i:"Je laisse décanter.",a:"Offre-toi vingt minutes seul·e, sans écran, pour penser ou marcher.",col:"Violet"},
+8:{e:"Concret",i:"Je reprends la main sur ce qui dépend de moi.",a:"Fais le point sur une question d’argent ou de travail que tu évites.",col:"Rose"},
+9:{e:"Bilan",i:"Je laisse partir ce qui est fini.",a:"Clos quelque chose : trie, remercie, termine une conversation en suspens.",col:"Or"},
+11:{e:"Intuition",i:"Je fais confiance à ce que je sens.",a:"Note ta première impression sur une question qui te travaille, sans la juger.",col:"Argent"},
+22:{e:"Vision",i:"Je relie mon rêve à un geste réel.",a:"Écris ton projet en une phrase, puis la toute première étape.",col:"Bleu-vert"}};
+const MISS={1:"Affirmer tes choix et oser prendre la première place.",2:"Accepter la coopération, la patience et l’écoute de l’autre.",3:"Exprimer tes émotions et laisser place à la légèreté.",4:"Trouver de la méthode, de la régularité, aller au bout.",5:"T’ouvrir au changement et faire confiance à l’imprévu.",6:"Équilibrer engagement envers les autres et soin de toi.",7:"Prendre du recul, te recentrer, nourrir ta vie intérieure.",8:"Trouver un rapport serein à l’argent, au pouvoir, à ta propre force.",9:"Élargir ton regard, pardonner, savoir clore un cycle."};
+const POS={
+lp:{n:"Chemin de vie",d:"La route que tu parcours, les thèmes qui reviennent au fil des années."},
+ex:{n:"Expression",d:"Tes ressources et ta manière d’agir dans le monde."},
+so:{n:"Nombre intime",d:"Ce qui te motive en profondeur, ton besoin intérieur."},
+pe:{n:"Réalisation",d:"L’image que tu renvoies, comment les autres te perçoivent au premier abord."},
+bd:{n:"Jour de naissance",d:"Un talent spontané, une couleur de caractère."},
+ac:{n:"Nombre actif",d:"Ton premier prénom : ta façon d’être au quotidien."},
+he:{n:"Nombre héréditaire",d:"Ton nom de naissance : ce que tu reçois de ta lignée."},
+us:{n:"Expression d’usage",d:"Avec ton nom d’usage : la façon dont tu te présentes aujourd’hui."}};
+const EXAMPLE={fn:"Camille Marie",ln:"Dubois",un:"",bd:"1988-03-14",ym:"v",mm:"3"};
+const VOW=new Set("AEIOU");
+const val=ch=>((ch.charCodeAt(0)-65)%9)+1;
+const ds=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
+const MAS=m=>m==="3"?[11,22,33]:m==="2"?[11,22]:[];
+const red=(n,ms)=>{while(n>9&&!ms.includes(n))n=ds(n);return n};
+const norm=s=>s.toUpperCase().replace(/Œ/g,"OE").replace(/Æ/g,"AE").replace(/ß/g,"SS").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Z ]+/g," ").replace(/\s+/g," ").trim();
+function letters(s,ym){const w=norm(s),out=[];for(let i=0;i<w.length;i++){const ch=w[i];if(ch===" ")continue;let v=VOW.has(ch);if(ch==="Y"){if(ym==="v")v=true;else if(ym==="c")v=false;else{const p=w[i-1]||"",q=w[i+1]||"";v=!(VOW.has(p)||VOW.has(q))}}out.push({ch,n:val(ch),v})}return out}
+function sum(ls,f){return ls.filter(f).reduce((a,l)=>a+l.n,0)}
+function theme(d){
+ const ms=MAS(d.mm),[Y,M,D]=d.bd.split('-').map(Number);
+ const full=letters(d.fn+" "+d.ln,d.ym),first=letters(d.fn.trim().split(/\s+/)[0]||"",d.ym),last=letters(d.ln,d.ym);
+ const rd=red(D,ms),rm=red(M,ms),ry=red(Y,ms),lpSum=rd+rm+ry,lp=red(lpSum,ms);
+ const lpAlt=red(ds(D)+ds(M)+ds(Y),ms);
+ const exS=sum(full,()=>1),soS=sum(full,l=>l.v),peS=sum(full,l=>!l.v);
+ const grid=Array(10).fill(0);full.forEach(l=>grid[l.n]++);
+ const o={d,ms,D,M,Y,rd,rm,ry,lpSum,lp,lpAlt,full,grid,
+  ex:red(exS,ms),exS,so:red(soS,ms),soS,pe:red(peS,ms),peS,bdn:red(D,ms.filter(x=>x<33)),
+  ac:red(sum(first,()=>1),ms),acS:sum(first,()=>1),he:red(sum(last,()=>1),ms),heS:sum(last,()=>1)};
+ if(d.un.trim()){const u=letters(d.fn+" "+d.un,d.ym);o.usS=sum(u,()=>1);o.us=red(o.usS,ms)}
+ return o}
+function cycles(o,date){const cm=[11,22];
+ const ay=red(ds(o.D)+ds(o.M)+ds(date.getFullYear()),cm);
+ const mp=red(ds(ay)+ds(date.getMonth()+1),cm);
+ const jp=red(ds(mp)+ds(date.getDate()),cm);
+ return{ay,mp,jp}}
+const fmt=n=>n>9?n+"/"+red(n,[]):String(n);
+const base=n=>n>9?red(n,[]):n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+window.__numero={theme,cycles,letters,red,norm};
+
+let data=null,off=0,isEx=true;
+const $=id=>document.getElementById(id);
+function load(){try{const s=JSON.parse(localStorage.getItem("numero-v1")||"null");if(s&&s.bd&&s.fn&&s.ln){isEx=false;return s}}catch(e){}isEx=true;return{...EXAMPLE}}
+function fill(d){$("fn").value=d.fn;$("ln").value=d.ln;$("un").value=d.un||"";$("bd").value=d.bd;$("ym").value=d.ym||"v";$("mm").value=d.mm||"3"}
+function setEl(n){const x=N[n];document.documentElement.style.setProperty("--el",x.c);document.documentElement.style.setProperty("--elink",x.ink||"#fff")}
+
+function render(){
+ const o=theme(data),d=data;setEl(o.lp);
+ $("who").textContent=(d.fn+" "+d.ln).trim()+(d.un.trim()?" (usage : "+d.un.trim()+")":"");
+ const [y,m,dd]=d.bd.split('-');
+ $("ex").innerHTML=(isEx?"Exemple fictif · ":"")+"né·e le "+dd+"/"+m+"/"+y+" · <button type='button' id='edit'>"+(isEx?"Saisir mes données":"Modifier")+"</button>";
+ $("edit").onclick=()=>{$("fd").open=true;$("fn").focus()};
+ $("lpn").textContent=fmt(o.lp);$("lpt").textContent=N[o.lp].t;$("lpk").textContent=N[o.lp].k+" "+N[o.lp].r;
+ const g=o.grid,mx=Math.max(...g.slice(1)),order=[1,2,3,4,5,6,7,8,9];
+ $("grid").innerHTML=order.map(n=>{const c=g[n],cls=c===0?"miss":c===mx?"dom":"";return`<div class="cell ${cls}"><span class="d">${n}</span><span class="c nf">${c||"·"}</span><span class="t">${c===0?"manquant":c===mx?"dominant":""}</span></div>`}).join("");
+ const missing=order.filter(n=>g[n]===0),dom=order.filter(n=>g[n]===mx);
+ $("grid").setAttribute("aria-label","Grille d’inclusion : "+order.map(n=>n+" : "+g[n]).join(", "));
+ $("gcap").textContent="Grille d’inclusion : combien de lettres de ton nom de naissance valent chaque chiffre ("+o.full.length+" lettres).";
+ // key numbers
+ const lpCalc=`Jour ${o.D} → ${o.rd}, mois ${o.M} → ${o.rm}, année ${o.Y} → ${o.ry} ; ${o.rd} + ${o.rm} + ${o.ry} = ${o.lpSum}${o.lpSum!==o.lp?" → "+o.lp:""}`;
+ const vw=o.full.filter(l=>l.v).map(l=>l.ch).join(""),cs=o.full.filter(l=>!l.v).map(l=>l.ch).join("");
+ const items=[
+  ["lp",o.lp,lpCalc,o.lpAlt!==o.lp?`En additionnant tous les chiffres d’un coup, on obtient ${fmt(o.lpAlt)}. Les deux lectures sont défendues ; celle-ci est la plus courante en France.`:""],
+  ["ex",o.ex,`${o.full.map(l=>l.ch+"="+l.n).join(" ")} : total ${o.exS}${o.exS!==o.ex?" → "+o.ex:""}`,""],
+  ["so",o.so,`Voyelles ${vw||"aucune"} : total ${o.soS}${o.soS!==o.so?" → "+o.so:""}`,o.full.some(l=>l.ch==="Y")?"Ton nom contient un Y : selon l’école, il compte en voyelle ou en consonne. Change le réglage pour comparer.":""],
+  ["pe",o.pe,`Consonnes ${cs||"aucune"} : total ${o.peS}${o.peS!==o.pe?" → "+o.pe:""}`,""],
+  ["bd",o.bdn,`Jour ${o.D}${o.D!==o.bdn?" → "+o.bdn:""}`,""],
+  ["ac",o.ac,`Premier prénom : total ${o.acS}${o.acS!==o.ac?" → "+o.ac:""}`,""],
+  ["he",o.he,`Nom de naissance : total ${o.heS}${o.heS!==o.he?" → "+o.he:""}`,""]];
+ if(o.us)items.push(["us",o.us,`Prénoms + nom d’usage : total ${o.usS}${o.usS!==o.us?" → "+o.us:""}`,""]);
+ $("rows").innerHTML=items.map(([k,n,c,nt])=>{const x=N[n];return`<div class="row" style="--c:${x.c}"><div class="hn nf">${fmt(n)}</div><div><div class="lb">${POS[k].n} · ${esc(POS[k].d)}</div><h3>${x.t}</h3><p>${x.k} ${x.r} ${x.v}</p><div class="calc">${esc(c)}</div>${nt?`<div class="note">${nt}</div>`:""}</div></div>`}).join("");
+ // missing
+ $("misshead").textContent=missing.length?"Les chiffres absents de ton nom, souvent lus comme des qualités à développer (on parle aussi de leçons karmiques). C’est une piste de réflexion, pas un manque à combler.":"Aucun chiffre ne manque dans ton nom : toutes les énergies y sont représentées.";
+ $("miss").innerHTML=missing.map(n=>`<div class="ml"><b class="nf" style="color:${N[n].c}">${n}</b><div>${MISS[n]}</div></div>`).join("");
+ // synthesis
+ const L=n=>N[n].t.toLowerCase(),b=n=>base(n),kw=n=>N[n].k.toLowerCase().replace(/\s*\(.*?\)/,"").replace(/\.$/,"");
+ const s=[];
+ s.push(`Ton chemin de vie ${fmt(o.lp)} (${L(o.lp)}) donne le fil rouge : ${kw(o.lp)}. Pour le parcourir, ton expression ${fmt(o.ex)} t’offre ${kw(o.ex)}.`);
+ if(b(o.so)===b(o.pe))s.push(`Ton élan intime et l’image que tu renvoies vibrent tous deux en ${b(o.so)} : ce que les autres perçoivent de toi ressemble à ce que tu vis dedans.`);
+ else s.push(`Au fond, tu cherches ${kw(o.so)} (intime ${fmt(o.so)}), alors qu’on te perçoit d’abord par ${kw(o.pe)} (réalisation ${fmt(o.pe)}). Cet écart peut expliquer une impression d’être mal compris·e : il vaut la peine de montrer davantage ce qui te motive vraiment.`);
+ if(b(o.lp)===b(o.ex))s.push(`Chemin et expression se rejoignent : tes outils sont alignés avec ta route.`);
+ const dm=dom.length===1?`Le ${dom[0]} domine ta grille : ${kw(dom[0])} sont des ressources que tu as en abondance, parfois jusqu’à l’excès.`:`Plusieurs chiffres dominent ta grille (${dom.join(", ")}) : tes ressources sont variées.`;
+ s.push(dm);
+ if(missing.length)s.push(`Piste de travail : ${missing.map(n=>MISS[n].charAt(0).toLowerCase()+MISS[n].slice(1).replace(/\.$/,"")).join(" ; ")}.`);
+ if(missing.includes(b(o.lp)))s.push(`À noter : le ${b(o.lp)} de ton chemin de vie manque dans ton nom. La vie te demandera sans doute de développer justement cette qualité : c’est un défi, mais aussi la voie la plus riche.`);
+ s.push(`Une question à garder en tête : où, dans ta vie actuelle, as-tu de la place pour ${N[o.lp].k.split(",")[0].toLowerCase().replace(/\.$/,"")} ?`);
+ $("syn").innerHTML=s.map(t=>`<p>${esc(t)}</p>`).join("");
+ renderDay(o)}
+
+function renderDay(o){
+ const now=new Date(),dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
+ $("dt").textContent=dt.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("today").hidden=off===0;
+ const c=cycles(o,dt),x=DAY[c.jp],n=N[c.jp];
+ document.documentElement.style.setProperty("--dc",n.c);document.documentElement.style.setProperty("--dcink",n.ink||"#fff");
+ $("cyc").innerHTML=[["Année",c.ay],["Mois",c.mp],["Jour",c.jp]].map(([l,v],i)=>`<div class="cy ${i===2?"now":""}"><span>${l} personnel${l==="Année"?"le":""}</span><b class="nf">${fmt(v)}</b></div>`).join("");
+ $("cyccalc").textContent=`Année : ${o.D} + ${o.M} + ${dt.getFullYear()} → ${fmt(c.ay)} · mois : ${fmt(c.ay)} + ${dt.getMonth()+1} → ${fmt(c.mp)} · jour : ${fmt(c.mp)} + ${dt.getDate()} → ${fmt(c.jp)}`;
+ const ay=DAY[c.ay];
+ $("dcard").innerHTML=`<h3>Jour ${fmt(c.jp)} · ${x.e}</h3><dl class="kv"><dt>Énergie</dt><dd>${n.k}</dd><dt>Intention</dt><dd>« ${x.i} »</dd><dt>Action</dt><dd>${x.a}</dd><dt>Couleur</dt><dd><span class="sw" style="background:${n.c}"></span>${x.col}</dd><dt>Chiffre</dt><dd>${base(c.jp)}</dd><dt>Ton année</dt><dd>Année ${fmt(c.ay)}, ${ay.e.toLowerCase()} : « ${ay.i} »</dd></dl>`}
+
+data=load();fill(data);render();
+if(isEx)$("fd").open=true;
+$("prev").onclick=()=>{off--;renderDay(theme(data))};$("next").onclick=()=>{off++;renderDay(theme(data))};$("today").onclick=()=>{off=0;renderDay(theme(data))};
+document.addEventListener("keydown",e=>{if(e.target.closest("input,select"))return;if(e.key==="ArrowLeft")$("prev").click();if(e.key==="ArrowRight")$("next").click()});
+$("ym").onchange=$("mm").onchange=()=>{data={...data,ym:$("ym").value,mm:$("mm").value};if(!isEx)try{localStorage.setItem("numero-v1",JSON.stringify(data))}catch(e){}render()};
+$("f").addEventListener("submit",e=>{e.preventDefault();
+ const d={fn:$("fn").value.trim(),ln:$("ln").value.trim(),un:$("un").value.trim(),bd:$("bd").value,ym:$("ym").value,mm:$("mm").value};
+ if(!norm(d.fn)||!norm(d.ln)){$("err").textContent="Indique au moins un prénom et ton nom de naissance (en lettres latines).";return}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d.bd)){$("err").textContent="Indique ta date de naissance complète.";return}
+ $("err").textContent="";data=d;isEx=false;off=0;try{localStorage.setItem("numero-v1",JSON.stringify(d))}catch(e){}
+ render();$("top").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+$("clear").onclick=()=>{try{localStorage.removeItem("numero-v1")}catch(e){}data={...EXAMPLE};isEx=true;off=0;fill(data);$("err").textContent="";render()};
+}
+</script>
+</body></html>

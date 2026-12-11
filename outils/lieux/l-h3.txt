@@ -1,0 +1,1356 @@
+Guangzhou	Cantao|Canton|Fan-yu|Guanchjou|Guanchzhou|Guanczou|Guand'ou|Guandzhou|Guandzou|Guangdzou|Guangdzov|Guangjow|Guangsu|Guangzhou Shi|Guanzhou|Guong-ciu|Gvangjcouh|Gwong Zau|Hiroshu|Kanton|Kantono|Kng-chiu-chhi|Kong-chu-su|Koshu|Kouan'nktsoou|Kouang-chou|Kuang-chou|Kuang-chou-shih|Kwang-chowfu|Kwangchow|Kwangtsjou|Kwong Chau|P'an-yu|Puyun|Quancheum|Quancjou|Quang Chau|Shengcheng|广州|広州|廣州	23.117	113.25	CN	Guangdong	16096724	Asia/Shanghai
+São Paulo	Sampa|San Paolo|San Paul ed Brasil|San Paulas|San Paulo|San Paulu|San Paulu du Brasili|San Pauluw|San Pawlo|San Polo del Braxil|San Poulo|San Poło del Braxil|Sao Paolo|Sao Paulo capital|Saun Paulu|Sawo Palo|Urbs Paulistana|圣保罗|聖保羅	-23.547	-46.636	BR	Sao Paulo	12400232	America/Sao_Paulo
+Hanoi	Anoi|Anoy|Ganoj|Ha Nui|Hanoj|Hanoja|Hanojo|Hanojus|Hanoy|Ho-nui-su|Ke Cho|Keicho|Kescio|Khanoj|Thang Long|河內	21.024	105.841	VN	Ha Noi	8053663	Asia/Bangkok
+Saint Petersburg	Agia Petroupole|Betuyrbukh|Cankt-Peterburg|Leningrad|Leningrado|Lenjingrad|Lungsod ng Sankt-Peterburg|Peterburg|Peterburgo|Peterburi|Petersburg|Petrapilis|Petrograd|Petrogrado|Petrohrad|Petropolis|Petursborg|Pietari|Piiteri|Piter|SPb|Saint Petersbourg|San Petersburgo|San Pietroburgo|San Pietruburgu|Sankt Peitersbuerg|Sankt Peterburg|Sankt Peterburgas|Sankt Petersborg|Sankt Petersburg|Sankt Peterzburg|Sankt-Peterburgo|Sankt-Peterburq|Sankti Petursborg|Sanktpeterburga|Sant Petersburg|Sant Petersburgo|Sant-Petersbourg|Santa Peterburg|Sao Petersburgo|Sint Petersbork|Sint-Petersburg|St Petersburg|Szentpetervar|圣彼得堡|聖彼得堡	59.939	30.314	RU	St.-Petersburg	5351935	Europe/Moscow
+Santiago	Ciles Santjagas|CiudadSantiago|Sanctiacobi|Sant'jago|Santiago de Chile|Santiago de Xile|Santiago del Cile|Santiago do Chile|Santiago du Chili|Santianko|Santjago de Chile|Santjago de Chili|Stgo.|圣地亚哥|聖地亞哥	-33.457	-70.648	CL	Santiago Metropolitan	4837295	America/Santiago
+Shijiazhuang	Chen-t'ou|Chentow|Chioh-ka-chng-chhi|S'-tia-cuang|Shicziyajuan|Shiczjachzhuan|Shih-chia-chuang|Shih-chia-chuang-shih|Shih-chuang-shih|Shih-men|Shih-men-shih|Shihjiazhuang|Shihkiachwan|Shihkiachwang|Shijiazhuang Shi|Shitszyachzhuan|Shizhjazhuan|Shudzjadzhuan|Siciyajuang|Sicsiacsuang|Sidziadzuangas|Sidzjadzuana|Sidzjadzuang|Sigjaguango|Sioh-ga-cong|Sitziazouank|Swzgyahcuengh|Thach Gia Trang|石家庄|石家荘|石家莊	38.041	114.479	CN	Hebei	3938513	Asia/Shanghai
+Pyongyang	Binh Nhuong|Heijo|Heijo-fu|Heizyo|Heizyo Hu|Hpyeng-yang|P'yongyang-si|P-hjong-jang|Pchenjanas|Pchjongjang|Phenian|Phenjan|Phenjana|Phyeng-yang|Phyong-yang|Pienyang|Pingyang|Pion'gian'nk|Pion'nkgian'nk|Piongiang|Pionguiangue|Pionyang|Pjoengjang|Pjongian|Pjongjang|Pjongjango|Pkhen'jan|Pxenyan|Pyeongyang|Pyoengyang|平壌|平壤	39.034	125.754	KP	Pyongyang	3222000	Asia/Pyongyang
+Bursa	Boursa|Brossa|Broussa|Brousse|Brusa|Brussa|Burs|Bursae|Burso|Prousa|Prusa|Prusa ad Olympum|布尔萨	40.196	29.06	TR	Bursa	3101833	Europe/Istanbul
+Buenos Aires	Baires|Bonaero|Bonaeropolis|Bos Aires|Bouenos Aires|Bouonezar|Buehnas-Ajrehs|Buehnos Ajres|Buehnos-Ajres osh|Buenos Ajres|Buenos Ares|Buenos Ayres|Buenosairesa|Bwenoze|Ciudad Autonoma de Buenos Aires|Ciudad de La Santisima Trinidad y Puerto de Santa Maria del Buen Ayre|Lungsod ng Buenos Aires|Santa Maria del Buen Ayre|布宜諾斯艾利斯|布宜诺斯艾利斯	-34.613	-58.377	AR	Buenos Aires F.D.	2891082	America/Argentina/Buenos_Aires
+Brisbane	Bresbens|Brisbane City|Brisbano|Brisbehn|Brisben|Brisbena|Brisbenas|Brisbin|Brismpein|Brizbejn|Brysben|Pu-li-su-pan|布里司班|布里斯本|布里斯班	-27.468	153.028	AU	Queensland	2780063	Australia/Brisbane
+Brooklyn	Bklyn|Borough of Brooklyn|Breuckelen|Breukelen|Broklino|Brucclinu|Bruklin|Bruklina|Bruklinas|Comitatus Bruclinum|Kings County|Marechkawick|ブルックリン|布鲁克林	40.65	-73.95	US	New York	2736074	America/New_York
+Kumasi	Coomassie|Kumase|Kumasi shaary|Kumasis|Kumaso|Kumassi|Kumasy|库马西	6.688	-1.624	GH	Ashanti	2544530	Africa/Accra
+Nagpur	Ajni|Nagpore|Nagpura|Nagpuras|Nagpuro|Nankpour|那格浦尔	21.146	79.085	IN	Maharashtra	2405665	Asia/Kolkata
+Lianyungang	Ljan'jun'gan|连云港|連雲港	34.598	119.216	CN	Jiangsu	2001009	Asia/Shanghai
+Brazzaville	Braza|Brazavil|Brazavilis|Brazavilo|Brazzavil|Maya-Maya|Mprazabil|N'Tamo|布拉柴维尔	-4.266	15.283	CG	Brazzaville	1982000	Africa/Brazzaville
+Ganzhou	Cam Chau|Gan'chzhou|Gandzou|Gandzov|Gang-ciu|Gantsjou|Ganzhou Shi|Kam-chu-su|Kan|Kan-chou|Kan-chou-shih|Kan-cou|Kan-hsien|Kanchow|Kong-chiu-chhi|カン州|贛州|赣州	25.847	114.933	CN	Jiangxi	1977253	Asia/Shanghai
+Bucharest	Boekarest|Boukouresti|Bucarest|Bucaresta|Bucareste|Bucuresti|Buekres|Bukarest|Bukaresta|Bukarestas|Bukareste|Bukaresto|Bukareszt|Bukharehst|Bukharest|Bukureshh|Bukuresht|Bukureshta|Bukureshti|Bukurest|Buxarest|Bükreş|布加勒斯特	44.432	26.106	RO	Bucuresti	1877155	Europe/Bucharest
+Budapest	Boedapes|Boedapest|Boudapes|Boudapeste|Budaipeist|Budapescht|Budapeshha|Budapesht|Budapesht osh|Budapesta|Budapestas|Budapeste|Budapesti|Budapestinum|Budapesto|Budapeszt|Budimpeshta|Budimpesta|Ofen-Pest|布达佩斯	47.498	19.04	HU	Budapest	1741041	Europe/Budapest
+Pimpri-Chinchwad	Pimpri-Chinchvad|Pimpri-Cincvad|Pimpri-Csincsvad|Pimpris-Cincvadas|Pimpry-Chynchvad|賓布里金傑沃德	18.619	73.804	IN	Maharashtra	1727692	Asia/Kolkata
+Phoenix	East Phoenix|Feniks|Fenikso|Finiks|Finiksa|Finiksas|Finiksos|Foinix|Hellings Mill|Hoozdoh|Mill City|Peniki|Phenix|Phoeniks|Pumpkinsville|Salt River|Smith Station|Smith Station Phenix|Smiths Station|凤凰城|鳳凰城	33.448	-112.074	US	Arizona	1650070	America/Phoenix
+Erbil	Arbeel|Arbela|Arbil|Arvila|Ehrbil'|Ermpil|Hawler|Hewler|Irbil|Viloati Arbil|Ərbil|アルビール県|埃爾比勒省	36.191	44.009	IQ	Arbil	1612700	Asia/Baghdad
+San Antonio	San Antonijus|San Antonio de Bejar|San Antoniyo|San-Antonia|Sanctus Antonius|圣安东尼奥|聖安東尼奧	29.424	-98.494	US	Texas	1526656	America/Chicago
+Khulna	Hulna|Kkhelna|Kkhulna|Kulna|Kulno|Xulna|库尔纳	22.81	89.564	BD	Khulna	1500689	Asia/Dhaka
+Nashik	Nasik|Nasikas|Nasiko|Naszik|纳西克	19.997	73.791	IN	Maharashtra	1486053	Asia/Kolkata
+Liuzhou	Lieu Chau|Linzhou|Liou-cou|Liu-chiang|Liu-chou|Liu-chou-shih|Liuchow|Liuchowfu|Ljuchzhou|Ljudzou|Ma-p'ing|Mapinghsien|柳州	24.324	109.407	CN	Guangxi	1436599	Asia/Shanghai
+Bozhou	Bac Chau|Bochzhou|Bok-ciu|Boxian|Po-cou|Po-hsien|Pochow|Pok-chiu-chhi|亳州	33.877	115.77	CN	Anhui	1409436	Asia/Shanghai
+Luoyang	Honan|Honanfu|Lac Duong|Lajan|Lo-yand|Lo-yang|Lo-yang-hsien|Lo-yang-shih|Lojan|Lojan shaary|Lojang|Lok-iong|Lok-iong-chhi|Louogian'nk|Luo-jang|Luojan|Luojangas|Luojango|河南府|洛阳|洛陽	34.673	112.437	CN	Henan	1390581	Asia/Shanghai
+Guankou	Liu-yang-hsien|Liujang|Liuyang|Liuyang Shi|关口|浏阳	28.159	113.627	CN	Hunan	1380000	Asia/Shanghai
+Milan	Lungsod ng Milano|Mailand|Mediolan|Mediolanum|Mila|Milaan|Milana|Milanas|Milano|Milanu|Milao|米蘭	45.464	9.19	IT	Lombardy	1371498	Europe/Rome
+Yangjiang	Chiang-ch'eng-chen|Duong Giang|Iong-gong|Iong-kang-chhi|Janczjan|Jang-tiang|Jiangcheng|Liang-yang|Yang-chiang|Yang-chiang-hsien|Yeungkong|Yeungkong-hsien|Yong-kong-su|阳江|陽江	21.856	111.963	CN	Guangdong	1292987	Asia/Shanghai
+Hiroshima	Chirosima|Hiroshima-shi|Hirosima|Hirosimo|Hiroszima|Hiroxima|Hiroxima - guang dao shi|Khiroshima|Khirosima|広島|廣島	34.4	132.45	JP	Hiroshima	1200754	Asia/Tokyo
+Prague	Praag|Prag|Praga|Pragae|Prago|Praha|布拉格	50.088	14.421	CZ	Praha	1165581	Europe/Prague
+Brussels	An Bhruiseil|Brasels|Breissel|Brisel|Brisele|Briuselis|Brjuksel|Brjusel'|Brjussel'|Brueksel|Bruessel|Bruesszel|Bruiseal|Bruksel|Bruksela|Brukseli|Brukselo|Brusehl'|Brusel|Brusela|Bruselas|Bruseles|Bruselj|Bruselo|Brussel|Brussele|Bruxel|Bruxelas|Bruxellae|Bruxelles|Brwsel|Bryssel|Bryusel|Bryxelles|Brüsszel|Citta di Bruxelles|City of Brussels|Kota Brusel|布魯塞爾|布鲁塞尔|比律悉	50.85	4.349	BE	Brussels Capital	1019022	Europe/Brussels
+Edmonton	Edmontona|Edmontonas|Edmontono|Edmundopolis|Edmuntun|Ehdmantan|Ehdmonton|Entmonton|埃德蒙顿	53.55	-113.469	CA	Alberta	1010899	America/Edmonton
+Fort Worth	Arx Vorthensis|Camp Worth|Fort Gouorth|Fort Uehrt|Fort Uert|Fort Uurt|Fort Vort|Fort-Owert|Fortverta|Fortvortas|Fortvorto|Ft Worth|沃思堡	32.725	-97.321	US	Texas	1008106	America/Chicago
+Yueyang	Juee-jang|Juehjan|Juejang|Ngok-yong-su|Nhac Duong|Yochau|Yochow|Youchou|Youchow|岳阳|岳陽	29.375	113.095	CN	Hunan	991465	Asia/Shanghai
+Chiba	Chiba-shi|Ciba|Tiba|千葉	35.6	140.117	JP	Chiba	979768	Asia/Tokyo
+Pingdingshan	Bing-ding-sang|Binh GJinh Son|Bình Đỉnh Sơn|Chu-ko-chen|Chu-ko-miao|P'ing-ting-shan|P'ing-ting-shan-shih|Pching-ting-san|Peng-teng-san-chhi|Pindinshan|Pingdingsano|Pingdingsjan|Tekshi choqqiliq tagh shehiri|平頂山|平顶山	33.731	113.316	CN	Henan	979130	Asia/Shanghai
+Linfen	Lam Phan|Lim-hun-chhi|Lin'fehn'|Lin'fyn'|Lin-fen-hsien|Linfen Shi|Ling-hung|Pingyang|Pingyangfu|Saratsi|Yaodu Qu|临汾|尧都|平阳|平阳府|臨汾	36.089	111.519	CN	Shanxi	959198	Asia/Shanghai
+Enugu	Ehnugu|Enuga|Enugwu|埃努古	6.441	7.499	NG	Enugu	950000	Africa/Lagos
+Eskişehir	Dorylaeum|Ehskishehkhir|Ehskishekhir|Eski Shahr|Eski Shehir|Eski shehr|Eski-chehir|Eskischehir|Eskisechir|Eskisechiras|Eskiseher|Eskisehira|Eskisheher|Eskishekhir|埃斯基谢希尔	39.777	30.521	TR	Eskisehir	921630	Europe/Istanbul
+São Luís	Maranham|Maranhao|San Luis|San Luisas|Sao Louis|Sao Luis do Maranhao|Sao Luiz|Sao Luiz de Maranhao|Sao Luiz do Maranhao|Saun Luis|圣路易斯	-2.53	-44.303	BR	Maranhao	917237	America/Fortaleza
+Naples	Napels|Napoles|Napoli|Napolo|Napols|Napoly|Nappoli|Napul|Napule|Napuli|Napulj|Neapal'|Neapel|Neapelj|Neapol|Neapole|Neapolis|Noapels|Nàpułi|Parthenope|那不勒斯	40.852	14.268	IT	Campania	909048	Europe/Rome
+Blantyre	Blantair|Blantairas|Blantajer|Blantajr|Blantajur|Blantire|Blantjiro|Blantyre-Limbe|Kapeni|布兰太尔	-15.785	35.009	MW	Southern Region	902588	Africa/Blantyre
+Donetsk	Aleksandrovka|Daneck|Dinec'k|Dinec'ke|Dinetsk|Dinetske|Donbas City|Donbas-siti|Donec'k|Donec'ke|Doneck osh|Donecka|Doneckas|Donecko|Donesk|Donetk|Donetsk i Ukraina|Donetske|Donezk|Donieck|Donietsk|Donjeck|Fornaces|Gorod milliona roz|Hughesovka|Iuziv|Iuzivka|Iuzov|Iuzove|Iuzovka|Jusow|Jusowka|Juziv|Juzivka|Juzove|Juzovka|Kalgorod|Kalhorod|Kalok|Misto mil'jona trojand|Misto miliona troiand|Misto milyona troyand|Ntonetsk|Oleksandrivka|Shakhtars'ka stolicja|Shakhtarska stolytsia|Shakhtarska stolytsya|Solov'ianenkove|Solov'janenkove|Solov'yanenkove|Stalin|Staline|Stalino|Yuziv|Yuzov|Yuzove|Yuzovka|Yuzovo|頓涅茨克	48.023	37.802	UA	Donetsk	901645	Europe/Kyiv
+Qom	Dakbayan sa Qom|Ghom|Homo|Kom|Kum|Kum shaary|Kumas|Qum|库姆	34.64	50.876	IR	Qom	900000	Asia/Tehran
+Zaozhuang	Cao-cuang|Cho-chng-chhi|Co-cong|Czaochzhuan|I-hsien|Tao Trang|Tsao-chuang|Tsao-chuang-shih|Tsaochwang|Tssaochwang|枣庄|棗荘|棗莊	34.865	117.554	CN	Shandong	899753	Asia/Shanghai
+Ulan Bator	Da Hueryee|Da Hüryee|Da Khure|Da-Kure|K'u-lun|Orgoo|Oulan Mpator|Oulan-Bator|Ourga|Ula Bator|Ulaan Baatar|Ulaan Baatar Hoto|Ulaanbaataro|Ulaanbaator|Ulaanbaator hota|Ulaanbaatur|Ulan Bator Hoto|Ulan Batoras|Ulan Batur|Ulan-Bator Khoto|Ulanbatar|Uranbatoru|Urga|Uruga|Ułan Bator|乌兰巴托|库伦|库倫	47.908	106.883	MN	Ulaanbaatar	844818	Asia/Ulaanbaatar
+Bouaké	Buake|Bvake|Bwake|布瓦凯	7.694	-5.03	CI	Vallee du Bandama	832371	Africa/Abidjan
+Hermosillo	Ehrmosil'o|Ermosijo|Ermosil'o|Germosil'o|Hermosiljas|Pitic|埃莫西约	29.089	-110.967	MX	Sonora	812229	America/Hermosillo
+Culiacán	Colhuahcan Rosales|Cuilacan|Culiacan Rosales|Culiacana|Kul'jakan|Kuliakan|Kulijakan|Kuljakanas|Kulyakan|库利亚坎	24.802	-107.394	MX	Sinaloa	808416	America/Mazatlan
+San Pedro Sula	San Pedro|San Pedro Zollan|San-Pedra-Sula|圣佩德罗苏拉	15.506	-88.026	HN	Cortes	801259	America/Tegucigalpa
+Vinh	Vin|Vinis|荣市	18.673	105.692	VN	Nghe An	790000	Asia/Bangkok
+Cúcuta	Kukuta|San Jose de Cucuta|San Jose de Guacimal|库库塔	7.907	-72.505	CO	Norte de Santander	777106	America/Bogota
+Xuancheng	Hsuan-ch'eng|Hsuan-ch'eng-hsien|Ning-kuo|Ningkwo|Ningkwofu|Suancheng|Suancheng-hsien|Xuanzhou|宣城	30.953	118.755	CN	Anhui	774332	Asia/Shanghai
+Bujumbura	Boujoumboura|Budzumbura|Bujumburo|Buyumbura|Buzhumbura|Buzumbura|Mpouzoumpoura|Usumbura|布松布拉|布琼布拉	-3.382	29.361	BI		769317	Africa/Bujumbura
+Erzurum	Ard-ar-Rum|Arzan-ar-Rum|Arzirum|Carana|Ehrzorum|Ehrzurum|Erserum|Erzeroum|Erzerum|Erzirom|Erzirum|Erzuruma|Erzurumas|Kalikala|Karin|Theodosiopolis|Theodosioupoli|Ərzurum|埃尔祖鲁姆	39.909	41.277	TR	Erzurum	767848	Europe/Istanbul
+Shizuishan	石嘴山	38.981	106.389	CN	Ningxia	739400	Asia/Shanghai
+Deyang	Daik-iong|Dehjan|Deyan|GJuc Duong|Te-jang|Te-yang|Te-yang-hsien|Tehyang|Tehyang-hsien|Tek-iong-chhi|Đức Dương|徳陽|德阳|德陽	31.13	104.382	CN	Sichuan	735070	Asia/Shanghai
+Yangquan	Duong Tuyen|Iong-choan-chhi|Iong-ciong|Jancjuan|Jang-cchuean|Jang-čchüan|Jangcuen|Yang-ch'uan|Yang-ch'uan-chan|Yang-ch'uan-shih|Yangquan Shi|阳泉|陽泉	37.858	113.563	CN	Shanxi	731228	Asia/Shanghai
+San Luis Potosí	Altepetl San Luis Potosi|San Louis Potosi|San Luis|San Luis Potosi City|San-Luis-Patasi|圣路易斯波托西	22.152	-100.971	MX	San Luis Potosi	722772	America/Monterrey
+Subang Jaya	Subang Dzhaja|梳邦|梳邦再也	3.044	101.581	MY	Selangor	708296	Asia/Kuala_Lumpur
+Adachi	Adachi City|足立	35.763	139.808	JP	Tokyo	695043	Asia/Tokyo
+Nashville	French Lick|Nachville|Nasburgum|Nashboro|Nashborough|Nashfile|Nashvil|Nashvill|Nashville-Davidson|Nashwil|Nasvelis|Nasvil|Nasvila|Nasvilo|Nehshvill|Neshvil|Neshvill|Nesvil|Nesvilis|Nesvill|納殊維爾|纳什维尔	36.166	-86.784	US	Tennessee	689447	America/Chicago
+Huangshi	Chuang-s|Hoang Thach|Huan-shi|Huan-shih|Huang-shih|Huang-shih-shih|Huangshi Shi|Huangsi|Huangsji|Hwangshih|Khuangshi|Khuanshi|Khuanshu|Ng-chioh-chhi|Shi hui yao|Shi-hu-yao|Shihhweiyao|Shihpao|Shikhoyya|Uong-sioh|黃石|黄石	30.247	115.048	CN	Hubei	688090	Asia/Shanghai
+Dezhou	Daik-ciu|Dedzou|Degou|Dehchzhou|Detsjou|GJuc Chau|Te-chou|Te-chou-shih|Te-cou|Te-hsien|Techow|Teh-hsien|Tehchow|Tehetsouen|Tek-chiu-chhi|Đức Châu|徳州|德州	37.447	116.367	CN	Shandong	679535	Asia/Shanghai
+Bulawayo	Bulavajas|Bulavajo|Bulavejo|布拉瓦约	-20.15	28.583	ZW	Bulawayo	665952	Africa/Harare
+Brampton	Bramptonas|Bramptono|Bramptun|布兰普顿	43.683	-79.766	CA	Ontario	656480	America/Toronto
+Macau	Aomen|Aomin'|Au-mun|Aumwnz|Aumyn|Cidade de Macau|Cidade do Santo Nome de Deus de Macau|Ma Cao|Macaum|Makaa|Makaaw|Makao|Makaou|Makau|Makaw|Makawo|Makee|O-muong|澳門|澳门	22.201	113.546	MO	Macau	649335	Asia/Macau
+Gold Coast	City of Gold Coast|Costa Dorada|Gold|Gold Koust|黃金海岸|黄金海岸	-28	153.431	AU	Queensland	640778	Australia/Brisbane
+Cuiabá	Culaba|Cuyaba|Kouiampa|Kujaba|Kuyaba|Vila Real do Senhor Bom Jesus de Cuiaba|库亚巴	-15.596	-56.097	BR	Mato Grosso	618124	America/Cuiaba
+Essen	Asnithi|Assindia|Ehsehn|Ehssen|Esen|Esenas|Esene|Eseno|Esse|埃森	51.457	7.012	DE	North Rhine-Westphalia	593085	Europe/Berlin
+Zhangzhou	Cang-cou|Chang-chou|Chang-chou-shih|Changchow|Changchowfu|Chiang-chiu-chhi|Chong-chu-su|Chuong Chau|Chzhanchzhou|Ciong-ciu|Dzangdzou|Dzhandzhou|Gangou|Jyangju shehiri|Lung-ch'i|Lung-ch'i-hsien-ch'eng|Lungki|Lunki|Zhangtsjou|ショウ州|漳州	24.513	117.656	CN	Fujian	589831	Asia/Shanghai
+Bucaramanga	Bucaramango|Bukaramanga|布卡拉曼加	7.125	-73.119	CO	Santander	581130	America/Bogota
+Shihezi	Shih-ho-tzu|Shih-yen-tzu|Shihezi Xiang|Shikhedze|Shikhedzy|Shikhehczy|Shixenze|石河子	44.302	86.037	CN	Xinjiang	572772	Asia/Urumqi
+Nakuru	纳库鲁	-0.307	36.072	KE		570674	Africa/Nairobi
+Bloemfontein	Blumfantehjn|Blumfonteina|Blumfonteinas|Blumfontejn|Blumfontejno|Blumfonteyn|EBloemfontein|IBloemfontein|Mangaung|Mploumphontein|布隆方丹	-29.121	26.214	ZA	Orange Free State	556637	Africa/Johannesburg
+Santiago de Cuba	Kubos Santjagas|Sant'jago-de-Kuba|Sant'jago-de-Kubae|Santiago|Santiago de Kubo|Santiago di Cuba|Santiago nte Kouva|Santijago de Kuba|Santjaga-deh-Kuba|Santyago de Kuba|Santyaqo de Kuba|圣地亚哥-德古巴	20.023	-75.822	CU	Santiago de Cuba	555865	America/Havana
+Jiamusi	Ch'a-mu-ssu|Chia-mu-ssu|Chia-mu-ssu-shih|Chieh-mu-ssu|Czjamusy|Dziamusi|Ga-muk-su|Giai Moc Tu|Gjamusi|Hua-ch'uan-hsien|Hua-chuan|Hwachwan|Jiamusi Shi|Ka-bok-su-chhi|Kiamusas|Kiamusze|Tia-mu-s'|ジャムス|佳木斯	46.797	130.311	CN	Heilongjiang	549549	Asia/Shanghai
+Korla	K'o-erh-lo|K'u-erh-le|K'u-erh-lo|K'u-erh-lo-chen|K'u-erh-lo-hsien|K'u-erh-lo-she-chih-chu|Khorol khot|Koria|Korla Shi|Kourla|Ku'erle|Ku'erle Shi|Kuerhlei|Kuerhli|Kuriya|Kurla|Kurlya|Sayibage|コルラ|库尔勒|萨依巴格	41.761	86.152	CN	Xinjiang	549324	Asia/Urumqi
+San Miguel de Tucumán	San Migel De Tukuman|San Minkel nte Toukouman|San-Migel'-deh-Tukuman|Sanctus Michael Tucumanensis|Tucuman|Tukuman|Tukumanas|圣米格尔-德图库曼	-26.816	-65.211	AR	Tucuman	548866	America/Argentina/Tucuman
+Kuantan	Koan-tan-su|Kuala Kuantan|Kuala Kuatan|关丹	3.808	103.326	MY	Pahang	548014	Asia/Kuala_Lumpur
+Pingdu	P'ing-tu|P'ing-tu-hsien|Pindu|平度	36.784	119.946	CN	Shandong	542234	Asia/Shanghai
+Erode	Brod|Irodu|Periyar|埃罗德	11.343	77.727	IN	Tamil Nadu	521891	Asia/Kolkata
+Guangyuan	Guangjuen|Guanujuan'|Guong-nguong|Jialing|Kong-goan-chhi|Kuan-yuan|Kuang-juean|Kuang-jüan|Kuang-yuan|Kuang-yuan-hsien|Kwangyuan|Kwangyuanhsien|Quang Nguyen|广元|広元|廣元	32.442	105.823	CN	Sichuan	516424	Asia/Shanghai
+Buda	Akouinkon|Altofen|Boeda|Budim|Budin|Ofen|布达	47.5	19.033	HU	Budapest	510108	Europe/Budapest
+Pingliang	Bing-liong|Binh Luong|P'ing-liang-hsien|P'ing-liang-shih|Pching-liang|Peng-liang-chhi|Pilian|Pingliang Shi|Pinljan|Pinlyan|平凉|平涼	35.539	106.686	CN	Gansu	504848	Asia/Shanghai
+Bristol	Bricgstōƿ|Briosto|Bristo|Bristole|Bristolis|Bristolium|Bristolo|Briston|Bristul|Bristullu|Brystal'|Bryste|布里斯托尔	51.455	-2.597	GB	England	479024	Europe/London
+Taoyuan	GJao Vien|Taojuan|Taoyuan City|Taoyuan District|Taoyuan Qu|Đào Viên|桃園	24.994	121.297	TW	Taiwan	475798	Asia/Taipei
+Eldoret	Ehldoret|Eldoretas|Olderet|Olteret|埃爾多雷特	0.52	35.27	KE	Uasin Gishu	475716	Africa/Nairobi
+Heyuan	Che-juean|Che-jüan|Ha Nguyen|Ho-goan-chhi|Ho-ngien-su|Ho-yuan|Ho-yuan-hsien|Hoyun|Hoyunhsien|Khehjuan'|O-nguong|Yuancheng|河源	23.733	114.683	CN	Guangdong	463907	Asia/Shanghai
+Huangshan	Chuang-san|Hoang Son|Huangshan City|Huangshan Shi|Khuanshan'|T'un-ch'i|T'un-ch'i-chen|T'un-ch'i-shih|T'un-hsi|Tun'si|Tunki|Tunqi|Tunxi|Tunxi Qu|Uong-sang|屯溪|黃山|黄山	29.711	118.312	CN	Anhui	460786	Asia/Shanghai
+Kursk	Koersk|Koursk|Kurskas|库尔斯克|庫爾斯克	51.727	36.185	RU	Kursk	448733	Europe/Moscow
+Elazığ	Ehlazyg|Ehljazyg|Elazig|Elazii|Elaziz|Elaztig|Elazug|Elazıı|Eleziz|Eliazihas|Eljazg|Eljazig|Elâzız|Mezreh|Nor Kharpert|Xarberd|埃拉泽	38.674	39.223	TR	Elazig	443363	Europe/Istanbul
+Jiuquan	Chiu-ch'uan|Chiu-ch'uan-hsien|Chiu-ch'uan-shih|Chiu-choan-chhi|Ciu-ciong|Czjucjuan'|Gan'sju|Jiuquan Shi|Kiuchoan|Kiuchuan|Kiuchuan-hsien|Su-chou|Suchow|Suchzhou|Suzhou|Tiou-cchuean|Tsin-tsuan-tsiun|Tuu Tuyen|Zhjuchuan'|Ťiou-čchüan|肃州|酒泉	39.743	98.517	CN	Gansu	428346	Asia/Shanghai
+Wong Tai Sin	黃大仙|黄大仙	22.35	114.183	HK	Wong Tai Sin	425235	Asia/Hong_Kong
+Bratislava	An Bhrataslaiv|Baratislawa|Bracislava|Bratislav|Bratislava osh|Bratislavae|Bratislavo|Bratislawa|Bratisllava|Bratisława|Bratyslawa|Bratysława|Mpratislaba|Posonium|Pozsony|Presbourg|Presburg|Presporok|Prespurk|Pressburg|Preszburg|Preßburg|布拉迪斯拉发|布拉迪斯拉發	48.148	17.107	SK	Bratislavsky	423737	Europe/Bratislava
+San Juan	Caparra|Ciudad de Puerto Rico|Portorico|Prico|Puerto Rico|Saint Iuan|Saint John de Porto Rico|Sainte Jean de Porto-rico|San Chouan|San Chuanas|San Huan|San Ian de Porto Rico|San Ioanni|San Jean de Portorico|San Juan Batista de Puerto Rico|San Juan Bautistade de Puerto Rico|San Juan de Puerto Rico|San Khuan|San Xoan|San Xuan|San-Juano|Sanhuana|The City of Saint John|Ville de Porto-Rico|Ville de Sainte Jean de Porto Rico|圣胡安	18.466	-66.106	PR	San Juan	418140	America/Puerto_Rico
+Bunia	Bunija|Bunya|布尼亞	1.559	30.252	CD	Eastern Province	399282	Africa/Lubumbashi
+Brno	Berno|Brno osh|Bruenn|Bruna|Brunn|Burno|Mprno|布爾諾	49.195	16.608	CZ	South Moravian	379466	Europe/Prague
+Xuanhua	Ch'ang-chia-k'ou-shih|Hsuan-hua|Hsuan-hua-ch'eng|Hsuan-hua-hsien|Hsuan-hua-shih|Suanhwa|Zhangjiakou Shi Xuanhua Qu|宣化|张家口市宣化	40.612	115.065	CN	Hebei	373422	Asia/Shanghai
+Huanggang	Chuang-kang|Hoang Cuong|Huanggang Shi|Hwang Chau|Hwang Chow|Khuangan|Khuangang|Ng-kng-chhi|Uong-gong|Wangchau|Wangchou|黃岡|黄冈|黄岡	30.451	114.87	CN	Hubei	366769	Asia/Shanghai
+Bradford	Bradanford|Bradfordas|Brantfornt|Bredford|Bredforda|Brehdfard|Brehdford|巴拉福特|布拉德福德	53.794	-1.752	GB	England	366187	Europe/London
+Blumenau	布盧梅瑙	-26.919	-49.066	BR	Santa Catarina	361261	America/Sao_Paulo
+Brahmapur	Berhampore|Berhampur|Berkhampur|Brahmapuramu|Brahmapuras|Bramapur|Ganjam|布拉赫马普尔	19.312	84.793	IN	Odisha	356598	Asia/Kolkata
+Fengshan	Feng-san|Feng-shan-chieh|Fengsanas|Fongshan|Fongshan District|Fung-san-khi|Kao-hsiung|Kao-hsiung-hsien|Phuong Son|鳳山	22.627	120.361	TW	Taiwan	356463	Asia/Taipei
+Brest	Beras'ce|Berestja|Brehst|Bressicia|Brest Litovsk|Brest i Kviterussland|Brest nad Bugem|Brest-Litowsk|Bresta|Brestas|Bresto|Breszt|Brzesc|Brzesc nad Bugiem|Brzesc-Litewsk|Brzesc-Litewski|Byeras'tsye|布列斯特	52.109	23.717	BY	Brest	347138	Europe/Minsk
+Coventry	Coventria|Koventri|Koventrija|Koventrio|Koventris|Koventry|Kovuntri|考文垂	52.407	-1.512	GB	England	345324	Europe/London
+Qitaihe	Ch'i-ho-ho|Ch'i-t'ai-ho|Taihe|Taihecun|七台河|太和|太河	45.768	130.995	CN	Heilongjiang	345033	Asia/Shanghai
+Shiqi	Chung-shan|Chung-shan-ku-chih|Heungschan|Heungshan|Hsiang-shan|Shekki|Shih-ch'i|Shih-ch'i-chen|Shiqi Jiedao|Shiqizhen|Zhongshan|石岐	22.517	113.385	CN	Guangdong	342306	Asia/Shanghai
+Kukatpally	Kukatpalle|Kukatpalli|库卡特帕尔莱|庫卡特帕爾萊	17.485	78.414	IN	Telangana	341709	Asia/Kolkata
+Hechi	河池	24.693	108.084	CN	Guangxi	330131	Asia/Shanghai
+Wŏnsan	Gensan|Genzan|Genzan Hu|Onsan|Vonsan|Vonsanas|Wensen|Yuenchan|Yuensan|元山	39.153	127.444	KP	Kangwon-do	329207	Asia/Pyongyang
+Espoo	Ehspoo|Esbo|Espo|埃斯波	60.205	24.652	FI	Uusimaa	323910	Europe/Helsinki
+Tsuen Wan	Ch'uan-wan|Tsun Wan|Tsun Wan Wai|荃灣	22.371	114.113	HK		318916	Asia/Hong_Kong
+Naha	Nafa|Naha-shi|Nakha|Nawa|那覇|那霸	26.213	127.679	JP	Okinawa	317625	Asia/Tokyo
+Denizli	Dehnizli|Denisli|Denislu|Denizlis|Denizlu|Ntenizli|代尼茲利	37.774	29.087	TR	Denizli	313238	Europe/Istanbul
+Vologda	Bologda|Volagda|Vologd|Vologdae|Vologdo|Wologda|Wołogda|沃洛格达	59.224	39.884	RU	Vologda	312420	Europe/Moscow
+Santa Ana	Santanna|圣安娜	33.746	-117.868	US	California	310227	America/Los_Angeles
+Kurgan	Curgan|Koergan|Kourgan|Kurgan Pervyy|Kurgan i Kurgan oblast|Kurgana|Kurganas|Kurgano|Kurgon|Kurqan|库尔干	55.449	65.343	RU	Kurgan	309285	Asia/Yekaterinburg
+Saint Paul	City of Saint Paul|Imnizha ska|Saint Pol|San Pablo|Sejnt Pol|Sent Pol|Sent Polas|Sent Pols|Sentpola|Sint Pol|Sint-Paul|St. Paul|Urbs Sancti Pauli de Minnesota|圣保罗	44.944	-93.093	US	Minnesota	303176	America/Chicago
+San Pablo	San Pablas|San Pablo City|San Pamplo|圣巴勃罗|聖巴勃羅	14.068	121.326	PH	Calabarzon	300166	Asia/Manila
+Yangshuo	Jansho|Yang-shuo-chen|Yang-shuo-hsien|Yangso|Yangso-hsien|阳朔	24.781	110.49	CN	Guangxi	300000	Asia/Shanghai
+Bahía Blanca	Bahija Blanka|Baija Blanka|Baija-Blankae|Bajja-Blanka|布兰卡港	-38.718	-62.265	AR	Buenos Aires	299101	America/Argentina/Buenos_Aires
+Kaunas	Caunas|Couna|Kaounas|Kauen|Kauna|Kauno|Kauns|Kawnas|Kovno|Kowno|Palemonas|考那斯	54.902	23.909	LT	Kauno apskritis	289380	Europe/Vilnius
+Meads	米茲	38.413	-82.709	US	Kentucky	288649	America/New_York
+Dengzhou	Dengxian|Huazhou|Teng|Teng-hsien|花洲|邓州	32.683	112.089	CN	Henan	285032	Asia/Shanghai
+Brighton	Braiton|Braitona|Braitonas|Brajtan|Brajton|Brajtono|Brajtun|Brightonia|布赖顿|白禮頓	50.828	-0.139	GB	England	283870	Europe/London
+Qibao	Ch'i-pao|Ch'i-pao-chen|七宝	31.153	121.357	CN	Shanghai	283352	Asia/Shanghai
+Bukhara	Alt-Buchara|Bochara|Bokhara|Bouchara|Boukhara|Bucara|Buchara|Buhar|Buhara|Buharo|Buhhaara|Bujara|Bukhaara|Bukhar|Bukhoro|Buxara|Buxoro|Staraya Bukhara|布哈拉	39.77	64.431	UZ	Bukhara	280187	Asia/Samarkand
+Volta Redonda	V Redonda|Volta-Rehdonda|沃尔塔雷东达	-22.523	-44.104	BR	Rio de Janeiro	279898	America/Sao_Paulo
+St. Louis	City of Saint Louis|Lacledes Village|Mound City|Pain Court|Pancore|Saint Lewis|Saint Louis|Saint Louis City|San Luis|Sankta Luiso|Sejnt Luis|Sent Loisos|Sent Luis|Sent Luisas|Sentluisa|Sint-Louis|Urbs Sancti Ludovici|圣路易斯	38.627	-90.198	US	Missouri	279695	America/Chicago
+Quảng Ngãi	Kang Ngei|Kong-ngi-su|Kuang Ngaj|Kvang Ngaj|Kwang Ngai|Thanh pho Quang Ngai|Vilojati Kuang Ngaj|廣義	15.12	108.792	VN	Quang Ngai	278496	Asia/Ho_Chi_Minh
+Deir ez-Zor	Azaura|Dair az-Zaur|Dajr az-Zaur|Dajr ez Zaur|Dajr-ehz-Zaur|Dayr al-Zawr|Dayr al-Zor|Dayr az Zawr|Dayr az Zur|Dayr uz-Zur|Dehjr-ehz-Zor|Deir Azzor|Deir Zzor|Deir al-Zor|Deir al-Zour|Deir el-Zor|Deir ez Zoar|Deir ez Zoras|Deir-es-Sor|Dejr ez-Zor|Dejr-ehz-Zor|Der Ezzor|Der Zor|Derezor|Deyr-el-Zor|Deyrez-Zor|Deyrizor|Nteir al-Zor|代尔祖尔	35.336	40.141	SY	Deir ez-Zor	271800	Asia/Damascus
+São José	San-Zhoze|圣若泽	-27.615	-48.627	BR	Santa Catarina	270299	America/Sao_Paulo
+Mirpur Khas	米爾布爾哈斯	25.528	69.013	PK	Sindh	267833	Asia/Karachi
+Tokushima	Tokushima - de dao shi|Tokushima-shi|Tokusima|徳島	34.067	134.567	JP	Tokushima	267345	Asia/Tokyo
+Hà Tĩnh	Ha Thin|Ha Tin|Ho-tshin-su|Kha Tin|Thanh Sen|河靜	18.343	105.906	VN	Ha Tinh	266321	Asia/Bangkok
+Jining	Chi-ning|Chi-ning-hsien|Chi-ning-shih|Czinin|Jining Qu|P'ing-ti-ch'uan|P'ing-ti-ch'uan-chen|Tsining|Tszinin|平地泉|集宁	41.028	113.106	CN	Inner Mongolia	258757	Asia/Shanghai
+Hiratsuka	Hiracuka|Hiratuka|Hiratuka-chhi|Khiracuka|平塚	35.328	139.337	JP	Kanagawa	258422	Asia/Tokyo
+San Salvador de Jujuy	Jujuy|Khukhuj|San Sal'vador de Khukhuj|San Sal'vador de Zhuzhuj|San Salvador de Chuchujus|San Salvador de Xuxuy|San-Sal'vador-deh-Zhuzhuj|Sanctus Salvator Soteriae|圣萨尔瓦多-德胡胡伊	-24.193	-65.293	AR	Jujuy	257970	America/Argentina/Jujuy
+Nada	Chan-hsien|Danxian|Danzhou|Danzhou Shi|Na-ta|Na-ta-chen|Na-ta-shih|Nada Zhen|Nodoa|Tan-hsien|儋州|那大	19.521	109.579	CN	Hainan	256652	Asia/Shanghai
+Bratsk	Brack|Bratska|Bratskas|布拉茨克	56.133	101.614	RU	Irkutsk	256600	Asia/Irkutsk
+Milton Keynes	Middeltūn þǣra de Cahaignes|Milton Keinsas|Milton Kins|Milton-Kinz|米尔顿凯恩斯	52.042	-0.756	GB	England	256385	Europe/London
+Saint-Louis	Ndar|SanLuis|Sen Lui|Sen Luji|Senegalyn Sen-Lui|St-Louis|圣路易	16.018	-16.49	SN	Saint-Louis	254171	Africa/Dakar
+Santiago del Estero	Ciudad de Santiago del Estero|Provincia de Santiago del Estero|Sanctus Iacobus ad Uligines|Sant'jago-del'-Ehstero|Sant'jago-del'-Estero|Santijago del Estero|Santjaga-dehl'-Ehstehra|Santjago del Esteras|圣地亚哥-德尔埃斯特罗	-27.8	-64.263	AR	Santiago del Estero	252192	America/Argentina/Cordoba
+San Fernando	Dakbayan sa San Fernando|Kota San Fernando|Lungsod ng San Fernando|San Fernando City|San Fernando Lakanbalen|Santo Rosario|Siyudad na San Fernando|Urbs Sancti Ferdinandi|圣费尔南多	15.034	120.684	PH	Central Luzon	251248	Asia/Manila
+Santa Clara	Santa Klara|Santa-Klaro|圣克拉拉	22.407	-79.966	CU	Villa Clara	250512	America/Havana
+Shijie	Shijie Zhen|石碣	23.095	113.792	CN	Guangdong	246960	Asia/Shanghai
+Vanderbijlpark	Fanderbajpark|Fanderbejlpark|范德拜爾帕克	-26.712	27.838	ZA	Gauteng	246754	Africa/Johannesburg
+Bago	Bagas|Begu|Pegou|Pegu|勃固	17.335	96.481	MM	Bago	244376	Asia/Yangon
+Buenaventura	Buehnaventura|布埃納文圖拉	3.88	-77.031	CO	Valle del Cauca	240387	America/Bogota
+Pathein	Basejn|Bassein|Bassejn|Pantejn|Patein|Patejn|Patheinas|Puthein|勃生	16.779	94.732	MM	Ayeyarwady	237089	Asia/Yangon
+Eindhoven	Aintchofen|Ajndkhoven|Ajntoven|Ehjndkhoven|Ehjndkhoven khot|Eindhove|Eindhovena|Eindhovenas|Eindhoveno|Eindovia|Ejndgoven|Eyndhoven|埃因霍温|燕豪芬	51.441	5.478	NL	North Brabant	235691	Europe/Amsterdam
+Elche	Ehl'ch|Ehl'che|Elce|Elch|Elig|Elx|Illici|埃爾切	38.262	-0.701	ES	Valencia	234765	Europe/Madrid
+Quthbullapur	Qutubullapur|库特布尔拉普尔|庫特布爾拉普爾	17.501	78.458	IN	Telangana	225816	Asia/Kolkata
+Tacoma	Chebaulip|Commencement City|Puyallup|T'kope|T'kopt|Takoma|Takouma|塔科马|打金麻	47.253	-122.444	US	Washington	222906	America/Los_Angeles
+El Tigre	埃爾蒂格雷	8.889	-64.253	VE	Anzoategui	222450	America/Caracas
+Kanchipuram	Conjeeveram|Conjevaram|Conjeveram|Kancheepuram|Kanchi|Kanchipurami|Kancipuram|Kancipuramas|Kancsipuram|Kanjippuram|建志補羅|甘吉布勒姆|黃支	12.835	79.7	IN	Tamil Nadu	221715	Asia/Kolkata
+Dehiwala-Mount Lavinia	Dehivala-Galkissa|Dehivala-Maunt Lavinia|Dehivala-Maunt Lavinija|Dehiwala-Galkissa|Dekhivala-Maunt-Lavinija|Mount Lavania|Mount Lavina|Mount Lavinia|Mount Laviniya|Tehivalai-Kalkicai|代希瓦勒-芒特拉维尼	6.84	79.871	LK	Western	219827	Asia/Colombo
+Erfurt	Ehrfurt|Erfordia|Erfurtas|Erfurte|Erfurti|Erfurto|Erphourte|Erpisfurt|Jarobrod|埃尔福特	50.977	11.035	DE	Thuringia	218793	Europe/Berlin
+Eluru	Ehluru|Ellore|Elourou|Eluras|West Godavari|埃卢鲁|埃盧魯	16.713	81.104	IN	Andhra Pradesh	218020	Asia/Kolkata
+Kure	Kure-chhi|吳市|呉|呉市	34.232	132.567	JP	Hiroshima	214592	Asia/Tokyo
+Zitong	T'ung-nan|T'ung-nan-hsien|Tongnan Xian|Tunnan|Zitong Jiedao|梓潼|潼南	30.178	105.83	CN	Chongqing	212819	Asia/Shanghai
+Santa Cruz de Tenerife	Sancta Crux Nivariae|Santa Cruz|Santa Cruz Tenerifekoa|Santa Krouth nte Tenerife|Santa Krus de Tenerife|Santa Kruz de Tenerife|Santa-Krus-deh-Tehnehryfeh|Santakrusa de Tenerife|Tenerife|Tenerifes Santa Krusas|Teneriffa|圣克鲁斯-德特内里费	28.468	-16.255	ES	Canary Islands	211359	Atlantic/Canary
+Burgas	Boergas|Bourgas|Bournkas|Burgas khot|Burgasa|Burgasas|Burgaso|Burgasz|Burgaz|Burghaz|Burqas|Mpournkas|布爾加斯	42.507	27.469	BG	Burgas	210646	Europe/Sofia
+São Leopoldo	San-Leopoldu|圣利奥波尔杜	-29.76	-51.147	BR	Rio Grande do Sul	209229	America/Sao_Paulo
+Brescia	Bresha|Breshia|Bresia|Bressia|Brixia|布雷西亚	45.536	10.215	IT	Lombardy	200423	Europe/Rome
+Yuen Long San Hui	Yuan-lang-hsin-hsu|Yuanlang|Yuanlang Xinxu|Yuen Long|Yuen Long Market|Yuen Long Town|元朗|元朗新墟	22.433	114.033	HK		200000	Asia/Hong_Kong
+Yuen Long	Un Long|Un long hui|Yuan-lang-hsu|Yuanlang|Yuanlang Xu|Yuen Long Old Town|Yuen long kou hui|元朗|元朗墟	22.445	114.026	HK		200000	Asia/Hong_Kong
+Bulandshahr	Boulantsachr|Buelendsehr|Bulandsahr|Bulandsara|Bulandsaras|Bulandshakhr|Bulandshakhre|Bulandshar|Bülendşehr|布兰德舍赫尔|布蘭德斯哈赫爾|布蘭德舍赫爾	28.404	77.858	IN	Uttar Pradesh	198612	Asia/Kolkata
+Bhind	宾德|賓德	26.567	78.787	IN	Madhya Pradesh	197585	Asia/Kolkata
+Middelburg	Middelberg|米德爾堡	-25.775	29.465	ZA	Mpumalanga	196263	Africa/Johannesburg
+Alcalá de Henares	Al'kala-de-Ehnares|Al'kala-de-Enares|Al'kala-deh-Ehnarehs|Alkala de Henaresas|Alkala nte Enares|Compluto|Complutum|埃纳雷斯堡	40.482	-3.36	ES	Madrid	193751	Europe/Madrid
+Zhengding	Cheng-ting|Cheng-ting-ch'eng-kuan|Cheng-ting-hsien|Chengtingfu|Chzhendin|正定	38.145	114.566	CN	Hebei	193524	Asia/Shanghai
+Brownsville	Braunsvil|Braunsvila|Braunsvilis|Braunsvill|Fort Brown|Fort Taylor|布朗斯維爾	25.902	-97.497	US	Texas	186738	America/Chicago
+Changyuan	Changyuan Jiedao|Jung-ch'ang|Jung-ch'ang-hsien|Rongchang Xian|Yung-ch'ang|昌元|荣昌	29.405	105.588	CN	Chongqing	186653	Asia/Shanghai
+Yangcheng	Heyangcheng|Yangcheng Jiedao|合阳城|阳城	30	106.256	CN	Chongqing	186242	Asia/Shanghai
+Donostia / San Sebastián	Donosti|Donostia|Donostia San Sebasian|Donostia-San Sebastian|Donostio|La Bella Easo|Saint-Sebastien|San Sebastian|San-Sebast'jan|Sanse|Sant Sebastia|Sao Sebastiao|圣塞瓦斯提安	43.313	-1.975	ES	Basque Country	185357	Europe/Madrid
+Breda	Breda khot|Bredo|Brehda|Brenta|布雷达|布雷達	51.587	4.776	NL	North Brabant	184126	Europe/Amsterdam
+Fort Lauderdale	Fort Loderdeil|Fort Loderdeilas|Fort Loderdejl|Fort Lodurdejl|Fortloderdeila|Ft. Lauderdale|劳德代尔堡	26.122	-80.143	US	Florida	183146	America/New_York
+Sants-Montjuïc	District de Sants-Montjuic|Distrikt Sants-Montjuic|Distrito Sants-Montjuic|Distrito de Sants-Montjuic|Sants-Montjuic distritu|圣徒-蒙特惠奇	41.373	2.155	ES	Catalonia	183120	Europe/Madrid
+Edirne	Adrianapolis|Adrianopel|Adrianople|Adrianopoja|Adrianopol|Adrianopoli|Adrianopolis|Adrianoupoli|Adrianoupolis|Adrinople|Andrianoplin|Andrinople|Drinapoly|Drinopolje|Ederne|Edirnae|Edirnä|Edrene|Ehdirne|Ehdyrneh|Hadrianople|Hadrianopolis|Jedrene|Odrin|Ədirne|埃迪爾內	41.677	26.556	TR	Edirne	180002	Europe/Istanbul
+Bragança Paulista	Baraganca|Braganca|Bragansa-Paulista|布拉干薩-保利斯塔	-22.953	-46.544	BR	Sao Paulo	176811	America/Sao_Paulo
+Burgos	Bourgos|Burgas|Burgi|Burgosa|Burgosas|Burgoso|Burgus|Burqos|布尔戈斯	42.341	-3.702	ES	Castille and Leon	176418	Europe/Madrid
+Saint-Étienne	Armes-Ville|Canton-d'Armes|Commune-d'Armes|Libre-Ville|Lungsod ng Saint-Etienne|Saint-Etien|Sainte|Sanctus Stephanus de Furano|Sankta-Etjeno|Sankta-Stefano|Sant Esteve|Sant-Etieve|Sent Etien|Sent Etjen|Sent Etjenas|Sent-Ehc'en|Sent-Eht'en|Sent-Et'en|Sent-Etyen|Sentetjena|St Etienne|圣艾蒂安	45.434	4.39	FR	Loire	176280	Europe/Paris
+San Miguel de Allende	San Migel de Al'ende|San Migel de Aljende|San Miguel Allende|San Minkel nte Agiente|San-Migel'-deh-Al'endeh|圣米格尔-德阿连德|聖米格爾-德阿連德	20.915	-100.744	MX	Guanajuato	174615	America/Mexico_City
+Daule	道莱	-1.86	-79.977	EC	Guayas	173684	America/Guayaquil
+Warrington	Uorrington|Varingtono|Vorington|沃灵顿	53.393	-2.58	GB	England	172330	Europe/London
+Walsall	Owolsol|Uolsol|Uolsoll|Volslas|Volsol|Walhshalh|Wallsall|沃爾索爾	52.585	-1.984	GB	England	172141	Europe/London
+Yuen Long Kau Hui	Yuanlang Jiuxu|元朗墟|元朗旧墟|元朗舊墟	22.448	114.032	HK		169600	Asia/Hong_Kong
+Miass	Mias|Miasa|Miasas|Miassz|Mijas|米阿斯	55.046	60.108	RU	Chelyabinsk	167500	Asia/Yekaterinburg
+Kumbakonam	Kudanthai|库姆巴科纳姆	10.962	79.391	IN	Tamil Nadu	167155	Asia/Kolkata
+Elk Grove	Ehlk-Grov|Elk Grouv|埃爾克格羅夫	38.409	-121.372	US	California	166913	America/Los_Angeles
+Wan Chai	灣仔	22.281	114.173	HK	Wanchai	166695	Asia/Hong_Kong
+Pindamonhangaba	Pindamon'jangaba|平达莫尼扬加巴	-22.924	-45.462	BR	Sao Paulo	165428	America/Sao_Paulo
+Budaun	Badajun|Badaun|布道恩	28.038	79.127	IN	Uttar Pradesh	161555	Asia/Kolkata
+Koudougou	Kondougou|Kudugu|Kuduguo|库杜古	12.252	-2.367	BF	Centre-Ouest	160239	Africa/Ouagadougou
+Tuxtepec	Opstina San Juan Bautista Tuxtepec|San Juan Bautista|San Juan Bautista Tochtepec|San Juan Bautista Tuxtepec|San Juan Bautista Tuxtla|San Khuan Bautista Tustepek|San-Khvan-Bautista-Tustepek|Tustepekas|圣胡安包蒂斯塔图斯特佩克|聖胡安包蒂斯塔圖斯特佩克	18.088	-96.125	MX	Oaxaca	159452	America/Mexico_City
+Tochigi	Lungsod ng Tochigi|Totigi|Totigi-chhi|栃木	36.383	139.733	JP	Tochigi	159056	Asia/Tokyo
+Ereğli	Cybistra|Ehregli|Erakleia|Heraclea|Heraclea Minoa|Heracleia Minoa|Herakleia|Konyaereglisi|埃雷利	37.513	34.047	TR	Konya	156253	Europe/Istanbul
+Lyubertsy	Lioubertsy|Liubercai|Liuberti|Liubertsi|Liubertsy|Ljoebertsy|Ljuberci|Ljubercy|Ljubertso|Ljubertsy|Ljuberzy|Luberci|Lubertsi|Lubiercy|Lyubertsi|Lyubertsı|柳別爾齊	55.677	37.893	RU	Moskovskaya	154650	Europe/Moscow
+Miskolc	Bukkszentlaszlo|Mishkol'c|Mishkovec'|Miskolca|Miskolcas|Miskolcz|Miskole|Miskovec|Miszkolc|米什科尔茨	48.103	20.778	HU	Borsod-Abauj-Zemplen	154521	Europe/Budapest
+Nalgonda	纳尔戈恩达	17.054	79.267	IN	Telangana	154326	Asia/Kolkata
+Yangchun	Ch'un-ch'eng-chen|Chuncheng|Yang-ch'un-hsien|Yeungchun|阳春	22.167	111.783	CN	Guangdong	153547	Asia/Shanghai
+Wazirabad	Ouazirampant|Vazirabad|Vazirabadas|沃济拉巴德|沃濟拉巴德	32.443	74.12	PK	Punjab	152624	Asia/Karachi
+Escondido	Apex|Ehskandyda|Ehskondido|Eskondida|Eskondidas|Eskondido|Eskontinto|埃斯孔迪多	33.119	-117.086	US	California	151038	America/Los_Angeles
+Erzincan	Arzanjan|Aziris|Ehrzindzhan|Ehrzinzhan|Ersindjan|Ersingan|Ersingjan|Erzinca|Erzincam|Erzindjan|Erzindzan|Erzindzanas|Erzindzhan|Erzingan|Erzinjan|Erzinzhan|Erznka|Erzıngan|Ezirgan|Jerznka|Yerznka|Ərzincan|埃尔津詹	39.739	39.49	TR	Erzincan	150714	Europe/Istanbul
+Yonago	Jonagas|Jonago|Yonago-chhi|米子	35.433	133.333	JP	Tottori	148720	Asia/Tokyo
+El Limón	El Limonas|埃爾利蒙	10.306	-67.632	VE	Aragua	148247	America/Caracas
+Dundee	Dandi|Dandy|Dun De|Dun Deagh|Dundi|Ntanti|Taodunum|登地|邓迪	56.469	-2.975	GB	Scotland	148210	Europe/London
+Bridgeport	Bricport|Bridzhport|Bridzport|Bridzporta|Bridzportas|Brigporto|Brydzhpart|Newfield|Park City|Stratfield|布里奇波特	41.179	-73.189	US	Connecticut	147629	America/New_York
+Taozhou	Guangde|Kuang-te|Kuang-te-hsien|Kwangteh|Kwangteh-hsien|Kwangtenchow|Lang-kuang|Taozhou Zhen|广德|桃州	30.906	119.409	CN	Anhui	146610	Asia/Shanghai
+Blackburn	Blakbernas|Blakboern|Blakbörn|Blehkbern|Blekbern|Blekburn|布力般|布莱克本|布萊克本	53.75	-2.483	GB	England	146521	Europe/London
+Bukoba	Bukhoba|Bukobo|布科巴	-1.332	31.812	TZ	Kagera	144938	Africa/Dar_es_Salaam
+Brest	Brestia|Bresto|布雷斯特	48.39	-4.486	FR	Finistère	144899	Europe/Paris
+Ashikaga	Ashikaga - zu li shi|Asikaga|Asikaga-chhi|足利	36.333	139.45	JP	Tochigi	144746	Asia/Tokyo
+Navoiy	Kermene|Kermine|Nauaj|Nava|Navai|Navoi|Navojis|Navojo|Navoy|Nawayi|Nawayı|Nawoi|Nawoiy|Nazoy|Nevai|纳沃伊	40.084	65.379	UZ	Navoiy	144158	Asia/Samarkand
+Middlesbrough	Middlebrough|Middlesborough|Midlsbra|Midlsbro|Midulzbro|Mintlesmpro|米德爾斯伯勒	54.576	-1.235	GB	England	142707	Europe/London
+Brusque	Bruski|布吕斯克	-27.098	-48.913	BR	Santa Catarina	141385	America/Sao_Paulo
+Buea	Bueha|Bueja|布埃亞	4.153	9.242	CM	South-West Province	140533	Africa/Douala
+Ishinomaki	Ishinomachi|Isinomaki|Isinomaki-chhi|Isyinomaki|石卷|石巻	38.417	141.3	JP	Miyagi	140151	Asia/Tokyo
+Shinyanga	Schinjanga|Shin'janga|Sinjanga|欣延加	-3.664	33.421	TZ	Shinyanga	139727	Africa/Dar_es_Salaam
+Jieshi	Chieh-shih|Chieh-shih-ch'eng|Jieshi Zhen|Kitchioh|碣石	22.81	115.831	CN	Guangdong	137444	Asia/Shanghai
+Miramar	米拉馬爾	25.987	-80.232	US	Florida	137132	America/New_York
+St. Catharines	Sainte-Catharine|Sankta Katarino|Sent Katerinsas|Sent Ketrins|Sent-Katarins|Sent-Kataryns|Sent-Keterins|圣凯瑟琳斯	43.171	-79.243	CA	Ontario	136803	America/Toronto
+Tasek Glugor	Gelugor|Gelugor  Seberang Perai|Tasek Gelugor|Tasek Gelugur|打昔牛汝莪	5.48	100.498	MY	Penang	135786	Asia/Kuala_Lumpur
+Dayton	Cabintown|Dajtono|Dehjton|Deitonas|Dejton|Dejtun|Venice|代顿	39.759	-84.192	US	Ohio	135512	America/New_York
+San Nicolás de los Arroyos	San Nicolas|San Nikolas de los Arojos|San Nikolas de los Arojosas|San Nikolas de los Aroyos|San-Nikolas-de-los-Arrojos|圣尼古拉斯	-33.334	-60.211	AR	Buenos Aires	134217	America/Argentina/Buenos_Aires
+Warren	Gouoren|Oworen|Uarren|Uorehn|Uorren|Uorun|Voren|Vorena|Vorenas|Vorren|Warren i Michigan|沃伦|沃倫	42.49	-83.013	US	Michigan	134056	America/Detroit
+Milagro	Milagras|Milankro|San Francisco de Milagro|米拉格罗|米拉格羅	-2.134	-79.593	EC	Guayas	133508	America/Guayaquil
+Milton	Miltan|米尔顿	43.517	-79.883	CA	Ontario	132979	America/Toronto
+Midland	Midlend|Midway|米德蘭	31.997	-102.078	US	Texas	132524	America/Chicago
+Dimitrovgrad	Dimitrovgrad i Russland|Dimitrovgradas|Dimitrovqrad|Dimitrowgrad|Dzimitraugrad|Melekes|Melekess|Mitreen' osh|季米特洛夫格勒	54.214	49.618	RU	Ulyanovsk	132226	Europe/Ulyanovsk
+Zhalantun	Butha Qi|Cha-lan-tun|Chzhalan'tun'|Cjalanjtunj|Pu-t'e-ha-ch'i|Tsa-lan-t'un|Xinghua|Xinghua Jiedao|Ya-lu|Ya-lu-hsien|Zalantun|Zhalantun Shi|兴华|布特哈旗|扎兰屯	48.009	122.737	CN	Inner Mongolia	132224	Asia/Shanghai
+Hepo	Chieh-hsi|Ho-p'o|Ho-p'o-hsu|Jiexi|Khehpo|河婆	23.431	115.83	CN	Guangdong	131238	Asia/Shanghai
+Exeter	Caerwysg|Ehkseter|Ekseter|Eksetera|Ekseteris|Eksetero|Eksetur|Exanceaster|Exonia|Karesk|埃克塞特|雅息特	50.724	-3.528	GB	England	130709	Europe/London
+Zugló	Budapest XIV. keruelet|Budapest XIV. kerület|Budimpeshta XIV okrug|Lerchenfeld|Quan XIV|布达佩斯第十四	47.518	19.105	HU	Budapest	130000	Europe/Budapest
+Thousand Oaks	Tauzand Ouks|Tauzend-Ouks|Tauzund Ouks|千橡	34.171	-118.838	US	California	129339	America/Los_Angeles
+Koidu	Koidu Taunas|Koidu Town|Koidu-Sefadu|Koidutauna|Koidutown-Sefadu|Kointou|Kojdu-Sefadu|Kojdutaun-Sefadu|Koldu|Sefadu|科伊杜|考度	8.644	-10.971	SL	Eastern Province	128030	Africa/Freetown
+Elbląg	Ehl'bljong|Ehl'blong|El'bleng|El'blong|Elbing|Elbinga|Elbingas|Elblonga|Elmplon'nk|Elwing|Ilfingburg|埃爾布隆格	54.152	19.409	PL	Warmian-Masurian Voivodeship	127558	Europe/Warsaw
+Santa Clara	Santa Klara|圣克拉拉	37.354	-121.955	US	California	126215	America/Los_Angeles
+Watford	Uotford|Votford|Votfordas|沃特福德	51.655	-0.396	GB	England	125707	Europe/London
+New Mirpur City	Mirpur|米尔布尔	33.148	73.752	PK	Azad Kashmir	124352	Asia/Karachi
+Pinsk	Pinscum|Pinska|Pinskas|Pinszk|平斯克	52.122	26.067	BY	Brest	123283	Europe/Minsk
+Wolfsburg	Vol'fsburg|Volfsburgas|Volfsmpournk|Wolfsboerj|Wolfsbourg|Wolfsburgo|Wolfsbuurich|Wolfsbörj|Wulfsborg|沃尔夫斯堡	52.425	10.781	DE	Lower Saxony	123064	Europe/Berlin
+Brits	Britancy|布里茨	-25.635	27.78	ZA	North-West	122497	Africa/Johannesburg
+Ekibastuz	Ehkibastuz|Ekibastouz|Ekibastus|Ekibastuza|Ekibastuzas|Ekibastuzugol'|Energograd|Jekibastuz|Jekybastuz|埃基巴斯圖茲	51.724	75.323	KZ	Pavlodar	121470	Asia/Almaty
+Evansville	Ehvansvil|Ehvansvill|Evansvil|Evansvilis|埃文斯維爾	37.975	-87.556	US	Indiana	119943	America/Chicago
+Cheltenham	Celtnamas|Celtnamo|Chehltnehm|Cheltenam|Cheltenhamia|Cheltnem|Cheltnum|Tseltenam|切尔滕纳姆|切爾滕納姆|卓特咸|車頓咸	51.9	-2.08	GB	England	118836	Europe/London
+Nanbin	Nanbin Zhen|Shih-chu|Shih-chu-hsien|Shizhu Tujiazu Zizhixian|南宾|石柱土家族自治	29.999	108.109	CN	Chongqing	118597	Asia/Shanghai
+Brugge	Brige|Briuge|Briz|Brizh|Brjuge|Brjugge|Broegge|Brudje|Bruegge|Brugae|Brugeh|Bruges|Bruggy|Brugia|Brugo|Bruhhe|Brujas|Bruxas|Bruza|Brycg|Brygge|Bryugge|Bryz|Brögge|布吕赫|布鲁日历史中心	51.209	3.224	BE	Flanders	118509	Europe/Brussels
+Friedrichshain	Berlin-Friedrichshain|Fridrikhskhajn|Verwaltungsbezirk Friedrichshain|腓特烈斯海因	52.516	13.455	DE	Berlin	117829	Europe/Berlin
+Narasaraopet	纳拉萨拉奥佩特	16.235	80.049	IN	Andhra Pradesh	117489	Asia/Kolkata
+Nasushiobara	Nasu-Siobara|Nasusiobara-chhi|那須塩原|那須鹽原	36.977	140.066	JP	Tochigi	115794	Asia/Tokyo
+Ezeiza	Ehseisa|Jose Maria Ezeiza|Ministro Pistarini|埃塞薩	-34.854	-58.525	AR	Buenos Aires	115021	America/Argentina/Buenos_Aires
+Guadalajara de Buga	Buga|布加	3.901	-76.298	CO	Valle del Cauca	114316	America/Bogota
+Wardha	Vardha|Vardkha|Varntcha|沃尔塔	20.739	78.598	IN	Maharashtra	113759	Asia/Kolkata
+Pingshan	Hui-tung|Huidong|Ping-shan-hsu|平山	22.994	114.713	CN	Guangdong	113631	Asia/Shanghai
+Bushwick	Boswijck|Bushuik|Bushwyck|布希維克	40.694	-73.919	US	New York	112620	America/New_York
+Cubatão	Ciwbao|Koumpatao|Kuba|Kubatao|库巴唐	-23.895	-46.425	BR	Sao Paulo	112476	America/Sao_Paulo
+Elgin	Ehldzhin|Ehldzhyn|Elcin|Eldzhin|Eldzin|Eldzinas|Elgina|Eltzin|埃尔金|埃爾金	42.037	-88.281	US	Illinois	112111	America/Chicago
+Port Blair	Port Bler|Port Bleras|Port-Blehr|Portus Blairensis|Sri Vijaya Puram|布萊爾港	11.666	92.746	IN	Andaman and Nicobar Islands	112050	Asia/Kolkata
+Minatitlán	米納蒂特蘭	18	-94.557	MX	Veracruz	112046	America/Mexico_City
+Mulhouse	Milkhauzen|Miluz|Miluza|Miuluzas|Mjuluz|Mueihausn|Muelhausen|Mulhousen|Mulhusia|Muluzo|Mylhuzy|Mylouzi|Müihausn|Mülhausen|米卢斯	47.752	7.329	FR	Haut-Rhin	111430	Europe/Paris
+Namur	Name|Namen|Nameur|Namir|Namira|Namiuras|Namjur|Namouer|Namuer|Namurcum|Namuro|Namyr|Namyur|那慕爾	50.467	4.867	BE	Wallonia	110939	Europe/Brussels
+São Pedro da Aldeia	San-Pedru-da-Aldeja|Sao Pedro d'Aldeia|圣佩德罗-达阿尔德亚	-22.839	-42.103	BR	Rio de Janeiro	110556	America/Sao_Paulo
+Bender	Bendary|Bendehr|Bendera|Benderai|Benderi|Bendery|Tighina|Tigina|賓傑里	46.832	29.477	MD		110175	Europe/Chisinau
+Kufa	Al Kufa|Al-Kufah|Cufa|Ehl'-Kufa|Koefa|Koufa|Kufah|Kufe|Qada' al Kufah|库费	32.051	44.44	IQ	An Najaf	110000	Asia/Baghdad
+Brovary	Bravary|Brovarai|Brovari|Brovarı|Browary|布羅瓦里	50.511	30.791	UA	Kiev	109806	Europe/Kyiv
+Shilong	Shehlung|Sheklung|Shih-lung|Shilong Zhen|石龙	23.114	113.847	CN	Guangdong	109733	Asia/Shanghai
+Walthamstow	Uoltemstou|Uoltumstou|沃爾瑟姆斯托	51.591	-0.021	GB	England	109424	Europe/London
+San Juan	Ciudad de San Juan|Lalawigan ng San Juan|San Chuanas|San Juan de la Frontera|San Khuan|San Xuan|Sanctus Ioannes a Cuio|圣胡安	-31.537	-68.526	AR	San Juan	109123	America/Argentina/San_Juan
+Waterbury	Forest City|The Brass City|Uotrbri|Uoterberi|Vaterbjuri|Voterberi|沃特伯里	41.558	-73.052	US	Connecticut	108802	America/New_York
+Boulogne-Billancourt	Billancourt|Bononia ad Sequanam|Boulogne|Boulogne e Billancourt|Boulogne-sur-Seine|Bulon Bijankur|Bulona-Bijankura|Bulone-Bijankuras|布洛涅-比扬古	48.835	2.241	FR	Hauts-de-Seine	108782	Europe/Paris
+Everett	Ehverett|Everet|Evuret|埃弗里特	47.979	-122.202	US	Washington	108010	America/Los_Angeles
+Elista	Ehlista|Ehlst|Elist|Eliszta|Elst|Stepnoi|Stepnoy|埃利斯塔	46.308	44.255	RU	Kalmykiya	106971	Europe/Moscow
+Khurja	Khurga|库尔贾|庫爾賈	28.254	77.855	IN	Uttar Pradesh	105909	Asia/Kolkata
+Hindaun	Hindaun City|欣道恩	26.734	77.035	IN	Rajasthan	105452	Asia/Kolkata
+Santa Maria	Central City|Central Valley|Grangeville|Santa Marija|Santa-Mariya|Santa-Maryja|圣玛丽亚|聖瑪麗亞	34.953	-120.436	US	California	105093	America/Los_Angeles
+Brantford	Brantfordas|布兰特福德	43.133	-80.266	CA	Ontario	104688	America/Toronto
+Weldiya	Ualdia|Uol'dyja|Veldija|Waldeya|Waldia|Weldia|Weldya|Woldia|Wubete|沃尔迪亚|沃爾迪亞	11.828	39.592	ET	Amhara	104000	Africa/Addis_Ababa
+Woking	Uoking|Uokinge|Vokingas|沃金	51.319	-0.559	GB	England	103900	Europe/London
+Edéa	Edeja|Ehdea|埃代阿	3.8	10.133	CM	Littoral	103861	Africa/Douala
+El Cajon	Ehl' Kakhon|El Kagion|El Kakhon|Elkachona|Elkahona|Tsetah Teeh|埃尔卡洪|埃爾卡洪	32.795	-116.963	US	California	103679	America/Los_Angeles
+Brandon	Brando|Brandun|Branton|Brehndon|Brendon|Brendona|Brendonas|布兰登|布蘭登	27.938	-82.286	US	Florida	103483	America/New_York
+Buzău	Bodzavasar|Bouzaou|Buzehu|Buzeu|Buzuu|Buzyu|布澤烏	45.15	26.833	RO	Buzau	103481	Europe/Bucharest
+Xincheng	K'u-ch'e|K'u-ch'e-chen|K'u-ch'e-hsien|Kocha|Koutcha|Kucha|Kuchar|Kuche Xian|Kuchel|Kuchi|Kuchu|Kuga|Kuqa|Yengisheher|库车|新城	41.715	82.932	CN	Xinjiang	102752	Asia/Urumqi
+Erlangen	Ehrlangen|Erlanga|Erlangenas|Erlangene|Erlanken|埃尔朗根|埃爾蘭根	49.591	11.008	DE	Bavaria	102675	Europe/Berlin
+Nakhon Si Thammarat	Amphoe Muang Nakhon Si Thammarat|Changwat Nakhon Si Thammarat|Lakawn|Lakon|Ligor|Muang Nagorn Sridharmaraj|Muang Nakawn Sri Tamarat|Mueang Nakhon Si Thammarat|Nagara Sridharmaraj|Nagor Sridhamaraj|Nagorn Sridharmrat|Nagorri Sridharmrat|Nakawn Sitamarat|Nakawn Sritamarat|Nakhaun Si Thammarat|Nakhon Si Tammarat|Nakhon Si Thammarht|Nakhon Sritamarai|Nakhon Srithamarat|Nakhon Srithamrat|Nakhon Szi Thammarat|Nakhonsithamrat|Nakkhon-Si-Tkhammarat|Nakon|Nakon Si Tham Rat|Nakon Sitamarat|Nakon Sri Tammarat|Nakon Sritamaraj|Nakon Sritamarat|Nakorn Si Thamarat|Nakorn Sridamaraja|Naxon Si Tamarat|那空是贪玛叻	8.433	99.967	TH	Nakhon Si Thammarat	102152	Asia/Bangkok
+Hedong	Hedong Zhen|河东	23.92	115.78	CN	Guangdong	101825	Asia/Shanghai
+Kawachi-Nagano	河内長野	34.441	135.583	JP	Osaka	101692	Asia/Tokyo
+Queenstown Estate	Queenstown|Queenstown New Town|女皇	1.294	103.802	SG		101480	Asia/Singapore
+Ermelo	Ehrmelo|埃爾默洛	-26.533	29.983	ZA	Mpumalanga	100324	Africa/Johannesburg
+P’yŏngsŏng	Pkhen'son|Sain-ni|Sainjang|Sanchon|Shajimjo|Shajinjo|Shaninjo|平壌	39.246	125.872	KP	P'yongan-namdo	100000	Asia/Pyongyang
+Chitose	Citose|Titose|Titose-chhi|千歲|千歳	42.819	141.652	JP	Hokkaido	97950	Asia/Tokyo
+Boli	Boli Xian|P'o-li|P'o-li-chen|P'o-li-hsien|勃利	45.753	130.585	CN	Heilongjiang	95260	Asia/Shanghai
+Yonezawa	Jonedzava|Jonehdzava|Jonezava|Yonesawa|Yonezawa-chhi|米沢|米澤	37.91	140.117	JP	Yamagata	94486	Asia/Tokyo
+Longquan	I-men|I-men-hsien|Longquan Zhen|Luncjuan'|Yimen|Yimen Xian|易门|龙泉	24.672	102.161	CN	Yunnan	91534	Asia/Shanghai
+Yatou	Jung-ch'eng|Jung-ch'eng-hsien|Rongcheng|Rongcheng Shi|Yai-t'ou|Yai-t'ou-chi|Yatou Jiedao|Zhunchehn|崖头|荣成	37.157	122.438	CN	Shandong	91517	Asia/Shanghai
+Shiwan	Shih-wan|Shiwan Jiedao|石湾	23.001	113.077	CN	Guangdong	82031	Asia/Shanghai
+Gwangju	Gwangju-si|Kong-chu-su|Kvandzhu|Kwangdzu|Kwangju|広州|廣州	37.41	127.257	KR	Gyeonggi-do	81780	Asia/Seoul
+Yingjiang	Chao-kou|Pingyuan|Tung-fang-hung-kung-she|Ying-chiang|Ying-chiang-hsien|平原|盈江	24.71	97.937	CN	Yunnan	80481	Asia/Shanghai
+Yanggu	Jang|Yang-ku|Yang-ku-hsien|阳谷	36.111	115.775	CN	Shandong	74725	Asia/Shanghai
+Genhe	Ergun Zuoqi|Genhe Shi|Hexi|Hexi Jiedao|Ken-ho|O-erh-ku-na-ch'i|O-erh-ku-na-tso-ch'i|O-tso-ch'i|根河|河西|额尔古纳左旗	50.783	121.517	CN	Inner Mongolia	73631	Asia/Shanghai
+Ishioka	Isioka|Isioka-chhi|石岡	36.183	140.267	JP	Ibaraki	73061	Asia/Tokyo
+Licheng	Li-ch'eng-chen|Li-yang-ch'eng|Li-yang-hsien|Licheng Zhen|Liyang|Liyang Shi|凓城|溧阳	31.428	119.484	CN	Jiangsu	72276	Asia/Shanghai
+Jimo	Chi-mo|Chi-mo-hsien|Tsimo|Tsimohsien|即墨	36.39	120.462	CN	Shandong	70733	Asia/Shanghai
+Shiguai	Shiguai Jiedao|Shiguai Qu|Shiguaigou|Shih-kuai|Shih-kuai-chen|Shih-kuai-kou|Shih-kuai-kou-kung-ch'u|Shih-kuai-tzu|Shih-kuai-tzw|Shihkuaitsun|Xiguit Kuangqu|石拐|石拐矿	40.706	110.286	CN	Inner Mongolia	70357	Asia/Shanghai
+Shima	Shima Zhen|石蟆	28.988	105.924	CN	Chongqing	69881	Asia/Shanghai
+Shima	Longhai|Lung-hai|Shih-ma|Shih-ma-chen|石码	24.446	117.812	CN	Fujian	68375	Asia/Shanghai
+Pingzhuang	P'ing-chuang|Pingzhuang Zhen|Yuanbaoshan Qu|元宝山|平庄	42.037	119.289	CN	Inner Mongolia	67273	Asia/Shanghai
+Liuhe	Liu-ho|Liu-ho-chen|Liu-ho-hsien|Liu-hu-ch'eng|Liu-shu-ho-tzu|Liuhe Xian|Ljukheh|Luiho|柳河	42.285	125.745	CN	Jilin	66975	Asia/Shanghai
+Chiyoda	Chiyoda City|千代田	35.684	139.751	JP	Tokyo	66680	Asia/Tokyo
+Lianyuan	Lan-t'ien|Lan-t'ien-chen|Lan-t'ien-shih|Lantian|Lien Nguyen|Lien-yuan|涟源|漣源	27.688	111.664	CN	Hunan	66501	Asia/Shanghai
+Yanagawa	Janagava|Yanagawa-chhi|柳川	33.167	130.4	JP	Fukuoka	64475	Asia/Tokyo
+Dengbu	Yujiangxian|余江|邓埠	28.208	116.817	CN	Jiangxi	63814	Asia/Shanghai
+Pingnan	Pingnam|Pingnam-hsien|Pingnamyun|Pingnan Zhen|平南	23.542	110.389	CN	Guangxi	62483	Asia/Shanghai
+Kesennuma	Kesennuma-chhi|Kesenuma|Kissennuma|気仙沼|氣仙沼	38.901	141.577	JP	Miyagi	61147	Asia/Tokyo
+Chikuma	Tikuma|Tikuma-chhi|千曲	36.527	138.089	JP	Nagano	59381	Asia/Tokyo
+Ishikari	Isikari|Isikari-chhi|石狩	43.24	141.354	JP	Hokkaido	58755	Asia/Tokyo
+Kan’onjichō	Kan'onji|Kannonji|Kannonzi|観音寺町	34.128	133.646	JP	Kagawa	57438	Asia/Tokyo
+Daokou	Hua-hsien|Huaxian|Tao-k'ou|Tao-k'ou-chen|Taokow|道口	35.569	114.516	CN	Henan	56637	Asia/Shanghai
+Baidi	Baidi Zhen|Huanhuaxi|浣花溪|白帝	31.058	109.591	CN	Chongqing	56216	Asia/Shanghai
+Shilin	Kamennyj les|Shilin Zhen|石林	24.819	103.332	CN	Yunnan	55000	Asia/Shanghai
+Naka	Naka-shi|Nakamuracho|那珂	36.05	140.167	JP	Ibaraki	53137	Asia/Tokyo
+Tiu Keng Leng	Rennie's Mill|Rennie's Mill Camp|Rennie's Mill Village|Tiaojingling|Tiu Keng Wan|調景嶺|调景岭	22.299	114.251	HK		51751	Asia/Hong_Kong
+Datong	Datong Zhen|打通	28.596	106.667	CN	Chongqing	51025	Asia/Shanghai
+Nanao	Nanao-chhi|七尾	37.048	136.968	JP	Ishikawa	50300	Asia/Tokyo
+Naxi	Anfu|Na-ch'i|Na-ch'i-hsien|Na-hsi|纳溪	28.774	105.365	CN	Sichuan	50020	Asia/Shanghai
+Shiyan	Shiyan Zhen|石堰	30.083	107.172	CN	Chongqing	48193	Asia/Shanghai
+Damxung	Dangxiong Xian|Tang-hsiung|当曲卡	30.478	91.106	CN	Tibet Autonomous Region	47900	Asia/Shanghai
+Yuexi	Qiuxi|Yuexi Zhen|岳溪	30.911	108.159	CN	Chongqing	47802	Asia/Shanghai
+Ishigaki	Ishigachi|Ishigaki-jima|Isigaki|Isigaki-chhi|Isigakis|Shika|石垣	24.345	124.157	JP	Okinawa	47637	Asia/Tokyo
+Diaoyucheng	Diaoyucheng Jiedao|钓鱼城	29.999	106.266	CN	Chongqing	47205	Asia/Shanghai
+Shijiao	Shih-chiao|Shijiao Zhen|Shijiaochang|石角	28.924	106.756	CN	Chongqing	46097	Asia/Shanghai
+Hekou	Ho-k'ou|Ho-k'ou-hsien|Ho-k'ou-shih|Ho-k'ou-yao-tsu-miao-tsu-tzu-chih-hsien|Ho-k'ou-yao-tsu-tzu-chih-hsien|Hokow|Hokow-hsien|河口	22.539	104.011	CN	Yunnan	44998	Asia/Shanghai
+Otofuke	Otopuke|音更	42.992	143.2	JP	Hokkaido	44235	Asia/Tokyo
+Shihao	Shihao Zhen|石壕	28.541	106.681	CN	Chongqing	43680	Asia/Shanghai
+Gutao	Gutao Zhen|P'ing-yao-hsien|Pin'yao|Pingyao|Pingyao County|Pingyao Xian|Pinujao|Xian de Pingyao|古陶|平遥|平遥県	37.203	112.178	CN	Shanxi	42000	Asia/Shanghai
+Hirai	平井	35.708	139.843	JP	Tokyo	40373	Asia/Tokyo
+Shichuan	Shichuan Zhen|Shih-ch'uan|石船	29.766	106.823	CN	Chongqing	39645	Asia/Shanghai
+Hetoudian	Hetoudian Zhen|Ho-t'ou-tien|河头店	37.018	120.574	CN	Shandong	38398	Asia/Shanghai
+Maibara	Maibara-chhi|Maihara|Majbara|米原	35.317	136.283	JP	Shiga Prefecture	38259	Asia/Tokyo
+Yuanyang	Yuan-yang-ch'iao|Yuanyang Jiedao|鸳鸯	29.666	106.557	CN	Chongqing	37009	Asia/Shanghai
+Sakaiminato	Sakae|Sakai|Sakaiminatas|Sakaiminato-chhi|Sakaj-Minato|境港	35.538	133.231	JP	Tottori	36324	Asia/Tokyo
+Shimen	Shih-men|Shimen Zhen|Shimenchang|石门	29.1	106.033	CN	Chongqing	35665	Asia/Shanghai
+Kahoku	Kahoku-chhi|Kakhoku|かほく|河北	36.758	136.712	JP	Ishikawa	34889	Asia/Tokyo
+Hirara	Pisara|Taira|平良	24.804	125.302	JP	Okinawa	34354	Asia/Tokyo
+Lüfeng	Lufeng Zhen|Lufengchang|侣俸	29.858	105.973	CN	Chongqing	33968	Asia/Shanghai
+Ronglong	Jung-lung-ch'ang|Ronglong Zhen|Ronglongchang|荣隆	29.436	105.449	CN	Chongqing	32983	Asia/Shanghai
+Yanai	Janai|柳井	33.967	132.117	JP	Yamaguchi	32490	Asia/Tokyo
+Mixia	米夏	38.454	77.249	CN	Xinjiang	32419	Asia/Urumqi
+Shek Lei	Shili|石梨	22.366	114.14	HK		31788	Asia/Hong_Kong
+Sakai-nakajima	Sakai|境中島	36.267	139.25	JP	Gunma	31268	Asia/Tokyo
+Hirado	Hirado-chhi|Hirato|Khirado|平戶|平戸	33.369	129.552	JP	Nagasaki	31192	Asia/Tokyo
+Daocheng	道成	29.038	100.297	CN	Jiangsu	31113	Asia/Shanghai
+Pingkai	Pingkai Zhen|平凯	28.426	108.996	CN	Chongqing	30958	Asia/Shanghai
+Hirakawa	Hirakaua|Hirakawa-chhi|Khirakava|平川	40.587	140.571	JP	Aomori	30938	Asia/Tokyo
+Pingtan	Pingtan Zhen|平滩	29.846	105.878	CN	Chongqing	30816	Asia/Shanghai
+Nagqu	Hei-ho|Hei-ho-chen|Kheykhe|Na-ch'u|Na-ch'u-k'a|Na-ko-ch'u-tsung|Na-ku-chia|Nag-chu-dsong|Nagchhu Dzong|Nagchhuka|Nagchhukha|Nagchu|Nagchu-dzong|Nagchuka|Nagqu Prefektura|Nagqu Te-khu|Nagqu thi-khi|Nakchu|Nakchukha Dzong|Naqu|Naqu Zhen|Prefecture de Nagchu|Prefettura di Nagqu|ナクチュ地|那曲	31.477	92.057	CN	Tibet Autonomous Region	30000	Asia/Shanghai
+Isawa	石和町	35.65	138.633	JP	Yamanashi	29616	Asia/Tokyo
+Tiaoshi	T'iao-shih|圣灯山	29.277	106.642	CN	Chongqing	28825	Asia/Shanghai
+Longxing	Longxing Zhen|Nu'erbei|女儿碑|隆兴	30.192	106.059	CN	Chongqing	28746	Asia/Shanghai
+Hiratachō	Hirata|平田町	35.433	132.817	JP	Shimane	28154	Asia/Tokyo
+Zhengxing	Cheng-hsing|Zhengxing Zhen|Zhengxingchang|正兴	29.457	106.129	CN	Chongqing	27804	Asia/Shanghai
+Hebao	Hebao Zhen|河包	29.566	105.543	CN	Chongqing	27597	Asia/Shanghai
+Buzhake	布扎克	37.066	79.8	CN	Xinjiang	27137	Asia/Urumqi
+Hiragi	Miki|平木	34.271	134.131	JP	Kagawa	26878	Asia/Tokyo
+Yuanyang	Yuanyang Zhen|鸳鸯	34.788	104.775	CN	Gansu	26352	Asia/Shanghai
+Shituo	Shituo Zhen|石沱	29.716	107.136	CN	Chongqing	26144	Asia/Shanghai
+Ishii	Isii|石井|石井町	34.068	134.442	JP	Tokushima	25062	Asia/Tokyo
+Ishige	Ishige-machi|Moto-ishige|石下町	36.117	139.967	JP	Ibaraki	24948	Asia/Tokyo
+Nasukarasuyama	Nasu-Karasujama|Nasukarasuyama-chhi|那須烏山	36.652	140.161	JP	Tochigi	24875	Asia/Tokyo
+Sakai	境町	36.1	139.8	JP	Ibaraki	24201	Asia/Tokyo
+Yoyogi	代々木	35.679	139.691	JP	Tokyo	24125	Asia/Tokyo
+Zhuojiacun	Cheoc Ca Chun|Tcheok-Ka-Tchin|Tcheok-La-Tchin|Ts'ao-chia-ts'un|卓家	22.161	113.556	MO		24000	Asia/Macau
+Yufengshan	Shiping|Yufengshan Zhen|玉峰山|石坪	29.72	106.723	CN	Chongqing	23917	Asia/Shanghai
+Guanba	Guanba Zhen|关坝	28.802	106.806	CN	Chongqing	23898	Asia/Shanghai
+Tochio-honchō	Tochio|Tochiomachi|栃尾本町	37.476	138.995	JP	Niigata	23045	Asia/Tokyo
+Motomachi	Biboro|Biholo|Bihoro|Biporo|元町	43.826	144.096	JP	Hokkaido	22972	Asia/Tokyo
+Shima	Mapaochang|Shih-ma|Shima Zhen|石马|马跑场	29.631	105.831	CN	Chongqing	22820	Asia/Shanghai
+Shibao	石堡	34.108	105.316	CN	Gansu	22621	Asia/Shanghai
+Ishikawa	Ishicha|Ishija|Ishikawa-shi|Ishiza|Isikava|石川	26.423	127.821	JP	Okinawa	22412	Asia/Tokyo
+Shigang	Shigang Xiang|石岗	31.136	109.364	CN	Chongqing	22126	Asia/Shanghai
+Qitang	七塘	29.779	106.285	CN	Chongqing	21185	Asia/Shanghai
+Sendagi	千駄木	35.728	139.76	JP	Tokyo	20906	Asia/Tokyo
+Shek O	Shek O Village|Shi'ao Cun|石澳	22.233	114.251	HK		20683	Asia/Hong_Kong
+Shilong	Shilong Zhen|石龙	29.282	106.898	CN	Chongqing	20431	Asia/Shanghai
+Hebian	Hebian Zhen|Ho-pien|河边	29.657	106.197	CN	Chongqing	20037	Asia/Shanghai
+Heyan	Heyan Zhen|河堰	31.356	108.67	CN	Chongqing	19589	Asia/Shanghai
+Budai	Pu-tai|Pu-tai-chen|Pu-tai-chiang|布袋	23.378	120.162	TW	Taiwan	19268	Asia/Taipei
+Ishikawa	Isikava|石川町	37.15	140.45	JP	Fukushima	18817	Asia/Tokyo
+Dongjia	Dongjia Zhen|董家	30.224	107.706	CN	Chongqing	18727	Asia/Shanghai
+Sugamo	巣鴨	35.735	139.733	JP	Tokyo	18637	Asia/Tokyo
+Qianhu	千户	34.805	105.578	CN	Gansu	18501	Asia/Shanghai
+Ishitsuka	Ishizuka|Shirosato|石塚	36.483	140.383	JP	Ibaraki	18097	Asia/Tokyo
+Shek Kip Mei	Shek Kip Mi Resettlement Area|Shek Kip Mi Village|Shep Kip Mei|石硤尾	22.331	114.168	HK	Sham Shui Po	18078	Asia/Hong_Kong
+Liulin	Cho-ni|Cho-ni-she-chih-chu|Chone|Chzhoni|Jone|Knyazya Dzhoni|Liulin Zhen|Zhuoni|Zhuoni Xian|卓尼|柳林	34.59	103.504	CN	Gansu	17731	Asia/Shanghai
+Liuyin	Liuyin Zhen|柳荫	29.962	106.61	CN	Chongqing	17505	Asia/Shanghai
+Nanaku	Nanbu|七区	40.401	141.273	JP	Aomori	16809	Asia/Tokyo
+Kwun Tong	Guantang|Kon Tong|Koon Tong|Kuan T'ang|Kun Tong|Kung Tong|官塘|観塘|觀塘|观塘	22.312	114.222	HK		16766	Asia/Hong_Kong
+Tōbetsu	当別町	43.217	141.517	JP	Hokkaido	16694	Asia/Tokyo
+Ishinari	Yoshinogari|石動	33.362	130.405	JP	Saga Prefecture	16323	Asia/Tokyo
+Sakai	境	35.706	139.544	JP	Tokyo	15594	Asia/Tokyo
+Fukawa	Tone|布川	35.85	140.15	JP	Ibaraki	15340	Asia/Tokyo
+Shihui	Shih-hui|Shihui Zhen|石会	29.572	108.61	CN	Chongqing	15205	Asia/Shanghai
+Duping	Duping Xiang|笃坪	30.931	110.104	CN	Chongqing	14965	Asia/Shanghai
+Shek Pai Wan Estate	Shipai Wan Cun|石排湾邨|石排灣邨	22.249	114.158	HK		14927	Asia/Hong_Kong
+Pingqiao	Pingqiao Zhen|平桥	29.374	107.338	CN	Chongqing	14926	Asia/Shanghai
+Tushi	Heshaba|Tushi Xiang|河沙坝|涂市	28.917	108.867	CN	Chongqing	14817	Asia/Shanghai
+Shichinohe	七戸|七戸町	40.691	141.155	JP	Aomori	14556	Asia/Tokyo
+So Kwun Wat	Saoguanhu|So Kun Wat|扫管笏|掃管笏	22.376	114.007	HK	Tuen Mun	14475	Asia/Hong_Kong
+Jardine's Lookout	Zhadianshan|渣甸山	22.269	114.193	HK	Wanchai	14459	Asia/Hong_Kong
+Songgai	Songgai Zhen|Sung-kai|Sung-kai-ch'ang|Sung-kai-chen|Zhengjiezi|松溉|正街子	29.058	105.892	CN	Chongqing	14270	Asia/Shanghai
+Hirobaba	Shinto|広馬場	36.423	138.97	JP	Gunma	14216	Asia/Tokyo
+Shidi	Shidi Zhen|Shih-ti|石堤	28.753	109.192	CN	Chongqing	14152	Asia/Shanghai
+Shiyu	Shiyu Zhen|石鱼	29.772	106.093	CN	Chongqing	14050	Asia/Shanghai
+Mixin	Mixin Zhen|米心	30.38	105.768	CN	Chongqing	13854	Asia/Shanghai
+Shijiba	石鸡坝	33.067	104.453	CN	Gansu	13791	Asia/Shanghai
+Heiwadai	平和台	35.758	139.66	JP	Tokyo	13768	Asia/Tokyo
+Ping’an	Ping'an Xiang|平安	31.35	109.156	CN	Chongqing	13161	Asia/Shanghai
+Sakai	Misaki|境	34.955	133.912	JP	Okayama	13053	Asia/Tokyo
+Zhengyang	Zhaojiaping|Zhengyang Jiedao|正阳|赵家坪	29.459	108.787	CN	Chongqing	12998	Asia/Shanghai
+Shimen	Chioh-mng-khu|Sak-mun-khi|Shih-men|Shih-men-ts'un|Shimen Destrict|Shimen District|Simenas|Thach Mon|石門	25.29	121.566	TW	Taipei	12645	Asia/Taipei
+Shek Wai Kok	石圍角	22.375	114.124	HK		12198	Asia/Hong_Kong
+Mingyu	Ming-yu-chen|Mingyu Zhen|鸣玉	29.307	107.118	CN	Chongqing	11934	Asia/Shanghai
+Hirao	Hirao-cho|Hirau|平生町	33.938	132.072	JP	Yamaguchi	11914	Asia/Tokyo
+Jindai	Jindai Zhen|Shiguiping|石桂坪|金带	30.602	107.698	CN	Chongqing	11644	Asia/Shanghai
+Yangba	Yangba Zhen|阳坝	33.01	105.766	CN	Gansu	11583	Asia/Shanghai
+Shichijō	Hichijo|Kamiita|七條	34.119	134.406	JP	Tokushima	11384	Asia/Tokyo
+Hirao	Yamanouchi|平穏	36.747	138.419	JP	Nagano	11352	Asia/Tokyo
+Shitan	Shitan Zhen|石滩	29.176	106.885	CN	Chongqing	11295	Asia/Shanghai
+Senzoku	千束	35.722	139.792	JP	Tokyo	11193	Asia/Tokyo
+Banxi	Banxi Xiang|Shiyazi|板溪|石垭子	28.734	108.817	CN	Chongqing	11164	Asia/Shanghai
+Shixia	Shih-hsia|石峡	33.783	105.388	CN	Gansu	11072	Asia/Shanghai
+Shimen	石门	33.486	104.738	CN	Gansu	10862	Asia/Shanghai
+Shi’an	Shi'an Zhen|Shijiachang|石安|石家场	30.59	107.977	CN	Chongqing	10857	Asia/Shanghai
+Hiranai	Hiranai-machi|Kominato|平内町	40.92	140.956	JP	Aomori	10800	Asia/Tokyo
+Sakae	栄|荣	35.17	136.908	JP	Aichi	10629	Asia/Tokyo
+Sendagaya	千駄ヶ谷	35.678	139.708	JP	Tokyo	10546	Asia/Tokyo
+Fanba	范坝	32.728	105.115	CN	Gansu	10542	Asia/Shanghai
+Longshi	Longshi Zhen|Shilongchang|石龙场|龙石	29.559	105.617	CN	Chongqing	10477	Asia/Shanghai
+Tokuwase	Tokunoshima|徳和瀬	27.756	129.03	JP	Kagoshima	10147	Asia/Tokyo
+Kürti	Ku'er Te|Ku'erte Xiang|库尔特	47.2	89.305	CN	Xinjiang	10093	Asia/Urumqi
+Yangri	Yangri Zhen|阳日	31.74	110.815	CN	Hubei	10085	Asia/Shanghai
+Pinghe	Pinghe Xiang|Yanchibang|平河|燕翅塝	31.26	109.948	CN	Chongqing	9990	Asia/Shanghai
+Shixi	Shixi Xiang|石溪	29.335	107.039	CN	Chongqing	9982	Asia/Shanghai
+Pyeongchang	District de Pyeongchang|Heisho|P'yongch'ang|Pchjongcchang|Phin-chhong-khiun|Phjonchana|Phjongcshang|Pjoncango|Pjoncano apskritis|Pjongczang|Pkh'onchkhan|Pkhjonchkhan|Pyeongchang Coonty|Pyeongchang County|平昌|平昌郡	37.37	128.393	KR	Gangwon-do	9940	Asia/Seoul
+Taoyuan	Taoyuan Jiedao|桃源	22.58	113.961	CN	Guangdong	9715	Asia/Shanghai
+Pingluo	Pingluo Zhen|平洛	33.549	105.41	CN	Gansu	9658	Asia/Shanghai
+Shijia	Shijia Zhen|Shijiahe|石家	29.237	108.612	CN	Chongqing	9629	Asia/Shanghai
+Shifang	石坊	33.003	104.571	CN	Gansu	9572	Asia/Shanghai
+Liulin	Liulin Zhen|柳林	33.874	106.17	CN	Gansu	9540	Asia/Shanghai
+Runxi	Qianxichang|Runxi Xiang|千溪场|润溪	29.08	107.918	CN	Chongqing	9441	Asia/Shanghai
+Shilin	Shilin Zhen|石林	28.876	106.902	CN	Chongqing	9404	Asia/Shanghai
+Sakai	Nakai|境	35.353	139.21	JP	Kanagawa	9300	Asia/Tokyo
+Sannohe	七戸町	40.373	141.257	JP	Aomori	9082	Asia/Tokyo
+Shiye	Shi-yasi|Shih-yeh|Shih-yeh-ssu|Shiye Zhen|石耶	28.382	109.057	CN	Chongqing	9069	Asia/Shanghai
+Ping’an	Ping'an Xiang|平安	29.467	108.144	CN	Chongqing	8986	Asia/Shanghai
+Dake-onsen	岳温泉	37.606	140.355	JP	Fukushima	8781	Asia/Tokyo
+Shiqiao	Shatian|Shiqiao Xiang|沙田|石桥	29.198	107.829	CN	Chongqing	8151	Asia/Shanghai
+Ditang	Ditang Xiang|Huaditang|棣棠|花棣棠	29.605	108.217	CN	Chongqing	7902	Asia/Shanghai
+Qixing	Qixing Zhen|七星	30.68	107.482	CN	Chongqing	7804	Asia/Shanghai
+Shencang	Shencang Xiang|Shenzang|申藏	34.735	103.38	CN	Gansu	7770	Asia/Shanghai
+Shiliu	Shiliu Xiang|石柳	29.61	108.462	CN	Chongqing	7757	Asia/Shanghai
+Shiding	Chioh-teng-khu|Distretto di Shiding|Sak-tang-khi|Shidin|Shiding District|Shiding Xiang|Shih-ting|Shih-ting-hsiang|Shihding|Sidingas|Thach GJinh|Thạch Đĩnh|石碇	24.993	121.655	TW	Taipei	7370	Asia/Taipei
+Nalang	Nalangxiang|纳浪	34.515	103.701	CN	Gansu	7275	Asia/Shanghai
+Kōchi	Kachi|Kawazu|Kawazu-cho|河内|河津町	34.7	138.937	JP	Shizuoka	7203	Asia/Tokyo
+Hiroo	Biroo|Hiroo-cho|広尾|広尾町	42.282	143.298	JP	Hokkaido	7182	Asia/Tokyo
+Shimen	石门	34.736	103.701	CN	Gansu	7156	Asia/Shanghai
+Ashoro	Ashiyorobute|Ashiyorobuto|Ashoro-cho|Ashorobuto|Nishi-ashiyoro|足寄町	43.237	143.543	JP	Hokkaido	7150	Asia/Tokyo
+Ping'an	平安	35.021	106.325	CN	Gansu	7146	Asia/Shanghai
+Guanmian	Guanmian Xiang|关面	31.552	108.67	CN	Chongqing	7127	Asia/Shanghai
+Motona	Kyonan|元名	35.148	139.836	JP	Chiba	6993	Asia/Tokyo
+Nawu	那吾	34.954	102.913	CN	Gansu	6853	Asia/Shanghai
+Shiqiang	Shiqiang Zhen|石墙	29.274	107.204	CN	Chongqing	6832	Asia/Shanghai
+Koutouba	口头坝	32.94	104.942	CN	Gansu	6808	Asia/Shanghai
+Hezui	Hezui Xiang|河嘴	30.512	108.398	CN	Chongqing	6787	Asia/Shanghai
+Kawasugaya	Mutsuzawa|河須ヶ谷	35.366	140.343	JP	Chiba	6760	Asia/Tokyo
+Fanzhuang	Fan-chia-chuang|Fanchia|Fanjiazhuang|Fanzhuangzi|范庄	39.194	117.335	CN	Tianjin	6493	Asia/Shanghai
+Onagawa Chō	Onagawa|Onakawa|Onogawa|女川町	38.447	141.448	JP	Miyagi	6430	Asia/Tokyo
+Kawahara	Nishihara|河原	32.807	130.897	JP	Kumamoto	6426	Asia/Tokyo
+Shouqiao	Ranfangba|Shouqiao Zhen|寿桥|染坊坝	29.9	105.894	CN	Chongqing	6388	Asia/Shanghai
+Shijia	Shih-chia-pa|Shijia Xiang|石家	30.287	108.325	CN	Chongqing	6312	Asia/Shanghai
+Shangan	Shangan Xiang|Shicaoba|善感|石槽坝	29.083	108.355	CN	Chongqing	5410	Asia/Shanghai
+Biratori	平取町	42.583	142.133	JP	Hokkaido	5305	Asia/Tokyo
+Dōjō	道場	35.856	139.613	JP	Saitama	5203	Asia/Tokyo
+So Kwun Wat Tsuen	Saoguanhucun|So Kwun Wat San Tsuen|扫管笏|掃管笏	22.385	114.004	HK	Tuen Mun	5172	Asia/Hong_Kong
+Dangyang	Dangyang Xiang|Reshuiba|当阳|热水坝	31.406	109.978	CN	Chongqing	5160	Asia/Shanghai
+Shilian	Shilian Zhen|石莲	29.069	106.925	CN	Chongqing	5153	Asia/Shanghai
+Hetu	Hetu Xiang|河图	29.309	107.029	CN	Chongqing	5059	Asia/Shanghai
+Motomachi	Kunneppu|元町	43.728	143.74	JP	Hokkaido	4677	Asia/Tokyo
+Yanase	Sagara|柳瀬	32.219	130.794	JP	Kumamoto	4070	Asia/Tokyo
+Shijing	Shih-ching|Shihtsing|石井	24.62	118.424	CN	Fujian	4000	Asia/Shanghai
+Tokugawa	徳川	35.187	136.928	JP	Aichi	3930	Asia/Tokyo
+Motoyoyogichō	元代々木町	35.672	139.685	JP	Tokyo	3802	Asia/Tokyo
+Dengjia	邓家	30.842	110.053	CN	Chongqing	3625	Asia/Shanghai
+Daya	Daya Xiang|Taoziwan|大垭|桃子湾	29.026	107.886	CN	Chongqing	3407	Asia/Shanghai
+Heyu	Heyu Xiang|Zhongbazi|中坝子|河鱼	31.871	108.949	CN	Chongqing	3382	Asia/Shanghai
+Shilaoren Shequ	Shilaoren|Shilaorencun|石老人|石老人社	36.098	120.491	CN	Shandong	3355	Asia/Shanghai
+Yanaizu	Yanaizu-machi|柳津|柳津町	37.524	139.722	JP	Fukushima	3304	Asia/Tokyo
+Heian	平安	35.195	136.931	JP	Aichi	3088	Asia/Tokyo
+Zhuoyang	Zhuoyang Xiang|卓洋	26.63	119.022	CN	Fujian	2830	Asia/Shanghai
+Shipan	Dongshang|Shipan Xiang|洞上|石盘	29.139	108.204	CN	Chongqing	2537	Asia/Shanghai
+Zhuoluo	Zhuolu|Zhuoluo Huizuxiang|卓洛|卓洛回族	34.732	103.34	CN	Gansu	2100	Asia/Shanghai
+Daikan’yamachō	Daikan-yama|代官山町	35.651	139.705	JP	Tokyo	2073	Asia/Tokyo
+Sentosa	Blakang Mati|Pulau Blakang Mati|圣淘沙|聖淘沙	1.25	103.831	SG		1940	Asia/Singapore
+Taira	Agaarijimaa|Agarijima|Heira|Higashi|Higashi-son|Teera|平良|東村	26.631	128.151	JP	Okinawa	1683	Asia/Tokyo
+Ubuyama	Ubuyama-mura|産山	33	131.239	JP	Kumamoto	1382	Asia/Tokyo
+Pingjiang	P'ing-chiang|Pingjiangkou|平江|平江口	25.811	108.662	CN	Guizhou	1076	Asia/Shanghai
+Shima	Shih-ma-ch'ang|Shimachang|石马	32.013	106.428	CN	Sichuan	1000	Asia/Shanghai
+Otoineppu	音威子府	44.733	142.261	JP	Hokkaido	831	Asia/Tokyo
+Aotoucun	Aotou|澳头	24.541	118.229	CN	Fujian	820	Asia/Shanghai
+Dōgenzaka	道玄坂	35.658	139.698	JP	Tokyo	561	Asia/Tokyo
+Yuepuhu	Jopurga|Jupoga|Yo-p'u-hu|Yopugha|Yopurga|Yopurgha|Yopurƣa|Yueh-p'u-hu|Yueh-p'u-hu-ch'eng|Yueh-p'u-hu-hsien|Yuepuhu Xian|Yuepuhu Zhen|Yupoga|Yupogha|Yupuga|岳普湖	39.235	76.768	CN	Xinjiang	0	Asia/Urumqi
+Yangkang	Yangkang Xiang|阳康	37.683	98.75	CN	Qinghai	0	Asia/Shanghai
+Xarsingma	Chomo|Hsia-ssu-ma|Shasima|Xiasima|Ya-tung|Yadong|Yadong Xian|Zhuomu Xian|下司马|亚东|卓木	27.494	88.953	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Tungdor	Dongduo|Mi-lin|Mi-lin-hsien|Mi-ling|Milin Xian|Tung-to|Tung-to-ts'un|东多|米林	29.2	94.083	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Tanglag	Dangluo|Dangluo Xiang|Tang-lo|当洛	33.997	99.446	CN	Qinghai	0	Asia/Shanghai
+Shimen	Shih-men-chen|Shih-men-ching|Shimenzhen|Yun-lung|Yun-lung-hsien|Yunlong|石门	25.89	99.369	CN	Yunnan	0	Asia/Shanghai
+Shibaocheng	Hsin-pao-ch'eng|Shibaocheng Xiang|Shih-pao-ch'eng|Shinbaochen|石包城	39.8	96.067	CN	Gansu	0	Asia/Shanghai
+Shinaihai	Qiecha|Senag|Shinaihai Xiang|切查|石乃亥	36.982	99.629	CN	Qinghai	0	Asia/Shanghai
+Rongbo	Jilutong|Rongbu|Rongbu Zhen|纪路通|荣布	31.557	94.633	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Jiajuedibu	Hsiang-sha|Hsiang-sha-tsung|Qajortebu|Schen-ssa-dsong|Senja-dsong|Senja-dzong|Shansa-dzong|Shen-cha|Shen-cha-hsiang|Shen-cha-tsung|Shensa Dzong|Shentsa|Shentsa Dzong|Shenzha Xian|Xainza|甲觉底布|申扎	30.933	88.633	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Puqu	Bujiu|Bujiu Zhen|Zhuqudian|布久|朱去典	29.47	94.417	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Nieru	Nailong|Nieru Xiang|Nyeru|乃隆|涅如	28.525	89.85	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Geji	Ge'gyai|Geji Xian|Geji Zhen|Ko-chi|Na-po|Nabucun|Napug|那坡|那布|革吉	32.395	81.14	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Hongwansi	Hongwan|Hung-wan-ssu|Su-nan-yu-ku-tsu-tzu-chih-hsien|Sunan|Sunan Yuguzu Zizhixian|红湾寺|肃南裕固族自治	38.835	99.599	CN	Gansu	0	Asia/Shanghai
+Heka	Heka Zhen|Ho-k'a|河卡	35.891	99.989	CN	Qinghai	0	Asia/Shanghai
+Gyairong	Ganie|Jielong|Jielong Xiang|Longbao|Longbao Zhen|尕涅|结隆|隆宝	33.27	96.422	CN	Qinghai	0	Asia/Shanghai
+Dangchengwan	Dangchengwan Zhen|Su-pei|Su-pei-meng-tsu-tzu-chih-hsien|Subei|Subei Mengguzu Zizhixian|Subey|Tang-ch'eng-wan|党城湾|肃北蒙古自治	39.5	95.041	CN	Gansu	0	Asia/Shanghai
+Youdian	Changning|Yu-tien|Yu-tien-hsien-tso|右甸	24.829	99.592	CN	Yunnan	0	Asia/Shanghai
+Liushujie	Uer-ho|Urho|Wu'erhe|Wu'erhe Qu|Wu'erhe Xiang|Wu-er-ho|Wu-ho|乌尔禾|柳树街	46.089	85.689	CN	Xinjiang	0	Asia/Urumqi
+Qili	Ch'i-li-chen|Qili Zhen|七里	40.115	94.609	CN	Gansu	0	Asia/Shanghai
+Liuyuan	Liuyuan Zhen|柳园	41.102	95.502	CN	Gansu	0	Asia/Shanghai
+Kupu	Kup|Kupu Xiang|库普	45.827	83.31	CN	Xinjiang	0	Asia/Urumqi
+Jiamu	Cha-mu-t'ai|Jamtai|Jiamu Zhen|佳木	41.269	80.56	CN	Xinjiang	0	Asia/Urumqi
+Bulongji	Bulingar|Bulongji Xiang|Bulungir|Pu-lung-ch'i Ch'eng|Pu-lung-chi|Pulungki|布隆吉	40.531	96.541	CN	Gansu	0	Asia/Shanghai
+Shuimogou	Bulaqtagh|Qifang|Shui-mo-kou|Shuimogou Qu|Shuimogoucun|七坊|水磨沟	43.836	87.655	CN	Xinjiang	0	Asia/Urumqi
+Jetaral	Jetaral Xiang|Jiete'arel'e|Jiete'arel'e Xiang|解特阿热勒	47.098	87.445	CN	Xinjiang	0	Asia/Urumqi
+Liumaowan	Liumaowan Zhen|柳毛湾	44.602	85.911	CN	Xinjiang	0	Asia/Urumqi
+Dianba	Dianba Xiang|佃坝	44.124	87.33	CN	Xinjiang	0	Asia/Urumqi
+Taoyuan	Taoyuan Zhen|桃园	32.296	120.607	CN	Jiangsu	0	Asia/Shanghai
+Yuanzhu	Dayuanduo|Yuanzhu Zhen|元竹|大元垛	32.324	120.175	CN	Jiangsu	0	Asia/Shanghai
+Pingtou	Pingtou Xiang|平头	28.035	109.068	CN	Guizhou	0	Asia/Shanghai
+Yajia	Yajia Zhen|迓驾	28.455	109.184	CN	Guizhou	0	Asia/Shanghai
+Shiliang	Shiliang Xiang|石梁	28.173	108.752	CN	Guizhou	0	Asia/Shanghai
+Shichao	Shichao Xiang|石朝	28.41	108.04	CN	Guizhou	0	Asia/Shanghai
+Pingmu	Pingmu Zhen|平模	28.826	107.443	CN	Guizhou	0	Asia/Shanghai
+Taoyuan	Taoyuan Xiang|桃源	28.884	107.756	CN	Guizhou	0	Asia/Shanghai
+Yangxi	Yangxi Zhen|阳溪	29.09	107.582	CN	Guizhou	0	Asia/Shanghai
+Shipu	Shipu Zhen|石铺	30.915	118.384	CN	Anhui	0	Asia/Shanghai
+Nanfeng	Nanfeng Zhen|Quantoushan|南丰|拳头山	31.069	119.215	CN	Anhui	0	Asia/Shanghai
+Sanyuan	Qifangdong|Sanyuan Zhen|七房董|三元	31.08	118.619	CN	Anhui	0	Asia/Shanghai
+Yitai	Duangang|Yitai Zhen|易太|段港	31.276	118.486	CN	Anhui	0	Asia/Shanghai
+Shiqiao	Shiqiao Zhen|石桥	31.442	118.6	CN	Anhui	0	Asia/Shanghai
+Liu‘an	Jiashan|佳山|六安	31.653	118.524	CN	Anhui	0	Asia/Shanghai
+Shiyang	Shiyang Zhen|石杨	31.95	118.275	CN	Anhui	0	Asia/Shanghai
+Shichuan	Ling-nan-ts'un|Lingnan|岭南|石川	29.441	118.166	CN	Anhui	0	Asia/Shanghai
+Zhangtan	Zhangtan Xiang|漳潭	29.823	118.552	CN	Anhui	0	Asia/Shanghai
+Pinghu	Pinghu Zhen|平湖	30.328	118.005	CN	Anhui	0	Asia/Shanghai
+Yeshan	Guantangji|Yeshan Zhen|关塘集|冶山	32.606	119.011	CN	Anhui	0	Asia/Shanghai
+Xianshui	Daou|Daowu Xian|Dawu|Tao-fou|Tao-fu|Tao-fu-hsien|Tao-tu|Tao-wu|道孚|鲜水	30.991	101.127	CN	Sichuan	0	Asia/Shanghai
+Zishan	Tzeshansu|Tzu-shan|Tzu-shan-hsu|Tzu-shan-shih|Zishan Zhen|梓山	25.96	115.541	CN	Jiangxi	0	Asia/Shanghai
+Zibu	Zibu Zhen|梓埠	28.853	116.863	CN	Jiangxi	0	Asia/Shanghai
+Zhenshang	Chen-shang|Zhenshang Zhen|圳上	28.1	111.383	CN	Hunan	0	Asia/Shanghai
+Zhengyang	Cheng-yang|Cheng-yang-hsien|Zhenyang|正阳|真阳	32.605	114.386	CN	Henan	0	Asia/Shanghai
+Zhengguo	Cheng-kou-hsu|Cheng-kuo|Cheng-kuo-hsu|Ching Kwo|Zhengguo Zhen|正果	23.413	113.895	CN	Guangdong	0	Asia/Shanghai
+Zhangwu	Chang-wu|Chang-wu-ts'un|鄣吴	30.78	119.544	CN	Zhejiang	0	Asia/Shanghai
+Zhanggang	Chang-chiang|Chang-kang|Zhanggang Zhen|漳港	25.925	119.627	CN	Fujian	0	Asia/Shanghai
+Zhajin	Cha-ching|Cha-ching-chieh|Chachin|Chatsin|Zhajin Zhen|渣津	29.01	114.236	CN	Jiangxi	0	Asia/Shanghai
+Zaoshi	Guantang Pu|Tsao-shih|Zaoshi Zhen|枣市|管塘铺	26.671	113.445	CN	Hunan	0	Asia/Shanghai
+Zaoqiang	Ts'ao-ch'iang|Tsao-ch'iang-ch'eng-kuan|Tsao-ch'iang-hsien|Tsaokianghsien|Tszaotsyan|枣强	37.512	115.725	CN	Hebei	0	Asia/Shanghai
+Xicun	Tsao-lin|Tsao-lin-ts'un|Zaolin Zhen|枣林|西村	39.151	113.115	CN	Shanxi	0	Asia/Shanghai
+Zaolin	Tsao-lin|Tsao-lin-ying|Zaolin Zhen|枣林	34.364	107.696	CN	Shaanxi	0	Asia/Shanghai
+Yuxi	Daozhen|Daozhen Gelaozu Miaozu Zizhixian|T'u-ch'i-ch'ang|Tao-chen|Tao-chen-hsien|Tukichang|Yu-ch'i|Yu-ch'i-chen|Yu-hsi|Yuxi Zhen|玉溪|道真仡佬族苗族自治	28.889	107.594	CN	Guizhou	0	Asia/Shanghai
+Yuncheng	Yun-ch'eng-hsien|Yungchenghsien|郓城	35.598	115.935	CN	Shandong	0	Asia/Shanghai
+Yueyang	An-tse|An-tse-ch'eng|An-tse-hsien|Chiu-an-tse|Gu Xian|Ku-hsien|Yueh-yang|Yueh-yang-chen|Yueyang Zhen|古县|岳阳	36.29	111.915	CN	Shanxi	0	Asia/Shanghai
+Jiulong	Iochi|Yo-ch'ih|Yochih-hsien|Yuechi|Yueh-ch'ih|Yueh-ch'ih-hsien|九龙|岳池	30.535	106.449	CN	Sichuan	0	Asia/Shanghai
+Yuanshan	Lianping Xian|Lien-p'ing|Lien-p'ing-hsien|Lin-ping|Linping-hsien|Linpingchow|Yuanshan Zhen|元善|连平	24.37	114.49	CN	Guangdong	0	Asia/Shanghai
+Yuanmou	Ma-chieh|Makai|Yanma|Yuanma|Yuanmow|Yuanmow-hsien|元马	25.706	101.869	CN	Yunnan	0	Asia/Shanghai
+Yuankeng	Yuankeng Zhen|元坑	26.761	117.711	CN	Fujian	0	Asia/Shanghai
+Yuanhou	Yuanhou Zhen|Yuanhouchang|元厚	28.341	105.976	CN	Guizhou	0	Asia/Shanghai
+Yuandun	Chiu-tun-tzu|Yuan-tun|Yuan-tun-tzu|Yuandun Zhen|Yuandunzi|元墩	33.028	106.639	CN	Shaanxi	0	Asia/Shanghai
+Yuancheng	Yuancheng Xiang|元城	36.652	107.79	CN	Gansu	0	Asia/Shanghai
+Yuanbuzi	Yuan-pao-tzu|Yuanbuzi Zhen|元堡子	39.822	112.534	CN	Shanxi	0	Asia/Shanghai
+Yuanba	元坝	32.326	105.962	CN	Sichuan	0	Asia/Shanghai
+Youshui	Youshui Xiang|Yu-shui|右水	25.443	115.67	CN	Jiangxi	0	Asia/Shanghai
+Yongchun	Taocheng|Yung-ch'un|Yung-ch'un-hsien|桃城|永春	25.325	118.29	CN	Fujian	0	Asia/Shanghai
+Yi Xian	I-hsien|I-hsien-ch'eng-kuan|Yichow|Yizhou|易县	39.354	115.496	CN	Hebei	0	Asia/Shanghai
+Yisuhe	I-su-ho|易俗河	27.765	112.927	CN	Hunan	0	Asia/Shanghai
+Yinying	Jiao Qu|Lao-hu-kou|Shang-yin-ying|Yangquan Jiaoqu|Yinying Zhen|荫营|郊区|阳泉郊	37.937	113.558	CN	Shanxi	0	Asia/Shanghai
+Yangzongnan Hengjie	Yang-t'sung-ch'eng|Yangzong|Yangzong Zhen|阳宗|阳宗南横街	24.822	102.969	CN	Yunnan	0	Asia/Shanghai
+Yangyu	Yang-yu-ts'un|Yangyu Xiang|阳隅	35.42	111.091	CN	Shanxi	0	Asia/Shanghai
+Yangyu	Yang-yu-chen|Yangyu Zhen|阳峪	34.641	108.209	CN	Shaanxi	0	Asia/Shanghai
+Yangxin	Yang-hsin|Yang-hsin-hsien|Yang-hsin-hsien-ch'eng|Yangsin|Yangsinhsien|Yangxin Zhen|阳信	37.645	117.577	CN	Shandong	0	Asia/Shanghai
+Yangwang	Yang-wang-chen|Yangwang Zhen|阳王	35.507	111.115	CN	Shanxi	0	Asia/Shanghai
+Yangpingguan	Ku'yang-p'ing-kuan|Yang-p'ing-kuan|Yangpingguan Zhen|Yangpingkwan|Yanpingan'|阳平关	32.962	106.054	CN	Shaanxi	0	Asia/Shanghai
+Yangping	Yang-p'ing-chen|Yangping Zhen|阳平	34.338	107.49	CN	Shaanxi	0	Asia/Shanghai
+Yangmingbu	Yang-ming-pao|Yangmingbu Zhen|Yanminbao|阳明堡	39.013	112.872	CN	Shanxi	0	Asia/Shanghai
+Yangming	Heping Xian|Ho-p'ing|Ho-p'ing-hsien|Yang-ming-chen|Yangming Zhen|和平|阳明	24.453	114.935	CN	Guangdong	0	Asia/Shanghai
+Guanshang	Guanshang Zhen|Yang-hsien|Yang-lo|Yanglochen|Yangluo|Yangluo Jiedao|关上	30.657	114.553	CN	Hubei	0	Asia/Shanghai
+Yangluozhou	Yangluo|Yangluozhou Zhen|阳罗洲	29.05	112.576	CN	Hunan	0	Asia/Shanghai
+Yanghu	Yanghu Zhen|阳湖	29.704	118.304	CN	Anhui	0	Asia/Shanghai
+Yanghong	Yang-hung|Yang-hung-tien|Yanghong Zhen|阳洪	34.52	108.315	CN	Shaanxi	0	Asia/Shanghai
+Yangguo	Yang-kuo|Yang-kuo-chen|Yangguo Zhen|阳郭	34.356	109.52	CN	Shaanxi	0	Asia/Shanghai
+Yangfangkou	Yangfangkou Zhen|阳方口	39.101	112.331	CN	Shanxi	0	Asia/Shanghai
+Yangcheng	Fengcheng|Fengcheng Zhen|Yang-ch'eng-hsien|Yangcheng Xian|凤城|阳城	35.492	112.404	CN	Shanxi	0	Asia/Shanghai
+Yangcheng	Yang-shan-hsien|Yangcheng Zhen|Yangshan|Yeungshanhsien|阳城	24.479	112.642	CN	Guangdong	0	Asia/Shanghai
+Yangchao	Yangchao Xiang|阳朝	28.664	109.699	CN	Hunan	0	Asia/Shanghai
+Xuanbao	Hsuan-chia-p'u|Hsuan-chia-pao|Hsuan-p'u|Hsuan-pao|Xuanbao Zhen|Xuanjiabao|Xuanjiapu|宣堡|宣家堡	32.291	119.992	CN	Jiangsu	0	Asia/Shanghai
+Xuanhuadian	Hsuan-hua-tien|Suanhwatien|Xuanhuadian Zhen|宣化店	31.696	114.491	CN	Hubei	0	Asia/Shanghai
+Xuanfeng	Hsuan-feng|Hsuan-feng-chen|Suanfengchen|Xuanfeng Zhen|宣风	27.696	114.12	CN	Jiangxi	0	Asia/Shanghai
+Zhushan	Hsuan-en|Hsuan-en-hsien|I-en|Suan-en-hsien|Suanen|Xuan'en|Xuan'en Xian|宣恩|珠山	29.995	109.479	CN	Hubei	0	Asia/Shanghai
+Xuancheng	Hsuan-ch'eng|Xuancheng Xiang|宣城	25.409	116.384	CN	Fujian	0	Asia/Shanghai
+Xinshan	An-yuan-hsien|Anyuan|Anyuan Xian|Xinshan Zhen|安远|欣山	25.138	115.386	CN	Jiangxi	0	Asia/Shanghai
+Xincheng	Liu-chang|Liu-chang-chen|Liu-chang-ts'un|Liu-chang-tsun-chen|Liuzhang|Liuzhangzhen|Xincheng Zhen|Yuan-ch'u|Yuangqu|Yuangqu Xian|垣曲|新城	35.3	111.664	CN	Shanxi	0	Asia/Shanghai
+Xiedian	Chieh-tien|Chieh-tien-chen|Hsieh-tien|Hsieh-tien-chen|Wan-ch'uan|Wan-jung|Wanrong|Wanrong Xian|Xiedian Zhen|万荣|解店	35.428	110.812	CN	Shanxi	0	Asia/Shanghai
+Hexi	Hexi Zhen|Ho-hsi|Ho-hsi-hsien|Hosi|Hosihsien|Hsi-ch'eng|Xicheng|河西	24.144	102.649	CN	Yunnan	0	Asia/Shanghai
+Xiaolong	Xiaolong Xiang|晓龙	25.541	115.545	CN	Jiangxi	0	Asia/Shanghai
+Xiaolin	Hsiao-lin|Hsiao-lin-ts'un|Xiaolin Xiang|晓林	38.573	114.632	CN	Hebei	0	Asia/Shanghai
+Xiaojing	Xiaojing Xiang|晓景	28.431	108.576	CN	Guizhou	0	Asia/Shanghai
+Xiaoguan	Hsiao-kuan|Xiaoguan Dongzuxiang|晓关|晓关侗族	29.876	109.319	CN	Hubei	0	Asia/Shanghai
+Xiao’ao	Hsiao-ao|Xiao'ao Zhen|晓澳	26.221	119.649	CN	Fujian	0	Asia/Shanghai
+Wenping	Wanping|Wenping Zhen|宛坪|稳坪	28.314	108.217	CN	Guizhou	0	Asia/Shanghai
+Pingxiang	Pingxiang Zhen|T'ung-wei|T'ung-wei-hien|T'ung-wei-hsien|Tongwei|Tunwey|平襄	35.208	105.251	CN	Gansu	0	Asia/Shanghai
+Tiaofeng	T'iao-feng-shih|Tiaofeng Zhen|Tiu-fung|调风	20.686	110.252	CN	Guangdong	0	Asia/Shanghai
+Tiantang	Ya-ch'ien|Ya-ch'ien-chen|Yaqian|Yueh-hsi|Yuexi|Yuexi Xian|天堂|岳西	30.85	116.35	CN	Anhui	0	Asia/Shanghai
+Zhangjiang	T'ao-yuan-hsien|Taoyuan|Taoyuan Xian|Zhangjiang Zhen|桃源|漳江	28.911	111.48	CN	Hunan	0	Asia/Shanghai
+Taoyuan	T'ao-yuan-hsu|Taoyuan Zhen|桃源	25.788	117.576	CN	Fujian	0	Asia/Shanghai
+Taoyuan	Taoyuan Zhen|桃源	22.722	112.912	CN	Guangdong	0	Asia/Shanghai
+Taoxia	T'ao-hsia-chan|T'ao-ts'un|Taoxia Zhen|Taoxiazhan|桃下	34.543	109.978	CN	Shaanxi	0	Asia/Shanghai
+Taoxi	T'ao-hsi|Taoxi Zhen|桃溪	25.363	116.186	CN	Fujian	0	Asia/Shanghai
+Taokeng	Kengkouxu|Taokeng Xiang|坑口圩|桃坑	26.668	113.75	CN	Hunan	0	Asia/Shanghai
+Taohuajiang	T'ao-chiang|T'ao-chiang-chen|T'ao-hua-chiang|Taojiang|Taojiang Xian|桃江|桃花江	28.526	112.129	CN	Hunan	0	Asia/Shanghai
+Taohuayuan	Taohuayuan Zhen|桃花源	28.775	111.444	CN	Hunan	0	Asia/Shanghai
+Taohong	Longhui|Lung-hui|T'ao-hung-chen|Taohuaping|Taohwaping|桃洪	27.101	110.995	CN	Hunan	0	Asia/Shanghai
+Taochuan	Taochuan Zhen|桃川	34.057	107.547	CN	Shaanxi	0	Asia/Shanghai
+Daxin	Ta-hsin|Taocheng|Yang-li|Yang-li-hsien|大新|桃城	22.833	107.196	CN	Guangxi	0	Asia/Shanghai
+Tanbin	榃滨	22.818	111.396	CN	Guangdong	0	Asia/Shanghai
+Suning	Su-ning-hsien|Sunin|肃宁	38.425	115.835	CN	Hebei	0	Asia/Shanghai
+Shizhuang	Shih-chuang|Shih-chuang-chen|Shizhuang Zhen|石庄	32.147	120.517	CN	Jiangsu	0	Asia/Shanghai
+Shizhuang	Shih-chuang|Shih-chuang-chen|Shizhuang Zhen|石庄	31.918	120.025	CN	Jiangsu	0	Asia/Shanghai
+Shizhu	Shih-chu|Shih-chu-chieh|Shizhu Zhen|石柱	28.846	120.096	CN	Zhejiang	0	Asia/Shanghai
+Shizhen	Shih-chen|Shih-chen-chieh|Shizhen Zhen|Shizhenjie|石镇	28.854	116.966	CN	Jiangxi	0	Asia/Shanghai
+Shizheng	Shih-cheng|Shih-cheng-hsu|Shizheng Zhen|石正	24.515	115.827	CN	Guangdong	0	Asia/Shanghai
+Shixia	Shih-hsia|Shixia Xiang|石峡	27.673	116.902	CN	Jiangxi	0	Asia/Shanghai
+Shixi	Shixi Xiang|石溪	28.195	120.243	CN	Zhejiang	0	Asia/Shanghai
+Shitouzui	Shih-t'ou-tsui|Shitouzui Zhen|石头咀	30.993	115.753	CN	Hubei	0	Asia/Shanghai
+Shitang	Shih-t'ang|Shitang Zhen|石塘	28.114	117.845	CN	Jiangxi	0	Asia/Shanghai
+Shitan	Shih-t'an|Shitan Zhen|石潭	34.575	108.357	CN	Shaanxi	0	Asia/Shanghai
+Shitan	Shih-t'an|Shih-t'an-chieh|Shitan Zhen|石滩	28.13	115.838	CN	Jiangxi	0	Asia/Shanghai
+Shitan	Shih-t'an|Shitan Zhen|石潭	24.129	112.764	CN	Guangdong	0	Asia/Shanghai
+Shitan	Shitan Zhen|石滩	23.175	113.786	CN	Guangdong	0	Asia/Shanghai
+Qili	Ch'i-li|Shih-t'ai|Shitai|Shitai Xian|七里|石台	30.199	117.478	CN	Anhui	0	Asia/Shanghai
+Shishi	Shih-shih|石狮	24.742	118.636	CN	Fujian	0	Asia/Shanghai
+Shiqiu	Shiqiu Zhen|石湫	31.649	118.909	CN	Jiangsu	0	Asia/Shanghai
+Shiqiao	Shih-ch'iao|石桥	34.759	108.659	CN	Shaanxi	0	Asia/Shanghai
+Shiqiao	Shih-ch'iao|Shiqiao Xiang|石桥	33.925	113.898	CN	Henan	0	Asia/Shanghai
+Shiqiao	Shih-ch'iao|Shih-ch'iao-tzu|Shiqiao Zhen|石桥	32.352	111.975	CN	Hubei	0	Asia/Shanghai
+Shiqiao	Shih-ch'iao|Shiqiao Zhen|石桥	31.938	118.416	CN	Jiangsu	0	Asia/Shanghai
+Shiqiaoyi	Shih-ch'iao|Shiqiao|Shiqiaoyi Xiang|石桥驿	31.258	112.218	CN	Hubei	0	Asia/Shanghai
+Shipai	Shih-p'ai|Shih-p'ai-chen|Shihpaitsen|Shipai Zhen|石牌	30.986	112.501	CN	Hubei	0	Asia/Shanghai
+Shipaidong	Shipai|Shipai Zhen|石牌洞|石牌	29.573	109.587	CN	Hunan	0	Asia/Shanghai
+Shipai	Shih-p'ai|Shipai Zhen|石牌	25.654	117.83	CN	Fujian	0	Asia/Shanghai
+Shiniujiang	Shiniujiang Zhen|石牛江	28.433	112.159	CN	Hunan	0	Asia/Shanghai
+Shinao	Shih-nao|Shih-nao-hsu|Shinao Zhen|石脑	28.391	115.291	CN	Jiangxi	0	Asia/Shanghai
+Shinan	Shinan Zhen|石南	29.279	113.713	CN	Hubei	0	Asia/Shanghai
+Xingye Xian	Shih-nan|Shinan|Shinan Zhen|兴业|石南	22.743	109.875	CN	Guangxi	0	Asia/Shanghai
+Shimenqiao	Shih-men-ch'iao|Shimenqiao Zhen|石门桥	28.905	111.736	CN	Hunan	0	Asia/Shanghai
+Shimenlou	Shih-men-lou|Shimenlou Zhen|石门楼	28.971	114.854	CN	Jiangxi	0	Asia/Shanghai
+Shimenjie	Shih-men|Shih-men-chieh|Shihmenkai|Shimenjie Zhen|石门街	29.577	116.767	CN	Jiangxi	0	Asia/Shanghai
+Shimen	Shih-men|Shih-men-ts'un|Shimen Xiang|石门	35.256	111.542	CN	Shanxi	0	Asia/Shanghai
+Shimen	Shimen Xiang|石门	33.289	112.485	CN	Henan	0	Asia/Shanghai
+Shimen	Shih-men|Shih-men-wan|Shih-men-wan-chen|Shih-wan-chen|Shimen Zhen|石门	30.627	120.442	CN	Zhejiang	0	Asia/Shanghai
+Shimen	Shih-men|Shih-men-k'eng|Shimen Xiang|石门	29.63	118.432	CN	Anhui	0	Asia/Shanghai
+Chujiang	Chujiang Jiedao|Chujiang Zhen|Shih-men|Shih-men-hsien|Shimen|Shimen Xian|楚江|石门	29.584	111.368	CN	Hunan	0	Asia/Shanghai
+Shimen	Shih-men|Shimen Xiang|石门	27.779	116.659	CN	Jiangxi	0	Asia/Shanghai
+Shima	Shih-ma|Shih-ma-hsu|Shima Zhen|石马	26.996	115.743	CN	Jiangxi	0	Asia/Shanghai
+Shima	Shih-ma|Shima Zhen|石马	24.286	115.826	CN	Guangdong	0	Asia/Shanghai
+Lingquan	Lingquan Zhen|Shih-lou|Shih-lou-hsien|Shihlowhsien|Shilou|Shilou Xian|灵泉|石楼	36.999	110.844	CN	Shanxi	0	Asia/Shanghai
+Shilou	Shih-lou|Shilou Zhen|石楼	22.973	113.487	CN	Guangdong	0	Asia/Shanghai
+Shilong	Shilong Zhen|石龙	30.895	112.842	CN	Hubei	0	Asia/Shanghai
+Shilu	Ch'ang-chiang|Changjiang|Changjiang Lizu Zizhi Xian|Shih-liu|Shih-lu|Shih-lu-chen|Shih-lu-ling|Shiliu|Shilu Zhen|昌江黎族自治|石碌	19.26	109.049	CN	Hainan	0	Asia/Shanghai
+Shiling	Shiling Zhen|石岭	21.651	110.127	CN	Guangdong	0	Asia/Shanghai
+Shiliang	Shih-liang|Shih-liang-chi|Shiliang Zhen|石良	37.577	120.661	CN	Shandong	0	Asia/Shanghai
+Shiliang	Shih-liang|Shih-liang-chen|Shih-liang-chi|Shiliang Zhen|石梁	32.692	118.873	CN	Anhui	0	Asia/Shanghai
+Shiliang	Shih-liang|Shih-liang-shih|Shiliang Zhen|石梁	29.02	118.783	CN	Zhejiang	0	Asia/Shanghai
+Shikou	Shih-k'ou|Shikou Zhen|石口	28.829	116.625	CN	Jiangxi	0	Asia/Shanghai
+Shijing	Shijing Zhen|石颈	21.699	110.023	CN	Guangdong	0	Asia/Shanghai
+Shijie	Shih-chieh-tu|Shijie Zhen|Shijiedu|誓节	30.943	119.22	CN	Anhui	0	Asia/Shanghai
+Shijiazhuang	Shiczjachzhuan|Shih-chia-chuang|Shijiazhuang Zhen|石家庄	38.575	112.016	CN	Shanxi	0	Asia/Shanghai
+Shijiao	Fakang|Fatkong|Fatkong-hsien|Fatkongting|Fo-kang|Fo-kang-hsien|Fogang|Fukang|Shih-chiao|Shih-chiao-chen|Shih-chueh|Shijiao Zhen|石角	23.869	113.528	CN	Guangdong	0	Asia/Shanghai
+Shijiao	Shih-chiao|Shih-chiao-hsu|Shijiao Zhen|石角	23.552	112.97	CN	Guangdong	0	Asia/Shanghai
+Shijiang	Shijiang Xiang|石江	27.822	115.724	CN	Jiangxi	0	Asia/Shanghai
+Shijian	Shekkan|Shih-chien|Shih-chien-hsu|Shijian Zhen|石涧	23.517	112.459	CN	Guangdong	0	Asia/Shanghai
+Shihuipu	Shihuipu Zhen|石灰铺	24.266	113.231	CN	Guangdong	0	Asia/Shanghai
+Shihudang	Shih-hu-tang|石湖荡	30.985	121.114	CN	Shanghai	0	Asia/Shanghai
+Shihuang	Shih-huang|Shih-huang-shih|Shihuang Zhen|石璜	29.539	120.652	CN	Zhejiang	0	Asia/Shanghai
+Shihe	Shih-chia-ho|Shih-ho|Shihe Zhen|石河	30.758	113.081	CN	Hubei	0	Asia/Shanghai
+Shigutang	Shigutang Zhen|Shih-ku-hsu|Shih-ku-t'ang|石牯塘	24.362	113.146	CN	Guangdong	0	Asia/Shanghai
+Shigui	Shigui Zhen|Shih-kuei|Shih-kuei-chen|Shih-p'ao-chen|Shin-kuei-chen|石硊	31.188	118.365	CN	Anhui	0	Asia/Shanghai
+Shigu	Shigu Zhen|Shih-ku|石鼓	21.825	110.765	CN	Guangdong	0	Asia/Shanghai
+Shigou	Shekkow|Shigou Zhen|Shih-kou|Shih-kou-hsu|石狗	23.37	112.572	CN	Guangdong	0	Asia/Shanghai
+Shigongqiao	Shigongqiao Zhen|Shih-kong-chow|Shihkungkiao|石公桥	29.183	111.867	CN	Hunan	0	Asia/Shanghai
+Shigezhuang	Shigezhuang Zhen|Shih-ko-chuang|Shih-ko-chuang-chen|石各庄	39.297	116.891	CN	Tianjin	0	Asia/Shanghai
+Shigang	Shigang Zhen|Shih-chiang|Shih-chiang-chen|Shih-kang|Shih-kang-chen|Shihkiang|石港	32.219	120.975	CN	Jiangsu	0	Asia/Shanghai
+Shigang	Shigang Zhen|石岗	28.443	115.625	CN	Jiangxi	0	Asia/Shanghai
+Shifosi	Hsin-min-shih|Shifosi Zhen|Shih-fo-ssu|石佛寺	33.079	112.156	CN	Henan	0	Asia/Shanghai
+Shifosi	Shifosi Zhen|石佛寺	29.952	115.624	CN	Hubei	0	Asia/Shanghai
+Shidu	Shidu Xiang|Shih-tu|石渡	29.211	114.932	CN	Jiangxi	0	Asia/Shanghai
+Shidixi	Shidi|Shidi Zhen|Shih-t'i-hsi|Shih-t'ien-ch'i|Shih-ti-ch'i|石堤|石堤西	29.043	110.103	CN	Hunan	0	Asia/Shanghai
+Shicong	Shicong Zhen|石淙	30.723	120.263	CN	Zhejiang	0	Asia/Shanghai
+Shicao	Shih-ts'ao|石槽	34.75	109.941	CN	Shaanxi	0	Asia/Shanghai
+Shicang	Shicang Xiang|石苍	25.602	118.752	CN	Fujian	0	Asia/Shanghai
+Shibi	Shibi Zhen|Shih-pi|石鼻	28.73	115.569	CN	Jiangxi	0	Asia/Shanghai
+Shibi	Shibi Zhen|石壁	19.165	110.303	CN	Hainan	0	Asia/Shanghai
+Shibei	Shibei Zhen|Shih-p'o-chieh|Shih-pei|Shih-pei-chieh|石陂	27.698	118.36	CN	Fujian	0	Asia/Shanghai
+Shibantan	Shibantan Zhen|Shih-pan-t'an|石板滩	29.157	111.634	CN	Hunan	0	Asia/Shanghai
+Shiba	Shiba Zhen|Shih-pa|Shih-pa-hsu|Shih-po-hsu|石坝	23.536	114.572	CN	Guangdong	0	Asia/Shanghai
+Shengrenjian	Chiu-p'ing-lu|Jiupinglu|P'ing-lu-hsien|Pinglu|Pinglu Xian|Pinlu|Sheng-jen-chien|Sheng-jen-chien-chen|Sheng-jen-chien-ts'un|Shengrenjian Zhen|圣仁涧|平陆	34.844	111.191	CN	Shanxi	0	Asia/Shanghai
+Shengtang	Shenghang|Shengtang Zhen|圣堂	22.291	112.378	CN	Guangdong	0	Asia/Shanghai
+Shengang	Shen-chiang|Shen-kang|Shengang Zhen|申港	31.887	120.138	CN	Jiangsu	0	Asia/Shanghai
+Shanhe	Cheng-ning|Cheng-ning-hsien|Chzhennin|Shan-ho|Shan-ho-chen|Tschong-ning-hien|Zhengning|Zhengning Xian|山河|正宁	35.484	108.364	CN	Gansu	0	Asia/Shanghai
+Rushanzhai	Ju-shan-chai|Rushanzhai Zhen|乳山寨	36.885	121.446	CN	Shandong	0	Asia/Shanghai
+Rushankou	Ju-shan-k'ou|Rushankou Zhen|乳山口	36.865	121.507	CN	Shandong	0	Asia/Shanghai
+Rucheng	Ju-yuan|Ju-yuan-ch'eng-kuan|Ju-yuan-hsien|Ju-yuan-hsien-ch'eng|Ju-yuan-yao-tsu-tzu-chih-hsien|Jui-yuan|Rucheng Zhen|Ruyuan|Yuyuan|Yuyuanhsien|乳城	24.779	113.27	CN	Guangdong	0	Asia/Shanghai
+Rongxiang	Jung-hsiang|Jung-hsiang-chen|Rongxiang Jiedao|Tung-hsiang|荣巷	31.558	120.23	CN	Jiangsu	0	Asia/Shanghai
+Rongjiawan	Jung-chia-wan|Jungchiangwan|Jungkiawan|Yueyang|Yueyang Xian|岳阳|荣家湾	29.15	113.102	CN	Hunan	0	Asia/Shanghai
+Xuanwei	Hsuan-wei|Hsuan-wei-hsien|Jung-ch'eng-chen|Jung-feng|Rongcheng|Suanwei|Suanwei-hsien|宣威	26.235	104.101	CN	Yunnan	0	Asia/Shanghai
+Quanzhai	Ch'uan-chai|Kuan-chai|Quanzhai Zhen|权寨	33.442	113.858	CN	Henan	0	Asia/Shanghai
+Qiying	Ch'i-ying|Qiying Zhen|七营	36.503	106.149	CN	Ningxia	0	Asia/Shanghai
+Qiuchuan	Ch'iu-ch'uan|Ch'iu-chuan-chen|Qiuchuan Zhen|球川	28.867	118.317	CN	Zhejiang	0	Asia/Shanghai
+Qitao	Ch'i-t'ao|Qitao Xiang|七套	34.167	119.85	CN	Jiangsu	0	Asia/Shanghai
+Qiqin	Ch'i-ch'in|Ch'i-ch'in-chieh|Qiqin Zhen|七琴	27.706	115.605	CN	Jiangxi	0	Asia/Shanghai
+Qinyang	Ch'in-yang|Ch'in-yang-hsien|Huai-ching|Hwai-king-fu|Hwaiking|Tanbei|Tsinyang-hsien|沁阳|覃杯	35.091	112.928	CN	Henan	0	Asia/Shanghai
+Qingkou	Ch'ing-k'ou|Ch'ing-k'ou-chen|Ganyu Xian|Kan-yu|Kan-yu-hsien|Qingkou Zhen|Tsingkow|赣榆|青口	34.848	119.108	CN	Jiangsu	0	Asia/Shanghai
+Qiliping	Ch'i-li-p'ing|Qiliping Zhen|七里坪	31.465	114.649	CN	Hubei	0	Asia/Shanghai
+Qilidian	Ch'i-li-tien|Qilidian Jiedao|Runzhou Qu|七里甸|润州	32.182	119.401	CN	Jiangsu	0	Asia/Shanghai
+Qili	Qili Xiang|七里	28.448	116.268	CN	Jiangxi	0	Asia/Shanghai
+Qijing	Ch'i-ching|Chi-ching-hsu|Qijing Zhen|Tsatking|七径	21.569	110.994	CN	Guangdong	0	Asia/Shanghai
+Qijiaxi	Qijiaxi Xiang|七甲溪	28.869	110.648	CN	Hunan	0	Asia/Shanghai
+Qijiaping	Ch'i-chia-p'ing|Qijiaping Zhen|七甲坪	28.885	110.854	CN	Hunan	0	Asia/Shanghai
+Qigong	Ch'i-kung|Ch'i-kung-hsu|Qigong Zhen|七拱	24.302	112.558	CN	Guangdong	0	Asia/Shanghai
+Pingxiang	Ch'i-tsun|Fengzhou|P'ing-hsiang|Qicun|平乡	37.067	115.028	CN	Hebei	0	Asia/Shanghai
+Xiumei	Ch'i-ch'ung-yen|Qichongyan|Xiumei Zhen|七重堰|修梅	29.514	111.626	CN	Hunan	0	Asia/Shanghai
+Qibu	Ch'i-pu|Qibu Zhen|七步	27.076	119.343	CN	Fujian	0	Asia/Shanghai
+Qianxiang	Qianxiang Zhen|千祥	29.043	120.314	CN	Zhejiang	0	Asia/Shanghai
+Qianqiu	Ch'ien-ch'iu|Ch'ien-ch'iu-chen|I-ma|Qianqiu Zhen|Yima|千秋	34.742	111.872	CN	Henan	0	Asia/Shanghai
+Qianjia	Ch'ien-chia|Ch'ien-chia-tung|Qianjia Zhen|千家	18.569	109.082	CN	Hainan	0	Asia/Shanghai
+Qianguan	Ch'ien-kuan|Ch'ien-kuan-hsu|Qianguan Zhen|千官	22.867	111.583	CN	Guangdong	0	Asia/Shanghai
+Qiandeng	Qiandeng Zhen|千灯	31.267	120.997	CN	Jiangsu	0	Asia/Shanghai
+Pingyuan	P'ing-yuan-hsien|Tsin'yuan'|平原	37.175	116.438	CN	Shandong	0	Asia/Shanghai
+Pingyuan	Pingyuan Tujiazu Xiang|Shanyuan|平原|平原土家族|杉园	28.154	107.849	CN	Guizhou	0	Asia/Shanghai
+Pingyu	Guhuai|古槐|平舆	32.955	114.62	CN	Henan	0	Asia/Shanghai
+Pingyang	Pingyang Zhen|平阳	38.817	114.47	CN	Hebei	0	Asia/Shanghai
+Pingxi	P'ing-ch'i|Pingxi Xiang|平溪	27.342	119.324	CN	Fujian	0	Asia/Shanghai
+Pingwang	P'ing-wang-chen|Pingwang Zhen|平望	30.977	120.636	CN	Jiangsu	0	Asia/Shanghai
+Pingtang	Pingtang Zhen|平塘	22.483	111.351	CN	Guangdong	0	Asia/Shanghai
+Pingtan	P'ing-t'an-yu|P'ing-tan-hsu|Pingtan Zhen|平潭	23.05	114.583	CN	Guangdong	0	Asia/Shanghai
+Qingyang	P'ing-shun-hsien|Pingshun|Pingshun Xian|Pinshun'|Qingyang Zhen|平顺|青羊	36.207	113.417	CN	Shanxi	0	Asia/Shanghai
+Pingshui	P'ing-shui-chen|Pingshui Zhen|平水	29.894	120.619	CN	Zhejiang	0	Asia/Shanghai
+Pingshui	Huangsha Pu|P'ing-shui-hsu|Pingshui Zhen|平水|黄沙铺	26.843	113.401	CN	Hunan	0	Asia/Shanghai
+Pingshan	P'ing-shan-ch'eng-kuan|P'ing-shan-hsien|Pinshan'|平山	38.257	114.194	CN	Hebei	0	Asia/Shanghai
+Pingsha	Pingsha Nongchang|Pingsha Zhen|平沙	22.106	113.193	CN	Guangdong	0	Asia/Shanghai
+Pingqiao	Hsin-yang|P'ing-ch'iao|Pingqiao Jiedao|Xinyang|信阳|平桥	32.096	114.12	CN	Henan	0	Asia/Shanghai
+Pingmu	P'ing-mou|P'ing-mou-chen|P'ing-shui|Pingmu Zhen|平木	33.981	107.033	CN	Shaanxi	0	Asia/Shanghai
+Tiandong	P'ing-ma-chen|Pingma|T'ien-tung|平马|田东	23.6	107.123	CN	Guangxi	0	Asia/Shanghai
+Pingluo Chengguanzhen	P'ing-lo|Pingluo|Pingluo Xian|平罗|平罗城关	38.904	106.541	CN	Ningxia	0	Asia/Shanghai
+Pinglumiao	Pinglu|平路庙	34.91	109.734	CN	Shaanxi	0	Asia/Shanghai
+Pingling	P'ing-ling-hsu|Pingling Zhen|平陵	23.651	114.343	CN	Guangdong	0	Asia/Shanghai
+Pinglin	Pinglin Zhen|平林	31.825	112.709	CN	Hubei	0	Asia/Shanghai
+Pinglin	P'ing-lin-shih|P'ing-lin-ssu|P'ing-ling|Pinglin Zhen|Pinglishin|平林	31.415	113.605	CN	Hubei	0	Asia/Shanghai
+Pinglidian	P'ing-li-tien|Pinglidian Zhen|平里店	37.289	120.021	CN	Shandong	0	Asia/Shanghai
+Pingli	Pingli Zhen|平里	29.737	117.609	CN	Anhui	0	Asia/Shanghai
+Pingle	Chiu-p'ing-lo|P'ing-lo|P'ing-lo-chen|P'ing-lo-hsien|平乐	24.636	110.638	CN	Guangxi	0	Asia/Shanghai
+Hanchang	P'ing-chiang|Ping-chiang-hsien|Pingjiang|Pingjiang Xian|Pingkiang-hsien|平江|汉昌	28.704	113.578	CN	Hunan	0	Asia/Shanghai
+Pinghu	Pinghu Xiang|平湖	30.909	115.358	CN	Hubei	0	Asia/Shanghai
+Pinghu	P'ing-hu-chen|Pinghu Zhen|平湖	26.737	118.792	CN	Fujian	0	Asia/Shanghai
+Pinghu	Pinghu Jiedao|平湖	22.691	114.117	CN	Guangdong	0	Asia/Shanghai
+Pinghai	Pinghai Zhen|平海	25.185	119.269	CN	Fujian	0	Asia/Shanghai
+Pinghai	Pinghai Zhen|Pinghoi|平海	22.618	114.872	CN	Guangdong	0	Asia/Shanghai
+Pingpu	P'ing-kou-p'u|Pinggoupu|Pingpu Zhen|平铺	31.01	118.322	CN	Anhui	0	Asia/Shanghai
+Pinggang	P'ing-kang|P'ing-kang-hsu|Pinggang Zhen|平冈	21.755	111.878	CN	Guangdong	0	Asia/Shanghai
+Pingfeng	平峰	35.742	105.562	CN	Ningxia	0	Asia/Shanghai
+Pingdu	An-fu-hsien|Anfu|Anfu Xian|Pingdu Zhen|安福|平都	27.386	114.61	CN	Jiangxi	0	Asia/Shanghai
+Guanshan	Guanshan Zhen|P'ing-ting|P'ing-ting-hsien|P'ing-ting-hsien-ch'eng|Pindin|Pingding|Pingding Xian|Piutingchow|冠山|平定	37.808	113.597	CN	Shanxi	0	Asia/Shanghai
+Pingding	P'ing-ting|Pingding Zhen|平定	22.014	110.401	CN	Guangdong	0	Asia/Shanghai
+Wuping	Pingchuan|Pingchuan Zhen|Wu-p'ing-hsien|Wuping Xian|平川|武平	25.098	116.095	CN	Fujian	0	Asia/Shanghai
+Pingchao	P'ing-ch'ao-chen|P'ing-ch'ao-chien|P'ing-ch'ao-shih|Pingchao Zhen|平潮	32.101	120.741	CN	Jiangsu	0	Asia/Shanghai
+Nübu	Nubu Zhen|女埠	29.263	119.461	CN	Zhejiang	0	Asia/Shanghai
+Nawu	Na-wu-hsu|Nawu Zhen|那务	22.004	110.587	CN	Guangdong	0	Asia/Shanghai
+Napo Chengxiangzhen	Chanpin-hsien|Chen-pien|Chen-pien-hsien|Mu-pien|Mu-pien-hsien|Napo|那坡城厢	23.479	105.792	CN	Guangxi	0	Asia/Shanghai
+Naji	Naji Zhen|那吉	22.121	112.16	CN	Guangdong	0	Asia/Shanghai
+Nahuo	Nahuo Zhen|那霍	21.891	111.239	CN	Guangdong	0	Asia/Shanghai
+Mingfeng	Yuan'an|Yuan-an-hsien|鸣凤	31.062	111.643	CN	Hubei	0	Asia/Shanghai
+Mingdu	Ming-tu|Ming-tu-chen|Mingdu Zhen|Wu-tu-chen|鸣犊	34.131	109.103	CN	Shaanxi	0	Asia/Shanghai
+Ganlu	Ganlu Zhen|Miliangpu|甘露|米粮铺	29.253	115.764	CN	Jiangxi	0	Asia/Shanghai
+Meilin	Gan Xian|Kan-hsien|Mei-lin-chen|Meilin Zhen|梅林|赣县	25.873	115.011	CN	Jiangxi	0	Asia/Shanghai
+Pingguo	Kuo-te|Kuo-te-chen|Kuo-te-hsien|Kwoteh|Kwoteh-hsien|Ma-t'ou-chen|Matou|P'ing-kuo|P'ing-kuo-hsien|平果|马头	23.333	107.586	CN	Guangxi	0	Asia/Shanghai
+Lufu	Dongfanghong|Lu-nan-hsien|Lu-nan-i-tsu-tzu-chih-hsien|Lunan|Lunan-chow|Shilin Yizu Zizhixian|石林彝族自治|鹿阜	24.76	103.266	CN	Yunnan	0	Asia/Shanghai
+Longjiao	Aokouchang|Longjiao Zhen|坳口场|龙角	30.814	108.857	CN	Chongqing	0	Asia/Shanghai
+Lizhu	Li-chu|Li-chu-shih|Lizhu Zhen|漓渚	29.955	120.467	CN	Zhejiang	0	Asia/Shanghai
+Liushi	Liu-shih|Liu-shih-chen|Liushi Zhen|柳市	28.051	120.899	CN	Zhejiang	0	Asia/Shanghai
+Liulin	Liu-lin-chen|Liulin Xian|Liulin Zhen|柳林	37.453	110.902	CN	Shanxi	0	Asia/Shanghai
+Liulin	Liu-lin-chen|Liu-lin-p'u|Liulin Zhen|柳林	34.549	107.309	CN	Shaanxi	0	Asia/Shanghai
+Liulin	Liu-lin-tien|Liulin Zhen|柳林	31.539	113.232	CN	Hubei	0	Asia/Shanghai
+Liulin	Liu-chia-lin|柳林	30.269	115.146	CN	Hubei	0	Asia/Shanghai
+Liuhe	Liu-ho|柳河	33.317	112.801	CN	Henan	0	Asia/Shanghai
+Liucheng	Wen-chiang|Wen-chiang-hsien|Wenjiang|Wenkiang|Wenkiang-hsien|柳城	30.7	103.838	CN	Sichuan	0	Asia/Shanghai
+Liucheng	Liu-ch'eng-hsu|Liucheng Zhen|Lyuschang|柳城	24.035	115.118	CN	Guangdong	0	Asia/Shanghai
+Liubo	Liubo Xiang|柳薄	28.222	109.459	CN	Hunan	0	Asia/Shanghai
+Liantang	Chang-lien-t'ang|Chang-lien-t'ang-chen|Liantang Zhen|Lien-t'ang|Tung-lien-t'ang-chen|练塘	31.012	121.046	CN	Shanghai	0	Asia/Shanghai
+Lianshi	Lianshi Zhen|Lien-shih|Lien-shih-chen|练市	30.708	120.417	CN	Zhejiang	0	Asia/Shanghai
+Xincheng	Liang-chia-yu-fang|Liangjiayoufang|Xincheng Zhen|Youyu Xian|Yu-yu|右玉|新城	39.987	112.461	CN	Shanxi	0	Asia/Shanghai
+Liujiang	La-pao|La-pao-chen|La-pao-chieh|La-pao-hsu|Labu|Lapu|Liu-chiang|Liu-chiang-hsien|拉堡|柳江	24.257	109.322	CN	Guangxi	0	Asia/Shanghai
+Kouzhen	K'ou-chen|K'ou-t'ou-chen|Koutouzhen|口镇	34.709	108.698	CN	Shaanxi	0	Asia/Shanghai
+Koutou	K'ou-t'ou-chen|Koutou Zhen|口头	38.604	114.384	CN	Hebei	0	Asia/Shanghai
+Kou’an	An-k'ou|Gaogang Qu|K'ou-an-chen|Kou'an Jiedao|Kowan|口岸|高港	32.308	119.876	CN	Jiangsu	0	Asia/Shanghai
+Jingtou	Jingtou Zhen|迳头	23.97	113.677	CN	Guangdong	0	Asia/Shanghai
+Jingping	Ching-p'ing|Ching-p'ing-chen|Jingping Zhen|Pinglu Qu|Tsingpingchen|Tszin'pin|井坪|平鲁	39.52	112.284	CN	Shanxi	0	Asia/Shanghai
+Jingnao	Jingnao Xiang|迳脑	25.006	115.027	CN	Jiangxi	0	Asia/Shanghai
+Jingkou	Ching-k'ou|Jingkou Zhen|迳口	23.508	112.825	CN	Guangdong	0	Asia/Shanghai
+Zhangping	Chang-p'ing|Chang-p'ing-hsien|Chang-p'ing-hsien-ch'eng|Jingcheng|Qingcheng Jiedao|Zhangping Shi|漳平|青城	25.295	117.415	CN	Fujian	0	Asia/Shanghai
+Jincun	靳村	33.951	112.262	CN	Henan	0	Asia/Shanghai
+Jiefangyan	Jiefangyan Xiang|解放岩	28.129	109.738	CN	Hunan	0	Asia/Shanghai
+Mishixiang	Hushu|Mishixiang Jiedao|米市巷	30.295	120.143	CN	Zhejiang	0	Asia/Shanghai
+Huangzhai	Huang-chai|Huang-chai-chen|Huang-t'u-chai|Huang-t'u-chai-chen|Huangzhai Zhen|Hwangtuchai|Yang-ch'u|Yangqu|Yangqu Xian|阳曲|黄寨	38.075	112.659	CN	Shanxi	0	Asia/Shanghai
+Yanshi	Huaimiao|Yanshi Chengguanzhen|Yen-shih|Yen-shih-hsien|偃师|偃师城关	34.724	112.784	CN	Henan	0	Asia/Shanghai
+Heyin	Guide|Guide Xian|Heyin Zhen|Ho-yin|Ho-yin-chen|Kuei-te|Kuei-te-hsien|Kui-to|Kweiteh|Kweitehting|Kweithting|河阴|贵德	36.044	101.429	CN	Qinghai	0	Asia/Shanghai
+Hexia	Hexia Zhen|Ho-hsia|河下	27.793	114.849	CN	Jiangxi	0	Asia/Shanghai
+Hexi	Ho-hsi|Ho-hsi-fang|河西	34.945	107.796	CN	Shaanxi	0	Asia/Shanghai
+Hexi	Hexi Zhen|Ho-hsi|河溪	28.223	109.812	CN	Hunan	0	Asia/Shanghai
+Hetou	Hetou Xiang|Ho-t'ou|河头	39.742	113.274	CN	Shanxi	0	Asia/Shanghai
+Hetou	Hetou Zhen|Ho-t'ou|Ho-t'ou-chen|河头	28.996	121.095	CN	Zhejiang	0	Asia/Shanghai
+Hetou	Hetou Zhen|Ho-t'ou|Ho-t'ou-hsu|河头	21.058	109.851	CN	Guangdong	0	Asia/Shanghai
+Hetian	Hetian Zhen|Ho-t'ien|Ho-t'ien-hsun|Hotein|河田	25.667	116.415	CN	Fujian	0	Asia/Shanghai
+Hetian	Hetian Zhen|Ho-t'ien|Ho-t'ien-hsu|Hotin|河田	23.301	115.657	CN	Guangdong	0	Asia/Shanghai
+Hetan	Hetan Zhen|Hetanbu|Ho-t'an|Ho-t'an-fou|河潭	28.368	117.296	CN	Jiangxi	0	Asia/Shanghai
+Heshang	Heshang Zhen|Ho-chen|Ho-shang-chen|Ho-shang-tien|河上	29.943	120.161	CN	Zhejiang	0	Asia/Shanghai
+Herong	Herong Zhen|Ho-jung|Ho-jung-chen|Ho-yong-chen|河溶	30.707	111.973	CN	Hubei	0	Asia/Shanghai
+Wenbi	Chiu-ho-ch'u|Hequ|Hequ Xian|Ho-ch'u|Ho-ch'u-ch'eng|Ho-ch'u-hsien|Hoku|Hokuhsien|Wenbi Zhen|文笔|河曲	39.387	111.191	CN	Shanxi	0	Asia/Shanghai
+Heqiao	Ho-ch'iao|Ho-ch'iao-chen|河桥	30.104	119.23	CN	Zhejiang	0	Asia/Shanghai
+Hepu	Hepu Zhen|Ho-p'u|河铺	30.994	115.383	CN	Hubei	0	Asia/Shanghai
+Helixi	Helixi Zhen|Ho-li-ch'i|Ho-li-ch'i-chen|Ho-li-chu|Ho-li-hsi|Ho-li-hsi-chen|Holiki|Ning-kuo|Ning-kuo-hsien|Ningguo|Ningguo Shi|Ningkwo|Ningkwohsien|宁国|河沥溪	30.628	118.981	CN	Anhui	0	Asia/Shanghai
+Helie	Binhu Qu|Helie Jiedao|河埒|滨湖	31.521	120.29	CN	Jiangsu	0	Asia/Shanghai
+Helang	Helang Zhen|河塱	22.557	111.858	CN	Guangdong	0	Asia/Shanghai
+Hekou	Hekou Zhen|Ho-k'ou|Ho-k'ou-chien|Kou-k'ou|河口	33.959	106.815	CN	Shaanxi	0	Asia/Shanghai
+Hekou	Hekou Zhen|Ho-k'ou|Ho-k'ou-chen|Hokow|河口	31.318	114.432	CN	Hubei	0	Asia/Shanghai
+Hekou	Hekou Xiang|Hua-li-kang|河口	31.271	111.637	CN	Hubei	0	Asia/Shanghai
+Pailou	Hekou|Hekou Xiang|Ho-k'ou|河口|牌楼	29.55	109.857	CN	Hunan	0	Asia/Shanghai
+Hekou	Ch'ien-shan|Hekou Zhen|Ho-k'ou|Ho-k'ou-chen|Hokow|Hokowchen|Qianshan Xian|Yanshan|Yen-shan|河口|铅山	28.312	117.708	CN	Jiangxi	0	Asia/Shanghai
+Hekou	Hekou Zhen|Ho-k'ou|Ho-k'ou-hsu|河口	23.18	115.607	CN	Guangdong	0	Asia/Shanghai
+Hekou	Hekou Jiedao|河口	22.964	112.111	CN	Guangdong	0	Asia/Shanghai
+Hekou	Chien-shui-hsu|Hekou Zhen|Ho-k'ou|Ho-k'ou-hsu|河口	21.967	111.683	CN	Guangdong	0	Asia/Shanghai
+Hejian	Ho-chien|Ho-chien-ch'eng-kuan|Ho-chien-hsien|Hokien|Hokienfu|Khetszyan'|河间	38.439	116.096	CN	Hebei	0	Asia/Shanghai
+Hejia	Hejia Zhen|河夹	32.924	110.537	CN	Hubei	0	Asia/Shanghai
+Hefu	Hefu Zhen|Ho-fu|河洑	29.038	111.597	CN	Hunan	0	Asia/Shanghai
+Hedi	Hedi Zhen|Ho-ti|河底	35.334	111.357	CN	Shanxi	0	Asia/Shanghai
+Hechun	Hechun Zhen|Ho-ch'un|河唇	21.698	110.3	CN	Guangdong	0	Asia/Shanghai
+Hebei	Hebei Zhen|Ho-pei|Ho-pei-chen|Ho-pei-ts'un|Khehbehj|河北	39.815	115.931	CN	Beijing	0	Asia/Shanghai
+Xiagulei	Daowei Cangzu Xiang|Guru|下古雷|古雷|道帏藏族	35.653	102.646	CN	Qinghai	0	Asia/Shanghai
+Guanzhuang	Guanzhuang Zhen|Kuan-chuang|关庄	34.957	108.866	CN	Shaanxi	0	Asia/Shanghai
+Guantou	Guantou Zhen|Kuan-t'ou|Kuan-t'ou-chen|关头	34.657	108.074	CN	Shaanxi	0	Asia/Shanghai
+Guanshan	Guanshan Zhen|Kuan-shan|Kuan-shan-chen|关山	34.693	109.376	CN	Shaanxi	0	Asia/Shanghai
+Guanlu	Guanlu Zhen|Kuan-lu|Kuan-lu-ch'iao|Shijing|官路|石井	28.833	120.659	CN	Zhejiang	0	Asia/Shanghai
+Guankou	Guankou Zhen|Kuan-k'ou|关口	30.55	115.333	CN	Hubei	0	Asia/Shanghai
+Guanbu	Guanbu Zhen|关埠	23.434	116.464	CN	Guangdong	0	Asia/Shanghai
+Fuxing	Fuxing Tujiazu Miaozu Xiang|Qixingchang|七星场|复兴|复兴土家族苗族	28.093	107.887	CN	Guizhou	0	Asia/Shanghai
+Fengyi	Cheng-an|Cheng-an Chou|Cheng-an-hsien|Chenganchow|Feng-i|Fengyi Zhen|Zheng'an|Zheng'an Xian|凤仪|正安	28.554	107.439	CN	Guizhou	0	Asia/Shanghai
+Yangjia	Fan-shih|Fanshi|Fanshi Zhen|杨家|范市	30.104	121.467	CN	Zhejiang	0	Asia/Shanghai
+Fanjiazhai	Fan-chia|Fan-chia-chai|范家寨	34.598	107.399	CN	Shaanxi	0	Asia/Shanghai
+Fanzhen	Fan-chia-p'u|Fanjiapu|Fanzhen Zhen|范镇	29.583	115.564	CN	Jiangxi	0	Asia/Shanghai
+Fangxi	Fang-hsi|Fangxi Zhen|芳溪	28.345	114.639	CN	Jiangxi	0	Asia/Shanghai
+Fangqiao	Fang-ch'iao|Fang-ch'iao-chen|Fangqiao Zhen|芳桥	31.415	119.935	CN	Jiangsu	0	Asia/Shanghai
+Fangfan	Fangfan Zhen|芳畈	31.39	114.104	CN	Hubei	0	Asia/Shanghai
+Fangcun	Changhong|Fang-ts'un|芳村|长虹	29.242	118.239	CN	Zhejiang	0	Asia/Shanghai
+Fangcun	Fang-ts'un|Fang-ts'un-chen|Fangcun Zhen|方村|芳村	29.055	118.613	CN	Zhejiang	0	Asia/Shanghai
+Erkou	Erh-k'ou|Erkou Xiang|耳口	27.958	117.146	CN	Jiangxi	0	Asia/Shanghai
+Zhengyang	Duxun Zhen|Tu-hsun|杜浔|正阳	23.945	117.602	CN	Fujian	0	Asia/Shanghai
+Liufeng	Duntou|Liufeng Xiang|Tun-t'ou|墩头|柳峰	27.392	119.994	CN	Zhejiang	0	Asia/Shanghai
+Dujing	Tu-ching|Tu-ching-shih|Zitong|Zitong Zhen|杜井|梓桐	29.601	118.755	CN	Zhejiang	0	Asia/Shanghai
+Xuanhan	Dongxiang|Dunsyan|Hsuan-han|Hsuan-han-hsien|Suanhan|Suanhan-hsien|Syuan'khan'|Tung-hsiang|Tungsiang|Tungsianghsien|东乡|宣汉	31.363	107.708	CN	Sichuan	0	Asia/Shanghai
+Dongtang	Dongtang Zhen|董塘	25.081	113.631	CN	Guangdong	0	Asia/Shanghai
+Dongshi	Dongshi Zhen|Tung-tse|Tungshih|Tungtze|董市	30.409	111.704	CN	Hubei	0	Asia/Shanghai
+Dongjia	Dongjia Zhen|Tung-chia|董家	28.274	115.51	CN	Jiangxi	0	Asia/Shanghai
+Dongbang	Dongbang Zhen|Tung-pang-shih|Tung-peng-shih|董浜	31.648	120.926	CN	Jiangsu	0	Asia/Shanghai
+Diaoyumiao	Diaoyu|Diaoyu Zhen|钓鱼|钓鱼庙	33.086	119.973	CN	Jiangsu	0	Asia/Shanghai
+Diaofeng	Diaofeng Xiang|钓峰	26.723	115.927	CN	Jiangxi	0	Asia/Shanghai
+Dengzhuang	Dengzhuang Zhen|Teng-chuang|Teng-chuang-chen|邓庄	35.964	111.522	CN	Shanxi	0	Asia/Shanghai
+Dazhe	Dazhe Zhen|P'ing-ch'eng-chen|Pingyuan|Pingyuan Xian|Ta-che|Ta-che-hsu|Ta-chih-chen|大柘|平远	24.576	115.892	CN	Guangdong	0	Asia/Shanghai
+Daohe	Daohe Xiang|Dayanchang|大岩场|道河	29.546	111.728	CN	Hunan	0	Asia/Shanghai
+Heba	Datonghu|Datonghu Nongchang|Datonghu Qu|Heba Zhen|大通湖|河坝	29.189	112.631	CN	Hunan	0	Asia/Shanghai
+Shiqiao	Dashiqiao|Shiqiao Zhen|石桥	33.921	113.156	CN	Henan	0	Asia/Shanghai
+Daojiao	Daojiao Zhen|道滘|道窖	23.001	113.659	CN	Guangdong	0	Asia/Shanghai
+Daojiang	Daojiangzhen|Daoxian|Tao|Tao-chiang|Tao-chiang-chen|Tao-chou|Tao-hsien|道江	25.496	111.551	CN	Hunan	0	Asia/Shanghai
+Shangguan	Dai Xian|Daysyan'|Shangguan Zhen|Tai|Tai-ch'eng|Tai-hsien|Tai-hsien-ch'eng|Taichow|上馆|代县	39.069	112.929	CN	Shanxi	0	Asia/Shanghai
+Daijiaba	Daijiaba Zhen|Tai-chia-pa|代家坝	33.01	106.184	CN	Shaanxi	0	Asia/Shanghai
+Pingshu	Dachen|Daicheng|Ta-ch'eng|Ta-ch'eng-ch'eng-kuan|Ta-ch'eng-hsien|Tai-ch'eng|大城|平舒	38.697	116.639	CN	Hebei	0	Asia/Shanghai
+Liucheng	Dabu|Dapu|Ta-p'u-chen|Ta-pu|大埔|柳城	24.667	109.235	CN	Guangxi	0	Asia/Shanghai
+Da’an	Da'an Zhen|打安	19.285	109.369	CN	Hainan	0	Asia/Shanghai
+Chunxi	Ch'un-hsi|Chunxi Zhen|Gaochun Xian|Kao-ch'un|Kao-shun|Kao-shun-hsien|淳溪|高淳	31.328	118.875	CN	Jiangsu	0	Asia/Shanghai
+Chunhua	Chengguan Zhen|Chunhwa|Chunhwa-hsien|Shun-hua|Shun-hua-hsien|Shun-hua-hsien-ch'eng|Shunhwahsien|城关|淳化	34.799	108.575	CN	Shaanxi	0	Asia/Shanghai
+Cangqian	Ts'ang-ch'ien|Ts'ang-ch'ien-chen|仓前	30.291	119.991	CN	Zhejiang	0	Asia/Shanghai
+Cangbu	Cangbu Jiedao|Ts'ang-pu|仓埠	30.834	114.593	CN	Hubei	0	Asia/Shanghai
+Buji	Buji Jiedao|Pu-chi|Pu-chi-ts'un|Pukak|布吉	22.603	114.101	CN	Guangdong	0	Asia/Shanghai
+Aozai	Ao-tsai|Aozai Zhen|坳仔	23.793	112.305	CN	Guangdong	0	Asia/Shanghai
+Aotou	Ao-t'ou-chiang|Aotou Jiedao|Otow|Outaokong|Outau|澳头	22.726	114.536	CN	Guangdong	0	Asia/Shanghai
+Aoqian	Aoqian Zhen|Kuan-yin-ao|澳前	25.465	119.844	CN	Fujian	0	Asia/Shanghai
+Yangshan	Lu-ch'u-ch'iao|Luqu|Luqu Xiang|Luquqiao|Yangshan Zhen|阳山|陆区	31.579	120.088	CN	Jiangsu	0	Asia/Shanghai
+Shiran	Shih-jan-ts'un|Shiran Xiang|石染	28.351	120.408	CN	Zhejiang	0	Asia/Shanghai
+Huangyang	Huangyang Xiang|Shipingchuan|石平川|黄垟	28.296	120.351	CN	Zhejiang	0	Asia/Shanghai
+Tiaolou	Diaolou|Tiaolou Zhen|调楼	19.939	109.535	CN	Hainan	0	Asia/Shanghai
+Zhengyu	Zhengyu Zhen|正余	32.065	121.362	CN	Jiangsu	0	Asia/Shanghai
+Pingdong	Pingdong Zhen|平东	32.123	120.779	CN	Jiangsu	0	Asia/Shanghai
+Hekou	Hekou Zhen|河口	32.493	120.823	CN	Jiangsu	0	Asia/Shanghai
+Shiqi	Shih-ch'i|Shiqi Zhen|石碶	29.823	121.504	CN	Zhejiang	0	Asia/Shanghai
+Gongqian	Kuan-chien-ts'un|Taohua|Taohua Zhen|公前|桃花	29.833	122.276	CN	Zhejiang	0	Asia/Shanghai
+Shifan	Hsi-p'o-hu|Pohu|Shifan Zhen|Xipohu|朴湖|石帆	28.193	121.022	CN	Zhejiang	0	Asia/Shanghai
+Zhen’an	Shih-t'an-chien|Shitan|Zhen'an Xiang|石坦|镇安	28.467	121.162	CN	Zhejiang	0	Asia/Shanghai
+Qidu	Ch'i-tu-t'u|Laotu|Qidu Zhen|Qidutou|七都|老涂	28.008	120.764	CN	Zhejiang	0	Asia/Shanghai
+Nalong	Na-lung|Nalong Zhen|Nalongxu|那龙	22.037	112.209	CN	Guangdong	0	Asia/Shanghai
+Shishan	Shih-shan-shih|Shishan Zhen|石山	19.935	110.204	CN	Hainan	0	Asia/Shanghai
+Yangjiang	Yang-chiang|Yangjiang Zhen|阳江	19.101	110.343	CN	Hainan	0	Asia/Shanghai
+Liuquan	Liu-ch'uan-p'u|Liuquanpu|柳泉|柳泉铺	33.048	112.335	CN	Henan	0	Asia/Shanghai
+Shiqiaotou	Shih-ch'iao-t'ou-shih|Shiqiaotou Zhen|石桥头	28.356	121.451	CN	Zhejiang	0	Asia/Shanghai
+Baizhifang	Baizhifang Jiedao|Xuanwu Qu|宣武|白纸坊	39.883	116.352	CN	Beijing	0	Asia/Shanghai
+Shixiang	Ching-shui-kung|Qingshui|Qingshui Xiang|清水|石巷	35.833	102.54	CN	Qinghai	0	Asia/Shanghai
+Shiban	Shiban Zhen|石板	29.425	106.352	CN	Chongqing	0	Asia/Shanghai
+Tiaodeng	Tiaodeng Zhen|跳蹬	29.406	106.427	CN	Chongqing	0	Asia/Shanghai
+Shigu	Shigu Zhen|石鼓	32.753	111.356	CN	Hubei	0	Asia/Shanghai
+Yuanyang	Yuanyang Jiedao|鸳鸯	32.595	110.88	CN	Hubei	0	Asia/Shanghai
+Mizhuang	Mizhuang Zhen|米庄	32.135	112.155	CN	Hubei	0	Asia/Shanghai
+Pingyao	平遥	34.828	107.975	CN	Shaanxi	0	Asia/Shanghai
+Guling	Guling Xiang|鼓岭	26.092	119.391	CN	Fujian	0	Asia/Shanghai
+Yangfeng	Yangfeng Xiang|阳丰	33.134	113.853	CN	Henan	0	Asia/Shanghai
+Zhuantan	Zhuantan Xiang|专探	33.337	113.903	CN	Henan	0	Asia/Shanghai
+Dengli	邓李	33.672	113.502	CN	Henan	0	Asia/Shanghai
+Fanhu	范湖	33.845	113.681	CN	Henan	0	Asia/Shanghai
+Kuzhuang	Xiku|库庄	33.903	113.559	CN	Henan	0	Asia/Shanghai
+Dongjiahe	Dongjiahe Zhen|董家河	34.962	108.997	CN	Shaanxi	0	Asia/Shanghai
+Daiwang	Daiwang Jieban|代王	34.397	109.294	CN	Shaanxi	0	Asia/Shanghai
+Liuzhi	Liuzhi Zhen|柳枝	34.539	109.857	CN	Shaanxi	0	Asia/Shanghai
+Shenzhong	Shenzhong Xiang|申中	36.724	101.187	CN	Qinghai	0	Asia/Shanghai
+Shiqi	Shiji Zhen|石碁	22.956	113.433	CN	Guangdong	0	Asia/Shanghai
+Dongcheng	Dongcheng Zhen|Yangdong Xian|东城|阳东	21.882	112.01	CN	Guangdong	0	Asia/Shanghai
+Pingshan	Pingshan Zhen|平山	22.095	111.088	CN	Guangdong	0	Asia/Shanghai
+Shiwang	Shiwang Zhen|石望	22.527	111.928	CN	Guangdong	0	Asia/Shanghai
+Hetou	Hetou Zhen|河头	22.585	112.043	CN	Guangdong	0	Asia/Shanghai
+Hekou	Hekou Zhen|河口	22.871	111.719	CN	Guangdong	0	Asia/Shanghai
+Taoyuan	Taoyuan Jiedao|桃园	36.933	122.444	CN	Shandong	0	Asia/Shanghai
+Jiatou	Jiatou Xiang|佳头	26.037	118.608	CN	Fujian	0	Asia/Shanghai
+Shizui	Shizui Zhen|石咀	23.618	112.159	CN	Guangdong	0	Asia/Shanghai
+Hetai	Hetai Zhen|河台	23.35	112.274	CN	Guangdong	0	Asia/Shanghai
+Yuanmen	元门	19.158	109.483	CN	Hainan	0	Asia/Shanghai
+Tandou	Tandou Zhen|潭斗|覃斗	20.527	109.896	CN	Guangdong	0	Asia/Shanghai
+Tanba	Tanba Zhen|覃巴	21.446	110.855	CN	Guangdong	0	Asia/Shanghai
+Shijiao	Shijiao Zhen|石角	21.879	110.31	CN	Guangdong	0	Asia/Shanghai
+Shiban	Shiban Zhen|石板	22.153	110.715	CN	Guangdong	0	Asia/Shanghai
+Hemudu	Hemudu Zhen|河姆渡	29.987	121.311	CN	Zhejiang	0	Asia/Shanghai
+Shiliang	Shiliang Zhen|石梁	29.241	121.043	CN	Zhejiang	0	Asia/Shanghai
+Qifang	Qifang Zhen|七坊	19.3	109.236	CN	Hainan	0	Asia/Shanghai
+Rongbang	Rongbang Xiang|荣邦	19.446	109.134	CN	Hainan	0	Asia/Shanghai
+Qicha	Qicha Xiang|七差	19.115	109.067	CN	Hainan	0	Asia/Shanghai
+Hexi	Hexi Jiedao|河西	22.972	115.591	CN	Guangdong	0	Asia/Shanghai
+Shifo	Shifo Xiang|石佛	29.169	119.105	CN	Zhejiang	0	Asia/Shanghai
+Shifu	Shifu Zhen|石阜	29.843	119.783	CN	Zhejiang	0	Asia/Shanghai
+Datou	Qili|七里|大头	29.153	118.758	CN	Zhejiang	0	Asia/Shanghai
+Shipai	Shipai Zhen|石排	23.088	113.947	CN	Guangdong	0	Asia/Shanghai
+Shiwan	Shiwan Zhen|石湾	23.14	113.853	CN	Guangdong	0	Asia/Shanghai
+Shijing	Shijing Jiedao|石井	23.207	113.231	CN	Guangdong	0	Asia/Shanghai
+Shijiao	Shijiao Zhen|石角	24.005	114.353	CN	Guangdong	0	Asia/Shanghai
+Zhangxi	Zhangxi Shezuxiang|漳溪|漳溪畲族	24.103	114.923	CN	Guangdong	0	Asia/Shanghai
+Xiuduan	Xiuduan Zhen|绣缎	24.27	114.855	CN	Guangdong	0	Asia/Shanghai
+Dengfang	Dengfang Zhen|邓坊	25.263	114.443	CN	Guangdong	0	Asia/Shanghai
+Shiyang	Shangyang|Shiyang Xiang|上垟|石垟	27.853	119.86	CN	Zhejiang	0	Asia/Shanghai
+Pingqiao	Pingqiao Zhen|平桥	29.153	120.881	CN	Zhejiang	0	Asia/Shanghai
+Hetou	Hetou Zhen|河头	24.68	115.873	CN	Guangdong	0	Asia/Shanghai
+Taoyao	Taoyao Zhen|桃尧	24.636	116.437	CN	Guangdong	0	Asia/Shanghai
+Shishan	Shishan Zhen|石扇	24.448	116.086	CN	Guangdong	0	Asia/Shanghai
+Shikeng	Shikeng Zhen|石坑	24.39	115.829	CN	Guangdong	0	Asia/Shanghai
+Pingyuan	Pingyuan Zhen|平原	24.212	116.713	CN	Guangdong	0	Asia/Shanghai
+Hesi	Hesi Zhen|河泗|荷泗	24.157	115.992	CN	Guangdong	0	Asia/Shanghai
+Taoyuan	Taoyuan Zhen|桃源	24.086	116.643	CN	Guangdong	0	Asia/Shanghai
+Hexi	Hexi Zhen|河溪	23.325	116.547	CN	Guangdong	0	Asia/Shanghai
+Pingdong	Pingdong Zhen|平东	23.099	115.488	CN	Guangdong	0	Asia/Shanghai
+Shimen	Shimen Xiang|石门	38.956	114.573	CN	Hebei	0	Asia/Shanghai
+Fanjiazhuang	Fanjiazhuang Xiang|范家庄	38.915	114.611	CN	Hebei	0	Asia/Shanghai
+Zhengmo	Zhengmo Zhen|正莫	38.467	114.732	CN	Hebei	0	Asia/Shanghai
+Pingtai	Pingtai Zhen|平台	23.25	111.416	CN	Guangdong	0	Asia/Shanghai
+Pingfeng	Pingfeng Zhen|平凤	23.303	111.469	CN	Guangdong	0	Asia/Shanghai
+He’erkou	He'erkou Zhen|河儿口	23.509	111.785	CN	Guangdong	0	Asia/Shanghai
+Taozhou	Taozhou Xiang|桃舟	25.354	117.77	CN	Fujian	0	Asia/Shanghai
+Shigu	Shenzhongyang|Shigu Zhen|深中洋|石鼓	25.339	118.247	CN	Fujian	0	Asia/Shanghai
+Dengjia	邓家	25.917	116.839	CN	Fujian	0	Asia/Shanghai
+Xuanhe	Xuanhe Xiang|宣和	25.61	116.641	CN	Fujian	0	Asia/Shanghai
+Qifang	Chengxiang|Chengxiang Xiang|七坊|城厢	25.1	116.099	CN	Fujian	0	Asia/Shanghai
+Yangxia	Yangxia Zhen|阳下	25.742	119.38	CN	Fujian	0	Asia/Shanghai
+Yinxi	Yinxi Zhen|音西	25.733	119.359	CN	Fujian	0	Asia/Shanghai
+Fankeng	Fankeng Xiang|范坑	27.307	119.724	CN	Fujian	0	Asia/Shanghai
+Yingshan	Ronghuacuo|Yingshan Xiang|英山|荣华厝	27.283	119.802	CN	Fujian	0	Asia/Shanghai
+Xiaoyang	Xiaoyang Zhen|晓阳	27.188	119.451	CN	Fujian	0	Asia/Shanghai
+Xinshi	Shibi Zhen|新市|石壁	26.249	116.514	CN	Fujian	0	Asia/Shanghai
+Helong	河龙	26.446	116.654	CN	Fujian	0	Asia/Shanghai
+Hedong	Jinxi|河东|金溪	26.835	116.848	CN	Fujian	0	Asia/Shanghai
+Taojiang	Taojiang Xiang|桃江	24.917	114.78	CN	Jiangxi	0	Asia/Shanghai
+Qianshan	Qianshan Xiang|千善	26.931	116.47	CN	Jiangxi	0	Asia/Shanghai
+Dongtuan	Dongtuan Xiang|董团	28.391	117.849	CN	Jiangxi	0	Asia/Shanghai
+Dengdun	Dengdun Xiang|邓墩	28.4	116.576	CN	Jiangxi	0	Asia/Shanghai
+Dengfang	Dengfang Xiang|邓坊	27.811	116.525	CN	Jiangxi	0	Asia/Shanghai
+Hebu	Hebu Xiang|河埠	27.788	116.398	CN	Jiangxi	0	Asia/Shanghai
+Qidu	Qidu XIang|七都	27.276	115.556	CN	Jiangxi	0	Asia/Shanghai
+Qiligang	Qiligang Xiang|七里岗	28.01	116.424	CN	Jiangxi	0	Asia/Shanghai
+Rongtang	Rongtang Zhen|荣塘	28.109	115.715	CN	Jiangxi	0	Asia/Shanghai
+Taobei	Taobei Xiang|Taobeicun|桃陂	27.632	116.27	CN	Jiangxi	0	Asia/Shanghai
+Taohua	Taohua Zhen|桃花	28.653	115.873	CN	Jiangxi	0	Asia/Shanghai
+Taoxi	Taoxi Xiang|Taoxijie|桃溪	27.782	115.582	CN	Jiangxi	0	Asia/Shanghai
+Taoyuan	Taoyuan Xiang|桃源	27.638	116.041	CN	Jiangxi	0	Asia/Shanghai
+Zhenkou	Zhenkou Xiang|Zhenkoucun|圳口	27.399	116.343	CN	Jiangxi	0	Asia/Shanghai
+Fanjiayuan	Fanjiayuan Zhen|范家园	28.886	113.087	CN	Hunan	0	Asia/Shanghai
+Liulinzhou	Junshan|Junshan Nongchang|Junshan Qu|君山|柳林洲	29.429	113.024	CN	Hunan	0	Asia/Shanghai
+Yuejiaqiao	Yuejiaqiao Zhen|岳家桥	28.33	112.437	CN	Hunan	0	Asia/Shanghai
+Shigaoshan	Shigao|Shigao Zhen|石羔山|石羔	29.514	109.465	CN	Hunan	0	Asia/Shanghai
+Guancangping	Cangping|Cangping Xiang|仓坪|官仓坪	29.182	109.919	CN	Hunan	0	Asia/Shanghai
+Gaofeng	Gaofeng Tujiazu Xiang|Tanjiaqiao|覃家桥|高峰|高峰土家族	29.437	110.917	CN	Hunan	0	Asia/Shanghai
+Dongmaku	Dongmaku Xiang|董马库	28.432	109.566	CN	Hunan	0	Asia/Shanghai
+Dao’er	Dao'er Xiang|Jianshan|道二	28.515	109.441	CN	Hunan	0	Asia/Shanghai
+Miliang	Bake|Miliang Xiang|米良|芭科	28.244	109.508	CN	Hunan	0	Asia/Shanghai
+Qiangongping	Mashanxia|Qiangongping Xiang|千工坪|马山下	28.03	109.502	CN	Hunan	0	Asia/Shanghai
+Weidihu	Cangerzong|Weidihu Xiang|仓儿总|围堤湖	28.976	111.962	CN	Hunan	0	Asia/Shanghai
+Qidi	Chongtou|Qidi Xiang|七地|冲头	26.956	113.661	CN	Hunan	0	Asia/Shanghai
+Huanxi	Huanxi Zhen|Huanxixu|浣溪|浣溪圩	26.564	113.601	CN	Hunan	0	Asia/Shanghai
+Shimen	Choushuhuan|Shimenxiang|椆树垸|石门	27.227	111.03	CN	Hunan	0	Asia/Shanghai
+Jidian	Chi-chia-tien|Jidian Xiang|季店	31.287	113.903	CN	Hubei	0	Asia/Shanghai
+Guanmiao	Guanmiao Zhen|Kuan-ti-miao|关庙	31.705	113.705	CN	Hubei	0	Asia/Shanghai
+Taozixi	Taozixi Xiang|桃子溪	29.308	110.054	CN	Hunan	0	Asia/Shanghai
+Jianxin	Yanghuping|Yanghuping Zhen|建新|阳湖坪	29.145	110.551	CN	Hunan	0	Asia/Shanghai
+Shibao	Shibao Zhen|石宝	30.424	108.192	CN	Chongqing	0	Asia/Shanghai
+Qijiang	Qijiang Xiang|Shibei|七江|石背	27.449	110.973	CN	Hunan	0	Asia/Shanghai
+Hedong	Hedong Xiang|河东	27.526	118.791	CN	Fujian	0	Asia/Shanghai
+Shitun	Shitun Zhen|石屯	27.358	118.753	CN	Fujian	0	Asia/Shanghai
+Shijing	Sijing Zhen|石井	34.028	108.589	CN	Shaanxi	0	Asia/Shanghai
+Shiniu	石牛	34.508	108.073	CN	Shaanxi	0	Asia/Shanghai
+Fengdong	Fengdong Zhen|沣东	34.325	108.758	CN	Shaanxi	0	Asia/Shanghai
+Zhengyang	Zhengyangzhen|正阳	34.424	108.921	CN	Shaanxi	0	Asia/Shanghai
+Hexi	河西	34.411	109.525	CN	Shaanxi	0	Asia/Shanghai
+Zhuozishan	Cho-tzu|Cho-tzu-shan|Chotzushanchen|Zhuozi|Zhuozi Xian|Zhuozishan Zhen|卓资|卓资山	40.899	112.56	CN	Inner Mongolia	0	Asia/Shanghai
+Zheng’an	Cheng-an|Cheng-an-p'u|Cheng-an-p'u-ts'un|Cheng-an-pao|Cheng-an-pao-ts'un|Zheng'an Zhen|Zheng'anpu|正安	41.704	121.93	CN	Liaoning	0	Asia/Shanghai
+Yuanbao	Yuanbao Zhen|元宝	45.257	128.273	CN	Heilongjiang	0	Asia/Shanghai
+Longquan	Longquan Zhen|Yang-chiao|Yang-kao|Yang-kao-hsien|Yanggao|Yanggao Xian|阳高|龙泉	40.364	113.666	CN	Shanxi	0	Asia/Shanghai
+Yangfang	Yanfan|Yang-fang-chen|Yangfang Zhen|阳坊	40.139	116.129	CN	Beijing	0	Asia/Shanghai
+Xicheng	Hsi-ch'eng|Hsi-ch'eng-chen|Hsi-ning|Yang-yuan-ch'eng-kuan|Yangyuan|西城|阳原	40.113	114.155	CN	Hebei	0	Asia/Shanghai
+Taoshan	Taoshan Zhen|桃山	46.923	128.165	CN	Heilongjiang	0	Asia/Shanghai
+Taohua	T'ao-hua-p'u|Taohua Zhen|桃花	40.06	115.015	CN	Hebei	0	Asia/Shanghai
+Pingshan	Pingshan Zhen|Taiping|平山	46.389	126.104	CN	Heilongjiang	0	Asia/Shanghai
+Shixian	Ka-ya-ho|Shih-hsien|Shixian Zhen|石岘	43.083	129.767	CN	Jilin	0	Asia/Shanghai
+Shitouhe	Shitouhe Zhen|Shitouhezi|石头河	46.117	130.888	CN	Heilongjiang	0	Asia/Shanghai
+Shitouhezi	Hsin-chan|Shih-t'ou-ho|Shih-t'ou-ho-tzu|Shitouhezi Zhen|石头河子	44.87	128.685	CN	Heilongjiang	0	Asia/Shanghai
+Shiyan	Ning-ku-t'a|Shih-t'ou|Shih-t'ou-chan|Shitou|Shiyan Zhen|石岩	44.177	129.335	CN	Heilongjiang	0	Asia/Shanghai
+Shiren	Shih-jen|Shih-jen-kou|Shih-ju|Shiren Zhen|石人	41.963	126.566	CN	Jilin	0	Asia/Shanghai
+Shimiaozi	Shih-miao-tzu|Shimiaozi Zhen|石庙子	40.657	123.514	CN	Liaoning	0	Asia/Shanghai
+Shimen	Chatiaogou|Shimen Zhen|石门	43.033	129.017	CN	Jilin	0	Asia/Shanghai
+Shihuiyao	Shih-hui-yao|Shihuiyao Zhen|石灰窑	40.313	123.106	CN	Liaoning	0	Asia/Shanghai
+Gongyi	Shih-hu|Shihu|Shihu Zhen|公益|石湖	41.509	126.28	CN	Jilin	0	Asia/Shanghai
+Shihe	Shih-ho|Shih-ho-ts'un|Shihe Xiang|石河	44.512	129.257	CN	Heilongjiang	0	Asia/Shanghai
+Qitai	Ch'i-t'ai|Qitai Zhen|Shandu|Shang Tou|Shang-tu|Shang-tu-ch'eng-kuan|Shang-tu-hsien|Shang-tu-hsien-ch'eng|Shangdu|Shangdu Xian|七台|商都	41.549	113.534	CN	Inner Mongolia	0	Asia/Shanghai
+Rongxing	Rongxing Chaoxianzu Xiang|Rongxing Zhen|荣兴|荣兴朝鲜族	40.778	122.085	CN	Liaoning	0	Asia/Shanghai
+Qikeshu	Qikeshu Zhen|七棵树	47.525	123.258	CN	Heilongjiang	0	Asia/Shanghai
+Qidaogou	Ch'i-tao-kou|Qidaogou Zhen|七道沟	41.547	126.303	CN	Jilin	0	Asia/Shanghai
+Qianjiadian	Ch'ien-chia-tien|Qianjiadian Zhen|千家店	40.695	116.342	CN	Beijing	0	Asia/Shanghai
+Ming’antu	Ch'a-han-nao|Ch'a-han-nao-erh|Chagannao'er|Cheng-hsiang-pai-ch'i|Ho-shih-miao|Ming'antu Zhen|Qagan Nur|Zhengxiangbai Qi|和硕庙|明安图|查干淖尔|正镶白旗	42.303	114.993	CN	Inner Mongolia	0	Asia/Shanghai
+Pingyang	Chzhen|P'in-niang-chen|P'in-yang-chen|P'ing-yang-chen|Pingyang Zhen|Pinvanezhen|平阳	48.272	124.348	CN	Heilongjiang	0	Asia/Shanghai
+Pingyang	Pingyang Zhen|平洋	46.602	123.539	CN	Heilongjiang	0	Asia/Shanghai
+Pingtai	Pingtai Zhen|平台	45.717	122.65	CN	Jilin	0	Asia/Shanghai
+Pingshan	Erh-tao-ho|Erh-tao-ho-tzu|Pingshan Zhen|平山	45.323	127.398	CN	Heilongjiang	0	Asia/Shanghai
+Pingquan	P'ing-ch'uan|P'ing-ch'uan-ch'eng-kuan|P'ing-ch'uan-hsien|P'ing-hsuan|Pa-kou|Pakow|Pingtsuen|平泉	41.011	118.691	CN	Hebei	0	Asia/Shanghai
+Pingfang	P'ing-fang-tien|平房	45.596	126.632	CN	Heilongjiang	0	Asia/Shanghai
+Pingdingshan	P'ing-ting-shan|Pindinshan'|Pingdingshan Zhen|平顶山	41.413	124.762	CN	Liaoning	0	Asia/Shanghai
+Pingdingbu	Guyuan|Ku-yuan|P'ing-ting-p'u|P'ing-ting-pao|平定堡	41.665	115.698	CN	Hebei	0	Asia/Shanghai
+Ping’an	P'ing-an-chen|Ping'an Zhen|平安	45.75	122.533	CN	Jilin	0	Asia/Shanghai
+Ping’an	Ping'an Xiang|平安	40.882	122.159	CN	Liaoning	0	Asia/Shanghai
+Nonghe	Nonghe Zhen|Nung-ho|Nung-ho-chen|Nunkhechzhen'|浓河	45.995	128.36	CN	Heilongjiang	0	Asia/Shanghai
+Na’erhong	Na'erhong Zhen|Na-erh-hung|Narhong|那尔轰	42.691	126.992	CN	Jilin	0	Asia/Shanghai
+Naran Bulag	Naren Baolage|Naren Baolage Sumu|那仁宝拉格|那仁宝拉格苏木	44.633	114.117	CN	Inner Mongolia	0	Asia/Shanghai
+Liushutun	Liushutun Muguzu Manzuxiang|柳树屯|柳树屯蒙古族满族	42.627	122.968	CN	Liaoning	0	Asia/Shanghai
+Liushu	Liushu Zhen|Liushuhe|柳树	44.909	130.008	CN	Heilongjiang	0	Asia/Shanghai
+Liuhe	Liuhe Zhen|柳河	46.012	127.719	CN	Heilongjiang	0	Asia/Shanghai
+Kuruqi	Kuruqi Xiang|库如奇	48.963	123.82	CN	Inner Mongolia	0	Asia/Shanghai
+Kouqian	K'ou-ch'ien|Yongji|Yung-chi|口前	43.665	126.499	CN	Jilin	0	Asia/Shanghai
+Inder	Cha-lai-t'e-ch'i|Jalaid Qi|Yin-te-erh|Yinde'er|Yinde'er Zhen|Zhalaite Qi|扎赉特旗|音德尔	46.7	122.933	CN	Inner Mongolia	0	Asia/Shanghai
+Kulun	Hsiao-k'u-lun|Hure Qi|K'u-lun-ch'i|K'u-lun-chen|K'u-lun-chieh|Kulun Qi|Kulun Zhen|Kulunkai|Sui-tung|Sui-tung Old City|Sui-tung-ku-chih|库伦|库伦旗	42.731	121.776	CN	Inner Mongolia	0	Asia/Shanghai
+Henanzhai	Henanzhai Zhen|河南寨	40.336	116.832	CN	Beijing	0	Asia/Shanghai
+Yanqi	Fangezhuang|Yanqi Zhen|范各庄|雁栖	40.362	116.656	CN	Beijing	0	Asia/Shanghai
+Dolod	Daolaodu|Daolaodu Sumu|道老杜|道老杜苏木|道老都	44.5	121.45	CN	Inner Mongolia	0	Asia/Shanghai
+Daotaiqiao	Daotaiqiao Zhen|Tao-t'ai-ch'iao|道台桥	46.198	129.843	CN	Heilongjiang	0	Asia/Shanghai
+Daohe	Daohe Zhen|Tao-ho|道河	44.033	130.829	CN	Heilongjiang	0	Asia/Shanghai
+Shiren	Shih-jen-ch'eng|Shiren Zhen|Shirencheng|石人	46.293	126.891	CN	Heilongjiang	0	Asia/Shanghai
+Shicheng	Nanshicheng|Shicheng Zhen|南石城|石城	40.54	116.813	CN	Beijing	0	Asia/Shanghai
+Jianli	Shifo|Shifo Zhen|建立|石佛	40.877	122.329	CN	Liaoning	0	Asia/Shanghai
+Fanjia	Fanjia Manzuxiang|范家|范家满族	40.297	120.031	CN	Liaoning	0	Asia/Shanghai
+Liushu	Liu-shu-t'un|Liushu Zhen|柳树	40.613	122.414	CN	Liaoning	0	Asia/Shanghai
+Shiyang	Shiyang Zhen|石羊	25.752	112.234	CN	Hunan	0	Asia/Shanghai
+Daojiang	Daojiang Zhen|道江	25.533	111.581	CN	Hunan	0	Asia/Shanghai
+Qianjiadong	Qianjiadong Yaozuxiang|千家峒|千家峒瑶族	25.372	111.324	CN	Hunan	0	Asia/Shanghai
+Nayun	那允	22.332	99.561	CN	Yunnan	0	Asia/Shanghai
+Hexi	Hexi Qu|河西	21.687	110.634	CN	Guangdong	0	Asia/Shanghai
+Qidou	Qidou Zhen|七都	30.953	120.388	CN	Jiangsu	0	Asia/Shanghai
+Najiaying	Nagu|Nagu Zhen|纳古|纳家营	24.183	102.739	CN	Yunnan	0	Asia/Shanghai
+Mingyihe	Mingyihe Xiang|鸣矣河	24.788	102.428	CN	Yunnan	0	Asia/Shanghai
+Xiaojie	Yousuo|Yousuo Zhen|右所|小街	24.644	102.931	CN	Yunnan	0	Asia/Shanghai
+Qidian	Qidian Xiang|七甸	24.96	102.947	CN	Yunnan	0	Asia/Shanghai
+Shiwan	Shiwan Jiedao|石湾	21.668	110.536	CN	Guangdong	0	Asia/Shanghai
+Shicheng	Shicheng Zhen|石城	21.597	110.274	CN	Guangdong	0	Asia/Shanghai
+Shiziling	Shizailing Jiedao|石仔岭	21.889	110.822	CN	Guangdong	0	Asia/Shanghai
+Pingshi	Pingshi Jiedao|平石	22.202	112.324	CN	Guangdong	0	Asia/Shanghai
+Qifo	Qifo Xiang|七佛	32.304	105.285	CN	Sichuan	0	Asia/Shanghai
+Zhangdun	Zhangdun Zhen|漳墩	27.477	118.466	CN	Fujian	0	Asia/Shanghai
+Pingxi	Pingxi Xiang|平溪	32.651	106.084	CN	Sichuan	0	Asia/Shanghai
+Hezhi	Hezhi Xiang|河支	32.913	101.646	CN	Sichuan	0	Asia/Shanghai
+Yangjiang	Yangjiang Zhen|阳江	31.334	118.808	CN	Jiangsu	0	Asia/Shanghai
+Shiyan	Shiyan Jiedao|石岩	22.686	113.941	CN	Guangdong	0	Asia/Shanghai
+Zitong	Zitong Zhen|梓潼	30.75	103.697	CN	Sichuan	0	Asia/Shanghai
+Shitang	Shitang Zhen|石塘	28.223	119.666	CN	Zhejiang	0	Asia/Shanghai
+Henan’an	Henan'an Jiedao|河南岸	23.073	114.419	CN	Guangdong	0	Asia/Shanghai
+Hedong	Hedong Zhen|河东	22.98	115.649	CN	Guangdong	0	Asia/Shanghai
+Pinggang	Pinggang Xiang|平岗	32.094	106.888	CN	Sichuan	0	Asia/Shanghai
+Guanba	Guanba Xiang|关坝	32.597	106.959	CN	Sichuan	0	Asia/Shanghai
+Guanlu	Guanlu Xiang|关路	32.336	106.975	CN	Sichuan	0	Asia/Shanghai
+Taoyuan	Taoyuan Zhen|桃园	32.669	106.8	CN	Sichuan	0	Asia/Shanghai
+Yanghe	Yanghe Tujiazuxiang|阳和|阳和土家族	29.265	110.704	CN	Hunan	0	Asia/Shanghai
+Liulang	Xiehe|Xiehe Xiang|协合|柳榔	29.293	110.509	CN	Hunan	0	Asia/Shanghai
+Xiaobutou	Daguquan|Daguquan Xiang|小埠头|打鼓泉	29.461	110.098	CN	Hunan	0	Asia/Shanghai
+Cangtou	仓头	33.876	112.792	CN	Henan	0	Asia/Shanghai
+Zaolin	枣林	33.366	113.584	CN	Henan	0	Asia/Shanghai
+Shiren	Shiren Xiang|石人	28.656	117.898	CN	Jiangxi	0	Asia/Shanghai
+Shishi	Shishi Xiang|石狮	28.502	117.973	CN	Jiangxi	0	Asia/Shanghai
+Dongzhou	董周	33.784	112.807	CN	Henan	0	Asia/Shanghai
+Jingang	Jingang Jiedao|靳岗	33.015	112.496	CN	Henan	0	Asia/Shanghai
+Liujia	Liujia Xiang|柳家	41.5	122.113	CN	Liaoning	0	Asia/Shanghai
+Yinkeng	Xiayinkeng|Yinkeng Xiang|下音坑|音坑	29.199	118.399	CN	Zhejiang	0	Asia/Shanghai
+Dengjiaxiang	邓家	28.252	116.561	CN	Jiangxi	0	Asia/Shanghai
+Pingdingxiang	平定	28.293	116.881	CN	Jiangxi	0	Asia/Shanghai
+Gongzishi	弓子石	33.758	104.434	CN	Gansu	0	Asia/Shanghai
+Diaowei	Diaowei Zhen|钓渭	34.291	107.516	CN	Shaanxi	0	Asia/Shanghai
+Shigu	Shigu Zhen|石鼓	34.352	107.143	CN	Shaanxi	0	Asia/Shanghai
+Qianhe	Qianhe Zhen|千河	34.394	107.302	CN	Shaanxi	0	Asia/Shanghai
+Dongjiahe	董家河	34.586	107.359	CN	Shaanxi	0	Asia/Shanghai
+Qiecha	Shinaihai Xiang|切查|石乃亥	36.995	99.599	CN	Qinghai	0	Asia/Shanghai
+Hekou	河口	33.875	105.153	CN	Gansu	0	Asia/Shanghai
+Shiyuan	石塬	35.753	102.807	CN	Qinghai	0	Asia/Shanghai
+Yangchun	Yangchun Zhen|阳春	33.033	106.901	CN	Shaanxi	0	Asia/Shanghai
+Qili	Qili Zhen|七里	33.079	107.056	CN	Shaanxi	0	Asia/Shanghai
+Dangshun	Dangshun Xiang|Xianggan|当顺|香干	35.846	102.027	CN	Qinghai	0	Asia/Shanghai
+Liugou	柳沟	35.744	102.853	CN	Gansu	0	Asia/Shanghai
+Guanjiachuan	关家川	35.765	102.933	CN	Gansu	0	Asia/Shanghai
+Qianyang Chengguanzhen	Qianyang|Qianyang Xian|千阳|千阳城关	34.642	107.13	CN	Shaanxi	0	Asia/Shanghai
+Shibi	Shibi Jiedao|石壁	22.977	113.276	CN	Guangdong	0	Asia/Shanghai
+Shicha	Shicha Xiang|石岔	36.008	106.55	CN	Ningxia	0	Asia/Shanghai
+Youwei	Youwei Zhen|右卫	40.163	112.346	CN	Shanxi	0	Asia/Shanghai
+Qianfoling	Qianfoling Zhen|千佛岭	39.535	113.825	CN	Shanxi	0	Asia/Shanghai
+Pingan	Ping'an Zhen|平安	30.9	121.726	CN	Shanghai	0	Asia/Shanghai
+Daotouzui	Fodu|佛渡|道头嘴	29.743	122.022	CN	Zhejiang	0	Asia/Shanghai
+Heshi	Heshi Zhen|河失	32.207	120.136	CN	Jiangsu	0	Asia/Shanghai
+Jishi	Jishi Zhen|季市	32.135	120.306	CN	Jiangsu	0	Asia/Shanghai
+Qixu	Dongtouxu|Qixu Zhen|七圩|东头圩	32.027	120.015	CN	Jiangsu	0	Asia/Shanghai
+Hedong	Hedong Chaoxianzu Xiang|Hedong Zhen|河东|河东朝鲜族	45.257	128.031	CN	Heilongjiang	0	Asia/Shanghai
+Pingfang	Pingfang Zhen|平坊	45.554	127.464	CN	Heilongjiang	0	Asia/Shanghai
+Mingshan	Mingshan Xiang|鸣山	29.421	116.464	CN	Jiangxi	0	Asia/Shanghai
+Yangfeng	Yangfeng Xiang|阳峰	29.291	116.378	CN	Jiangxi	0	Asia/Shanghai
+Taohuatan	Taohuatan Zhen|桃花潭	30.489	118.145	CN	Anhui	0	Asia/Shanghai
+Hedong	Hedong Xiang|河东	29.338	115.766	CN	Jiangxi	0	Asia/Shanghai
+Zhangshan	Zhangshan Xiang|鄣山	29.453	117.728	CN	Jiangxi	0	Asia/Shanghai
+Luochang	Luochang Zhen|锣场	30.36	112.335	CN	Hubei	0	Asia/Shanghai
+Zhanghe	Zhanghe Zhen|漳河	30.957	112.071	CN	Hubei	0	Asia/Shanghai
+Qianhong	Qianhong Xiang|千洪	30.261	119.396	CN	Zhejiang	0	Asia/Shanghai
+Daochang	道场	30.848	120.093	CN	Zhejiang	0	Asia/Shanghai
+Shishi	Shishi Zhen|石市	28.259	114.771	CN	Jiangxi	0	Asia/Shanghai
+Shixi	Shixi Xiang|石溪	28.74	114.91	CN	Jiangxi	0	Asia/Shanghai
+Shihuajian	Shihuajian Xiang|石花尖	28.476	114.542	CN	Jiangxi	0	Asia/Shanghai
+Qixingtai	Qixingtai Zhen|七星台	30.414	111.887	CN	Hubei	0	Asia/Shanghai
+Heshan	Heshan Zhen|河山	30.635	120.356	CN	Zhejiang	0	Asia/Shanghai
+Hezhuang	Hezhuang Zhen|河庄	30.3	120.461	CN	Zhejiang	0	Asia/Shanghai
+Daoxu	Daoxu Zhen|道墟	30.046	120.768	CN	Zhejiang	0	Asia/Shanghai
+Qianjin	Qianjin Zhen|千金	30.678	120.238	CN	Zhejiang	0	Asia/Shanghai
+Xindong	Shiqiao Zhen|Xindong Jiedao|新东|石桥	30.306	120.173	CN	Zhejiang	0	Asia/Shanghai
+Qixing	Qixing Xiang|七星	30.814	120.812	CN	Zhejiang	0	Asia/Shanghai
+Jiefang	Jiefang Jiedao|解放	30.778	120.763	CN	Zhejiang	0	Asia/Shanghai
+Heshang	Heshang Zhen|河上	27.866	116.017	CN	Jiangxi	0	Asia/Shanghai
+Shi’ao	Shi'ao Xiang|石坳	29.003	114.187	CN	Jiangxi	0	Asia/Shanghai
+Bujia	Bujia Xiang|布甲	29.286	114.41	CN	Jiangxi	0	Asia/Shanghai
+Hekou	Hekou Zhen|河口	30.15	115.221	CN	Hubei	0	Asia/Shanghai
+Sanhua	Sanhua Zhen|散花	30.242	115.109	CN	Hubei	0	Asia/Shanghai
+Shizikeng	Shizikeng Zhen|石子坑	24.086	115.403	CN	Guangdong	0	Asia/Shanghai
+Shitang	Shitang Zhen|石塘	25.075	113.567	CN	Guangdong	0	Asia/Shanghai
+Yueyang	Yueyang Jiedao|岳阳	31.01	121.215	CN	Shanghai	0	Asia/Shanghai
+Gulou	Gulou Jiedao|鼓楼	40.399	122.362	CN	Liaoning	0	Asia/Shanghai
+Yuejin	Yuejin Jiedao|跃进	40.673	122.257	CN	Liaoning	0	Asia/Shanghai
+Shiqiao	Shiqiao Jiedao|石桥	40.636	122.498	CN	Liaoning	0	Asia/Shanghai
+Sheshan	Sheshan Jiedao|奓山	30.448	114.006	CN	Hubei	0	Asia/Shanghai
+Guanshan	Guanshan Jiedao|关山	30.507	114.403	CN	Hubei	0	Asia/Shanghai
+Guanxi	Guanxi Zhen|关西	24.841	114.942	CN	Jiangxi	0	Asia/Shanghai
+Camgyai	Cangmujie|Cangmujie Xiang|Rongxia Qu|仓木结|绒辖	28	86.3	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Mainling	Bangjia|Milin|Milin Zhen|米林|邦加	29.218	94.213	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Mainri	Mirui|Mirui Xiang|米瑞	29.498	94.612	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Namaqie	Kasuonangba|Namaqie Xiang|Namarqe|喀索囊巴|那玛切	31.534	91.417	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Nagqu	Nagqu Zhen|Naqu Zhen|那曲	31.403	92.003	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Liuxiang	Liuxiang Jiedao|Yingze Qu|柳巷|迎泽	37.871	112.561	CN	Shanxi	0	Asia/Shanghai
+Qianfeng	Qianfeng Jiedao|Wanbailin Qu|万柏林|千峰	37.849	112.521	CN	Shanxi	0	Asia/Shanghai
+Shangdu	Shangdu Zhen|Zhenglan Qi|上都|正蓝旗	42.25	116.008	CN	Inner Mongolia	0	Asia/Shanghai
+Xomong	Nakajue|Xiangmao|Xiangmao Xiang|纳喀觉|香茂	31.023	91.674	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Lidong	Dengjiatan|Lidong Xiang|澧东|邓家滩	29.643	111.822	CN	Hunan	0	Asia/Shanghai
+Yuefeng	Yuefeng Zhen|岳峰	26.093	119.319	CN	Fujian	0	Asia/Shanghai
+Guxi	Guxi Jiedao|鼓西	26.09	119.284	CN	Fujian	0	Asia/Shanghai
+Gudong	Gudong Jiedao|鼓东	26.093	119.296	CN	Fujian	0	Asia/Shanghai
+Mijiang	Mijiang Xiang|Nanshuizhou|南水洲|洣江	26.792	113.556	CN	Hunan	0	Asia/Shanghai
+Zhengdonglu	Jingkou Qu|Zhengdonglu Jiedao|京口|正东路	32.193	119.471	CN	Jiangsu	0	Asia/Shanghai
+Pingshan	Pingshan Xiang|平山	32.428	119.404	CN	Jiangsu	0	Asia/Shanghai
+Fuzhou	Fuzhou Shi|Gulou|Gulou Qu|福州|鼓楼	26.077	119.292	CN	Fujian	0	Asia/Shanghai
+Yangdenghu	Yangdenghu Zhen|阳澄湖	31.494	120.724	CN	Jiangsu	0	Asia/Shanghai
+Yuanhe	Xiangcheng Qu|Yuanhe Jiedao|元和|相城	31.399	120.614	CN	Jiangsu	0	Asia/Shanghai
+Pingjianglu	Pingjiang Qu|Pingjianglu Jiedao|平江|平江路	31.315	120.63	CN	Jiangsu	0	Asia/Shanghai
+Shilu	Jinchang Qu|Shilu Jiedao|石路|金阊	31.312	120.594	CN	Jiangsu	0	Asia/Shanghai
+Canghou	Canghou Jiedao|仓後	22.591	113.067	CN	Guangdong	0	Asia/Shanghai
+Hedong	Hedong Jiedao|河东	21.667	110.928	CN	Guangdong	0	Asia/Shanghai
+Hexi	Hexi Jiedao|河西	21.682	110.9	CN	Guangdong	0	Asia/Shanghai
+Hepu	Hepu Jiedao|河浦	23.292	116.654	CN	Guangdong	0	Asia/Shanghai
+Jiefanglu	Huashan Qu|Jiefanglu Jiedao|花山|解放路	31.709	118.509	CN	Anhui	0	Asia/Shanghai
+Lugu	Lugu Jiedao|Shijingshan Qu|石景山|鲁谷	39.897	116.22	CN	Beijing	0	Asia/Shanghai
+Binhe	Binhe Jiedao|Pinggu Qu|平谷|滨河	40.133	117.109	CN	Beijing	0	Asia/Shanghai
+Gulou	Gulou Jiedao|Miyun Qu|密云|鼓楼	40.37	116.834	CN	Beijing	0	Asia/Shanghai
+Hehai	Hehai Jiedao|Xinbei Qu|新北|河海	31.829	119.978	CN	Jiangsu	0	Asia/Shanghai
+Qili	Qili Xiang|七里	28.68	120.059	CN	Zhejiang	0	Asia/Shanghai
+Ping’an	Ciguba|Ping'an Zhen|平安|茨菇坝	31.036	108.503	CN	Chongqing	0	Asia/Shanghai
+Tuba	Shiliangzi|Tuba Xiang|土坝|石梁子	31.372	108.908	CN	Chongqing	0	Asia/Shanghai
+Taiyang	Ranfang Wuji|Taiyang Xiang|太阳|染房屋基	31.163	109.01	CN	Chongqing	0	Asia/Shanghai
+Shimen	Shimen Xiang|Wangjia'ao|王家坳|石门	31.132	109.037	CN	Chongqing	0	Asia/Shanghai
+Pingtian	Pingtian Xiang|Tiandengyang|天灯垟|平田	28.543	121.072	CN	Zhejiang	0	Asia/Shanghai
+Shizi	Shizi Xiang|石子	30.113	108.049	CN	Chongqing	0	Asia/Shanghai
+Pingma	Pingma Xiang|平马	28.525	109.18	CN	Chongqing	0	Asia/Shanghai
+Gulou	Gulou Jiedao|鼓楼	39.139	117.178	CN	Tianjin	0	Asia/Shanghai
+Tiyu Zhongxin	Tiyu Zhongxin Jiedao|体育中心	39.067	117.169	CN	Tianjin	0	Asia/Shanghai
+Lingdangge	Lingdangge Jiedao|铃铛阁	39.144	117.142	CN	Tianjin	0	Asia/Shanghai
+Wanghailou	Hebei|Hebei Qu|Wanghailou Jiedao|望海楼|河北	39.16	117.203	CN	Tianjin	0	Asia/Shanghai
+Dawangzhuang	Dawangzhuang Jiedao|Hedong|Hedong Qu|大王庄|河东	39.127	117.216	CN	Tianjin	0	Asia/Shanghai
+Taoyuan	Taoyuan Jiedao|桃园	39.096	117.223	CN	Tianjin	0	Asia/Shanghai
+Dayingmen	Dayingmen Jiedao|Hexi|Hexi Qu|大营门|河西	39.107	117.21	CN	Tianjin	0	Asia/Shanghai
+Liulin	Liulin Jiedao|柳林	39.064	117.265	CN	Tianjin	0	Asia/Shanghai
+Tiyuguan	Tiyuguan Jiedao|体育馆	39.109	117.193	CN	Tianjin	0	Asia/Shanghai
+Shijian	石笕	28.483	120.147	CN	Zhejiang	0	Asia/Shanghai
+Haixi	Haixi Xiang|Zhengjiaosi|正教寺|海溪	28.399	120.088	CN	Zhejiang	0	Asia/Shanghai
+Zili	Zili Xiang|梓里	29.566	107.371	CN	Chongqing	0	Asia/Shanghai
+Shihe	Shihe Xiang|石和	29.731	107.051	CN	Chongqing	0	Asia/Shanghai
+Shilong	Shilong Xiang|石龙	29.815	107.295	CN	Chongqing	0	Asia/Shanghai
+Jiejiazhuang	Jiejiazhuang Zhen|解甲庄	37.393	121.488	CN	Shandong	0	Asia/Shanghai
+Yinhedahan’er	Yinhedahan'er Ewenkeminzu Xiang|音河达翰尔|音河达翰尔鄂温克民族	48.027	123.011	CN	Inner Mongolia	0	Asia/Shanghai
+Naketa	Naketa Zhen|那克塔	48.402	123.209	CN	Inner Mongolia	0	Asia/Shanghai
+Kuleqi	Kuleqi Zhen|库勒奇	49.668	124.553	CN	Inner Mongolia	0	Asia/Shanghai
+Jieduo	Chaqugao|Jieduo Xiang|查曲高|结多	32.601	95.304	CN	Qinghai	0	Asia/Shanghai
+Youganning	Henan Menggu Zu|Henan Menggu Zu Zizhi Xian|Youganning Zhen|优干宁|河南蒙古族|河南蒙古族自治	34.736	101.611	CN	Qinghai	0	Asia/Shanghai
+Hexi	Ge'erjia|Hexi Xiang|格尔加|河西	36.033	101.382	CN	Qinghai	0	Asia/Shanghai
+Hedong	Hedong Xiang|Majiaxi|河东|马家西	36.046	101.46	CN	Qinghai	0	Asia/Shanghai
+Shalianbao	Guanbawan|Shalianbao Xiang|关巴湾|沙连堡	36.01	102.111	CN	Qinghai	0	Asia/Shanghai
+Kudu’er	Kudu'er Zhen|库都尔	50.03	121.614	CN	Inner Mongolia	0	Asia/Shanghai
+Guanmenshan	Guanmenshan Xiang|关门山	47.39	122.331	CN	Inner Mongolia	0	Asia/Shanghai
+Nalinggou	Jiuguan|Nalinggou Xiang|纳令沟|酒馆	40.998	111.162	CN	Inner Mongolia	0	Asia/Shanghai
+Yinhe	Yinhe Zhen|音河	47.953	123.651	CN	Heilongjiang	0	Asia/Shanghai
+Jiefang	Jiefang Xiang|解放	47.65	125.492	CN	Heilongjiang	0	Asia/Shanghai
+Yangchun	Yangchun Xiang|阳春	47.763	125.492	CN	Heilongjiang	0	Asia/Shanghai
+Suzhou	Suzhou Zhen|肃州	40.164	94.64	CN	Gansu	0	Asia/Shanghai
+Liuhe	Liuhe Xiang|柳河	40.409	96.937	CN	Gansu	0	Asia/Shanghai
+Hedong	Hedong Xiang|河东	40.504	96.771	CN	Gansu	0	Asia/Shanghai
+Xuanhua	Xuanhua Xiang|宣化	46.269	125.664	CN	Heilongjiang	0	Asia/Shanghai
+Laodong	Laodong Xiang|劳动	46.755	125.932	CN	Heilongjiang	0	Asia/Shanghai
+Henan	Henan Xiang|河南	47.966	126.02	CN	Heilongjiang	0	Asia/Shanghai
+Shiquan	Shiquan Zhen|石泉	47.683	126.62	CN	Heilongjiang	0	Asia/Shanghai
+Shihua	Shihua Zhen|石花	32.278	111.456	CN	Hubei	0	Asia/Shanghai
+Guandao	Guandao Zhen|关刀	29.217	113.9	CN	Hubei	0	Asia/Shanghai
+Shicheng	Shicheng Zhen|石城	29.466	113.927	CN	Hubei	0	Asia/Shanghai
+Taohuashan	Taohuashan Zhen|桃花山	29.655	112.688	CN	Hubei	0	Asia/Shanghai
+Diaoguan	Diaoguan Zhen|调关	29.691	112.627	CN	Hubei	0	Asia/Shanghai
+Liushanhu	Liushanhu Zhen|柳山湖	29.863	113.647	CN	Hubei	0	Asia/Shanghai
+Dengnan	Dengnan Zhen|邓南	30.303	113.977	CN	Hubei	0	Asia/Shanghai
+Daoqiao	Daoqiao Zhen|道桥	30.819	113.753	CN	Hubei	0	Asia/Shanghai
+Yuanbao	Yuanbao Xiang|元堡	30.236	109.005	CN	Hubei	0	Asia/Shanghai
+Heshuiping	Heshuiping Xiang|河水坪	30.578	109.853	CN	Hubei	0	Asia/Shanghai
+Ping’an	Ping'an Xiang|平安	46.877	130.319	CN	Heilongjiang	0	Asia/Shanghai
+Ping’an	Ping'an Zhen|平安	46.94	127.64	CN	Heilongjiang	0	Asia/Shanghai
+Hexi	Hexi Xiang|河西	44.927	130.483	CN	Heilongjiang	0	Asia/Shanghai
+Qifang	Qifang Zhen|七方	32.204	112.563	CN	Hubei	0	Asia/Shanghai
+Fanjia	Fanjia Xiang|范家	44.378	129.47	CN	Heilongjiang	0	Asia/Shanghai
+Ping’an	Ping'an Xiang|平安	44.208	129.294	CN	Heilongjiang	0	Asia/Shanghai
+Yangming	Yangming Qu|阳明	44.594	129.629	CN	Heilongjiang	0	Asia/Shanghai
+Hekou	Hekou Xiang|河口	28.97	107.635	CN	Chongqing	0	Asia/Shanghai
+Qinjiang	Qinjiang Zhen|Shicheng Xian|琴江|石城	26.33	116.335	CN	Jiangxi	0	Asia/Shanghai
+Shishang	Shishang Zhen|石上	26.625	116.058	CN	Jiangxi	0	Asia/Shanghai
+Taoyuan	Taoyuan Zhen|桃源	30.818	120.495	CN	Jiangsu	0	Asia/Shanghai
+Hexi	Hexi Jiedao|河西	21.651	110.621	CN	Guangdong	0	Asia/Shanghai
+Chengqu	Chengqu Jiedao|Rushan|Rushan Shi|乳山|城区	36.911	121.525	CN	Shandong	0	Asia/Shanghai
+Taoyuan	Taoyuan Xiang|桃源	31.737	109.819	CN	Hubei	0	Asia/Shanghai
+Liubei	Liubei Zhen|Liupi|Liupi Zhen|柳陂	32.807	110.756	CN	Hubei	0	Asia/Shanghai
+Guanfang	Guanfang Xiang|关防	33.108	109.762	CN	Hubei	0	Asia/Shanghai
+Zhengyangshan	Zhengyangshan Xiang|正阳山	49.242	126.988	CN	Heilongjiang	0	Asia/Shanghai
+Shiqiao	Shiqiao Zhen|石桥	45.003	84.292	CN	Heilongjiang	0	Asia/Urumqi
+Wangyue	Wangyue Xiang|Yuelu Qu|岳麓|望岳	28.236	112.917	CN	Hunan	0	Asia/Shanghai
+Tuchengzi	Dongjia|土城子|董家	41.499	112.382	CN	Inner Mongolia	0	Asia/Shanghai
+Bulianhe	Hongtu Geta|布连河|红土圪塔	41.48	112.508	CN	Inner Mongolia	0	Asia/Shanghai
+Yuanshanzi	元山子	41.299	112.715	CN	Inner Mongolia	0	Asia/Shanghai
+Miliangju	米粮局	41.334	112.455	CN	Inner Mongolia	0	Asia/Shanghai
+Kulun	Hushaolin|Kulun Sumu|库伦|库伦苏木|忽少林	41.757	112.666	CN	Inner Mongolia	0	Asia/Shanghai
+Qisumu	七苏木	41.226	112.481	CN	Inner Mongolia	0	Asia/Shanghai
+Danglang Hudong	Danglang Hudong Sumu|当郎忽洞|当郎忽洞苏木	41.675	112.911	CN	Inner Mongolia	0	Asia/Shanghai
+Shengli	Dongyifang|胜利|董义坊	41.157	112.861	CN	Inner Mongolia	0	Asia/Shanghai
+Shiyaogou	石窑沟	41.288	113.07	CN	Inner Mongolia	0	Asia/Shanghai
+Shimenkou	石门口	41.372	113.301	CN	Inner Mongolia	0	Asia/Shanghai
+Niu	Liuwu|Liuwu Xiang|Sangjiegongba|柳梧|桑杰贡巴	29.568	91.03	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Sexiong	Naruduo|Serxong|Sexiong Xiang|纳汝多|色雄	31.401	92.834	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Yinla	Yinla Zhen|音拉	29.577	94.483	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Narong	纳荣	29.143	89.617	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Taoyuan	Taoyuan Zhen|桃园	38.082	114.517	CN	Henan	0	Asia/Shanghai
+Shijing	Shijing Xiang|石井	38.106	114.29	CN	Henan	0	Asia/Shanghai
+Pingshanhu	Pingshanhu Mengguzu Xiang|平山湖|平山湖蒙古族	39.164	100.829	CN	Gansu	0	Asia/Shanghai
+Liulin	Liulin Xiang|柳林	30.269	115.957	CN	Hubei	0	Asia/Shanghai
+Gulou	Gulou Jiedao|鼓楼	31.178	115.035	CN	Hubei	0	Asia/Shanghai
+Yangping	Yangping Zhen|阳平	31.498	114.111	CN	Hubei	0	Asia/Shanghai
+Jiaqiong	Jiaqiong Zhen|佳琼	31.656	90.576	CN	Tibet Autonomous Region	0	Asia/Shanghai
+Cangshan	Cangshan Zhen|仓山	26.038	119.308	CN	Fujian	0	Asia/Shanghai
+Gushan	Gushan Zhen|鼓山	26.074	119.344	CN	Fujian	0	Asia/Shanghai
+Qijia	Qijia Zhen|七甲	37.537	120.593	CN	Shandong	0	Asia/Shanghai
+Shihuiyao	Shihuiyao Huizu Xiang|石灰窑|石灰窑回族	36.383	101.88	CN	Qinghai	0	Asia/Shanghai
+Xihu	Qilihe Qu|七里河|西湖	36.067	103.777	CN	Gansu	0	Asia/Shanghai
+Xingpinglu	Pingchuan Qu|兴平路|平川	36.728	104.814	CN	Gansu	0	Asia/Shanghai
+Qintang	Tantang|Tantang Zhen|覃塘	23.131	109.448	CN	Guangxi	0	Asia/Shanghai
+Yulong	Tinghu|亭湖|毓龙	33.383	120.131	CN	Jiangsu	0	Asia/Shanghai
+Qingfenglin	Shikan|Shikan Xiang|石坎|青枫林	27.788	105.146	CN	Yunnan	0	Asia/Shanghai
+Pingpo	平坡	25.428	103.755	CN	Yunnan	0	Asia/Shanghai
+Fan Xian	Fan Xian Chengguanzhen|范县|范县城关	35.857	115.502	CN	Henan	0	Asia/Shanghai
+Gaobeijie	Hexi|Hexi Zhen|河西|高北街	36.858	115.683	CN	Hebei	0	Asia/Shanghai
+Liuzhuang	柳庄	37.004	115.774	CN	Hebei	0	Asia/Shanghai
+Gumudi	Midong|Midong Qu|古木地|米东	43.955	87.673	CN	Xinjiang	0	Asia/Urumqi
+Hekou	河口	37.885	118.527	CN	Shandong	0	Asia/Shanghai
+Pinggui	平桂	24.456	111.474	CN	Guangxi	0	Asia/Shanghai
+Liunan	柳南	24.3	109.391	CN	Guangxi	0	Asia/Shanghai
+Liubei	柳北	24.364	109.399	CN	Guangxi	0	Asia/Shanghai
+Youjiang	右江	23.904	106.616	CN	Guangxi	0	Asia/Shanghai
+Qixing	七星	25.255	110.314	CN	Guangxi	0	Asia/Shanghai
+Taoshan	桃山	45.763	131.012	CN	Heilongjiang	0	Asia/Shanghai
+Daoli	道里	45.756	126.603	CN	Heilongjiang	0	Asia/Shanghai
+Daowai	道外	45.789	126.644	CN	Heilongjiang	0	Asia/Shanghai
+Taocheng	桃城	37.734	115.673	CN	Hebei	0	Asia/Shanghai
+Wulipai	Wulipai Jiedao|Yueyanglou Qu|五里牌|岳阳楼	29.369	113.118	CN	Hunan	0	Asia/Shanghai
+Jiefang	解放	35.238	113.217	CN	Henan	0	Asia/Shanghai
+Yueyang	Yueyang Shi|岳阳	29.368	113.12	CN	Hunan	0	Asia/Shanghai
+Shilong	石龙	33.901	112.888	CN	Henan	0	Asia/Shanghai
+Kan’onji	観音寺	34.07	133.649	JP	Kagawa	0	Asia/Tokyo
+Nasushiobara	那須塩原	36.98	139.995	JP	Tochigi	0	Asia/Tokyo
