@@ -10,11 +10,11 @@ const LS=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){re
 const SS=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
 const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
 const okMail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
-let S=LS();/* {id, ok, nom, email, emailOk, q:{<question>:{choisis,ouverts,faits}}} */
+let S=LS();/* {id, ok, nom, email, nouvelles, q:{<question>:{choisis,ouverts,faits}}} */
 let last={},timer={};
 
 function send(q){if(!URL_SUIVI||!S||!S.ok)return;const r=S.q[q];if(!r)return;
- const body={id:S.id,prenom:S.nom||'',email:S.emailOk?S.email:'',question:q,choisis:r.choisis.join(', '),ouverts:r.ouverts.join(', '),faits:r.faits.join(', ')};
+ const body={id:S.id,prenom:S.nom||'',email:S.email||'',nouvelles:S.nouvelles?'oui':'non',question:q,choisis:r.choisis.join(', '),ouverts:r.ouverts.join(', '),faits:r.faits.join(', ')};
  const key=JSON.stringify(body);if(last[q]===key)return;
  clearTimeout(timer[q]);timer[q]=setTimeout(()=>{last[q]=key;
   fetch(URL_SUIVI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:key,keepalive:true}).catch(()=>{last[q]=''})},1200)}
@@ -29,11 +29,11 @@ window.MIROIRS_SUIVI=(t,d)=>{if(t==='rapport')avisBox(d.q);if(!S||!S.ok)return;c
 /* ---- le bandeau d'accord, sur l'accueil ---- */
 const box=document.createElement('div');box.className='consent';box.id='consent';
 box.innerHTML=`<h2>Avant de commencer</h2>
-<p>Cette app a été créée par Jing, qui aimerait savoir qui l’utilise. <b>Ce que Jing verra</b> : le prénom que tu écris ici, les questions que tu choisis, les outils que tu coches, ouvres et termines, et les dates.</p>
+<p>Cette app a été créée par Jing, qui aimerait savoir qui l’utilise. <b>Ce que Jing verra</b> : le prénom et l’email que tu écris ici, les questions que tu choisis, les outils que tu coches, ouvres et termines, et les dates.</p>
 <p><b>Elle ne verra jamais</b> tes réponses aux tests, tes résultats, ni ta date, ton heure ou ton lieu de naissance : tout ça reste sur ton appareil.</p>
 <label class="f">Ton prénom (ou un surnom)<input id="cNom" autocomplete="given-name" maxlength="60"></label>
-<label class="f" style="margin-top:12px">Ton email <small>facultatif</small><input id="cMail" type="email" autocomplete="email" maxlength="120"></label>
-<label class="ck" id="cMailL" hidden><input type="checkbox" id="cMailOk"> J’accepte que Jing garde mon email pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander de l’effacer quand je veux.</label>
+<label class="f" style="margin-top:12px">Ton email<input id="cMail" type="email" autocomplete="email" maxlength="120"></label>
+<label class="ck" id="cMailL"><input type="checkbox" id="cMailOk"> <span>Facultatif : j’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
 <p class="err" id="cErr"></p>
 <div class="acts"><button type="button" class="btn" id="cYes">C’est parti</button></div>`;
 const st=document.createElement('style');st.textContent=`.consent{margin-top:22px!important;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin:0 0 22px;max-width:720px}
@@ -42,15 +42,13 @@ const st=document.createElement('style');st.textContent=`.consent{margin-top:22p
 document.head.appendChild(st);
 
 function openBox(){const sub=$('hSub');if(!sub)return;sub.after(box);
- $('cNom').value=S&&S.nom||'';$('cMail').value=S&&S.email||'';$('cMailOk').checked=!!(S&&S.emailOk);$('cMailL').hidden=!$('cMail').value;$('cErr').textContent='';box.hidden=false;const i=$('ints');if(i&&!(S&&S.ok))i.style.display='none'}
+ $('cNom').value=S&&S.nom||'';$('cMail').value=S&&S.email||'';$('cMailOk').checked=!!(S&&S.nouvelles);$('cErr').textContent='';box.hidden=false;const i=$('ints');if(i&&!(S&&S.ok&&S.email))i.style.display='none'}
 function closeBox(){box.hidden=true;const i=$('ints');if(i)i.style.display='';foot()}
-box.addEventListener('input',e=>{if(e.target.id==='cMail')$('cMailL').hidden=!e.target.value.trim()});
 box.addEventListener('click',e=>{
  if(e.target.id==='cYes'){const nom=$('cNom').value.trim(),mail=$('cMail').value.trim(),mok=$('cMailOk').checked;
   if(!nom){$('cErr').textContent='Écris un prénom ou un surnom pour commencer.';$('cNom').focus();return}
-  if(mail&&!okMail(mail)){$('cErr').textContent='Cet email ne semble pas complet.';$('cMail').focus();return}
-  if(mail&&!mok){$('cErr').textContent='Coche la case pour que Jing garde ton email, ou laisse le champ vide.';return}
-  S={id:(S&&S.id)||rid(),ok:true,nom,email:mail,emailOk:!!mail&&mok,q:(S&&S.q)||{}};SS(S);last={};
+  if(!okMail(mail)){$('cErr').textContent=mail?'Cet email ne semble pas complet.':'Écris ton email pour commencer.';$('cMail').focus();return}
+  S={id:(S&&S.id)||rid(),ok:true,nom,email:mail,nouvelles:mok,q:(S&&S.q)||{}};SS(S);last={};
   /* une première ligne pour dire « est passé(e) », même sans question choisie */
   if(!Object.keys(S.q).length)S.q['(accueil)']={choisis:[],ouverts:[],faits:[]};
   sendAll();closeBox()}
@@ -88,11 +86,11 @@ function avisBox(q,where){const host=where||$('rep');if(!host||!URL_SUIVI)return
 /* rappel en bas de l'accueil, avec un lien pour changer d'avis */
 function foot(){let f=$('cFoot');if(!f){f=document.createElement('p');f.id='cFoot';f.className='small muted';const h=$('homeFoot');if(!h)return;h.after(f)}
  f.innerHTML='';const t=document.createElement('span');
- t.textContent=`Jing voit que ${S.nom} utilise l’app, avec ses questions et ses outils (jamais tes résultats). `;
+ t.textContent=`Jing voit que ${S.nom} (${S.email}) utilise l’app, avec ses questions et ses outils (jamais tes résultats). `;
  const b=document.createElement('button');b.className='linkb';b.type='button';b.textContent='Modifier mon prénom ou mon email';b.onclick=openBox;f.append(t,b);
  if(URL_SUIVI){const g=document.createElement('button');g.className='linkb';g.type='button';g.style.marginLeft='18px';g.textContent='Donner mon avis à Jing';
   g.onclick=()=>{let w=$('avisHome');if(!w){w=document.createElement('div');w.id='avisHome';f.after(w)}avisBox('(accueil)',w);w.scrollIntoView({behavior:'smooth'})};f.append(g)}}
 
-function start(){if(!S||!S.ok)openBox();else{closeBox();if(S.ok)sendAll()}}
+function start(){if(!S||!S.ok||!S.email)openBox();else{closeBox();if(S.ok)sendAll()}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 }
