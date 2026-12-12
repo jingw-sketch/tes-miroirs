@@ -9,6 +9,8 @@ permissions:
 concurrency: { group: android, cancel-in-progress: true }
 jobs:
   apk:
+    # ne se lance que si le message du commit contient [apk] (ou à la main)
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[apk]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
