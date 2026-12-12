@@ -289,7 +289,7 @@ $('toRep').onclick=()=>go('rapport');
 
 /* ---------- l'outil en plein écran ---------- */
 let lastFocus=null;
-function openTool(id){const t=TB[id];if(cur&&IB[cur])SUIVI('ouvert',{q:IB[cur].n,outil:t.n});lastFocus=document.activeElement;$('ovT').textContent=`${t.n} · ${t.sys}`;$('fr').src=`outils/${t.page}.html`;$('ov').hidden=false;document.body.style.overflow='hidden';$('ovBack').focus()}
+function openTool(id){const t=TB[id];if($('toast'))$('toast').classList.remove('on');if(cur&&IB[cur])SUIVI('ouvert',{q:IB[cur].n,outil:t.n});lastFocus=document.activeElement;$('ovT').textContent=`${t.n} · ${t.sys}`;$('fr').src=`outils/${t.page}.html`;$('ov').hidden=false;document.body.style.overflow='hidden';$('ovBack').focus()}
 function closeTool(){$('ov').hidden=true;document.body.style.overflow='';
  /* si l'outil a recalculé avec les mêmes données, on garde son résultat comme à jour */
  const R=LS(RUNKEY)||{};TOOLS.filter(t=>t.auto).forEach(t=>{const x=LS(t.key);if(x&&x.res&&x.bd===P.bd&&(x.bt||'')===(P.bt||''))R[t.id]=sigOf(P)});SS(RUNKEY,R);
