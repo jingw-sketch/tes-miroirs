@@ -39,6 +39,10 @@ jobs:
             --notes "Version d'essai à installer sur un téléphone Android. Construite automatiquement le $(date -u +%d/%m/%Y) depuis la branche d'essai."
   verifier:
     needs: apk
+    # après une construction, ou seul si le commit contient [verif-deux] (essai deux personnes sur l'APK déjà publié)
+    if: always() && (needs.apk.result == 'success' || contains(github.event.head_commit.message, '[verif-deux]'))
+    env:
+      MODE: "${{ contains(github.event.head_commit.message, '[verif-deux]') && 'deux' || 'un' }}"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
