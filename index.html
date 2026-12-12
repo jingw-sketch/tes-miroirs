@@ -216,6 +216,10 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 <script>/* app installable : service worker + carte « Installe Tes miroirs » sur l'accueil */
 (()=>{const $=id=>document.getElementById(id);
  const natif=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+ /* bouton retour d'Android : ferme l'outil ouvert, sinon revient en arrière, sinon quitte l'app */
+ const A=natif&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+ if(A)A.addListener('backButton',()=>{const ov=$('ov');if(ov&&!ov.hidden){$('ovBack').click();return}
+  const h=location.hash.slice(1);if(h&&h!=='accueil')history.back();else A.exitApp()});
  if(!natif&&'serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
  const solo=natif||matchMedia('(display-mode: standalone)').matches||navigator.standalone;const box=$('inst');if(!box||solo)return;
  const later=+localStorage.getItem('app-install-plustard')||0;if(Date.now()-later<14*864e5)return;

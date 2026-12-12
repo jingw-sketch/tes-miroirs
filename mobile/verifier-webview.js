@@ -8,8 +8,11 @@
  let n=0;const wait={};ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id&&wait[d.id]){wait[d.id](d);delete wait[d.id]}};
  const ev=expr=>new Promise(r=>{const id=++n;wait[id]=d=>r(d.result&&d.result.result?d.result.result.value:JSON.stringify(d.result&&d.result.exceptionDetails||d));ws.send(JSON.stringify({id,method:'Runtime.evaluate',params:{expression:`(async()=>{${expr}})()`,awaitPromise:true,returnByValue:true}}))});
  const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ const {execSync}=require('child_process');const cap=f=>execSync(`adb exec-out screencap -p > preuves/${f}`);
+ out('navigateur',await ev(`return navigator.userAgent`));
  out('entrée visible',await ev(`return !document.getElementById('vEntree').hidden && getComputedStyle(document.getElementById('vEntree')).display!=='none'`));
  out('texte encadré',await ev(`return document.getElementById('einfo').innerText`));
+ out('fond du formulaire',await ev(`document.getElementById('efn').scrollIntoView({block:'center'});return getComputedStyle(document.getElementById('ef')).backgroundColor+' / champ '+getComputedStyle(document.getElementById('efn')).backgroundColor`));await sl(800);cap('1b-formulaire.png');
  out('remplissage',await ev(`const s=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
   s('efn','TEST appli Android');s('eln','à effacer');s('ebd','1990-05-12');document.querySelector('#esx input[value="f"]').click();s('email','test-android@exemple.fr');
   document.getElementById('esave').click();await new Promise(r=>setTimeout(r,1500));
@@ -18,7 +21,11 @@
   return 'réponses '+document.querySelectorAll('#pathList .rc').length+' : '+[...document.querySelectorAll('#pathList .rc h3')].map(h=>h.textContent).join(' | ')+' / jauge '+(document.getElementById('pGauge')||{}).textContent`));
  out('cycles',await ev(`document.querySelector('[data-open="wx"]').click();await new Promise(r=>setTimeout(r,5000));
   const f=[...document.querySelectorAll('iframe')].find(i=>/conseil/.test(i.src));const c=f&&f.contentDocument.getElementById('cyc');return c?c.innerText.slice(0,200):'cadre introuvable'`));
- await sl(3000);
+ await sl(3000);cap('2-outil.png');
+ execSync('adb shell input keyevent 4');await sl(2000);
+ out('après retour 1',await ev(`return 'outil fermé '+document.getElementById('ov').hidden+' / page #'+location.hash.slice(1)`));cap('3-apres-retour.png');
+ execSync('adb shell input keyevent 4');await sl(2000);
+ out('après retour 2',await ev(`return 'page #'+location.hash.slice(1)`));
  out('envois au tableau',await ev(`return JSON.stringify(performance.getEntriesByType('resource').filter(e=>/script\\.google/.test(e.name)).map(e=>e.initiatorType+' '+Math.round(e.duration)+'ms'))`));
  out('suivi local',await ev(`return localStorage.getItem('suivi-v1')`));
  ws.close();
