@@ -40,9 +40,9 @@ jobs:
   verifier:
     needs: apk
     # après une construction, ou seul si le commit contient [verif-deux] (essai deux personnes sur l'APK déjà publié)
-    if: always() && (needs.apk.result == 'success' || contains(github.event.head_commit.message, '[verif-deux]'))
+    if: always() && (needs.apk.result == 'success' || contains(github.event.head_commit.message, '[verif-deux]') || contains(github.event.head_commit.message, '[verif-avis]'))
     env:
-      MODE: "${{ contains(github.event.head_commit.message, '[verif-deux]') && 'deux' || 'un' }}"
+      MODE: "${{ contains(github.event.head_commit.message, '[verif-deux]') && 'deux' || (contains(github.event.head_commit.message, '[verif-avis]') && 'avis' || 'un') }}"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
