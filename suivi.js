@@ -29,7 +29,7 @@ window.MIROIRS_SUIVI=(t,d)=>{if(t==='rapport')avisBox(d.q);if(!S||!S.ok)return;c
 /* ---- le bandeau d'accord, sur l'accueil ---- */
 const box=document.createElement('div');box.className='consent';box.id='consent';
 box.innerHTML=`<h2>Avant de commencer</h2>
-<p class="promise">Jing ne voit jamais les résultats de tes tests.</p>
+<p class="promise">⚠ Personne ne voit tes résultats, à part toi.</p>
 <p>Ni tes réponses, ni tes données de naissance : tout ça reste sur ton appareil.</p>
 <p>Jing verra seulement ton prénom, ton email et les outils que tu utilises (pour quelle question, et quel jour).</p>
 <label class="f">Ton prénom (ou un surnom)<input id="cNom" autocomplete="given-name" maxlength="60"></label>
@@ -87,11 +87,18 @@ function avisBox(q,where){const host=where||$('rep');if(!host||!URL_SUIVI)return
 /* rappel en bas de l'accueil, avec un lien pour changer d'avis */
 function foot(){let f=$('cFoot');if(!f){f=document.createElement('p');f.id='cFoot';f.className='small muted';const h=$('homeFoot');if(!h)return;h.after(f)}
  f.innerHTML='';const t=document.createElement('span');
- t.textContent=`Jing voit que ${S.nom} (${S.email}) utilise l’app, avec ses questions et ses outils (jamais tes résultats). `;
+ t.textContent=`Jing voit que ${S.nom} (${S.email}) utilise l’app, avec ses questions et ses outils (jamais tes résultats : personne ne les voit, à part toi). `;
  const b=document.createElement('button');b.className='linkb';b.type='button';b.textContent='Modifier mon prénom ou mon email';b.onclick=openBox;f.append(t,b);
  if(URL_SUIVI){const g=document.createElement('button');g.className='linkb';g.type='button';g.style.marginLeft='18px';g.textContent='Donner mon avis à Jing';
   g.onclick=()=>{let w=$('avisHome');if(!w){w=document.createElement('div');w.id='avisHome';f.after(w)}avisBox('(accueil)',w);w.scrollIntoView({behavior:'smooth'})};f.append(g)}}
 
-function start(){if(!S||!S.ok||!S.email)openBox();else{closeBox();if(S.ok)sendAll()}}
+/* rappel discret en pied de chaque page, et sous chaque outil */
+const PRIV='⚠ Personne ne voit tes résultats, à part toi. Ils restent sur ton appareil.';
+const st3=document.createElement('style');st3.textContent=`.privee{margin:0;padding:14px max(5vw,16px) 22px;text-align:center;font-size:13.5px;font-weight:600;color:var(--mut)}
+.ov .privee{padding:5px 12px;font-size:12.5px;background:var(--deep2);color:#eef6f4;flex:none}`;
+document.head.appendChild(st3);
+function privee(){const m=document.querySelector('main');if(m&&!$('priveeMain')){const p=document.createElement('p');p.className='privee';p.id='priveeMain';p.textContent=PRIV;m.after(p)}
+ const o=$('ov');if(o&&!$('priveeOv')){const p=document.createElement('p');p.className='privee';p.id='priveeOv';p.textContent=PRIV;o.append(p)}}
+function start(){privee();if(!S||!S.ok||!S.email)openBox();else{closeBox();if(S.ok)sendAll()}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 }
