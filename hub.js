@@ -75,6 +75,13 @@ const ICON={
 const PKEY='app-profil-v1',SELKEY='app-choix-v1',RUNKEY='app-calculs-v1';
 let P=LS(PKEY),SEL=LS(SELKEY)||{},cur=null,editReturn=null;
 const sigOf=p=>p?[p.fn,p.ln,p.bd,p.bt,p.pl,p.lat,p.lon,p.tz,p.manual?1:0].join('|'):'';
+/* outils qui demandent l'heure et le lieu de naissance : verrouillés tant qu'ils manquent */
+const NEEDP=['astro','hd','ved'];
+const fullBirth=()=>!!(P&&(P.bt||P.noT)&&(P.pl||P.lat)&&!resolvePlace(P).error&&resolvePlace(P).place);
+const locked=id=>NEEDP.includes(id)&&!fullBirth();
+const ACCT=()=>{try{return window.MIROIRS_COMPTE?window.MIROIRS_COMPTE.get():null}catch(e){return null}};
+const MAIL=()=>!!(window.MIROIRS_COMPTE&&$('email'));
+const needsEntry=()=>!!$('vEntree')&&(!P||!P.bd||!P.ln||(MAIL()&&!(ACCT()&&ACCT().email)));
 try{$('tzs').innerHTML=Intl.supportedValuesOf('timeZone').map(z=>`<option value="${z}">`).join('')}catch(e){}
 function guessProfile(){/* reprend des données déjà saisies dans un outil */
  for(const [k,f] of [['profil-croise-v1','ton profil croisé'],['theme-occidental-v1','ton thème astral'],['big-five-naissance-v1','tes 5 grands traits'],['attachement-naissance-v1','ton test d’attachement'],['seize-profils-naissance-v1','tes 16 profils'],['disc-elans-naissance-v1','tes 4 élans'],['enneagramme-naissance-v1','tes 9 visages'],['langages-amour-naissance-v1','tes langages de l’amour']]){
@@ -90,8 +97,8 @@ function resolvePlace(v){/* même logique que les outils : liste de villes ou co
   if(c)return {place:{name:c[0],lat:c[1],lon:c[2],tz:c[3]}};
   return {error:`Choisis « ${v.pl} » dans la liste qui s’ouvre quand tu tapes, ou saisis ses coordonnées.`}}
  return {place:null}}
-function fillForm(p){['fn','ln','bd','bt','pl','lat','lon','tz'].forEach(k=>$(k).value=p&&p[k]||'');$('manual').classList.toggle('on',!!(p&&p.manual));if(LIEU)try{LIEU.refresh()}catch(e){}}
-function readForm(){const v={};['fn','ln','bd','bt','pl','lat','lon','tz'].forEach(k=>v[k]=$(k).value.trim());v.manual=$('manual').classList.contains('on');return v}
+function fillForm(p){['fn','ln','bd','bt','pl','lat','lon','tz'].forEach(k=>$(k).value=p&&p[k]||'');if($('noT'))$('noT').checked=!!(p&&p.noT);$('manual').classList.toggle('on',!!(p&&p.manual));if(LIEU)try{LIEU.refresh()}catch(e){}}
+function readForm(){const v={};['fn','ln','bd','bt','pl','lat','lon','tz'].forEach(k=>v[k]=$(k).value.trim());v.manual=$('manual').classList.contains('on');v.noT=!!($('noT')&&$('noT').checked&&!v.bt);return v}
 $('other').onclick=()=>{$('manual').classList.toggle('on');if($('manual').classList.contains('on'))$('lat').focus()};
 let LIEU=null;try{if(window.Lieu)LIEU=Lieu.attach({input:'pl',lat:'lat',lon:'lon',tz:'tz',manual:'manual',date:'bd',time:'bt'})}catch(e){}
 
@@ -120,12 +127,15 @@ function spread(p,old){
 }
 $('pf').addEventListener('submit',e=>{e.preventDefault();const v=readForm();
  if(!v.fn){$('perr').textContent='Indique au moins ton prénom.';$('fn').focus();return}
+ if($('vEntree')&&!v.ln){$('perr').textContent='Indique ton nom de naissance.';$('ln').focus();return}
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v.bd);if(!m||+m[1]<1900||+m[1]>2100){$('perr').textContent='Indique ta date de naissance complète (entre 1900 et 2100).';$('bd').focus();return}
  const r=resolvePlace(v);if(r.error){$('perr').textContent=r.error;return}
+ if(v.bt&&!r.place){$('perr').textContent='Ajoute aussi ton lieu de naissance : l’heure seule ne suffit pas pour les calculs.';$('pl').focus();return}
+ if(r.place&&!v.bt&&!v.noT){$('perr').textContent='Indique ton heure de naissance, ou coche « Je ne connais pas mon heure de naissance ».';$('bt').focus();return}
  $('perr').textContent='';const old=P;P=v;SS(PKEY,P);spread(P,old);NAT=null;meChip();
  const back=editReturn;editReturn=null;if(back)go(back);else if(cur)go('parcours');else go('accueil')});
 $('pcancel').onclick=()=>{const back=editReturn;editReturn=null;go(back||'accueil')};
-function meChip(){$('me').hidden=!P;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
+function meChip(){$('me').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
 $('me').onclick=()=>{editReturn=location.hash.slice(1)||'accueil';go('profil')};
 
 /* ---------- calcul natal partagé (moteur du profil croisé) ---------- */
@@ -154,13 +164,13 @@ function read(){const D={};
   const o=[0,1,2,3].sort((i,j)=>v[j]-v[i]),L='DISC';const two=v[o[1]]>0&&v[o[1]]>=.6*v[o[0]];const code=L[o[0]]+(two?L[o[1]]:'');D.disc={v,code,top:L[o[0]],n:two?DATA.COMBO[code]:DN[L[o[0]]]}}
  const e=LS('enneagramme-v1');if(e&&Array.isArray(e.ans)&&e.ans.length===54&&e.ans.every(x=>x!==null)){const raw=Array(9).fill(0);let j=0;for(let r=0;r<6;r++)for(let k=0;k<9;k++)raw[(k*4+r*2)%9]+=e.ans[j++];let t=0;raw.forEach((x,i)=>{if(x>raw[t])t=i});D.enn={t,n:ENN[t]}}
  const l=LS('langages-amour-v1');if(l&&l.res&&l.res.top)D.lang=l.res;
- for(const id of ['hd','ved','tarot','maya','ki']){const t=TB[id],x=LS(t.key);if(fresh(t,x))D[id]=x.res}
+ for(const id of ['hd','ved','tarot','maya','ki']){const t=TB[id],x=LS(t.key);if(!locked(id)&&fresh(t,x))D[id]=x.res}
  return D}
-function isDone(id,D){const t=TB[id];if(t.kind==='test')return !!D[id];if(id==='q')return !!(LS('question-v1')||{}).qtext;if(!P)return false;if(t.auto)return !!D[id];return true}
+function isDone(id,D){const t=TB[id];if(locked(id))return false;if(t.kind==='test')return !!D[id];if(id==='q')return !!(LS('question-v1')||{}).qtext;if(!P)return false;if(t.auto)return !!D[id];return true}
 
 /* ---------- calcul automatique des outils symboliques (la page de l'outil tourne, cachée, et enregistre son résultat) ---------- */
 let running=new Set();
-function autoRun(ids){const D=read();const todo=ids.filter(id=>TB[id].auto&&!D[id]&&!running.has(id));if(!todo.length||!P)return;
+function autoRun(ids){const D=read();const todo=ids.filter(id=>TB[id].auto&&!locked(id)&&!D[id]&&!running.has(id));if(!todo.length||!P)return;
  todo.forEach(id=>running.add(id));renderPath();
  (async()=>{for(const id of todo){await runOne(TB[id]);running.delete(id);if(cur)renderPath()}})()}
 function runOne(t){return new Promise(res=>{const f=document.createElement('iframe');let done=false;
@@ -168,47 +178,102 @@ function runOne(t){return new Promise(res=>{const f=document.createElement('ifra
  f.onload=()=>setTimeout(()=>{try{const fm=f.contentDocument.getElementById(t.auto);if(fm)fm.requestSubmit()}catch(e){}setTimeout(end,900)},500);
  setTimeout(end,15000);f.src=`outils/${t.page}.html`;$('runner').appendChild(f)})}
 
+/* ---------- l'entrée : prénom, nom, date de naissance, email ---------- */
+function openEntry(){const g=P?null:guessProfile(),p=P||(g&&g.p)||{},a=ACCT()||{};
+ $('efn').value=p.fn||a.nom||'';$('eln').value=p.ln||'';$('ebd').value=p.bd||'';$('eerr').textContent='';
+ const m=MAIL();['emailL','enewsL','einfo'].forEach(id=>{if($(id))$(id).hidden=!m});if(m){$('email').value=a.email||'';$('enews').checked=!!a.nouvelles}}
+if($('ef'))$('ef').addEventListener('submit',e=>{e.preventDefault();const E=t=>{$('eerr').textContent=t};
+ const fn=$('efn').value.trim(),ln=$('eln').value.trim(),bd=$('ebd').value.trim(),mail=MAIL()?$('email').value.trim():'';
+ if(!fn){E('Écris ton prénom pour commencer.');$('efn').focus();return}
+ if(!ln){E('Écris ton nom de naissance : il sert à ta numérologie.');$('eln').focus();return}
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bd);if(!m||+m[1]<1900||+m[1]>2100){E('Indique ta date de naissance complète.');$('ebd').focus();return}
+ if(MAIL()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){E(mail?'Cet email ne semble pas complet.':'Écris ton email pour commencer.');$('email').focus();return}
+ E('');const g=P?null:guessProfile(),old=P,base=P||(g&&g.p)||{bt:'',pl:'',lat:'',lon:'',tz:'',manual:false};
+ P={...base,fn,ln,bd};SS(PKEY,P);spread(P,old);NAT=null;meChip();
+ if(MAIL())try{window.MIROIRS_COMPTE.set(fn,mail,$('enews').checked)}catch(err){}
+ const back=editReturn;editReturn=null;location.hash=back&&back!=='entree'?back:'accueil';show()});
+
+/* ---------- ton portrait : la jauge et les miroirs qui s'allument ---------- */
+const LITKEY='app-allumes-v1',PT=TOOLS.filter(t=>t.id!=='q');
+function portrait(D){const on=PT.filter(t=>isDone(t.id,D)).map(t=>t.id);return {on,pct:Math.round(100*on.length/PT.length)}}
+function gaugeHtml(G){return `<div class="gb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${G.pct}" aria-label="Ton portrait"><i style="width:${G.pct}%"></i></div><span>Ton portrait est complet à <b>${G.pct} %</b> · ${G.on.length} miroir${G.on.length>1?'s':''} allumé${G.on.length>1?'s':''} sur ${PT.length}</span>`}
+let toastQ=[],toastT=null;
+function celebrate(D){const G=portrait(D),seen=LS(LITKEY)||[];
+ const nw=G.on.filter(id=>!seen.includes(id));if(!nw.length)return G;SS(LITKEY,[...new Set([...seen,...G.on])]);
+ if(nw.length>=3)toastQ.push({many:nw,G});else nw.forEach(id=>toastQ.push({id,G}));if(!toastT)nextToast(D);return G}
+function nextToast(D){const x=toastQ.shift(),el=$('toast');if(!x||!el){toastT=null;return}
+ if(x.many)el.innerHTML=`<b class="t">${x.many.length} miroirs viennent de s’allumer</b><div class="r">${esc(list(x.many.map(id=>lc(TB[id].n))))}. Lis ce qu’ils disent juste en dessous.</div><small>Ton portrait est complet à ${x.G.pct} %.</small>`;
+ else{const t=TB[x.id],r=summary(x.id,D);el.innerHTML=`<b class="t">Nouveau miroir allumé : ${esc(t.n)}</b>${r?`<div class="r">${r}</div>`:''}<small>Ton portrait est maintenant complet à ${x.G.pct} %.</small>`}
+ el.classList.add('on');toastT=setTimeout(()=>{el.classList.remove('on');toastT=setTimeout(()=>nextToast(D),400)},toastQ.length?3200:5200)}
+if($('toast'))$('toast').onclick=()=>{$('toast').classList.remove('on')};
+
+window.MIROIRS_MODIF=()=>{editReturn=location.hash.slice(1)||'accueil';if(editReturn==='entree')editReturn='accueil';go('entree')};
+
+/* ---------- « pour aller plus loin » : après chaque morceau de réponse ---------- */
+function plusHtml(I,D,ch,where){const S=[];
+ const lk=[...new Set([...ch,...NEEDP])].filter(id=>NEEDP.includes(id)&&locked(id));
+ const unlock=()=>S.push({t:'Ajoute ton heure et ton lieu de naissance',p:`Deux minutes, et tu débloques ${list(lk.map(id=>lc(TB[id].n)))}.`,b:'<button class="btn" data-unlock="1">Les ajouter</button>'});
+ const tests=[...ch,...I.reco,...TOOLS.map(t=>t.id)].filter((id,i,a)=>a.indexOf(id)===i&&TB[id].kind==='test'&&!isDone(id,D));
+ const lkMine=lk.some(id=>ch.includes(id));
+ if(lkMine)unlock();
+ tests.slice(0,lkMine?1:2).forEach(id=>{const t=TB[id];S.push({t:`${hasStarted(id)?'Termine':'Passe'} « ${t.n} » (${t.min} min)`,p:I.why[t.id]||t.blurb,b:`<button class="btn sec" data-plus="${id}">${hasStarted(id)?'Reprendre':'Commencer'}</button>`})});
+ if(!lkMine&&lk.length&&S.length<3)unlock();
+ if(where==='rep'&&S.length<3){const o=INT.find(x=>x.k!==I.k&&!(LS(SELKEY)||{})['vu_'+x.k]);if(o)S.push({t:`Explore aussi « ${o.n} »`,p:o.q+'. Tes tests et tes miroirs déjà prêts serviront aussi pour cette question.',b:`<button class="btn sec" data-q="${o.k}">Y aller</button>`})}
+ if(!S.length)return '';
+ return `<section class="plus"><h3>${where==='rep'?'Pour aller plus loin':'La suite, si tu veux aller plus loin'}</h3><p class="small muted" style="margin:0">Chaque étape affine ta lettre. Tu peux t’arrêter quand tu veux, tout reste enregistré.</p><ol>${S.slice(0,3).map(x=>`<li><b>${esc(x.t)}</b><p>${esc(x.p)}</p>${x.b}</li>`).join('')}</ol></section>`}
+function bindPlus(root){if(!root)return;
+ root.querySelectorAll('[data-unlock]').forEach(b=>b.onclick=()=>{editReturn=location.hash.slice(1)||'parcours';go('profil')});
+ root.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{const id=b.dataset.plus;if(!chosen().includes(id)){SEL[cur]=[...chosen(),id];SS(SELKEY,{...(LS(SELKEY)||{}),...SEL,last:cur})}openTool(id)});
+ root.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{cur=b.dataset.q;SS(SELKEY,{...(LS(SELKEY)||{}),last:cur});go('parcours')})}
+
 /* ---------- navigation ---------- */
-const VIEWS={accueil:'vHome',profil:'vProf',parcours:'vPath',rapport:'vRep'};
+const VIEWS={entree:'vEntree',accueil:'vHome',profil:'vProf',parcours:'vPath',rapport:'vRep'};
 function go(v){if(location.hash.slice(1)!==v)location.hash=v;else show()}
-function show(){let v=location.hash.slice(1)||'accueil';if(!VIEWS[v])v='accueil';
+function show(){let v=location.hash.slice(1)||'accueil';if(!VIEWS[v]||!$(VIEWS[v]))v='accueil';
+ if(needsEntry())v='entree';else if(v==='entree'&&!editReturn)v='accueil';
  if((v==='parcours'||v==='rapport')&&!cur){cur=(LS(SELKEY)||{}).last||null;if(!cur)v='accueil'}
  if((v==='parcours'||v==='rapport')&&!P)v='profil';
- for(const k in VIEWS)$(VIEWS[k]).hidden=VIEWS[k]!==VIEWS[v];
- if(v==='accueil')renderHome();if(v==='profil')openProfile();if(v==='parcours')renderPath();if(v==='rapport')renderReport();
+ for(const k in VIEWS)if($(VIEWS[k]))$(VIEWS[k]).hidden=VIEWS[k]!==VIEWS[v];
+ if(v==='entree')openEntry();if(v==='accueil')renderHome();if(v==='profil')openProfile();if(v==='parcours')renderPath();if(v==='rapport')renderReport();
  window.scrollTo({top:0,behavior:'auto'})}
 addEventListener('hashchange',show);
 $('home').onclick=()=>go('accueil');$('back1').onclick=()=>go('accueil');
 
-function renderHome(){const D=read();
+function renderHome(){const D=read();{const G=celebrate(D),g=$('hGauge');if(g){g.hidden=!P||!G.on.length;g.innerHTML=gaugeHtml(G)}}
  $('hTitle').textContent=P?`${first(P.fn)}, qu’est-ce que tu as envie de comprendre ?`:'Qu’est-ce que tu as envie de comprendre ?';
  $('ints').innerHTML=INT.map(i=>{const ch=(SEL[i.k]||i.reco),dn=ch.filter(id=>isDone(id,D)).length;
   return `<button class="int" data-k="${i.k}">${ICON[i.k](i.c)}<b>${esc(i.n)}</b><span>${esc(i.q)}</span>${P&&dn?`<em class="st">${dn}/${ch.length} prêts</em>`:''}</button>`}).join('');
- $('ints').querySelectorAll('.int').forEach(b=>b.onclick=()=>{cur=b.dataset.k;SS(SELKEY,{...(LS(SELKEY)||{}),last:cur});go(P?'parcours':'profil')});
+ $('ints').querySelectorAll('.int').forEach(b=>b.onclick=()=>{cur=b.dataset.k;SS(SELKEY,{...(LS(SELKEY)||{}),last:cur,['vu_'+cur]:1});go(P&&P.bd?'parcours':'profil')});
  const nT=TOOLS.filter(t=>t.kind==='test'&&isDone(t.id,D)).length;
  $('homeFoot').textContent=`Seize outils réunis : six tests de personnalité et dix miroirs symboliques. ${nT?`Tu as déjà passé ${nT} test${nT>1?'s':''} sur 6 ; ils servent pour toutes tes questions.`:'Un test passé une fois sert pour toutes tes questions.'}`}
 
 function openProfile(){const g=P?null:guessProfile();fillForm(P||(g&&g.p));$('pfrom').textContent=g?`J’ai repris ce que tu avais saisi dans ${g.from}. Vérifie et complète.`:'';
- $('pTitle').textContent=P?'Tes données de naissance':'D’abord, dis-moi qui tu es';$('pcancel').hidden=!P;$('perr').textContent=''}
+ $('pTitle').textContent=!P?'D’abord, dis-moi qui tu es':fullBirth()?'Tes données de naissance':'Ajoute ton heure et ton lieu de naissance';
+ if($('pSub'))$('pSub').textContent=P&&!fullBirth()?'Avec ces deux informations, tu débloques ton thème astral complet (ascendant, maisons), ton Human Design et ton ciel védique. Elles restent dans ce navigateur.':'Une seule fois. Tous les outils réutilisent ces données, tu n’auras pas à les retaper. Elles restent dans ce navigateur.';$('pcancel').hidden=!P;$('perr').textContent=''}
 
 /* ---------- parcours ---------- */
 function chosen(){const I=IB[cur];return SEL[cur]||I.reco.slice()}
 function renderPath(){if(!cur||!P)return;const I=IB[cur],D=read(),ch=chosen();
  $('pIcon').innerHTML=ICON[I.k](I.c);$('pathT').textContent=I.n;$('pathQ').textContent=I.q;
  const tests=ch.filter(id=>TB[id].kind==='test'),syms=ch.filter(id=>TB[id].kind!=='test');
+ {const G=celebrate(D);if($('pGauge'))$('pGauge').innerHTML=gaugeHtml(G)}
  $('pathIntro').textContent=`${first(P.fn)}, voici les outils que je te propose pour cette question. Coche ou décoche ce que tu veux. `+
   (tests.length?`Les tests se passent un par un (de 5 à 8 minutes chacun) ; tu peux t’arrêter et revenir quand tu veux. `:'')+(syms.length?'Les miroirs symboliques se calculent tout seuls à partir de ta naissance ; ouvre-les pour lire leur lettre complète.':'');
  const others=TOOLS.filter(t=>!ch.includes(t.id)&&(t.id!=='q'||cur==='famille'));
- const row=(t,on)=>{const done=isDone(t.id,D),run=running.has(t.id),why=(on&&I.why[t.id])||t.blurb,r=done?summary(t.id,D):'';
+ const row=(t,on)=>{const done=isDone(t.id,D),run=running.has(t.id),why=(on&&I.why[t.id])||t.blurb,r=done?summary(t.id,D):'',lk=locked(t.id);
+  if(lk)return `<div class="tool${on?'':' off'}"><input type="checkbox" class="tbox" data-id="${t.id}" ${on?'checked':''} aria-label="Utiliser ${esc(t.n)}">
+   <div class="ti"><b>${esc(t.n)}</b><span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span> <span class="state s-lock">🔒 Avec ton heure et ton lieu</span><p class="why">${esc(t.sys)} · ${esc(why)}</p></div>
+   <button class="btn sec go" data-unlock="1">Débloquer</button></div>`;
   const state=run?'<span class="state s-run">Calcul en cours…</span>':done?'<span class="state s-ok">✓ Prêt</span>':t.kind==='test'?`<span class="state s-todo">À passer · ${t.min} min</span>`:t.id==='q'?'<span class="state s-todo">À explorer</span>':'<span class="state s-todo">À calculer</span>';
   return `<div class="tool${on?'':' off'}"><input type="checkbox" class="tbox" data-id="${t.id}" ${on?'checked':''} aria-label="Utiliser ${esc(t.n)}">
    <div class="ti"><b>${esc(t.n)}</b><span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span> ${state}<p class="why">${esc(t.sys)} · ${esc(why)}</p>${r?`<p class="res">${r}</p>`:''}</div>
    <button class="btn ${done?'sec':''} go" data-open="${t.id}">${t.kind==='test'?(done?'Revoir':(hasStarted(t.id)?'Reprendre':'Passer le test')):'Ouvrir'}</button></div>`};
  const grp=(h,ids,on)=>ids.length?`<div class="group"><h3>${h}</h3>${ids.map(id=>row(TB[id],on)).join('')}</div>`:'';
  $('pathList').innerHTML=grp('Tes tests',tests,true)+grp('Tes miroirs symboliques',syms,true)+
-  (others.length?`<details class="why" style="margin-top:26px"><summary>Ajouter d’autres outils (${others.length})</summary><div>${others.map(t=>row(t,false)).join('')}</div></details>`:'');
+  plusHtml(I,D,ch,'path')+(others.length?`<details class="why" style="margin-top:26px"><summary>Ajouter d’autres outils (${others.length})</summary><div>${others.map(t=>row(t,false)).join('')}</div></details>`:'');
  $('pathList').querySelectorAll('.tbox').forEach(c=>c.onchange=()=>{const s=chosen().filter(x=>x!==c.dataset.id);if(c.checked)s.push(c.dataset.id);SEL[cur]=s;SS(SELKEY,{...(LS(SELKEY)||{}),...SEL,last:cur});renderPath()});
  $('pathList').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openTool(b.dataset.open));
+ bindPlus($('pathList'));
  const nd=ch.filter(id=>isDone(id,D)).length;$('cnt').textContent=`${nd} outil${nd>1?'s':''} prêt${nd>1?'s':''} sur ${ch.length}`;$('progI').style.width=(ch.length?100*nd/ch.length:0)+'%';
  $('toRep').disabled=nd<1;
  SUIVI('parcours',{q:I.n,choisis:ch.map(id=>TB[id].n),faits:ch.filter(id=>isDone(id,D)).map(id=>TB[id].n)});
@@ -334,7 +399,7 @@ function sources(D,ch){const S=[];const add=(n,w,psy,o)=>{for(const k in o){if(o
  if(D.disc&&ch.includes('disc')){const v=D.disc.v,f=k=>WDB[k].reduce((a,w,i)=>a+w*v[i],0);const o=fromFive(f('O'),f('C'),f('E'),f('A'),f('N'));o.aff=.6*v[0]+.3*v[1]-.3*v[2];add('DISC',.4,true,o)}
  if(D.enn&&ch.includes('enn')){const e=EB[D.enn.t];add('Ennéagramme',.4,true,fromFive(...e))}
  const N=natal();if(N&&!N.error){const m={astro:['Astrologie',.25],wx:['BaZi',.15],zod:['Zodiaque chinois',.15],num:['Numérologie',.1]};
-  for(const id in m){if(!ch.includes(id))continue;const V=N.V[id==='wx'?'bazi':id];const o={};for(const k in V)o[k]=V[k].v;add(m[id][0],m[id][1],false,o)}}
+  for(const id in m){if(!ch.includes(id)||locked(id))continue;const V=N.V[id==='wx'?'bazi':id];const o={};for(const k in V)o[k]=V[k].v;add(m[id][0],m[id][1],false,o)}}
  if(D.ki&&ch.includes('ki')&&D.ki.traits)add('Ki',.1,false,D.ki.traits);
  if(D.maya&&ch.includes('maya')&&Array.isArray(D.maya.v)){const v=D.maya.v;add('Calendrier maya',.1,false,fromFive(v[0],v[1],v[2],v[3],v[4]))}
  return S}
@@ -360,12 +425,12 @@ function renderReport(){const I=IB[cur],D=read(),ch=chosen(),nm=first(P.fn);
  const reads=done.map(id=>{const r=reading(id,I,D);return r&&{id,...r}}).filter(Boolean);
  let h=`<button class="linkb" id="backP">← Revenir à mon parcours</button>
   <div class="phead">${ICON[I.k](I.c)}<div><h2 style="margin:0">${esc(I.n)}</h2><p class="muted" style="margin:0">Ton rapport croisé · ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</p></div></div>`;
- if(!reads.length){$('rep').innerHTML=h+`<p class="empty">Aucun outil n’est encore prêt pour cette question. Passe au moins un test ou laisse les miroirs se calculer, puis reviens ici.</p>`;bindRep();return}
+ if(!reads.length){$('rep').innerHTML=h+`<p class="empty">Aucun outil n’est encore prêt pour cette question. Passe au moins un test ou laisse les miroirs se calculer, puis reviens ici.</p>`+plusHtml(I,D,ch,'rep');bindRep();bindPlus($('rep'));return}
  let body='';
  if(I.k==='jour')body=dayReport(D,ch,nm);else if(I.k==='annee')body=yearReport(D,ch,nm,reads);else body=traitReport(I,D,ch,nm,reads);
  const cards=`<h2 style="margin-top:30px">Ce que dit chaque outil</h2><div class="cards">${reads.map(r=>{const t=TB[r.id];return `<div class="rc"><div class="sys">${esc(t.sys)} <span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span></div><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p><button class="linkb open" data-open="${r.id}">Lire la lettre complète →</button></div>`}).join('')}</div>`;
  const missH=miss.length?`<p class="small muted" style="margin-top:14px">Pas encore dans ce rapport : ${esc(list(miss.map(id=>TB[id].n)))}. <button class="linkb" id="backP2">Les compléter</button></p>`:'';
- $('rep').innerHTML=h+body+cards+missH+`<div class="ask">${esc(I.ask)}</div>`+whyHtml(I);bindRep();SUIVI('rapport',{q:I.n})}
+ $('rep').innerHTML=h+body+cards+missH+plusHtml(I,D,ch,'rep')+`<div class="ask">${esc(I.ask)}</div>`+whyHtml(I);bindRep();bindPlus($('rep'));SUIVI('rapport',{q:I.n})}
 function bindRep(){const b=$('backP');if(b)b.onclick=()=>go('parcours');const b2=$('backP2');if(b2)b2.onclick=()=>go('parcours');
  $('rep').querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>openTool(x.dataset.open))}
 function whyHtml(I){return `<details class="why"><summary>Pourquoi ce rapport ? Comment les outils sont croisés</summary><div>
@@ -403,7 +468,7 @@ function traitReport(I,D,ch,nm,reads){const C=converge(D,ch,I.tr);
 function dayReport(D,ch,nm){const N=natal(),now=new Date(),parts=[],votes=[];let h='';
  const B=N.bazi,T=WX.dayInfo(now),A=WX.advise(B,T),U=WX.ELD[A.el],te=WX.stemEl(T.day.s),rel=WX.relation(te,B.st.dm);
  const b=ch.includes('bio')?bio():null,o=N.num&&ch.includes('num')?NUM.cycles(N.num,now):null,X=o?(NUM.DAY[o.jp]||NUM.DAY[NUM.base(o.jp)]):null;
- const mt=ch.includes('maya')?mayaToday():null,at=ch.includes('astro')?ASTRO.today(N.astro,now):null;
+ const mt=ch.includes('maya')?mayaToday():null,at=ch.includes('astro')&&!locked('astro')?ASTRO.today(N.astro,now):null;
  if(ch.includes('wx'))votes.push(['Wu Xing',{same:1,mother:1,child:0,wealth:0,power:-1}[rel],{same:'jour de ton élément',mother:'jour qui te nourrit',child:'jour où tu donnes',wealth:'jour où tu as prise',power:'jour qui te met à l’épreuve'}[rel]]);
  if(b)votes.push(['Biorythmes',b.av>12?1:b.av<-12?-1:0,`énergie ${b.en}`]);
  if(X)votes.push(['Numérologie',[1,3,5,8].includes(NUM.base(o.jp))?1:[2,4,6,7,9].includes(NUM.base(o.jp))?-1:0,`jour ${o.jp} : ${lc(X.e)}`]);
@@ -456,4 +521,11 @@ function yearReport(D,ch,nm,reads){const N=natal(),fs=[];
 meChip();if(!P){const g=guessProfile();if(g)$('pfrom').textContent=''}
 cur=(LS(SELKEY)||{}).last||null;SEL=LS(SELKEY)||{};
 show();
+
+/* ---------- export : tout ce que les outils ont enregistré, en un seul texte à coller ---------- */
+if($('exportBtn'))$('exportBtn').onclick=async()=>{const out={exporte_le:new Date().toISOString(),profil:LS(PKEY)};
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k===PKEY)continue;out[k]=LS(k)}
+ const txt=JSON.stringify(out,null,1),box=$('exportBox');box.value=txt;box.hidden=false;box.focus();box.select();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}
+ $('exportMsg').textContent=ok?'Copié. Colle-le dans la conversation avec Claude.':'Le texte est sélectionné ci-dessous : copie-le (Ctrl+C) et colle-le dans la conversation.'};
 }

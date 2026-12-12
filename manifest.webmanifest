@@ -1,0 +1,17 @@
+{
+ "name": "Tes miroirs",
+ "short_name": "Tes miroirs",
+ "description": "Choisis ta question, rassemble tes miroirs et lis la lettre qui les croise.",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0f4c4a",
+ "theme_color": "#0f4c4a",
+ "icons": [
+  {"src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

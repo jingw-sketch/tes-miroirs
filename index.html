@@ -3,6 +3,9 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tes miroirs, réunis</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f4c4a">
+<link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tes miroirs"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="Interface unique qui réunit seize outils de connaissance de soi : tests de personnalité (Big Five, 16 profils, DISC, ennéagramme, attachement, langages de l’amour) et systèmes symboliques (astrologie, BaZi, numérologie, Human Design, tarot, calendrier maya, Ki, biorythmes). On choisit une question, l’interface recommande les outils, on les passe un par un, puis on lit un rapport croisé avec convergences, tensions et pistes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
@@ -32,7 +35,7 @@ p{margin:0 0 12px}.muted{color:var(--mut)}.small{font-size:14px}
 .ints{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:calc(-1 * clamp(64px,8vw,96px) + 8px)}
 .int{position:relative;text-align:left;border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:18px 18px 20px;cursor:pointer;box-shadow:0 1px 0 var(--line),0 10px 30px -18px #0004;display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-items:center;min-height:118px;font:inherit;transition:transform .15s}
 .int:hover{transform:translateY(-2px)}.int svg{grid-row:span 2;width:64px;height:64px}
-.int b{font:600 19px Literata,serif;line-height:1.15}.int span{font-size:14.5px;color:var(--mut)}
+.int b{font:600 19px Literata,serif;line-height:1.15;padding-right:62px}.int span{font-size:14.5px;color:var(--mut)}
 .int .st{position:absolute;top:12px;right:14px;font-size:12.5px;color:var(--ok);font-weight:600}
 .btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--acc);color:var(--accInk);display:inline-flex;align-items:center;gap:8px}
 .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
@@ -57,6 +60,28 @@ input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border
 .t-sol{background:light-dark(#e1f2ea,#173a2b);color:light-dark(#1e6b47,#8fe0b6)}.t-mod{background:light-dark(#e5eff7,#172d3f);color:light-dark(#2c5d86,#9cc9ef)}
 .t-faib{background:light-dark(#f6ecdf,#3a2a17);color:light-dark(#8a5a1c,#efc58f)}.t-sym{background:light-dark(#ece9f7,#251f3d);color:var(--sym)}
 .state{font-size:13px;font-weight:600;white-space:nowrap}.s-ok{color:var(--ok)}.s-todo{color:var(--warn)}.s-run{color:var(--mut)}
+.s-lock{color:var(--sym)}
+.inst{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.inst img.ic{width:56px;height:56px;border-radius:14px;grid-row:span 2}.inst img.qr{width:150px;height:150px;grid-row:span 3;border-radius:10px}
+.inst b{font:600 18px Literata,serif}.inst p{margin:0;font-size:14.5px;color:var(--mut)}.inst .acts{grid-column:2;margin-top:6px}
+.inst .btn{min-height:42px;font-size:15px;padding:0 16px}
+
+.gauge{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.gauge .gb{flex:1 1 180px;max-width:320px;height:10px;border-radius:99px;background:light-dark(#dbe4e1,#26332f);overflow:hidden}
+.gauge .gb i{display:block;height:100%;background:linear-gradient(90deg,var(--sym),var(--acc));border-radius:99px;transition:width .8s ease}
+.hero .gauge .gb{background:#ffffff30}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-30px);opacity:0;pointer-events:none;cursor:pointer;z-index:60;width:min(92vw,460px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px 18px 16px 62px;box-shadow:0 18px 40px -16px #0007;transition:opacity .35s,transform .35s}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast::before{content:"✦";position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:18px}
+.toast b.t{display:block;font:600 17px Literata,serif;margin-bottom:2px}.toast .r{font-size:15px}.toast .r b{color:var(--psy)}.toast small{display:block;color:var(--mut);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.toast,.gauge .gb i{transition:none}}
+
+.plus{margin-top:30px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.plus h3{margin-bottom:6px}.plus ol{margin:8px 0 0;padding-left:22px}.plus li{margin:10px 0}.plus li p{margin:2px 0 6px;font-size:14.5px;color:var(--mut)}
+.plus .btn{min-height:42px;font-size:15px;padding:0 16px}
+.einfo{font-size:14.5px;color:var(--mut);background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:14px}
+.einfo p{margin:0 0 6px}.einfo p:last-child{margin:0}
+
 .tool .go{min-height:44px;padding:0 16px;font-size:15px}
 .tbox{width:24px;height:24px;accent-color:var(--acc)}
 .bar{position:sticky;bottom:0;background:light-dark(#ffffffee,#15211fee);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:5}
@@ -101,23 +126,45 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 </header>
 
 <main>
+<section id="vEntree" hidden>
+ <div class="hero" style="padding-bottom:clamp(22px,4vw,40px)"><div class="wrap"><h1>Bienvenue dans Tes miroirs</h1>
+  <p>Quatre informations, et je te montre tout de suite ce que disent tes premiers miroirs. Ensuite, tu choisis jusqu’où tu veux aller, à ton rythme.</p></div></div>
+ <div class="band"><div class="nar">
+ <form class="form" id="ef" novalidate>
+  <div class="grid2">
+   <label class="f">Prénom<input id="efn" autocomplete="given-name" maxlength="60"></label>
+   <label class="f">Nom de naissance<small>il sert à ta numérologie</small><input id="eln" autocomplete="family-name" maxlength="80"></label>
+   <label class="f">Date de naissance<input id="ebd" type="date" min="1900-01-01" max="2100-12-31"></label>
+   <label class="f" id="emailL">Email<small>pour garder ton accès</small><input id="email" type="email" autocomplete="email" maxlength="120"></label>
+  </div>
+  <label class="ck" id="enewsL" style="align-items:flex-start;margin-top:12px"><input type="checkbox" id="enews" style="margin-top:3px;flex:none"> <span>Facultatif : j’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
+  <div class="einfo" id="einfo"><p><b>Ce que Jing verra</b> : ton prénom et ton email, les questions que tu choisis, les outils que tu ouvres et termines, et les dates.</p>
+   <p><b>Elle ne verra jamais</b> tes réponses aux tests, tes résultats, ni ta date, ton heure ou ton lieu de naissance : tout ça reste sur ton appareil.</p></div>
+  <p class="err" id="eerr"></p>
+  <div class="acts"><button class="btn" id="esave">C’est parti</button></div>
+ </form>
+</div></div></section>
+
 <section id="vHome">
  <div class="hero"><div class="wrap"><h1 id="hTitle">Qu’est-ce que tu as envie de comprendre ?</h1>
+  <div class="gauge" id="hGauge" hidden></div>
   <p id="hSub">Choisis ta question. Je te propose les outils qui l’éclairent le mieux ; tu les passes un par un, à ton rythme, puis je croise tout ce qu’ils disent dans une lettre rien que pour toi.</p></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><div class="ints" id="ints"></div>
+  <div class="inst" id="inst" hidden></div>
   <p class="small muted" style="margin-top:20px" id="homeFoot"></p></div></div>
 </section>
 
 <section id="vProf" hidden><div class="band"><div class="nar">
  <h2 id="pTitle">D’abord, dis-moi qui tu es</h2>
- <p class="muted">Une seule fois. Tous les outils réutilisent ces données, tu n’auras pas à les retaper. Elles restent dans ce navigateur.</p>
+ <p class="muted" id="pSub">Une seule fois. Tous les outils réutilisent ces données, tu n’auras pas à les retaper. Elles restent dans ce navigateur.</p>
  <form class="form" id="pf" novalidate autocomplete="off">
   <div class="grid2">
    <label class="f">Prénom(s)<input id="fn" autocomplete="given-name"></label>
    <label class="f">Nom de naissance<small>pour la numérologie</small><input id="ln"></label>
    <label class="f">Date de naissance<input id="bd" type="date" min="1900-01-01" max="2100-12-31"></label>
-   <label class="f">Heure de naissance<small>facultative, mais l’ascendant et le Human Design en dépendent</small><input id="bt" type="time"></label>
+   <label class="f">Heure de naissance<small>l’ascendant et le Human Design en dépendent</small><input id="bt" type="time"></label>
   </div>
+  <label class="ck"><input type="checkbox" id="noT"> <span>Je ne connais pas mon heure de naissance</span></label>
   <div style="margin-top:14px" id="placeBox">
    <label class="f">Lieu de naissance<small>n’importe quelle ville ou village du monde</small><input id="pl"></label>
    <button type="button" class="linkb" id="other">Je préfère saisir les coordonnées</button>
@@ -136,6 +183,7 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 <section id="vPath" hidden><div class="band"><div class="nar">
  <button class="linkb" id="back1">← Changer de question</button>
  <div class="phead"><span id="pIcon"></span><div><h2 id="pathT"></h2><p class="muted" id="pathQ" style="margin:0"></p></div></div>
+ <div class="gauge" id="pGauge"></div>
  <p id="pathIntro" style="margin-top:14px"></p>
  <div id="pathList"></div>
 </div></div>
@@ -151,6 +199,7 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
  <iframe id="fr" title="Outil"></iframe>
 </div>
 <div id="runner" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="astronomy.browser.min.js"></script>
 <script src="outils/lieu.js"></script>
@@ -159,4 +208,19 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 <script src="config.js"></script>
 <script src="suivi.js"></script>
 <script src="hub.js"></script>
+<script>/* app installable : service worker + carte « Installe Tes miroirs » sur l'accueil */
+(()=>{const $=id=>document.getElementById(id);
+ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ const solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const box=$('inst');if(!box||solo)return;
+ const later=+localStorage.getItem('app-install-plustard')||0;if(Date.now()-later<14*864e5)return;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),phone=matchMedia('(pointer:coarse)').matches;let ev=null;
+ const plus='<button type="button" class="btn sec" id="instNo">Plus tard</button>';
+ const draw=()=>{if(phone&&ev)box.innerHTML=`<img class="ic" src="icones/icone-192.png" alt=""><b>Installe Tes miroirs sur ton téléphone</b><p>Une icône sur ton écran d’accueil, ton conseil du jour en un geste.</p><div class="acts"><button type="button" class="btn" id="instGo">Installer</button>${plus}</div>`;
+  else if(phone&&ios)box.innerHTML=`<img class="ic" src="icones/icone-192.png" alt=""><b>Installe Tes miroirs sur ton iPhone</b><p>Dans Safari, touche le bouton Partager (le carré avec une flèche), puis « Sur l’écran d’accueil ».</p><div class="acts">${plus}</div>`;
+  else if(phone)box.innerHTML=`<img class="ic" src="icones/icone-192.png" alt=""><b>Installe Tes miroirs sur ton téléphone</b><p>Ouvre le menu du navigateur (⋮), puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p><div class="acts">${plus}</div>`;
+  else box.innerHTML=`<img class="qr" src="icones/qr-site.png" alt="QR code vers Tes miroirs"><b>Emporte Tes miroirs sur ton téléphone</b><p>Scanne ce code avec l’appareil photo de ton téléphone, puis installe l’app sur ton écran d’accueil. Tes résultats de cet ordinateur restent ici.</p><div class="acts">${plus}</div>`;
+  box.hidden=false;const no=$('instNo');if(no)no.onclick=()=>{localStorage.setItem('app-install-plustard',Date.now());box.hidden=true};
+  const go=$('instGo');if(go)go.onclick=async()=>{ev.prompt();try{await ev.userChoice}catch(e){}ev=null;box.hidden=true}};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;draw()});addEventListener('appinstalled',()=>{box.hidden=true});draw()})();
+</script>
 </body></html>
