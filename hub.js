@@ -257,7 +257,8 @@ function renderPath(){if(!cur||!P)return;const I=IB[cur],D=read(),ch=chosen();
  $('pIcon').innerHTML=ICON[I.k](I.c);$('pathT').textContent=I.n;$('pathQ').textContent=I.q;
  const tests=ch.filter(id=>TB[id].kind==='test'),syms=ch.filter(id=>TB[id].kind!=='test');
  {const G=celebrate(D);if($('pGauge'))$('pGauge').innerHTML=gaugeHtml(G)}
- $('pathIntro').textContent=`${first(P.fn)}, voici les outils que je te propose pour cette question. Coche ou décoche ce que tu veux. `+
+ $('pathIntro').textContent=`${first(P.fn)}, voici d’abord ce que tes miroirs disent déjà sur cette question. Plus bas, de quoi aller plus loin.`;
+ const toolsIntro=`Coche ou décoche ce que tu veux. `+
   (tests.length?`Les tests se passent un par un (de 5 à 8 minutes chacun) ; tu peux t’arrêter et revenir quand tu veux. `:'')+(syms.length?'Les miroirs symboliques se calculent tout seuls à partir de ta naissance ; ouvre-les pour lire leur lettre complète.':'');
  const others=TOOLS.filter(t=>!ch.includes(t.id)&&(t.id!=='q'||cur==='famille'));
  const row=(t,on)=>{const done=isDone(t.id,D),run=running.has(t.id),why=(on&&I.why[t.id])||t.blurb,r=done?summary(t.id,D):'',lk=locked(t.id);
@@ -269,10 +270,14 @@ function renderPath(){if(!cur||!P)return;const I=IB[cur],D=read(),ch=chosen();
    <div class="ti"><b>${esc(t.n)}</b><span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span> ${state}<p class="why">${esc(t.sys)} · ${esc(why)}</p>${r?`<p class="res">${r}</p>`:''}</div>
    <button class="btn ${done?'sec':''} go" data-open="${t.id}">${t.kind==='test'?(done?'Revoir':(hasStarted(t.id)?'Reprendre':'Passer le test')):'Ouvrir'}</button></div>`};
  const grp=(h,ids,on)=>ids.length?`<div class="group"><h3>${h}</h3>${ids.map(id=>row(TB[id],on)).join('')}</div>`:'';
- $('pathList').innerHTML=grp('Tes tests',tests,true)+grp('Tes miroirs symboliques',syms,true)+
-  plusHtml(I,D,ch,'path')+(others.length?`<details class="why" style="margin-top:26px"><summary>Ajouter d’autres outils (${others.length})</summary><div>${others.map(t=>row(t,false)).join('')}</div></details>`:'');
+ const doneIds=[...ch.filter(id=>isDone(id,D)),...TOOLS.map(t=>t.id).filter(id=>!ch.includes(id)&&id!=='q'&&isDone(id,D))];
+ const ans=doneIds.map(id=>{try{const r=reading(id,I,D);return r&&r.h?{id,...r}:null}catch(e){return null}}).filter(Boolean).slice(0,6);
+ const ansH=`<h2 style="margin-top:22px">Ce que tes miroirs disent déjà</h2>`+(ans.length?`<div class="cards">${ans.map(r=>{const t=TB[r.id];return `<div class="rc"><div class="sys">${esc(t.sys)} <span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span></div><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p><button class="linkb open" data-open="${r.id}">Lire la lettre complète →</button></div>`}).join('')}</div>
+  <div class="acts" style="margin-top:14px"><button class="btn" data-rep="1">Lire ma lettre croisée</button></div>`:`<p class="empty">${running.size?'Tes miroirs sont en train de s’allumer…':'Aucun miroir n’est encore allumé pour cette question. Commence par l’une des étapes ci-dessous.'}</p>`);
+ $('pathList').innerHTML=ansH+plusHtml(I,D,ch,'path')+`<h2 style="margin-top:34px">Tous tes outils pour cette question</h2><p class="muted small">${esc(toolsIntro)}</p>`+grp('Tes tests',tests,true)+grp('Tes miroirs symboliques',syms,true)+
+  (others.length?`<details class="why" style="margin-top:26px"><summary>Ajouter d’autres outils (${others.length})</summary><div>${others.map(t=>row(t,false)).join('')}</div></details>`:'');
  $('pathList').querySelectorAll('.tbox').forEach(c=>c.onchange=()=>{const s=chosen().filter(x=>x!==c.dataset.id);if(c.checked)s.push(c.dataset.id);SEL[cur]=s;SS(SELKEY,{...(LS(SELKEY)||{}),...SEL,last:cur});renderPath()});
- $('pathList').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openTool(b.dataset.open));
+ $('pathList').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openTool(b.dataset.open));$('pathList').querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>go('rapport'));
  bindPlus($('pathList'));
  const nd=ch.filter(id=>isDone(id,D)).length;$('cnt').textContent=`${nd} outil${nd>1?'s':''} prêt${nd>1?'s':''} sur ${ch.length}`;$('progI').style.width=(ch.length?100*nd/ch.length:0)+'%';
  $('toRep').disabled=nd<1;
