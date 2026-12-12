@@ -67,7 +67,7 @@ const INT=[
   why:{enn:'Ta motivation profonde et ton chemin de croissance.',big5:'Ta curiosité et ta persévérance.',hd:'Ton type et ce qui te donne de la satisfaction.',num:'Ton chemin de vie.',tarot:'Ta carte d’âme.',maya:'Ton signe et ton ton de naissance.',ved:'La période que tu traverses.'}},
  {k:'abond',n:'Mon abondance',q:'Argent, réussite, ce que je m’autorise à recevoir',c:'#b8862b',reco:['wx','astro','num','big5','enn'],tr:['org','per','ini','mot','sec','cur'],
   ask:'Qu’est-ce que tu t’autoriserais à recevoir, si tu savais que tu le mérites ?',
-  why:{wx:'Ton élément de richesse dans le BaZi, et la force de ton thème pour le porter.',astro:'Ton Jupiter, et ta maison II si tu connais ton heure.',num:'Ta façon de faire venir l’abondance, selon ton chemin de vie.',big5:'Ton cadre et ta persévérance : ce qui fait tenir l’argent dans le temps.',enn:'Ce qui te motive vraiment, et ton piège avec la réussite.',disc:'Ta façon d’avancer et de négocier.',hd:'Ta stratégie pour t’engager sans t’épuiser.',tarot:'Ta carte de l’année.'}},
+  why:{wx:'Ton élément de richesse dans le BaZi, et la force de ton thème pour le porter.',astro:'Ton Jupiter, et ta maison II si tu connais ton heure.',num:'Ta façon de faire venir l’abondance, selon ton chemin de vie.',big5:'Ton cadre et ta persévérance : ce qui fait tenir l’argent dans le temps.',enn:'Ce qui te motive vraiment, et ton piège avec la réussite.',disc:'Ta façon d’avancer et de négocier.',hd:'Ta stratégie pour t’engager sans t’épuiser.',tarot:'Ta carte de l’année.',zod:'La façon de prospérer prêtée à ton animal.'}},
  {k:'annee',n:'Mon année',q:'Ce que cette année me demande',c:'#3d8a4f',reco:['num','tarot','ki','ved','zod'],tr:['ini','per','cur','mot'],
   ask:'Qu’est-ce que tu veux avoir semé d’ici la fin de cette année ?',
   why:{num:'Ton année personnelle.',tarot:'Ta carte de l’année, d’anniversaire à anniversaire.',ki:'La saison de ton cycle de neuf ans.',ved:'La période planétaire que tu traverses.',zod:'Ce que l’année chinoise dit à ton animal.'}}];
@@ -283,7 +283,8 @@ function renderPath(){if(!cur||!P)return;const I=IB[cur],D=read(),ch=chosen();
    <div class="ti"><b>${esc(t.n)}</b><span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span> ${state}<p class="why">${esc(t.sys)} · ${esc(why)}</p>${r?`<p class="res">${r}</p>`:''}</div>
    <button class="btn ${done?'sec':''} go" data-open="${t.id}">${t.kind==='test'?(done?'Revoir':(hasStarted(t.id)?'Reprendre':'Passer le test')):'Ouvrir'}</button></div>`};
  const grp=(h,ids,on)=>ids.length?`<div class="group"><h3>${h}</h3>${ids.map(id=>row(TB[id],on)).join('')}</div>`:'';
- const doneIds=[...ch.filter(id=>isDone(id,D)),...TOOLS.map(t=>t.id).filter(id=>!ch.includes(id)&&id!=='q'&&isDone(id,D))];
+ const REL=new Set([...I.reco,...Object.keys(I.why||{})]);
+ const doneIds=[...ch.filter(id=>isDone(id,D)),...TOOLS.map(t=>t.id).filter(id=>!ch.includes(id)&&id!=='q'&&REL.has(id)&&isDone(id,D))];
  const ans=doneIds.map(id=>{try{const r=reading(id,I,D);return r&&r.h?{id,...r}:null}catch(e){return null}}).filter(Boolean).slice(0,6);
  const ansH=`<h2 style="margin-top:22px">Ce que tes miroirs disent déjà</h2>`+(ans.length?`<div class="cards">${ans.map(r=>{const t=TB[r.id];return `<div class="rc"><div class="sys">${esc(t.sys)} <span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span></div><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p><button class="linkb open" data-open="${r.id}">Lire la lettre complète →</button></div>`}).join('')}</div>
   <div class="acts" style="margin-top:14px"><button class="btn" data-rep="1">Lire ma lettre croisée</button></div>`:`<p class="empty">${running.size?'Tes miroirs sont en train de s’allumer…':'Aucun miroir n’est encore allumé pour cette question. Commence par l’une des étapes ci-dessous.'}</p>`);
@@ -302,12 +303,69 @@ $('toRep').onclick=()=>go('rapport');
 
 /* ---------- l'outil en plein écran ---------- */
 let lastFocus=null;
-function openTool(id){const t=TB[id];$('fr').onload=privFoot;window.__outil=id;try{window.__res=JSON.stringify(read()[id]||null)}catch(err){window.__res='null'}if($('toast'))$('toast').classList.remove('on');if(cur&&IB[cur])SUIVI('ouvert',{q:IB[cur].n,outil:t.n});lastFocus=document.activeElement;$('ovT').textContent=`${t.n} · ${t.sys}`;$('fr').src=`outils/${t.page}.html`;$('ov').hidden=false;document.body.style.overflow='hidden';$('ovBack').focus()}
+function openTool(id){const t=TB[id];$('fr').onload=privFoot;window.__outil=id;try{window.__res=JSON.stringify(read()[id]||null)}catch(err){window.__res='null'}if($('toast'))$('toast').classList.remove('on');if(cur&&IB[cur])SUIVI('ouvert',{q:IB[cur].n,outil:t.n});lastFocus=document.activeElement;$('ovT').textContent=`${t.n} · ${t.sys}`;$('fr').src=`outils/${t.page}.html`;$('ov').hidden=false;$('ovMode').hidden=true;if(showFocus(id))$('ovMode').hidden=true;document.body.style.overflow='hidden';$('ovBack').focus()}
+/* ---------- réponse centrée sur la question, avant l'analyse complète de l'outil ---------- */
+const gz60=i=>({s:((i%10)+10)%10,b:((i%12)+12)%12,i});
+const YR=365.2422*864e5;
+function dayun(B,sx){if(!sx||!B.utc)return null;const fwd=(B.P[0].s%2===0)===(sx==='m');
+ const lam=WX.sunCalc(B.utc).lam,mIdx=Math.floor((((lam-315)%360)+360)%360/30);
+ const jie=fwd?WX.termTime(315+30*(mIdx+1),B.utc+15*864e5):WX.termTime(315+30*mIdx,B.utc-15*864e5);
+ const yrs=Math.abs(jie-B.utc)/864e5/3,start=B.utc+yrs*YR,L=[];
+ for(let k=1;k<=9;k++)L.push({...gz60(((B.P[1].i+(fwd?k:-k))%60+60)%60),from:start+(k-1)*10*YR,age:yrs+(k-1)*10});return {fwd,yrs,L}}
+const pilEl=p=>[WX.stemEl(p.s),WX.BR_EL[p.b]];
+const pilN=p=>`${WX.STEMS[p.s]}${WX.BRANCHES[p.b]}`;
+const ageTxt=a=>`${Math.floor(a)} ans`;
+const ENN_AB=['Tu veux que tout soit juste : tu peux refuser de gagner « trop » ou mal. Ta clé : accepter qu’un travail bien fait mérite d’être bien payé.','Tu donnes beaucoup et tu demandes peu : l’argent te gêne quand il est pour toi. Ta clé : apprendre à recevoir sans te justifier.','La réussite te motive, au risque de te mesurer à ce que tu gagnes. Ta clé : choisir des objectifs qui te ressemblent vraiment.','Tu veux que l’argent serve à quelque chose de beau et d’unique. Ta clé : ne pas laisser l’humeur du jour décider de tes dépenses.','Tu as peur de manquer, alors tu gardes et tu restes discret·e. Ta clé : investir aussi dans ce qui te nourrit, pas seulement dans ce qui te protège.','La sécurité compte d’abord : l’inquiétude peut te faire refuser des occasions. Ta clé : un plan simple, puis oser un pas mesuré.','Tu aimes les possibilités et le plaisir, l’argent peut filer vite. Ta clé : une petite règle d’épargne automatique, pour garder ta liberté.','Tu sais te battre pour ce qui te revient. Ta clé : demander ta juste valeur sans en faire un combat.','Tu évites les conflits, y compris pour parler d’argent. Ta clé : poser un chiffre, calmement, et ne pas le retirer.'];
+const ZOD_AB=['débrouillard, il sait repérer les occasions et mettre de côté','patient, il construit sa richesse lentement mais sûrement','audacieux, il gagne par élans, au risque de tout jouer d’un coup','prudent et fin, il prospère dans la douceur et les bons accords','ambitieux, il voit grand et attire la chance quand il ose','stratège, il gagne par la réflexion et l’intuition','libre, il gagne en bougeant, mais doit apprendre à garder','généreux, il prospère quand on l’entoure et qu’il crée','ingénieux, il trouve toujours une solution pour rebondir','méticuleux, il gagne par la rigueur et le travail soigné','loyal, il préfère la sécurité au gain rapide','généreux et chanceux, il profite de la vie, parfois trop'];
+const NUM_AY={1:'année de départ : bon moment pour lancer une source de revenu',2:'année d’associations : l’abondance passe par les accords et la patience',3:'année d’expression : te montrer t’ouvre des portes',4:'année de construction : organise, épargne, consolide',5:'année de changement : des occasions arrivent, garde la tête froide',6:'année de responsabilités : l’argent sert ceux que tu aimes, pense aussi à toi',7:'année de recul : pas l’année pour risquer, plutôt pour te former',8:'année de récolte : la plus favorable pour la réussite matérielle',9:'année de bilan : termine, trie, prépare le prochain cycle'};
+const B5_AB={C:['Ton cadre est solide : épargner, suivre un budget, tenir tes engagements te vient naturellement.','Tu préfères la souplesse au budget serré : une règle automatique (virement le jour de la paie) te protège sans te contraindre.'],
+ N:['Tu ressens fort : l’argent peut devenir une source d’inquiétude. Quand l’angoisse monte, écris le chiffre réel : il est souvent moins effrayant que la peur.','Tu restes plutôt calme face à l’argent : un atout pour décider et négocier.'],
+ O:['Ta curiosité t’ouvre des idées et des chemins nouveaux pour gagner ta vie.','Tu préfères ce qui a fait ses preuves : ton abondance vient du solide et du connu.'],
+ E:['Ton énergie sociale est un capital : ton réseau peut t’apporter des occasions.','Tu gagnes mieux en profondeur qu’en réseau : ton travail parle pour toi.']};
+function fCard(h,body){return `<section class="fcard"><h3>${h}</h3>${body}</section>`}
+function focusAbond(id,D){const N=natal(),k='abond';
+ if(id==='wx'&&N&&N.bazi){const B=N.bazi,dm=B.st.dm,w=WX.ctl(dm),x=B.bal[w],sup=WX.mother(dm),pct=Math.round(x*100);
+  let h=`<p class="lead">Dans le BaZi, la richesse est l’élément que ton élément maître façonne. Toi, tu es ${WX.LE[dm]} : ta richesse, c’est <b>${WX.LE[w]}</b>.</p>`;
+  h+=fCard('Ta richesse dans ton thème',`<p>${cap(WX.LE[w])} représente environ <b>${pct} %</b> de ton thème : ${x>=.25?'elle est bien présente, les occasions ne manquent pas':x>=.12?'elle est présente, sans excès':'elle est discrète : elle se construit plus qu’elle ne tombe du ciel'}.</p><p>${B.st.strong?`Ton élément maître est bien soutenu : tu as la force de porter ce que tu gagnes. Ose demander ta juste valeur et prendre des responsabilités.`:x>=.25?`Ton élément maître est peu soutenu alors que la richesse est forte : on dit que la richesse « pèse ». Avance avec des appuis (associé, mentor, formation), sans tout porter seul·e.`:`Ton élément maître a besoin de soutien : ton abondance passe d’abord par ${WX.LE[sup]} (ce qui te nourrit : apprendre, te reposer, être entouré·e), puis par ${WX.LE[w]}.`}</p>`);
+  const dy=dayun(B,P&&P.sx),now=Date.now();
+  if(dy){const rows=dy.L.map(d=>{const e=pilEl(d),rich=e.includes(w),appui=!B.st.strong&&(e.includes(sup)||e.includes(dm)),cur=now>=d.from&&now<d.from+10*YR;
+    return `<li class="${cur?'now':''}"><b>${ageTxt(d.age)} à ${ageTxt(d.age+10)}</b> · ${pilN(d)} ${rich?'<span class="tg rich">richesse visible</span>':''}${appui?'<span class="tg ap">appui</span>':''}${cur?' <i>(en ce moment)</i>':''}</li>`}).join('');
+   const c=dy.L.find(d=>now>=d.from&&now<d.from+10*YR),ce=c?pilEl(c):[];
+   h+=fCard('Tes grands cycles de 10 ans (大运)',`<p>${c?(ce.includes(w)?`Ton cycle actuel porte ${WX.LE[w]} : c’est une décennie où la richesse se montre. Saisis les occasions, ${B.st.strong?'tu as la force de les porter':'mais entoure-toi pour ne pas t’épuiser'}.`:`Ton cycle actuel ne porte pas directement ${WX.LE[w]} : c’est plutôt une décennie pour ${ce.includes(sup)?'apprendre et te renforcer':ce.includes(dm)?'t’affirmer et nouer des alliances':'bâtir les bases de ta future abondance'}.`):''}</p><ul class="dy">${rows}</ul>`)}
+  else h+=fCard('Tes grands cycles de 10 ans (大运)','<p>Indique si tu es une femme ou un homme (dans « Mes données ») pour calculer tes cycles de 10 ans.</p>');
+  const y0=new Date().getFullYear(),yrs=[0,1,2,3,4,5].map(i=>{const y=y0+i,p=gz60(((y-4)%60+60)%60),e=pilEl(p);return {y,p,rich:e.includes(w)}});
+  h+=fCard('Les années qui viennent (流年)',`<ul class="dy">${yrs.map(o=>`<li class="${o.y===y0?'now':''}"><b>${o.y}</b> · ${pilN(o.p)} (${WX.ANIMALS[o.p.b]}) ${o.rich?'<span class="tg rich">année de richesse</span>':''}</li>`).join('')}</ul><p>${yrs.filter(o=>o.rich).length?`Les années marquées portent ${WX.LE[w]} : de bons moments pour négocier, lancer, demander.`:`Aucune de ces années ne porte directement ${WX.LE[w]} : avance par petites étapes régulières.`}</p>`);
+  h+=fCard('Ce que tu peux faire',`<ul><li>Porte ${list(WX.SH[w].slice(0,2))} les jours où tu parles d’argent : ce sont les couleurs ${WX.DU[w]}.</li><li>${B.st.strong?'Fixe un chiffre pour ta prochaine demande (salaire, tarif) et dis-le sans t’excuser.':'Avant de viser plus, renforce ta base : repos, formation, une personne de confiance.'}</li><li>Note chaque soir une chose reçue : recevoir s’apprend.</li></ul><p class="small muted">Lecture symbolique, pas une prévision financière.</p>`);
+  return h}
+ if(id==='astro'&&N&&N.astro){const c=N.astro,J=c.pls[5],V=c.pls[3],Js=sgn(J.lon),Vs=sgn(V.lon),H2=c.ang?sgn(c.ang.cusps[1]):null;
+  let h=`<p class="lead">En astrologie, trois repères parlent d’abondance : Jupiter (par où la chance arrive), Vénus (ce que tu valorises et ce qui te fait plaisir) et la maison II (ce que tu gagnes et gardes).</p>`;
+  h+=fCard(`Jupiter en ${Js.n}${J.house?`, maison ${J.house}`:''}`,`<p>Ta chance grandit ${EL_ABOND[Js.el]}.${J.house?` En maison ${J.house}, elle se montre surtout ${HOUSE_AB[J.house]}.`:''}${J.retro?' Jupiter était rétrograde à ta naissance : ta chance mûrit de l’intérieur, souvent plus tard.':''}</p>`);
+  h+=fCard(`Vénus en ${Vs.n}`,`<p>Ce qui a de la valeur pour toi, et ce qui t’attire : ${lc(VEN_AB[Vs.el])}.</p>`);
+  h+=H2?fCard(`Ta maison II en ${H2.n}`,`<p>Ta sécurité matérielle se construit ${EL_H2[H2.el]}.${c.pls.filter(q=>q.house===2).length?` Planètes dans ta maison II : ${list(c.pls.filter(q=>q.house===2).map(q=>q.name))}. Elles colorent ta façon de gagner.`:''}</p>`):fCard('Ta maison II','<p>Ajoute ton heure et ton lieu de naissance : ta maison II dira comment tu gagnes et gardes.</p>');
+  h+=fCard('Ce que tu peux faire',`<ul><li>${{0:'Ose te montrer : propose, lance, demande.',1:'Construis pas à pas : un objectif chiffré, un plan simple.',2:'Active ton réseau : parle de ce que tu fais à trois personnes ce mois-ci.',3:'Écoute ton intuition sur les choix d’argent, puis vérifie les chiffres.'}[Js.el]}</li></ul><p class="small muted">Lecture symbolique, pas une prévision financière.</p>`);return h}
+ if(id==='num'&&N&&N.num){const o=N.num,b=NUM.base(o.lp),cy=NUM.cycles(o,new Date()),ay=NUM.base(cy.ay),eb=NUM.base(o.ex);
+  return `<p class="lead">En numérologie, ton chemin de vie dit par où vient ton abondance, et ton année personnelle dit le bon moment.</p>`+
+   fCard(`Chemin de vie ${NUM.fmt(o.lp)}`,`<p>${NUM_AB[b]}</p>`)+fCard(`Expression ${NUM.fmt(o.ex)}`,`<p>Tes talents pour gagner ta vie : ${lc((NUM.N[o.ex]||NUM.N[eb]).t)}. ${(NUM.N[o.ex]||NUM.N[eb]).v||''}</p>`)+
+   fCard(`${new Date().getFullYear()} : année personnelle ${NUM.fmt(cy.ay)}`,`<p>C’est une ${NUM_AY[ay]}.</p>${ay!==8?`<p>Ta prochaine année 8, la plus favorable à la réussite matérielle : <b>${new Date().getFullYear()+((8-ay+9)%9)}</b>.</p>`:''}`)+
+   `<p class="small muted">Lecture symbolique, pas une prévision financière.</p>`}
+ if(id==='zod'&&N&&N.zod){const z=N.zod,A=ZOD.ANI[z.a],ny=ZOD.sign(Date.now(),'lc'),r=ZOD.rel(z.a,ny.a),Y=ZOD.YEAR[r];
+  return `<p class="lead">Dans la tradition chinoise, chaque animal a sa façon de prospérer.</p>`+fCard(`${A.n}`,`<p>Le ${A.n} est ${ZOD_AB[z.a]}.</p>`)+fCard(`Cette année du ${ZOD.ANI[ny.a].n}`,`<p>${Y?Y[0]+'. '+Y[1]:'Une année neutre pour ton animal.'}</p>`)}
+ if(id==='enn'){if(!D.enn)return null;return `<p class="lead">Ton type d’ennéagramme dit ce qui se joue pour toi avec l’argent et la réussite.</p>`+fCard(`${esc(D.enn.n)} (type ${D.enn.t+1})`,`<p>${ENN_AB[D.enn.t]}</p>`)}
+ if(id==='big5'){if(!D.big5)return null;const R=D.big5;return `<p class="lead">Tes grands traits disent comment tu gères l’argent au quotidien.</p>`+['C','N','O','E'].map(t=>fCard({C:'Ton cadre',N:'Ta sensibilité',O:'Ta curiosité',E:'Ton énergie sociale'}[t]+` : ${R[t]}/100`,`<p>${B5_AB[t][t==='N'?(R[t]>=55?0:1):(R[t]>=50?0:1)]}</p>`)).join('')}
+ return null}
+const HOUSE_AB={1:'quand tu te mets en avant',2:'dans tes revenus et tes biens',3:'par la parole, l’écrit, les échanges',4:'par la famille, la maison, l’immobilier',5:'par la créativité et le plaisir',6:'par le travail du quotidien bien fait',7:'par les associations et le couple',8:'par les ressources partagées, les héritages, les placements',9:'par les études, les voyages, l’international',10:'par la carrière et la reconnaissance',11:'par les amis, les réseaux, les projets collectifs',12:'dans l’ombre, par le soin et le retrait'};
+const VEN_AB=['L’audace, l’indépendance et ce qui te met en mouvement','Le beau, le confort, ce qui dure','Les échanges, les idées, la variété','Le lien, la douceur, ce qui touche le cœur'];
+const FOCUS={abond:focusAbond};
+function showFocus(id){const I=cur&&IB[cur],f=I&&FOCUS[I.k],box=$('ovFocus');if(!box)return false;let h=null;
+ if(f){try{h=f(id,read())}catch(e){h=null}}
+ if(!h){box.hidden=true;$('fr').hidden=false;return false}
+ box.innerHTML=`<div class="fin"><p class="fq">Ta question : ${esc(I.n)}</p>${h}<button class="btn sec" id="fAll" type="button">Voir l’analyse complète de l’outil ↓</button></div>`;
+ box.hidden=false;$('fr').hidden=true;box.scrollTop=0;$('fAll').onclick=()=>{box.hidden=true;$('fr').hidden=false;$('ovMode').hidden=false};return true}
 function closeTool(){$('ov').hidden=true;document.body.style.overflow='';
  /* si l'outil a recalculé avec les mêmes données, on garde son résultat comme à jour */
  const R=LS(RUNKEY)||{};TOOLS.filter(t=>t.auto).forEach(t=>{const x=LS(t.key);if(x&&x.res&&x.bd===P.bd&&(x.bt||'')===(P.bt||''))R[t.id]=sigOf(P)});SS(RUNKEY,R);
  $('fr').src='about:blank';show();if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
-$('ovBack').onclick=closeTool;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeTool()});
+$('ovBack').onclick=closeTool;if($('ovMode'))$('ovMode').onclick=()=>{showFocus(window.__outil);$('ovMode').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeTool()});
 
 /* ---------- résumés et lectures par outil ---------- */
 const B5=[{k:'O',n:'curiosité',hi:'tu as besoin de nouveauté et d’idées',lo:'tu fais confiance au concret et au connu',mid:'tu aimes autant le neuf que le familier'},
@@ -453,7 +511,7 @@ function renderReport(){const I=IB[cur],D=read(),ch=chosen(),nm=first(P.fn);
   <div class="phead">${ICON[I.k](I.c)}<div><h2 style="margin:0">${esc(I.n)}</h2><p class="muted" style="margin:0">Ton rapport croisé · ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</p></div></div>`;
  if(!reads.length){$('rep').innerHTML=h+`<p class="empty">Aucun outil n’est encore prêt pour cette question. Passe au moins un test ou laisse les miroirs se calculer, puis reviens ici.</p>`+plusHtml(I,D,ch,'rep');bindRep();bindPlus($('rep'));return}
  let body='';
- if(I.k==='jour')body=dayReport(D,ch,nm);else if(I.k==='annee')body=yearReport(D,ch,nm,reads);else body=traitReport(I,D,ch,nm,reads);
+ if(I.k==='jour')body=dayReport(D,ch,nm);else if(I.k==='annee')body=yearReport(D,ch,nm,reads);else if(I.k==='abond')body=abondReport(D,ch,nm)+traitReport(I,D,ch,nm,reads);else body=traitReport(I,D,ch,nm,reads);
  const cards=`<h2 style="margin-top:30px">Ce que dit chaque outil</h2><div class="cards">${reads.map(r=>{const t=TB[r.id];return `<div class="rc"><div class="sys">${esc(t.sys)} <span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span></div><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p><button class="linkb open" data-open="${r.id}">Lire la lettre complète →</button></div>`}).join('')}</div>`;
  const missH=miss.length?`<p class="small muted" style="margin-top:14px">Pas encore dans ce rapport : ${esc(list(miss.map(id=>TB[id].n)))}. <button class="linkb" id="backP2">Les compléter</button></p>`:'';
  $('rep').innerHTML=h+body+cards+missH+plusHtml(I,D,ch,'rep')+`<div class="ask">${esc(I.ask)}</div>`+whyHtml(I);bindRep();bindPlus($('rep'));SUIVI('rapport',{q:I.n})}
@@ -464,6 +522,22 @@ function whyHtml(I){return `<details class="why"><summary>Pourquoi ce rapport ? 
  <p>Une <b>convergence</b>, c’est quand tes tests et tes symboles penchent du même côté (ou au moins deux tests entre eux). Une <b>tension</b>, c’est quand ils se contredisent : ce n’est pas une erreur, c’est une question à te poser. Sur la ligne, le rond montre tes tests, le losange tes symboles.</p>
  <p>Ce qui est <b>notre choix</b> : les poids des 16 profils, du DISC, de l’ennéagramme, du Ki et du maya ; les tables qui traduisent un signe, un élément, un nombre, un type ou une étoile en traits ; ${I.k==='jour'?'le classement de chaque outil du jour en « avancer » ou « ralentir » ; ':''}${I.k==='annee'?'le rangement de chaque cycle de l’année en cinq grands mouvements ; ':''}le choix des outils proposés pour chaque question. Le Big Five et l’attachement s’appuient sur la recherche ; les systèmes symboliques sont des miroirs, pas des preuves.</p></div></details>`}
 
+function abondReport(D,ch,nm){const N=natal();if(!N||N.error)return '';const S=[];
+ const B=N.bazi,dm=B.st.dm,w=WX.ctl(dm),now=Date.now(),y0=new Date().getFullYear();
+ const Js=N.astro?sgn(N.astro.pls[5].lon):null,o=N.num,zb=N.zod?N.zod.a:null;
+ let from=`<p>${esc(nm)}, tu m’as demandé ce qui se joue pour toi avec l’abondance. Voici ce que tes miroirs répondent, ensemble.</p>`;
+ const src=[];if(Js)src.push(`ton Jupiter en ${Js.n} dit que ta chance grandit ${EL_ABOND[Js.el]}`);if(o)src.push(`ton chemin de vie ${NUM.fmt(o.lp)} ajoute : ${lc(NUM_AB[NUM.base(o.lp)].split('. ')[0])}`);if(zb!=null)src.push(`ton ${ZOD.ANI[zb].n}, lui, est ${ZOD_AB[zb]}`);
+ S.push(`<h3>D’où vient ton abondance</h3><p>Dans le BaZi, ta richesse est <b>${WX.LE[w]}</b>. ${src.length?'<ul>'+src.map(x=>`<li>${cap(x)}.</li>`).join('')+'</ul>':''}</p>`);
+ const fr=[];if(o)fr.push(lc(NUM_AB[NUM.base(o.lp)].split('Ton piège : ')[1]||''));if(D.enn)fr.push(lc(ENN_AB[D.enn.t].split('. ')[0]));if(D.big5&&D.big5.N>=55)fr.push('l’inquiétude, qui peut te faire refuser des occasions');if(!B.st.strong)fr.push('vouloir tout porter sans appuis');
+ if(fr.filter(Boolean).length)S.push(`<h3>Ce qui peut te freiner</h3><p>${cap(list(fr.filter(Boolean).map(x=>x.replace(/\.$/,''))))}.</p>`);
+ const dy=dayun(B,P&&P.sx),c=dy&&dy.L.find(d=>now>=d.from&&now<d.from+10*YR),nextR=dy&&dy.L.find(d=>d.from>now&&pilEl(d).includes(w));
+ const ry=[0,1,2,3,4,5].map(i=>y0+i).filter(y=>pilEl(gz60(((y-4)%60+60)%60)).includes(w));
+ const t=[];if(c)t.push(pilEl(c).includes(w)?`Ta décennie actuelle (${ageTxt(c.age)} à ${ageTxt(c.age+10)}) porte ta richesse : c’est le moment d’oser.`:`Ta décennie actuelle (${ageTxt(c.age)} à ${ageTxt(c.age+10)}) sert surtout à bâtir : ce que tu poses maintenant prépare la suite.${nextR&&nextR.age-c.age<=25?` La prochaine décennie qui porte ta richesse commence vers ${ageTxt(nextR.age)}.`:''}`);
+ if(ry.length)t.push(`Dans les années qui viennent, ${list(ry.map(String))} ${ry.length>1?'portent':'porte'} ${WX.LE[w]} : de bons moments pour demander, négocier, lancer.`);
+ if(o){const ay=NUM.base(NUM.cycles(o,new Date()).ay);t.push(ay===8?'En numérologie, tu es cette année dans ton année 8, celle de la récolte.':`En numérologie, ta prochaine année 8, celle de la récolte, sera ${y0+((8-ay+9)%9)}.`)}
+ if(t.length)S.push(`<h3>Le bon moment</h3><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul>`);
+ S.push(`<h3>Ce que tu peux faire dès cette semaine</h3><ul><li>${B.st.strong?'Fixe un chiffre pour ta prochaine demande et dis-le sans t’excuser.':'Trouve un appui (une personne, une formation) avant de viser plus grand.'}</li><li>Porte ${list(WX.SH[w].slice(0,2))} les jours où tu parles d’argent.</li><li>Note chaque soir une chose reçue : recevoir s’apprend.</li></ul><p class="small muted">Lecture symbolique, pas une prévision financière.</p>`);
+ return `<section class="ans">${from}${S.join('')}</section><h2 style="margin-top:26px">Ce que disent tes traits</h2>`}
 function traitReport(I,D,ch,nm,reads){const C=converge(D,ch,I.tr);
  const conv=C.filter(c=>c.kind==='conv'||c.kind==='sym').slice(0,I.k==='qui'?5:3),ten=C.filter(c=>c.kind==='ps'||c.kind==='pp').slice(0,2);
  const nPsy=ch.filter(id=>TB[id].kind==='test'&&D[id]).length,nSym=reads.length-nPsy;
