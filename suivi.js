@@ -29,8 +29,8 @@ window.MIROIRS_SUIVI=(t,d)=>{if(t==='rapport')avisBox(d.q);if(!S||!S.ok)return;c
 /* ---- le bandeau d'accord, sur l'accueil ---- */
 const box=document.createElement('div');box.className='consent';box.id='consent';
 box.innerHTML=`<h2>Avant de commencer</h2>
-<p>Cette app a été créée par Jing, qui aimerait savoir qui l’utilise. <b>Ce que Jing verra</b> : le prénom et l’email que tu écris ici, les questions que tu choisis, les outils que tu coches, ouvres et termines, et les dates.</p>
-<p><b>Elle ne verra jamais</b> tes réponses aux tests, tes résultats, ni ta date, ton heure ou ton lieu de naissance : tout ça reste sur ton appareil.</p>
+<p><b>Jing ne voit jamais les résultats de tes tests</b>, ni tes réponses, ni tes données de naissance : tout ça reste sur ton appareil.</p>
+<p>Jing verra seulement ton prénom, ton email et les outils que tu utilises (pour quelle question, et quel jour).</p>
 <label class="f">Ton prénom (ou un surnom)<input id="cNom" autocomplete="given-name" maxlength="60"></label>
 <label class="f" style="margin-top:12px">Ton email<input id="cMail" type="email" autocomplete="email" maxlength="120"></label>
 <label class="ck" id="cMailL"><input type="checkbox" id="cMailOk"> <span>Facultatif : j’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
