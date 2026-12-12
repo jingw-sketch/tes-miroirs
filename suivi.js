@@ -29,7 +29,8 @@ window.MIROIRS_SUIVI=(t,d)=>{if(t==='rapport')avisBox(d.q);if(!S||!S.ok)return;c
 /* ---- le bandeau d'accord, sur l'accueil ---- */
 const box=document.createElement('div');box.className='consent';box.id='consent';
 box.innerHTML=`<h2>Avant de commencer</h2>
-<p><b>Jing ne voit jamais les résultats de tes tests</b>, ni tes réponses, ni tes données de naissance : tout ça reste sur ton appareil.</p>
+<p class="promise">Jing ne voit jamais les résultats de tes tests.</p>
+<p>Ni tes réponses, ni tes données de naissance : tout ça reste sur ton appareil.</p>
 <p>Jing verra seulement ton prénom, ton email et les outils que tu utilises (pour quelle question, et quel jour).</p>
 <label class="f">Ton prénom (ou un surnom)<input id="cNom" autocomplete="given-name" maxlength="60"></label>
 <label class="f" style="margin-top:12px">Ton email<input id="cMail" type="email" autocomplete="email" maxlength="120"></label>
@@ -37,7 +38,7 @@ box.innerHTML=`<h2>Avant de commencer</h2>
 <p class="err" id="cErr"></p>
 <div class="acts"><button type="button" class="btn" id="cYes">C’est parti</button></div>`;
 const st=document.createElement('style');st.textContent=`.consent{margin-top:22px!important;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin:0 0 22px;max-width:720px}
-.consent h2{margin:0 0 8px;color:var(--ink)}.consent p{font-size:15.5px;color:var(--ink);opacity:1}.consent .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.consent h2{margin:0 0 8px;color:var(--ink)}.consent .promise{font:700 clamp(21px,5.2vw,26px)/1.25 Figtree,sans-serif;color:light-dark(#0f4c4a,#eef6f4);background:light-dark(#e3f2ef,#16332f);border-left:6px solid var(--acc);border-radius:12px;padding:14px 16px;margin:6px 0 12px}.consent p{font-size:15.5px;color:var(--ink);opacity:1}.consent .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .consent .ck{align-items:flex-start;margin-top:10px}.consent .ck input{margin-top:3px;flex:none}.consent .err{color:var(--acc);min-height:0;margin:8px 0 0}`;
 document.head.appendChild(st);
 
