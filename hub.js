@@ -81,7 +81,7 @@ const fullBirth=()=>!!(P&&(P.bt||P.noT)&&(P.pl||P.lat)&&!resolvePlace(P).error&&
 const locked=id=>NEEDP.includes(id)&&!fullBirth();
 const ACCT=()=>{try{return window.MIROIRS_COMPTE?window.MIROIRS_COMPTE.get():null}catch(e){return null}};
 const MAIL=()=>!!(window.MIROIRS_COMPTE&&$('email'));
-const needsEntry=()=>!!$('vEntree')&&(!P||!P.bd||!P.ln||(MAIL()&&!(ACCT()&&ACCT().email)));
+const needsEntry=()=>!!$('vEntree')&&(!P||!P.bd||!P.ln||($('esx')&&!P.sx)||(MAIL()&&!(ACCT()&&ACCT().email)));
 try{$('tzs').innerHTML=Intl.supportedValuesOf('timeZone').map(z=>`<option value="${z}">`).join('')}catch(e){}
 function guessProfile(){/* reprend des données déjà saisies dans un outil */
  for(const [k,f] of [['profil-croise-v1','ton profil croisé'],['theme-occidental-v1','ton thème astral'],['big-five-naissance-v1','tes 5 grands traits'],['attachement-naissance-v1','ton test d’attachement'],['seize-profils-naissance-v1','tes 16 profils'],['disc-elans-naissance-v1','tes 4 élans'],['enneagramme-naissance-v1','tes 9 visages'],['langages-amour-naissance-v1','tes langages de l’amour']]){
@@ -114,7 +114,7 @@ function spread(p,old){
  SS('astro-vedique-v1',{aya:'L',...drop(LS('astro-vedique-v1')),...b,sample:false});
  SS('human-design-v1',{...drop(LS('human-design-v1')),...b,sample:false});
  SS('numero-v1',{un:'',ym:'v',mm:'3',...(LS('numero-v1')||{}),fn:p.fn,ln:p.ln,bd:p.bd});
- SS('wx-naissance-v1',{solar:true,...(LS('wx-naissance-v1')||{}),date:p.bd,time:p.bt,pl:p.pl,lat:p.lat,lon:p.lon,tz:p.tz,city:p.lat?'geo':'tz'});
+ SS('wx-naissance-v1',{solar:true,...(LS('wx-naissance-v1')||{}),date:p.bd,time:p.bt,pl:p.pl,lat:p.lat,lon:p.lon,tz:p.tz,city:p.lat?'geo':'tz',...(p.sx?{sx:p.sx}:{})});
  const t=drop(LS('tarot-naissance-v1'));SS('tarot-naissance-v1',{...t,bd:p.bd,nm:first(p.fn)});
  SS('calendrier-maya-v1',{sys:'t',...drop(LS('calendrier-maya-v1')),nm:p.fn,bd:p.bd});
  SS('biorythmes-v1',{journal:{},...(LS('biorythmes-v1')||{}),nm:p.fn,bd:p.bd});
@@ -180,16 +180,17 @@ function runOne(t){return new Promise(res=>{const f=document.createElement('ifra
 
 /* ---------- l'entrée : prénom, nom, date de naissance, email ---------- */
 function openEntry(){const g=P?null:guessProfile(),p=P||(g&&g.p)||{},a=ACCT()||{};
- $('efn').value=p.fn||a.nom||'';$('eln').value=p.ln||'';$('ebd').value=p.bd||'';$('eerr').textContent='';
+ $('efn').value=p.fn||a.nom||'';$('eln').value=p.ln||'';$('ebd').value=p.bd||'';document.querySelectorAll('input[name=esx]').forEach(r=>r.checked=r.value===p.sx);$('eerr').textContent='';
  const m=MAIL();['emailL','enewsL','einfo'].forEach(id=>{if($(id))$(id).hidden=!m});if(m){$('email').value=a.email||'';$('enews').checked=!!a.nouvelles}}
 if($('ef'))$('ef').addEventListener('submit',e=>{e.preventDefault();const E=t=>{$('eerr').textContent=t};
  const fn=$('efn').value.trim(),ln=$('eln').value.trim(),bd=$('ebd').value.trim(),mail=MAIL()?$('email').value.trim():'';
  if(!fn){E('Écris ton prénom pour commencer.');$('efn').focus();return}
  if(!ln){E('Écris ton nom de naissance : il sert à ta numérologie.');$('eln').focus();return}
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bd);if(!m||+m[1]<1900||+m[1]>2100){E('Indique ta date de naissance complète.');$('ebd').focus();return}
+ const sxI=document.querySelector('input[name=esx]:checked'),sx=sxI?sxI.value:'';if($('esx')&&!sx){E('Indique si tu es une femme ou un homme.');return}
  if(MAIL()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){E(mail?'Cet email ne semble pas complet.':'Écris ton email pour commencer.');$('email').focus();return}
  E('');const g=P?null:guessProfile(),old=P,base=P||(g&&g.p)||{bt:'',pl:'',lat:'',lon:'',tz:'',manual:false};
- P={...base,fn,ln,bd};SS(PKEY,P);spread(P,old);NAT=null;meChip();
+ P={...base,fn,ln,bd,...(sx?{sx}:{})};SS(PKEY,P);spread(P,old);NAT=null;meChip();
  if(MAIL())try{window.MIROIRS_COMPTE.set(fn,mail,$('enews').checked)}catch(err){}
  const back=editReturn;editReturn=null;location.hash=back&&back!=='entree'?back:'accueil';show()});
 

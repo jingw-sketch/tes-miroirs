@@ -61,6 +61,7 @@ input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border
 .t-faib{background:light-dark(#f6ecdf,#3a2a17);color:light-dark(#8a5a1c,#efc58f)}.t-sym{background:light-dark(#ece9f7,#251f3d);color:var(--sym)}
 .state{font-size:13px;font-weight:600;white-space:nowrap}.s-ok{color:var(--ok)}.s-todo{color:var(--warn)}.s-run{color:var(--mut)}
 .s-lock{color:var(--sym)}
+.sxf{border:0;padding:0;margin:0}.sxf legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}.sxf legend small{font-weight:400;color:var(--mut)}.sxr{display:flex;gap:10px;flex-wrap:wrap}.sxr label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}.sxr label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}.sxr input{accent-color:var(--acc);width:18px;height:18px}
 .step{font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;opacity:.85}
 .inst{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .inst img.ic{width:56px;height:56px;border-radius:14px;grid-row:span 2}.inst img.qr{width:150px;height:150px;grid-row:span 3;border-radius:10px}
@@ -137,6 +138,7 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
    <label class="f">Prénom<input id="efn" autocomplete="given-name" maxlength="60"></label>
    <label class="f">Nom de naissance<small>il sert à ta numérologie</small><input id="eln" autocomplete="family-name" maxlength="80"></label>
    <label class="f">Date de naissance<input id="ebd" type="date" min="1900-01-01" max="2100-12-31"></label>
+   <fieldset class="f sxf" id="esx"><legend>Tu es… <small>(pour tes cycles chinois de 10 ans)</small></legend><div class="sxr"><label><input type="radio" name="esx" value="f"> <span>une femme</span></label><label><input type="radio" name="esx" value="m"> <span>un homme</span></label></div></fieldset>
    <label class="f" id="emailL">Email<small>pour garder ton accès</small><input id="email" type="email" autocomplete="email" maxlength="120"></label>
   </div>
   <label class="ck" id="enewsL" style="align-items:flex-start;margin-top:12px"><input type="checkbox" id="enews" style="margin-top:3px;flex:none"> <span>Facultatif : j’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
