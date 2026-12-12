@@ -65,6 +65,9 @@ const INT=[
  {k:'sens',n:'Le sens de ma vie',q:'Ce qui m’appelle vraiment',c:'#6b5aa6',reco:['enn','big5','hd','num','tarot','maya'],tr:['cur','mot','per','dec','sen','aut'],
   ask:'Qu’est-ce que tu ferais si tu étais sûr·e que ça a du sens ?',
   why:{enn:'Ta motivation profonde et ton chemin de croissance.',big5:'Ta curiosité et ta persévérance.',hd:'Ton type et ce qui te donne de la satisfaction.',num:'Ton chemin de vie.',tarot:'Ta carte d’âme.',maya:'Ton signe et ton ton de naissance.',ved:'La période que tu traverses.'}},
+ {k:'abond',n:'Mon abondance',q:'Argent, réussite, ce que je m’autorise à recevoir',c:'#b8862b',reco:['wx','astro','num','big5','enn'],tr:['org','per','ini','mot','sec','cur'],
+  ask:'Qu’est-ce que tu t’autoriserais à recevoir, si tu savais que tu le mérites ?',
+  why:{wx:'Ton élément de richesse dans le BaZi, et la force de ton thème pour le porter.',astro:'Ton Jupiter, et ta maison II si tu connais ton heure.',num:'Ta façon de faire venir l’abondance, selon ton chemin de vie.',big5:'Ton cadre et ta persévérance : ce qui fait tenir l’argent dans le temps.',enn:'Ce qui te motive vraiment, et ton piège avec la réussite.',disc:'Ta façon d’avancer et de négocier.',hd:'Ta stratégie pour t’engager sans t’épuiser.',tarot:'Ta carte de l’année.'}},
  {k:'annee',n:'Mon année',q:'Ce que cette année me demande',c:'#3d8a4f',reco:['num','tarot','ki','ved','zod'],tr:['ini','per','cur','mot'],
   ask:'Qu’est-ce que tu veux avoir semé d’ici la fin de cette année ?',
   why:{num:'Ton année personnelle.',tarot:'Ta carte de l’année, d’anniversaire à anniversaire.',ki:'La saison de ton cycle de neuf ans.',ved:'La période planétaire que tu traverses.',zod:'Ce que l’année chinoise dit à ton animal.'}}];
@@ -76,6 +79,7 @@ const ICON={
  famille:c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${c}" opacity=".16"/><rect x="29.5" y="34" width="5" height="18" rx="2" fill="${c}"/><circle cx="32" cy="25" r="12" fill="${c}"/><circle cx="21" cy="32" r="7" fill="${c}" opacity=".7"/><circle cx="43" cy="32" r="7" fill="${c}" opacity=".7"/><circle cx="28" cy="21" r="3" fill="#fff" opacity=".55"/></svg>`,
  travail:c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${c}" opacity=".16"/><rect x="14" y="40" width="10" height="12" rx="2" fill="${c}" opacity=".55"/><rect x="27" y="31" width="10" height="21" rx="2" fill="${c}" opacity=".75"/><rect x="40" y="20" width="10" height="32" rx="2" fill="${c}"/><circle cx="45" cy="13" r="3" fill="${c}"/></svg>`,
  sens:c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${c}" opacity=".16"/><circle cx="32" cy="32" r="18" fill="none" stroke="${c}" stroke-width="3"/><path d="M32 14 L37 32 L32 50 L27 32Z" fill="${c}"/><path d="M32 14 L37 32 L27 32Z" fill="#fff" opacity=".5"/><circle cx="32" cy="32" r="3" fill="#fff"/></svg>`,
+ abond:c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${c}" opacity=".16"/><path d="M32 52V30" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/><path d="M32 36c-9 0-14-6-14-13 8 0 14 5 14 13z" fill="${c}" opacity=".7"/><path d="M32 30c0-9 6-15 15-15 0 9-6 15-15 15z" fill="${c}"/><circle cx="20" cy="47" r="5" fill="${c}" opacity=".55"/><circle cx="44" cy="47" r="5" fill="${c}" opacity=".55"/><circle cx="41" cy="21" r="2.5" fill="#fff" opacity=".6"/></svg>`,
  annee:c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${c}" opacity=".16"/>${Array.from({length:12},(_,i)=>`<circle cx="${32+18*Math.sin(i*Math.PI/6)}" cy="${32-18*Math.cos(i*Math.PI/6)}" r="${i<4?4.5:3}" fill="${c}" opacity="${i<4?1:.5}"/>`).join('')}<circle cx="32" cy="32" r="6" fill="${c}"/></svg>`};
 
 /* ---------- profil unique ---------- */
@@ -325,6 +329,9 @@ const DA={D:'Avant de trancher, demande l’avis de la personne la plus discrèt
 const ELN=['élan','stabilité','échange','ressenti'];
 const EL_LOVE=['d’élan et de spontanéité','de stabilité et de gestes concrets','d’échange et de légèreté','de profondeur et de tendresse'];
 const EL_WORK=['par élans et par défis','pas à pas, avec du concret','par les idées et les contacts','au ressenti, quand le sens est là'];
+const EL_ABOND=['quand tu oses te montrer et lancer tes projets','par la patience, le concret et ce que tu construis','par les échanges, les idées et ton réseau','quand tu suis ton intuition et prends soin des autres'];
+const EL_H2=['en osant prendre des initiatives','pas à pas, par la stabilité','par la variété de tes compétences','par ce qui a du sens pour toi'];
+const NUM_AB={1:'Ton abondance vient quand tu oses lancer ton propre projet. Ton piège : tout porter seul·e.',2:'Elle vient par les associations et la confiance. Ton piège : te sous-estimer quand il faut négocier.',3:'Elle vient par l’expression, la créativité, la visibilité. Ton piège : disperser ton énergie et ton argent.',4:'Elle vient pas à pas, par la constance. Ton piège : la peur de manquer, qui empêche d’oser.',5:'Elle vient par le mouvement et les occasions. Ton piège : les dépenses sur un coup de tête.',6:'Elle vient quand tu sers les autres avec cœur. Ton piège : donner sans savoir recevoir.',7:'Elle vient par ton expertise et ta profondeur. Ton piège : croire que l’argent n’est pas pour toi.',8:'C’est le nombre de la réussite matérielle : l’abondance vient quand tu assumes ta force. Ton piège : te mesurer à ce que tu gagnes.',9:'Elle vient quand ton travail sert une cause plus grande. Ton piège : laisser filer ce que tu reçois.'};
 const EL_SENS=['oser et ouvrir des chemins','construire quelque chose qui dure','comprendre et relier','ressentir et prendre soin'];
 const LORD={Ketu:'Ketu',Venus:'Vénus',Sun:'Soleil',Moon:'Lune',Mars:'Mars',Rahu:'Rahu',Jupiter:'Jupiter',Saturn:'Saturne',Mercury:'Mercure'};
 const sgn=l=>ASTRO.sg(l);
@@ -357,7 +364,7 @@ function reading(id,I,D){const N=natal(),k=I.k;
   const tx=k==='famille'?`${cap(ATTX.famille[s])}. Aujourd’hui encore, ${ATTX.couple[s]}.`:`Dans tes liens, ${ATTX.couple[s]}.`;
   const mods=['mere','pere'].filter(m=>Array.isArray(D.att.mods[m])&&D.att.mods[m].every(x=>x!==null));
   return {h:nm,p:tx+(k==='famille'?(mods.length?' Ton test contient aussi ta carte des liens avec '+list(mods.map(m=>m==='mere'?'ta mère':'ton père'))+' : ouvre-le pour la relire.':' Les modules « mère » et « père » du test éclairent directement ta question.'):'')}}
- case 'p16':{const L=D.p16.l,v=D.p16.v,ax={couple:[0,2],famille:[2,3],travail:[3,1],sens:[1,2],annee:[3],jour:[0]}[k]||[0,1,2,3].sort((a,b)=>Math.abs(v[b])-Math.abs(v[a])).slice(0,2);
+ case 'p16':{const L=D.p16.l,v=D.p16.v,ax={couple:[0,2],famille:[2,3],travail:[3,1],abond:[3,1],sens:[1,2],annee:[3],jour:[0]}[k]||[0,1,2,3].sort((a,b)=>Math.abs(v[b])-Math.abs(v[a])).slice(0,2);
   return {h:`${D.p16.n} (${L})`,p:cap(list(ax.map(i=>P16L[L[i]])))+'.'}}
  case 'disc':{const c=D.disc.code;const pre=k==='couple'||k==='famille'?'Même à la maison, ':'';return {h:`${D.disc.n} (${c})`,p:pre+list([...c].map(x=>DL[x]))+'.'}}
  case 'enn':{const t=D.enn.t;return {h:`${D.enn.n} (type ${t+1})`,p:`Ce qui te met en mouvement : ${EM[t]}. ${k==='couple'||k==='famille'?'Dans tes liens, ton piège':'Ton piège'} : ${EP[t]}.`}}
@@ -367,10 +374,14 @@ function reading(id,I,D){const N=natal(),k=I.k;
   if(k==='famille')return {h:c.moonSure?`Lune en ${M.n}`:`Soleil en ${S.n}`,p:c.moonSure?`La Lune parle de ce qui te rassure depuis l’enfance : chez toi, ${lc(M.k)}. Tu as besoin ${EL_LOVE[M.el]}.`:'Sans heure de naissance, ta Lune hésite entre deux signes ce jour-là.'};
   if(k==='travail')return {h:`Soleil en ${S.n}, Mars en ${Ma.n}`,p:`Tu avances ${EL_WORK[Ma.el]} ; ton Soleil cherche ${lc(S.k)}.`};
   if(k==='sens')return {h:`Soleil en ${S.n}`,p:`Ton Soleil se sent vivant quand il peut ${EL_SENS[S.el]}.`};
+  if(k==='abond'){const J=sgn(c.pls[5].lon),H2=c.ang?sgn(c.ang.cusps[1]):null;
+   return {h:`Jupiter en ${J.n}${H2?`, maison II en ${H2.n}`:''}`,p:`Dans la tradition, Jupiter montre par où l’abondance arrive : chez toi, ${EL_ABOND[J.el]}.${H2?` Ta maison II, celle de ce que tu gagnes et gardes, dit que ta sécurité se construit ${EL_H2[H2.el]}.`:' Avec ton heure et ton lieu, ta maison II dirait aussi comment tu gagnes et gardes.'}`}}
   if(k==='jour'){const T=ASTRO.today(c,new Date());return {h:`Lune du jour en ${T.ms.n}`,p:(T.intent?T.intent+' ':'')+(T.action||`Une journée ${T.energy}.`)}}
   return {h:`Soleil en ${S.n}, Lune ${c.moonSure?'en '+M.n:'à préciser'}${c.ang?`, ascendant ${sgn(c.ang.asc).n}`:''}`,p:S.sun}}
  case 'wx':{const B=N.bazi,dm=B.st.dm,E=WX.ELD[dm];
   if(k==='jour'){const T=WX.dayInfo(new Date()),A=WX.advise(B,T),U=WX.ELD[A.el];return {h:`Élément utile : ${WX.LE[A.el]}`,p:A.why}}
+  if(k==='abond'){const w=WX.ctl(dm),x=B.bal[w],q=x>=.25?'bien présent':x>=.12?'présent, sans excès':'discret';
+   return {h:`Élément de richesse : ${WX.LE[w]}`,p:`Dans le BaZi, ta richesse est l’élément que ton élément maître (${WX.LE[dm]}) façonne : ${WX.LE[w]}. Il est ${q} dans ton thème. ${B.st.strong?'Ton thème est assez fort pour porter ce que tu reçois : ose demander ta juste valeur.':(x>=.25?'Ton thème a beaucoup à porter : avance avec des appuis, sans tout prendre sur toi.':'Ton abondance passe d’abord par ce qui te soutient : ton énergie, tes alliés, ton savoir-faire.')} Une lecture symbolique, pas une prévision financière.`}}
   return {h:`Élément maître : ${WX.LE[dm]} ${WX.YIN(B.P[2].s)}`,p:`Ton élément est ${B.st.strong?'bien soutenu':'à nourrir'} dans ton thème. Sa qualité : ${E.vert} ; l’émotion à surveiller : ${E.emo}.`}}
  case 'zod':{const z=N.zod,A=ZOD.ANI[z.a];
   if(k==='annee'||k==='jour'){const ny=ZOD.sign(Date.now(),'lc'),r=ZOD.rel(z.a,ny.a),Y=ZOD.YEAR[r];return {h:`${A.n} face à l’année du ${ZOD.ANI[ny.a].n}`,p:Y?`${Y[0]}. ${Y[1]}`:'Une année neutre pour ton animal.'}}
@@ -379,6 +390,7 @@ function reading(id,I,D){const N=natal(),k=I.k;
  case 'num':{if(!N.num)return {h:'Nom manquant',p:'Ajoute ton nom de naissance pour lire tes nombres.'};const o=N.num;
   if(k==='annee'){const c=NUM.cycles(o,new Date()),X=NUM.N[c.ay]||NUM.N[NUM.base(c.ay)];return {h:`Année personnelle ${NUM.fmt(c.ay)} : ${X.t}`,p:X.k+' '+X.r}}
   if(k==='jour'){const c=NUM.cycles(o,new Date()),X=NUM.DAY[c.jp]||NUM.DAY[NUM.base(c.jp)];return {h:`Jour personnel ${c.jp} : ${X.e}`,p:`Intention : « ${X.i} » ${X.a}`}}
+  if(k==='abond'){const b=NUM.base(o.lp);return {h:`Chemin de vie ${NUM.fmt(o.lp)}`,p:NUM_AB[b]||''}}
   const n=k==='travail'?o.ex:o.lp,X=NUM.N[n]||NUM.N[NUM.base(n)];return {h:`${k==='travail'?'Expression':'Chemin de vie'} ${NUM.fmt(n)} : ${X.t}`,p:X.r+' '+X.v}}
  case 'hd':{const h=DATA.HD[D.hd.type]||{n:D.hd.type,strat:''},au=DATA.AUTH[D.hd.auth];return {h:`${h.n}, profil ${D.hd.profile||''}`,p:`Ta stratégie : ${lc(h.strat)}.${au?` Pour décider : ${lc(au)}.`:''}`}}
  case 'ved':{const v=D.ved;const base=`Lune en ${DATA.RASHI[v.moonRashi]}, nakshatra ${DATA.NAK[v.nak].n} (${DATA.NAK[v.nak].g})`;
@@ -471,6 +483,7 @@ function traitReport(I,D,ch,nm,reads){const C=converge(D,ch,I.tr);
  /* pistes concrètes */
  const pi=[];
  if(I.k==='couple'||I.k==='famille'){if(D.lang&&ch.includes('lang'))pi.push([LGA[D.lang.top[0]],'D’après tes langages de l’amour']);if(D.att&&ch.includes('att'))pi.push([ATTA[D.att.style],'D’après ton style d’attachement'])}
+ if(I.k==='abond'){const N=natal();if(N&&!N.error&&N.bazi&&ch.includes('wx')){const w=WX.ctl(N.bazi.st.dm);pi.push([`Cette semaine, fais un petit geste concret pour ton abondance (demander ta juste valeur, ranger tes comptes, dire oui à une aide), un jour où tu portes ${list(WX.SH[w].slice(0,2))}, les couleurs de ton élément de richesse, ${WX.LE[w]}.`,'D’après ton BaZi']);}pi.push(['Note trois choses que tu as reçues cette semaine, même petites : de l’argent, un compliment, une aide. Recevoir s’apprend.','Une habitude simple'])}
  if(I.k==='travail'&&D.disc&&ch.includes('disc'))pi.push([DA[D.disc.top],'D’après tes 4 élans']);
  if(I.k==='travail'&&D.hd&&ch.includes('hd')){const h2=DATA.HD[D.hd.type];if(h2)pi.push([`Cette semaine, essaie ta stratégie Human Design : ${lc(h2.strat)}. Note ce qui change dans ta fatigue ou ta satisfaction.`,'D’après ton Human Design (miroir symbolique)'])}
  if((I.k==='sens'||I.k==='qui'||I.k==='famille')&&D.enn&&ch.includes('enn'))pi.push([EA[D.enn.t],'D’après ton ennéagramme']);

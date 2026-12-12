@@ -27,6 +27,7 @@
  out('après retour 1',await ev(`return 'outil fermé '+document.getElementById('ov').hidden+' / page #'+location.hash.slice(1)`));cap('3-apres-retour.png');
  execSync('adb shell input keyevent 4');await sl(2000);
  out('après retour 2',await ev(`return 'page #'+location.hash.slice(1)`));
+ out('abondance',await ev(`document.querySelector('.int[data-k="abond"]').click();await new Promise(r=>setTimeout(r,5000));return [...document.querySelectorAll('#pathList .rc h3')].map(h=>h.textContent).join(' | ')`));
  out('pied rassurant',await ev(`return (document.getElementById('priv')||{}).innerText`));
  out('fx',await ev(`try{FX.pas(document.body);FX.bravo();return 'ok, son '+FX.actif()+', étoiles '+document.querySelectorAll('.fx-pluie i').length}catch(e){return 'ERREUR '+e.message}`));
  out('envois au tableau',await ev(`return JSON.stringify(performance.getEntriesByType('resource').filter(e=>/script\\.google/.test(e.name)).map(e=>e.initiatorType+' '+Math.round(e.duration)+'ms'))`));
