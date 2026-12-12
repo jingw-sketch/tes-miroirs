@@ -58,6 +58,12 @@ input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border
 .btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 #err{color:#c0392b;grid-column:1/-1;margin:0}
+.dy{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.dy .pl{flex:0 0 92px;scroll-snap-align:start}.dy .pl.now{border:2px solid var(--el);box-shadow:0 0 0 3px color-mix(in srgb,var(--el) 25%,transparent)}
+.cycard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}
+.cycard h3{margin:0 0 6px;font-size:19px}.cyc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.cyrow{display:flex;gap:14px;align-items:center}.cyrow .pl{flex:0 0 96px}
+.sxq{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 6px;text-align:center}
 .pl.dm{border:2px solid var(--ink)}
@@ -76,7 +82,87 @@ input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border
 .foot{font-size:14px;color:var(--mut)}
 @media(max-width:760px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.clock{grid-template-columns:repeat(3,minmax(0,1fr))}#wheel svg{max-width:320px}}
 @media(max-width:420px){.pz{font-size:28px}.row{grid-template-columns:44px minmax(0,1fr);gap:12px}.hm{font-size:28px}}
-</style><script src="lieu.js"></script>
+
+@supports not (color:light-dark(#000,#fff)){
+/* VOICE: calme, bienveillant, une page qu'on lit en 10 secondes le matin.
+   IDEA: une feuille d'almanach chinois (Tong Shu) du jour, dont le papier prend la couleur conseillée.
+   PICTURE: la roue des cinq phases, cycle d'engendrement en arc, cycle de contrôle en étoile, l'élément du jour plein.
+   COLOUR and TYPE: le bandeau prend la couleur de l'élément ; papier blanc / encre nuit ; Figtree + Noto Serif SC pour les caractères.
+   LAYOUT: bandeau couleur (date, couleur, roue) puis lignes d'almanach à caractère suspendu, profil BaZi, horloge des méridiens. */
+:root{color-scheme:light;--bg:#fbfaf8;--ink:#1c2027;--mut:#5d6470;--card:#ffffff;--line:#e4e1db;--el:#3e8e5c;--elink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+#top{background:var(--el);color:var(--elink);transition:background .6s}
+@media(prefers-reduced-motion:reduce){#top{transition:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.nav button{background:color-mix(in srgb,var(--elink) 14%,transparent);color:inherit;border:1px solid color-mix(in srgb,var(--elink) 35%,transparent);border-radius:999px;min-height:44px;min-width:44px;padding:0 14px;font:inherit;cursor:pointer}
+.nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#date{font-weight:600;text-transform:capitalize}
+.gz{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+#daygz{font:600 clamp(44px,8vw,72px)/1 "Noto Serif SC",serif;letter-spacing:.06em}
+#dayname{opacity:.85}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:22px 0 6px;text-wrap:balance}
+#elname{font-weight:600;font-size:18px}
+#rel{margin-top:14px;max-width:44ch;opacity:.92}
+#wheel svg{width:100%;max-width:400px;display:block;margin:0 auto;height:auto}
+.ctl{stroke:color-mix(in srgb,var(--elink) 35%,transparent);stroke-width:1.2;stroke-dasharray:4 5}
+.gen{fill:none;stroke:color-mix(in srgb,var(--elink) 75%,transparent);stroke-width:2}
+.arh{fill:color-mix(in srgb,var(--elink) 75%,transparent)}
+.hz{font:600 26px "Noto Serif SC",serif;text-anchor:middle}
+.nd.on .hz{font-size:32px}
+.tag{fill:currentColor;font:600 15px Figtree,sans-serif;text-anchor:middle}
+.nd circle{filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.rows{display:grid;gap:0}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.hm{font:600 34px/1 "Noto Serif SC",serif;color:var(--el);filter:brightness(.85)}
+:root[data-theme=dark] .hm{filter:none}
+.lb{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.big{font:700 40px/1 Figtree,sans-serif;margin-right:10px;vertical-align:-6px}
+.muted{color:var(--mut)}
+#why{background:var(--card);border-inline-start:4px solid var(--el);padding:14px 18px;border-radius:6px;margin-top:22px;max-width:70ch}
+h2{font-size:24px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.sec{border-top:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding-bottom:18px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;grid-column:1/-1}
+.chk input{min-height:auto;width:20px;height:20px}
+.acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#err{color:#c0392b;grid-column:1/-1;margin:0}
+.dy{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.dy .pl{flex:0 0 92px;scroll-snap-align:start}.dy .pl.now{border:2px solid var(--el);box-shadow:0 0 0 3px color-mix(in srgb,var(--el) 25%,transparent)}
+.cycard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}
+.cycard h3{margin:0 0 6px;font-size:19px}.cyc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.cyrow{display:flex;gap:14px;align-items:center}.cyrow .pl{flex:0 0 96px}
+.sxq{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 6px;text-align:center}
+.pl.dm{border:2px solid var(--ink)}
+.pk{font-size:13px;color:var(--mut);font-weight:600}
+.pz{font:600 34px/1.2 "Noto Serif SC",serif}
+.pf{font-size:13px;color:var(--mut);margin-top:4px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px}
+#dmtext{margin-top:14px}
+#solar{font-size:14px;color:var(--mut)}
+.clock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mc{border-top:4px solid var(--c);background:var(--card);padding:8px;border-radius:4px;font-size:13px}
+.mc b{display:block;white-space:nowrap}.mc span{color:var(--mut)}
+.mc.now{background:var(--c);color:#fff}.mc.now span{color:inherit}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.clock{grid-template-columns:repeat(3,minmax(0,1fr))}#wheel svg{max-width:320px}}
+@media(max-width:420px){.pz{font-size:28px}.row{grid-template-columns:44px minmax(0,1fr);gap:12px}.hm{font-size:28px}}
+}</style><script src="lieu.js"></script>
 </head><body>
 <header id="top" class="band"><div class="wrap hero">
  <div>
@@ -109,6 +195,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border
    <div><h2>Tes quatre piliers (BaZi)</h2><div class="pills" id="pillars"></div><p id="solar"></p></div>
    <div><h2>Ton équilibre des cinq éléments</h2><div id="bars"></div><p id="dmtext"></p></div>
   </div>
+  <div id="cyc" style="margin-top:34px"></div>
  </div>
 </div></section>
 <section class="band sec"><div class="wrap">
@@ -192,6 +279,15 @@ function bazi(y,mo,d,h,mi,zone,lon,useSolar,lateZiNextDay=true){
   const nearTerm=Math.min(Math.abs(utc-nextB),Math.abs(utc-prevB))<45*60000;
   return {P,utc,solarTime:{Y,M,D,H,Mi},nearTerm};
 }
+/* 大运 (grands cycles de 10 ans) : sens direct si tronc de l'année yang et homme, ou yin et femme ; sinon inverse.
+   Départ = temps jusqu'au jie (節, début de mois solaire) suivant (direct) ou précédent (inverse), 3 jours = 1 an.
+   Chaque cycle avance (ou recule) d'un pas dans les 60 binômes à partir du pilier du mois. Vérifié contre lunar_python. */
+function dayunCalc(N,sx){const fwd=(N.P[0].s%2===0)===(sx==='m'),Y=365.2422*864e5;
+ const lam=sunCalc(N.utc).lam,mIdx=Math.floor(mod(lam-315,360)/30);
+ const jie=fwd?termTime(315+30*(mIdx+1),N.utc+15*864e5):termTime(315+30*mIdx,N.utc-15*864e5);
+ const yrs=Math.abs(jie-N.utc)/864e5/3,start=N.utc+yrs*Y,L=[];
+ for(let k=1;k<=9;k++)L.push({...gz(mod(N.P[1].i+(fwd?k:-k),60)),from:start+(k-1)*10*Y,age:yrs+(k-1)*10});
+ return {fwd,yrs,start,L}}
 function balance(P,known=4){const w=[0,0,0,0,0];P.slice(0,known).forEach((p,k)=>{w[stemEl(p.s)]+=1;const f=k===1?1.6:1;HIDDEN[p.b].forEach(([s,x])=>w[stemEl(s)]+=x*f)});const t=w.reduce((a,b)=>a+b);return w.map(x=>x/t)}
 const gen=e=>(e+1)%5, ctl=e=>(e+2)%5, mother=e=>(e+4)%5, ctrlBy=e=>(e+3)%5;
 function strength(P,bal){const dm=stemEl(P[2].s);const sup=bal[dm]+bal[mother(dm)];return {dm,sup,strong:sup>=0.5}}
@@ -273,16 +369,33 @@ function render(){const T=todayInfo(),N=natal(),A=advise(N,T),D=ELD[A.el];const 
   $('pillars').innerHTML=N.P.map((p,i)=>{if(i===3&&!N.hasT)return`<div class="pl"><div class="pk">Heure</div><div class="pz muted">?</div><div class="pf muted">heure inconnue</div></div>`;const se=stemEl(p.s),be=BR_EL[p.b];return`<div class="pl${i===2?' dm':''}"><div class="pk">${L[i]}${i===2?' · toi':''}</div><div class="pz" style="color:${ELD[se].c}">${STEMS[p.s]}</div><div class="pz" style="color:${ELD[be].c}">${BRANCHES[p.b]}</div><div class="pf">${STEMS_FR[p.s]} ${BRANCHES_FR[p.b]}<br>${ELD[se].n} ${YIN(p.s)} · ${ANIMALS[p.b]}</div></div>`}).join('');
   $('bars').innerHTML=N.bal.map((v,i)=>`<div class="bar"><span>${ELD[i].h} ${ELD[i].n}</span><div class="tr"><i style="width:${Math.round(v*100)}%;background:${ELD[i].c}"></i></div><b>${Math.round(v*100)} %</b></div>`).join('');
   const dm=N.st.dm;$('dmtext').innerHTML=`Ton élément maître est <b>${LE[dm]} ${YIN(N.P[2].s)} (${STEMS[N.P[2].s]} ${STEMS_FR[N.P[2].s]})</b>. ${cap(LE[dm])} et ce qui ${FEM[dm]?'la':'le'} nourrit (${LE[mother(dm)]}) pèsent ${Math.round(N.st.sup*100)} % de ton thème : ${FEM[dm]?'elle':'il'} est plutôt <b>${N.st.strong?(FEM[dm]?'forte':'fort'):'faible'}</b>. ${N.st.strong?'Ce qui te réussit : t’exprimer et canaliser ton énergie ('+[gen(dm),ctl(dm)].map(e=>ELD[e].n.toLowerCase()).join(', ')+').':'Ce qui te réussit : te ressourcer et t’entourer ('+[mother(dm),dm].map(e=>ELD[e].n.toLowerCase()).join(', ')+').'}`;
+  $('cyc').innerHTML=cycles(N,T);bindCyc();
   const st=N.solarTime;$('solar').textContent=(placeOf(birth)&&birth.solar!==false&&N.hasT?`Heure solaire vraie utilisée : ${String(st.H).padStart(2,'0')} h ${String(st.Mi).padStart(2,'0')}. `:'')+(N.nearTerm?'Ta naissance tombe à moins de 45 minutes d’un changement de mois solaire : vérifie bien ton heure.':'')+(N.hasT?'':' Sans heure de naissance, le pilier de l’heure est ignoré.')}
  const h=new Date().getHours(),mi=Math.floor((h+1)/2)%12;
  $('clock').innerHTML=MER.map((m,i)=>{const a=(i*2+23)%24;return`<div class="mc${i===mi?' now':''}" style="--c:${ELD[m[1]].c}"><b>${a} h–${(a+2)%24} h</b><span>${m[0]}</span></div>`}).join('');
  $('clocknow').textContent=`En ce moment, c’est l’heure du méridien ${MER[mi][2]} (${ELD[MER[mi][1]].n.toLowerCase()}).`;
  $('today').hidden=offset===0;}
+/* 大运 et 流年 : textes = notre lecture simple des relations entre éléments (choix maison) */
+const RDY={same:['Décennie miroir','Ton propre élément revient en force : des années pour t’affirmer et compter sur toi, sans t’isoler.'],mother:['Décennie ressource','Un élément qui te nourrit : des années pour apprendre, être soutenu·e, te former.'],child:['Décennie d’expression','Tu donnes et tu crées : des années pour te montrer, transmettre, produire. Pense à te recharger.'],wealth:['Décennie de concrétisation','Ton élément a prise sur celui de la période : des années pour construire et concrétiser, sans t’épuiser.'],power:['Décennie de structure','L’élément de la période te met au défi : des années de responsabilités et de cadre, qui demandent de te protéger.']};
+const RLN={same:['Année miroir','Une année pour t’affirmer et avancer par toi-même.'],mother:['Année ressource','Une année pour apprendre, recevoir de l’aide et te poser.'],child:['Année d’expression','Une année pour créer, parler, te montrer.'],wealth:['Année de concrétisation','Une année pour construire, gagner, finaliser.'],power:['Année de structure','Une année d’efforts et de responsabilités, qui peut apporter de la reconnaissance.']};
+const yrsTxt=y=>{const a=Math.floor(y),m=Math.round((y-a)*12);return m===12?`${a+1} an${a+1>1?'s':''}`:`${a} an${a>1?'s':''}${m?` et ${m} mois`:''}`};
+function cycles(N,T){const dm=N.st.dm,ue=usefulEl(N.st,N.bal),pz=(p,k,sub,cl='')=>{const se=stemEl(p.s),be=BR_EL[p.b];return `<div class="pl ${cl}"><div class="pk">${k}</div><div class="pz" style="color:${ELD[se].c}">${STEMS[p.s]}</div><div class="pz" style="color:${ELD[be].c}">${BRANCHES[p.b]}</div><div class="pf">${sub}</div></div>`};
+ const bring=p=>stemEl(p.s)===ue||BR_EL[p.b]===ue?` Elle t’apporte ton élément utile, <b>${LE[ue]}</b> : une période porteuse.`:'';
+ const ly=T.year,lr=relation(stemEl(ly.s),dm),lyN=new Date(T.date).getFullYear();
+ let h=`<h2>Tes grands cycles et ton année</h2><p class="muted">Le BaZi découpe la vie en cycles de 10 ans (大运, dà yùn), et chaque année a son propre pilier (流年, liú nián). Lis-les comme des saisons, pas comme un destin.</p><div class="cyc2">`;
+ h+=`<div class="cycard"><h3>流年 · Ton année</h3><div class="cyrow">${pz(ly,'Année',`${STEMS_FR[ly.s]} ${BRANCHES_FR[ly.b]}<br>${ELD[stemEl(ly.s)].n} ${YIN(ly.s)} · ${ANIMALS[ly.b]}`)}<p style="margin:0"><b>${RLN[lr][0]}.</b> ${RLN[lr][1]}${bring(ly)}</p></div><p class="muted" style="margin:8px 0 0;font-size:14px">L’année chinoise commence à Li Chun, vers le 4 février.</p></div>`;
+ if(!birth.sx){h+=`<div class="cycard"><h3>大运 · Tes cycles de 10 ans</h3><p style="margin:0">Pour savoir dans quel sens tournent tes cycles, la méthode classique a besoin de savoir si tu es une femme ou un homme.</p><div class="sxq"><button class="btn" type="button" data-sx="f">Je suis une femme</button><button class="btn" type="button" data-sx="m">Je suis un homme</button></div></div></div>`;return h}
+ const D=dayunCalc(N,birth.sx),now=Date.now(),cur=D.L.findIndex((c,i)=>now>=c.from&&(i===D.L.length-1||now<D.L[i+1].from)),c=D.L[cur];
+ h+=`<div class="cycard"><h3>大运 · Ta décennie en cours</h3>`+(c?`<div class="cyrow">${pz(c,`${Math.floor(c.age)} à ${Math.floor(c.age)+10} ans`,`${STEMS_FR[c.s]} ${BRANCHES_FR[c.b]}<br>${ELD[stemEl(c.s)].n} ${YIN(c.s)}`)}<p style="margin:0"><b>${RDY[relation(stemEl(c.s),dm)][0]}.</b> ${RDY[relation(stemEl(c.s),dm)][1]}${bring(c)}</p></div>`:`<p style="margin:0">Ton premier grand cycle commence à ${yrsTxt(D.yrs)}. Avant, on lit surtout ton pilier du mois.</p>`)+`</div></div>`;
+ h+=`<h3 style="margin:22px 0 8px">Tes cycles, un par décennie</h3><div class="dy">${D.L.map((x,i)=>pz(x,`${new Date(x.from).getUTCFullYear()}`,`dès ${yrsTxt(x.age)}`,i===cur?'now':'')).join('')}</div>
+ <p class="muted" style="font-size:14px">Tes cycles tournent dans le sens ${D.fwd?'direct':'inverse'} (tronc de l’année ${YIN(N.P[0].s)}, ${birth.sx==='f'?'femme':'homme'}) et commencent à ${yrsTxt(D.yrs)}, ${new Date(D.start).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}. <button class="linkb" type="button" data-sx="?" style="background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0">Changer</button></p>`;
+ return h}
+function bindCyc(){document.querySelectorAll('#cyc [data-sx]').forEach(b=>b.onclick=()=>{const v=b.dataset.sx;if(v==='?')delete birth.sx;else birth.sx=v;try{localStorage.setItem(KEY,JSON.stringify(birth))}catch(x){}render()})}
 function fillForm(){$('bd').value=birth.date;$('bt').value=birth.time||'';const oc=birth.pl==null&&birth.city!=null&&birth.city!=='tz'?CITIES[+birth.city]:null;$('pl').value=birth.pl??(oc?oc[0]:'');$('lat').value=birth.lat??'';$('lon').value=birth.lon??'';$('tz').value=birth.tz??'';if(window.LIEU_PL)LIEU_PL.refresh();$('sol').checked=birth.solar!==false}
 $('f').addEventListener('submit',e=>{e.preventDefault();const d=$('bd').value;if(!d){$('err').textContent='Indique au moins ta date de naissance.';return}
  const y=+d.slice(0,4);if(y<1900||y>2100){$('err').textContent='Choisis une année entre 1900 et 2100.';return}$('err').textContent='';
  const pl=$('pl').value.trim(),tz=$('tz').value;if(pl&&!tz){$('err').textContent=`« ${pl} » n’a pas été trouvé : choisis une ligne dans la liste des lieux, ou laisse le champ vide pour utiliser le fuseau de cet appareil.`;return}
- birth={date:d,time:$('bt').value,pl,lat:$('lat').value,lon:$('lon').value,tz,city:tz?'geo':'tz',solar:$('sol').checked};try{localStorage.setItem(KEY,JSON.stringify(birth))}catch(x){}
+ birth={sx:birth&&birth.sx,date:d,time:$('bt').value,pl,lat:$('lat').value,lon:$('lon').value,tz,city:tz?'geo':'tz',solar:$('sol').checked};try{localStorage.setItem(KEY,JSON.stringify(birth))}catch(x){}
  $('fd').open=false;render();$('top').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('clear').addEventListener('click',()=>{birth=null;try{localStorage.removeItem(KEY)}catch(x){}$('f').reset();if(window.LIEU_PL)LIEU_PL.refresh();$('fd').open=true;render()});
 $('prev').addEventListener('click',()=>{offset--;render()});$('next').addEventListener('click',()=>{offset++;render()});$('today').addEventListener('click',()=>{offset=0;render()});

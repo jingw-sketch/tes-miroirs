@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ton signe chinois</title>
+<meta name="claude:search" content="Page du zodiaque chinois en français : à partir de la date de naissance, elle donne l'animal et l'élément de l'année de naissance, ses qualités, ce qu'il faut surveiller, les animaux alliés et opposés, ce que dit l'année en cours et le jour. Lettre chaleureuse sur un bandeau de la couleur de l'élément.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#111614);--ink:light-dark(#1b211f,#e8eeec);--mut:light-dark(#5b6664,#a2b0ad);--card:light-dark(#fff,#18201e);--line:light-dark(#e3e1dc,#28322f);--el:#2f5f9e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(22px,3vw,28px);margin-bottom:10px}
+p{margin:0 0 12px}
+.top{background:var(--el);color:#fff;padding:clamp(26px,5vw,56px) max(5vw,18px)}
+.wrap{max-width:760px;margin:0 auto}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,34px);align-items:center}
+.disk{width:clamp(96px,22vw,150px);aspect-ratio:1;border-radius:50%;background:#ffffff22;border:2px solid #ffffff66;display:grid;place-items:center;text-align:center;font:600 clamp(20px,4vw,28px)/1.05 Literata,serif;padding:10px}
+.disk small{display:block;font:500 13px Figtree,sans-serif;opacity:.85;margin-top:4px}
+.kick{font-size:15px;font-weight:600;opacity:.85;margin:0 0 6px}
+.lead{font-size:18px;margin:14px 0 0;opacity:.95;max-width:56ch}
+main{padding:clamp(22px,4vw,44px) max(5vw,18px)}
+section{margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.two .card b{display:block;font:600 18px Literata,serif;margin-bottom:4px}
+.aff{display:grid;gap:10px}
+.aff div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.aff div:last-child{border:0}.aff span{color:var(--mut);font-size:15px}
+.today{border-left:5px solid var(--el)}
+.ask{font:500 clamp(19px,2.4vw,23px)/1.35 Literata,serif;padding:20px 22px;border-radius:18px;background:var(--el);color:#fff}
+details{margin-top:14px;font-size:15px;color:var(--mut)}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:520px){.hero{grid-template-columns:1fr}.disk{width:112px}}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:14px}
+
+@supports not (color:light-dark(#000,#fff)){
+:root{color-scheme:light;--bg:#f7f6f3;--ink:#1b211f;--mut:#5b6664;--card:#fff;--line:#e3e1dc;--el:#2f5f9e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(22px,3vw,28px);margin-bottom:10px}
+p{margin:0 0 12px}
+.top{background:var(--el);color:#fff;padding:clamp(26px,5vw,56px) max(5vw,18px)}
+.wrap{max-width:760px;margin:0 auto}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,34px);align-items:center}
+.disk{width:clamp(96px,22vw,150px);aspect-ratio:1;border-radius:50%;background:#ffffff22;border:2px solid #ffffff66;display:grid;place-items:center;text-align:center;font:600 clamp(20px,4vw,28px)/1.05 Literata,serif;padding:10px}
+.disk small{display:block;font:500 13px Figtree,sans-serif;opacity:.85;margin-top:4px}
+.kick{font-size:15px;font-weight:600;opacity:.85;margin:0 0 6px}
+.lead{font-size:18px;margin:14px 0 0;opacity:.95;max-width:56ch}
+main{padding:clamp(22px,4vw,44px) max(5vw,18px)}
+section{margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.two .card b{display:block;font:600 18px Literata,serif;margin-bottom:4px}
+.aff{display:grid;gap:10px}
+.aff div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.aff div:last-child{border:0}.aff span{color:var(--mut);font-size:15px}
+.today{border-left:5px solid var(--el)}
+.ask{font:500 clamp(19px,2.4vw,23px)/1.35 Literata,serif;padding:20px 22px;border-radius:18px;background:var(--el);color:#fff}
+details{margin-top:14px;font-size:15px;color:var(--mut)}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:520px){.hero{grid-template-columns:1fr}.disk{width:112px}}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:14px}
+}</style></head><body>
+<header class="top"><div class="wrap hero">
+ <div class="disk" id="disk">…</div>
+ <div><p class="kick">Ton signe chinois</p><h1 id="title">Ton animal de naissance</h1><p class="lead" id="lead"></p></div>
+</div></header>
+<main><div class="wrap" id="body"><p class="empty">Ajoute ta date de naissance dans l’app pour lire ton signe chinois.</p></div></main>
+<script src="../astronomy.browser.min.js"></script>
+<script src="../engine.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+const COL=['#3f8a57','#c9533a','#b5832b','#6f7782','#2f5f9e'];
+const ELX=[
+ 'Le Bois pousse et s’étend : il te donne de la croissance, de l’envie d’apprendre et une générosité tournée vers l’avenir.',
+ 'Le Feu réchauffe et éclaire : il te donne de l’enthousiasme, de la présence et l’envie d’entraîner les autres.',
+ 'La Terre porte et nourrit : elle te donne de la stabilité, du bon sens et le goût de prendre soin.',
+ 'Le Métal tranche et affine : il te donne de la clarté, de l’exigence et le sens de ce qui est juste.',
+ 'L’Eau coule et s’adapte : elle te donne de l’intuition, de la profondeur et l’art de contourner les obstacles.'];
+const ANIM=['le Rat','le Buffle','le Tigre','le Lapin','le Dragon','le Serpent','le Cheval','la Chèvre','le Singe','le Coq','le Chien','le Cochon'];
+const DU=i=>i===7?'de la Chèvre':'du '+ZOD.ANI[i].n,AU=i=>i===7?'à la Chèvre':'au '+ZOD.ANI[i].n;
+let P=null;try{P=JSON.parse(localStorage.getItem('app-profil-v1')||'null')}catch(e){}
+if(P&&P.bd){try{
+ const [y,mo,d]=P.bd.split('-').map(Number),hasT=!!P.bt,[h,mi]=hasT?P.bt.split(':').map(Number):[12,0];
+ const la=parseFloat(String(P.lat||'').replace(',','.')),lo=parseFloat(String(P.lon||'').replace(',','.'));
+ const place=isFinite(la)&&isFinite(lo)&&P.tz?{lat:la,lon:lo,tz:P.tz}:null;
+ const B=WX.natal({y,mo,d,h,mi,hasT,place,tz:place?place.tz:null,solar:true}),z=ZOD.sign(B.utc,'lc'),A=ZOD.ANI[z.a],e=WX.stemEl(z.s);
+ const nm=(P.fn||'').trim().split(/\s+/)[0];
+ document.documentElement.style.setProperty('--el',COL[e]);
+ $('disk').innerHTML=`${esc(A.n)}<small>${esc(ZOD.deEl(e))}</small>`;
+ $('title').textContent=`${A.n} ${ZOD.deEl(e)}`;
+ $('lead').textContent=`${nm?nm+', tu':'Tu'} es né·e dans une année ${DU(z.a)}, sous l’élément ${ZOD.ELN[e]}. Voici ce que la tradition chinoise prête à ce signe.`;
+ const f=ZOD.friends(z.a),now=Date.now(),ny=ZOD.sign(now,'lc'),Y=ZOD.YEAR[ZOD.rel(z.a,ny.a)];
+ let today='';try{const T=WX.dayInfo(new Date()),r=ZOD.rel(z.a,T.day.b);today=`Aujourd’hui est un jour ${esc(DU(T.day.b))} : ${esc(ZOD.DAYR[r])}.`}catch(er){}
+ const alt=z.alt?`<p>Tu es né·e entre le Nouvel An lunaire et Li Chun, le début du printemps chinois. Selon l’école, on te donne aussi ${esc(ANIM[z.alt.a])} ${esc(ZOD.deEl(WX.stemEl(z.alt.s)))}. Ici, l’année commence à Li Chun, comme dans le BaZi.</p>`:'';
+ $('body').innerHTML=`
+ <section><h2>Ton animal</h2>
+  <p>On prête ${esc(AU(z.a))} ${esc(A.q)}. Tu te reconnais peut-être dans une partie de ces mots, et pas dans d’autres : garde ce qui te parle.</p>
+  <div class="two"><div class="card"><b>Tes forces</b>${esc(A.q.charAt(0).toUpperCase()+A.q.slice(1))}.</div><div class="card"><b>À surveiller</b>${esc(A.r.charAt(0).toUpperCase()+A.r.slice(1))}.</div></div>${alt}</section>
+ <section><h2>Ton élément : ${esc(ZOD.ELN[e])}</h2><p>${esc(ELX[e])}</p></section>
+ <section><h2>Tes affinités</h2><div class="card aff">
+  <div><b>Tes alliés</b><span>${esc(list(f.tr.map(x=>ANIM[x])))} : le même trio d’harmonie que toi.</span></div>
+  <div><b>Ton ami secret</b><span>${esc(ANIM[f.se])} : un soutien discret.</span></div>
+  <div><b>Face à toi</b><span>${esc(ANIM[f.cl])} : de l’attraction et du frottement, qui font bouger.</span></div>
+  <div><b>Petits frottements</b><span>${esc(ANIM[f.hm])} : des malentendus légers, à clarifier.</span></div>
+ </div><p style="margin-top:10px;color:var(--mut);font-size:15px">Ce sont des affinités symboliques, pas des verdicts sur tes relations.</p></section>
+ <section><h2>Ton année et ton jour</h2><div class="card today"><p><b>${esc(Y[0])}</b> (année ${esc(DU(ny.a))} ${esc(ZOD.deEl(WX.stemEl(ny.s)))}). ${esc(Y[1])}</p>${today?`<p style="margin:0">${today}</p>`:''}</div></section>
+ <div class="ask">Parmi les qualités de ton animal, laquelle aimerais-tu laisser grandir cette année ?</div>
+ <details><summary>Pourquoi ? Comment c’est calculé</summary><p>L’animal et l’élément viennent de l’année de naissance dans le cycle de 60 ans. L’année chinoise commence ici à Li Chun (vers le 4 février), comme dans le BaZi ; certaines écoles la font commencer au Nouvel An lunaire. Les qualités, les alliances (trios, amis secrets, oppositions) et les années suivent la tradition populaire. C’est un miroir symbolique, sans validation scientifique.</p></details>`;
+}catch(er){$('body').innerHTML='<p class="empty">Je n’arrive pas à lire ta date de naissance. Vérifie-la dans « Mes données ».</p>'}}
+}
+</script>
+</body></html>

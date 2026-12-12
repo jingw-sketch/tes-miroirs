@@ -89,7 +89,90 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 @media(prefers-reduced-motion:reduce){.bar .t i{transition:none}#planets-g{animation:none!important}}
 @keyframes rise{from{opacity:0}to{opacity:1}}
 #planets-g{animation:rise .8s ease}
-</style>
+
+@supports not (color:light-dark(#000,#fff)){
+/* VOICE everyday, calme et précis : un miroir, pas une prédiction
+   IDEA une planche de planisphère imprimée : ciel outremer, papier blanc, encre et vermillon
+   PICTURE la roue du thème, dessinée à la vraie position des planètes, maisons et aspects
+   COLOUR blanc, encre #15172b, outremer #2338a0 en grand aplat, vermillon #e0492f en accent ; éléments en quatre encres
+   TYPE Cormorant Garamond pour les titres, Work Sans pour le texte, Noto Sans Symbols pour les glyphes
+   LAYOUT bandeau outremer : formulaire à gauche, roue à droite ; phone : titre, roue, formulaire ; puis lectures en bandes */
+:root{color-scheme:light;--bg:#ffffff;--ink:#15172b;--mute:#5a5d74;--sky:#2338a0;--sky2:#1b2c82;--onsky:#f4f5ff;--paper:#f5f6fb;--rule:#dcdfeb;--acc:#d63f25;--fire:#d63f25;--earth:#7a6a1c;--air:#2f86c0;--water:#2338a0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:14px}h3{font-size:24px}
+p{margin:0 0 10px}
+.sy{font-family:"Noto Sans Symbols","Segoe UI Symbol","Apple Symbols",sans-serif;font-variant-emoji:text}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:var(--onsky)}
+.top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:'head wheel' 'form wheel';gap:clamp(16px,3vw,40px) clamp(20px,4vw,56px);align-items:start}
+.head{grid-area:head}.wrapw{grid-area:wheel;align-self:center}.formcol{grid-area:form}
+.lede{color:#cfd4ff;margin:10px 0 20px;max-width:46ch}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+label{display:block;font-size:14px;font-weight:500;color:#dfe2ff}
+label small{font-weight:400;color:#aab3f0}
+input{width:100%;font:16px "Work Sans",sans-serif;padding:11px 12px;margin-top:4px;border-radius:8px;border:1px solid #5d6bd0;background:#fff;color:#15172b;min-height:44px}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffb39f;outline-offset:2px}
+.full{grid-column:1/-1}
+.manual{display:none;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.manual.on{display:grid}
+button{font:600 16px "Work Sans",sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;border:1px solid #8d98e6;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gives{margin-top:20px;border-top:1px solid #4a58bf;padding-top:14px;font-size:14px;color:#dfe2ff}
+.gives ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.gives li{display:grid;grid-template-columns:5.5em 1fr;gap:8px}
+.gives b{color:#fff}
+.ok{color:#9ff0c0}.no{color:#ffb39f}
+.wheelbox{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center;margin:0 auto}
+.wheelbox svg{position:absolute;inset:0;width:100%;height:100%}
+.wcap{font-size:14px;color:#cfd4ff;text-align:center;margin-top:8px}
+.who{font-size:15px;color:#cfd4ff;margin:0 0 4px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px)}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .gl{font-size:34px;color:var(--sky)}
+:root[data-theme=dark] .card .gl{color:#8b9cff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .gl{color:#8b9cff}}
+.lbl{font-size:14px;color:var(--mute);font-weight:500}
+.deg{font-size:14px;color:var(--mute);white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+.paper{background:var(--paper)}
+table{width:100%;border-collapse:collapse}
+th{font-size:14px;text-align:left;color:var(--mute);font-weight:500;border-bottom:1px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+td.p{white-space:nowrap;font-weight:600}
+td.s{white-space:nowrap}
+.R{color:var(--acc);font-size:13px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0}
+.bar .t{height:14px;background:var(--rule);border-radius:7px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:7px;transition:width .6s ease}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+.syn{font-size:18px;max-width:68ch}
+.syn p{margin-bottom:12px}
+.ritual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 20px}
+.rit{background:var(--sky);color:var(--onsky);border-radius:12px;padding:16px}
+.rit .lbl{color:#cfd4ff}
+.rit p{margin:6px 0 0;font-size:17px}
+.tr li{margin-bottom:8px}
+.sky-today{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.sky-today span{white-space:nowrap}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+.err{background:#ffe1da;color:#7a1d0c;border-radius:8px;padding:10px 12px;font-size:14px;display:none;grid-column:1/-1}
+.err.on{display:block}
+details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.top .in{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'wheel' 'form'}.wheelbox{max-width:520px;margin:0 auto}}
+@media(max-width:720px){.three,.two,.ritual{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.manual{grid-template-columns:minmax(0,1fr)}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td.p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.bar .t i{transition:none}#planets-g{animation:none!important}}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+#planets-g{animation:rise .8s ease}
+}</style>
 <script src="lieu.js"></script>
 </head>
 <body>
@@ -170,7 +253,7 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
  <p>Pondération des éléments et modes : Soleil, Lune et Ascendant comptent 2 ; Mercure, Vénus, Mars, Jupiter, Saturne comptent 1 ; Uranus, Neptune et Pluton, qui décrivent surtout une génération, comptent 0,5.</p>
  </details>
 </div></footer>
-<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="../astronomy.browser.min.js"></script>
 <script>
 // Moteur de calcul (partagé page + tests)
 function makeCalc(A){

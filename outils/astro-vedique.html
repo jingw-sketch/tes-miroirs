@@ -110,7 +110,111 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
 @keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .si .pl{animation:rise .7s ease both}
 @media(prefers-reduced-motion:reduce){.si .pl{animation:none}}
-</style>
+
+@supports not (color:light-dark(#000,#fff)){
+/* VOICE chaleureux et intime : une lettre d’amie, jamais une prédiction ; le jargon sanskrit et les degrés restent dans les « Pourquoi ? »
+   IDEA un almanach de veille de nuit : la Lune qui traverse ses 27 demeures, des saisons de vie gouvernées chacune par un astre
+   PICTURE la carte carrée de l’Inde du Sud, signes fixes, astres placés, Lune et ascendant marqués ; puis la frise des saisons
+   COLOUR nuit indigo #1c1838 en grand aplat, safran #f2a541, vermillon #d9472b en accent ; papier blanc / nuit #100e20
+   LAYOUT bandeau nuit : titre et formulaire à gauche, carte à droite ; phone : titre, carte, formulaire ; puis repères, lettre, saisons, astres, jour, croisements */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1b1830;--mute:#5d5a72;--night:#1c1838;--night2:#262050;--on:#f5f2ff;--saf:#f2a541;--saf-ink:#9a5a00;--acc:#d9472b;--rule:#e2e0ec;--paper:#f7f5fb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(27px,3.3vw,36px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.paper{background:var(--paper)}
+.muted{color:var(--mute)}.small{font-size:14px}
+.top{background:var(--night);color:var(--on)}
+.top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:'head chart' 'form chart';gap:clamp(16px,3vw,36px) clamp(20px,4vw,56px);align-items:start}
+.head{grid-area:head}.chartcol{grid-area:chart;align-self:center}.formcol{grid-area:form}
+.lede{color:#d6d1f5;margin:10px 0 0;max-width:48ch}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+label{display:block;font-size:14px;font-weight:600;color:#e6e2ff}
+label small{font-weight:400;color:#b3acdf}
+input,select{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;margin-top:4px;border-radius:8px;border:1px solid #5a519c;background:#fff;color:#1b1830;min-height:44px}
+input:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.full{grid-column:1/-1}
+.manual{display:none;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.manual.on{display:grid}
+.btn{font:600 16px Figtree,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--saf);color:#1c1838;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #8a80d0;color:inherit}
+.paper .btn.ghost,.band:not(.top) .btn.ghost{border-color:var(--rule)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.top details{grid-column:1/-1;font-size:14px;color:#d6d1f5}
+.top details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.err{background:#ffe3dc;color:#7a1d0c;border-radius:8px;padding:10px 12px;font-size:14px;display:none;grid-column:1/-1;margin:0}
+.err.on{display:block}
+/* carte de l’Inde du Sud */
+.si{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));aspect-ratio:1/1;width:100%;max-width:540px;margin:0 auto;border:2px solid #b8afe8;background:var(--night2)}
+.cell{position:relative;border:1px solid #4b4390;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cell .sn{font-size:12px;color:#b3acdf;line-height:1.15}
+.cell .pl{display:flex;flex-wrap:wrap;gap:2px 6px;font:600 clamp(13px,2.2vw,17px)/1.2 Figtree,sans-serif;color:#fff}
+.cell .pl .mo{color:var(--saf)}
+.cell .pl i{font-style:normal;font-size:11px;color:#ffb3a3;vertical-align:super}
+.cell.moon{background:rgba(242,165,65,.16)}
+.cell.lag::before{content:'';position:absolute;left:0;top:0;width:34%;height:34%;background:linear-gradient(to bottom right,transparent 48%,#f2a541 49%,#f2a541 53%,transparent 54%)}
+.cell.lag .sn{padding-left:20%}
+.mid{grid-column:2/4;grid-row:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;gap:4px;border:1px solid #4b4390}
+.mid .big{font:600 clamp(20px,3.4vw,30px)/1.1 Literata,serif;color:var(--saf)}
+.mid .s{font-size:13px;color:#d6d1f5}
+.ccap{font-size:14px;color:#d6d1f5;text-align:center;margin:10px auto 0;max-width:52ch}
+/* repères */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px)}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card .k{font-size:14px;color:var(--mute);font-weight:600}
+.card .v{font:600 clamp(24px,3vw,30px)/1.1 Literata,serif;margin:4px 0}
+.card .v small{font:400 15px Figtree,sans-serif;color:var(--mute)}
+.card.moonc{border-color:var(--saf)}
+.why{margin-top:12px;border-top:1px solid var(--rule)}
+.why summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--saf-ink)}
+.why div{font-size:15px;color:var(--mute);max-width:75ch}
+.why b{color:var(--ink)}
+/* lettre */
+.nar{max-width:760px;margin:0 auto}
+.letter{font:500 clamp(18px,2vw,20px)/1.7 Literata,Georgia,serif}
+.letter p{margin-bottom:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,32px);margin:22px 0}
+.box{background:var(--paper);border-radius:12px;padding:16px 18px}
+.box ul{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+.cs{border-left:3px solid var(--saf);padding-left:14px;font-weight:600}
+.qq{font:italic 500 19px/1.5 Literata,serif;color:var(--saf-ink)}
+/* saisons */
+.tl{display:flex;height:58px;border-radius:10px;overflow:hidden;position:relative;margin:18px 0 6px}
+.tl span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#1c1838;border-right:2px solid var(--bg);white-space:nowrap;overflow:hidden}
+.tl .now{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
+.tlx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.season{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:22px}
+.season .tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;color:#1c1838;margin-bottom:8px}
+table{width:100%;border-collapse:collapse}
+th{font-size:14px;text-align:left;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td.nw{white-space:nowrap}
+tr.cur td{background:rgba(242,165,65,.14);font-weight:600}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:baseline}
+/* jour */
+.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.rit{background:var(--night);color:var(--on);border-radius:12px;padding:16px 18px}
+.rit .k{font-size:14px;color:#c9c2f0}
+.rit p{margin:6px 0 0;font-size:17px}
+/* croisements */
+.xgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,24px);margin-top:14px}
+.xc{border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.xc.off{opacity:.8}
+.vd{display:inline-block;font:600 13px Figtree,sans-serif;padding:2px 9px;border-radius:999px;vertical-align:middle;margin-left:6px;background:var(--paper);color:var(--mute)}
+.vd.c{background:#d7f0df;color:#1c5a33}.vd.d{background:#ffe3cf;color:#7a3a07}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:900px){.top .in{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'chart' 'form'}}
+@media(max-width:760px){.three,.two,.season,.today,.xgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.manual{grid-template-columns:minmax(0,1fr)}.cell{padding:4px}.cell .sn{font-size:11px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;background:none!important}}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.si .pl{animation:rise .7s ease both}
+@media(prefers-reduced-motion:reduce){.si .pl{animation:none}}
+}</style>
 <script src="lieu.js"></script>
 </head>
 <body>
@@ -204,7 +308,7 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
   <p>Dashas Vimshottari : 120 ans, années de 365,25 jours. Sans heure de naissance, la Lune est lue à midi ; elle avance d’environ 13° par jour, soit presque un nakshatra entier : la page te signale quand le nakshatra ou la saison en cours peuvent changer selon l’heure.</p>
  </div></details>
 </div></footer>
-<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="../astronomy.browser.min.js"></script>
 <script>
 // Moteur védique (partagé page + tests)
 function makeVedic(A){

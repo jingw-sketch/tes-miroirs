@@ -117,7 +117,122 @@ details.why>div{padding:0 0 14px;font-size:15px}
 .foot{font-size:14px;color:var(--mut)}
 @media(max-width:860px){.hero,.rgrid{grid-template-columns:minmax(0,1fr)}.xr{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr)}.frise{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.two,.three,.form{grid-template-columns:minmax(0,1fr)}.lo{gap:6px}.lo .t{padding:7px;border-radius:10px}}
-</style><script src="lieu.js"></script>
+
+@supports not (color:light-dark(#000,#fff)){
+/* VOICE chaleureux et intime : une lettre d'amie, jamais un verdict ; les chiffres et le jargon restent dans les « Pourquoi ? »
+   IDEA trois étoiles tirées de la date : ce que tu deviens (l'année), ton cœur (le mois), ce qu'on voit de toi (l'étoile énergétique) ; et un cycle de 9 saisons que tu traverses
+   PICTURE le carré magique Lo Shu : 9 cases, ton étoile allumée ; au cycle, trois petits carrés (jour, mois, année) où ton étoile change de case
+   COLOUR une couleur par étoile, tirée de son élément (eau bleu, terre ocre, bois vert, métal gris, feu rouge et violet), toujours étiquetée
+   LAYOUT accueil : texte et formulaire puis carré ; résultat : bandeau nuit, lettre, trois étoiles, cycle, croisements, mentions */
+:root{color-scheme:light;--bg:#ffffff;--ink:#18202a;--mut:#596474;--card:#f6f7f9;--line:#e1e4e9;
+--nt:#4b4fc4;--astro:#3557d6;--bazi:#d1452c;--zod:#a8326a;--num:#1d8a5b;
+--night:#1d2340;--nink:#f3f4fb;
+--k1:#2a64b0;--k2:#7a5a2a;--k3:#137d72;--k4:#2f8a4f;--k5:#a8780c;--k6:#5d6b7c;--k7:#c03b35;--k8:#8a7550;--k9:#7a3fa8;--fam:var(--k5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}.nar{max-width:720px;margin:0 auto}
+.muted{color:var(--mut)}.small{font-size:14px}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;opacity:.9}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--nt);outline-offset:2px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}label small{font-weight:400;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.lead{font:500 clamp(20px,2.3vw,24px)/1.4 Literata,Georgia,serif;margin:16px 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mut);margin-bottom:20px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.form .full{grid-column:1/-1}
+#err{color:#c0392b;margin:0}
+.hint{font-size:14px;color:var(--mut);margin:14px 0 0}
+.lnk{background:none;border:0;color:var(--nt);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:0;min-height:32px;justify-self:start}
+/* carré Lo Shu */
+.lo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lo .t{position:relative;aspect-ratio:1/1;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--c) 13%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 32%,transparent);overflow:hidden}
+.lo .t b{font:600 clamp(28px,4.4vw,46px)/1 Literata,Georgia,serif;color:var(--c)}
+.lo .t span{font:500 clamp(12px,1.4vw,15px)/1.2 Literata,Georgia,serif}
+.lo .t small{font-size:12px;color:var(--mut)}
+.lo .t.me{background:var(--c);border-color:var(--c);box-shadow:0 10px 24px -10px var(--c)}
+.lo .t.me b,.lo .t.me span,.lo .t.me small{color:#fff}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);margin-top:12px}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+/* résultat */
+.res{background:var(--night);color:var(--nink)}
+.res .muted{color:color-mix(in srgb,var(--nink) 72%,transparent)}
+.res .lo .t{background:color-mix(in srgb,var(--nink) 6%,transparent);border-color:color-mix(in srgb,var(--nink) 16%,transparent)}
+.res .lo .t b{color:color-mix(in srgb,var(--nink) 70%,transparent)}.res .lo .t small{color:color-mix(in srgb,var(--nink) 60%,transparent)}
+.res .lo .t.me{background:var(--c)}.res .lo .t.me b{color:#fff}
+.res .lo .t.m2{outline:2px dashed var(--c);outline-offset:-4px}
+.rgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stars{display:flex;gap:clamp(8px,1.4vw,14px);margin:14px 0 10px;flex-wrap:wrap}
+.stars div{display:grid;justify-items:center;gap:4px;text-align:center}
+.stars b{display:grid;place-items:center;width:clamp(66px,10vw,96px);aspect-ratio:3/4;border-radius:14px;background:var(--c);color:#fff;font:600 clamp(42px,6.4vw,66px)/1 Literata,Georgia,serif}
+.stars div:nth-child(n+2) b{background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid var(--c)}
+.stars span{font-size:13px;opacity:.85;max-width:100px;line-height:1.25}
+.nick{font:500 clamp(24px,3vw,32px)/1.2 Literata,Georgia,serif;margin-bottom:6px}
+.img{font:italic 500 18px/1.45 Literata,Georgia,serif;margin-bottom:16px}
+.stag{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.stag span{font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--nink) 35%,transparent)}
+.stag i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.edge{background:color-mix(in srgb,var(--nink) 10%,transparent);border-radius:12px;padding:12px 14px;font-size:15px;margin:10px 0}
+.letter{font:500 clamp(18px,1.9vw,20px)/1.6 Literata,Georgia,serif}
+.letter p{margin-bottom:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:26px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin-bottom:8px}
+.box h3{font-size:19px}
+.box .k{font:700 13px/1.2 Figtree,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.box .n{display:flex;align-items:center;gap:12px;margin:8px 0}
+.box .n b{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--c);color:#fff;font:600 28px/1 Literata,Georgia,serif;flex:none}
+.cs{border-inline-start:4px solid var(--fam);padding:6px 0 6px 18px;margin:0 0 26px;font-size:17px}
+.qq{font:italic 500 clamp(22px,2.6vw,28px)/1.35 Literata,Georgia,serif;text-align:center;margin:34px auto 10px;max-width:620px}
+details.why{border-top:1px solid var(--line);margin-top:8px}
+details.why>summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.why>div{padding:0 0 14px;font-size:15px}
+.res details.why{border-color:color-mix(in srgb,var(--nink) 20%,transparent)}
+.sec{border-top:1px solid var(--line)}
+/* cycle */
+.cyc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.cy{background:var(--card);border-radius:16px;padding:18px 20px;display:grid;gap:10px;align-content:start}
+.cy .k{font:700 13px/1.2 Figtree,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.cy h3{font-size:22px;margin:0}
+.mini{display:grid;grid-template-columns:repeat(3,28px);gap:3px}
+.mini i{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--line);font:600 13px/1 Figtree,sans-serif;font-style:normal;color:var(--mut)}
+.mini i.c{outline:1px solid var(--mut)}
+.mini i.me{background:var(--c);color:#fff}
+.cyh{display:flex;gap:14px;align-items:center}
+.daygrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.daygrid b{font-weight:700}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.frise{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:18px 0 8px}
+.frise div{border-radius:10px;padding:8px 6px;text-align:center;background:var(--card);font-size:13px;line-height:1.25}
+.frise div b{display:block;font:600 17px Literata,Georgia,serif}
+.frise div.now{background:var(--ink);color:var(--bg)}
+.frise div span{color:var(--mut)}.frise div.now span{color:inherit;opacity:.8}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+/* croisements */
+.xsum{font:500 clamp(20px,2.3vw,24px)/1.4 Literata,Georgia,serif;margin:8px 0 18px}
+.xr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.xh h3{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.vd{font:700 13px Figtree,sans-serif;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.vd.c{background:color-mix(in srgb,var(--num) 18%,transparent);color:var(--num)}
+.vd.d{background:color-mix(in srgb,var(--bazi) 16%,transparent);color:var(--bazi)}
+.vd.n,.vd.p{background:var(--card);color:var(--mut)}
+.ch{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--zod) 14%,transparent);color:var(--zod);white-space:nowrap}
+.ch.f{background:color-mix(in srgb,var(--num) 14%,transparent);color:var(--num)}
+.xin{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:10px 0}
+.xin label{width:180px}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hero,.rgrid{grid-template-columns:minmax(0,1fr)}.xr{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr)}.frise{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.two,.three,.form{grid-template-columns:minmax(0,1fr)}.lo{gap:6px}.lo .t{padding:7px;border-radius:10px}}
+}</style><script src="lieu.js"></script>
 </head><body>
 
 <main>
