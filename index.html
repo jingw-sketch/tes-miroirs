@@ -81,6 +81,8 @@ input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border
 .plus{margin-top:30px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:18px;padding:clamp(16px,3vw,24px)}
 .plus h3{margin-bottom:6px}.plus ol{margin:8px 0 0;padding-left:22px}.plus li{margin:10px 0}.plus li p{margin:2px 0 6px;font-size:14.5px;color:var(--mut)}
 .plus .btn{min-height:42px;font-size:15px;padding:0 16px}
+.secret{display:flex;gap:14px;align-items:flex-start;background:light-dark(#e6f4ef,#173a2b);border:2px solid var(--ok);border-radius:16px;padding:16px 18px;margin:0 0 20px}
+.secret .lk{flex:none;width:30px;height:30px;color:var(--ok);margin-top:2px}.secret .sb{font:700 clamp(21px,5.4vw,26px)/1.25 Literata,serif;color:var(--ink);margin:0 0 8px}.secret p{margin:0;font-size:15.5px;color:var(--ink)}
 .einfo{font-size:14.5px;color:var(--mut);background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:14px}
 .einfo p{margin:0 0 6px}.einfo p:last-child{margin:0}
 
@@ -134,6 +136,8 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
   <p>Quatre informations, et je te montre tout de suite ce que disent tes premiers miroirs. Ensuite, tu choisis jusqu’où tu veux aller, à ton rythme.</p></div></div>
  <div class="band"><div class="nar">
  <form class="form" id="ef" novalidate>
+  <div class="secret" id="einfo"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><div><p class="sb">Jing ne voit jamais tes résultats.</p>
+   <p>Tes réponses aux tests et tes données de naissance restent chez toi, sur ton téléphone ou ton ordinateur. Jing voit seulement ton prénom, ton email et les outils que tu utilises.</p></div></div>
   <div class="grid2">
    <label class="f">Prénom<input id="efn" autocomplete="given-name" maxlength="60"></label>
    <label class="f">Nom de naissance<small>il sert à ta numérologie</small><input id="eln" autocomplete="family-name" maxlength="80"></label>
@@ -142,8 +146,6 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
    <label class="f" id="emailL">Email<small>pour garder ton accès</small><input id="email" type="email" autocomplete="email" maxlength="120"></label>
   </div>
   <label class="ck" id="enewsL" style="align-items:flex-start;margin-top:12px"><input type="checkbox" id="enews" style="margin-top:3px;flex:none"> <span>Facultatif : j’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
-  <div class="einfo" id="einfo"><p><b>Jing ne voit jamais tes résultats</b> : tes réponses aux tests et tes données de naissance restent sur ton appareil.</p>
-   <p>Elle verra seulement <b>ton prénom, ton email</b> et <b>les outils que tu utilises</b>.</p></div>
   <p class="err" id="eerr"></p>
   <div class="acts"><button class="btn" id="esave">C’est parti</button></div>
  </form>
