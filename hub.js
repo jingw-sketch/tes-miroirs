@@ -36,6 +36,13 @@ const TOOLS=[
  {id:'bio',n:'Tes biorythmes',sys:'Biorythmes',kind:'sym',page:'biorythmes',ev:'sym',blurb:'Tes trois vagues du jour : corps, cœur, esprit.'},
  {id:'q',n:'Une question, quatre méthodes',sys:'Croisement par question',kind:'cross',page:'profil-croise',ev:'sym',blurb:'Ton lien avec ta mère, lu par quatre méthodes (avec ses données si tu les as).'}];
 const TB=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
+/* le rappel « personne ne voit tes résultats » en pied de chaque outil */
+function privFoot(){try{const d=$('fr').contentDocument;if(!d||!d.body||d.getElementById('privFoot'))return;const f=d.createElement('div');f.id='privFoot';
+ f.style.cssText='display:flex;gap:10px;align-items:center;justify-content:center;padding:18px 16px 28px;font:14.5px/1.4 Figtree,system-ui,sans-serif;color:#5b6b68;background:#f3f6f5;border-top:1px solid #dbe4e1';
+ f.innerHTML='<span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#2f8f62;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px">!</span><span><b style="color:#15211f">Personne ne voit tes résultats, à part toi.</b> Ils restent sur ton appareil.</span>';d.body.appendChild(f)}catch(e){}}
+/* un résultat qui arrive dans l'outil ouvert : petite félicitation (son, vibration, étoiles) */
+addEventListener('storage',()=>{const id=window.__outil;if(!id||!TB[id]||$('ov').hidden||!window.FX)return;
+ let v='null';try{v=JSON.stringify(read()[id]||null)}catch(err){return}if(v!=='null'&&v!==window.__res){window.__res=v;FX.bravo()}});
 
 /* ---------- les questions ---------- */
 const ALL=['soc','ini','sen','sec','aut','coo','aff','cur','dec','org','per','mot'];
@@ -132,7 +139,7 @@ $('pf').addEventListener('submit',e=>{e.preventDefault();const v=readForm();
  const r=resolvePlace(v);if(r.error){$('perr').textContent=r.error;return}
  if(v.bt&&!r.place){$('perr').textContent='Ajoute aussi ton lieu de naissance : l’heure seule ne suffit pas pour les calculs.';$('pl').focus();return}
  if(r.place&&!v.bt&&!v.noT){$('perr').textContent='Indique ton heure de naissance, ou coche « Je ne connais pas mon heure de naissance ».';$('bt').focus();return}
- $('perr').textContent='';const old=P;P=v;SS(PKEY,P);spread(P,old);NAT=null;meChip();
+ $('perr').textContent='';if(window.FX)FX.pas(e.submitter||$('pf').querySelector('[type=submit],.btn'));const old=P;P=v;SS(PKEY,P);spread(P,old);NAT=null;meChip();
  const back=editReturn;editReturn=null;if(back)go(back);else if(cur)go('parcours');else go('accueil')});
 $('pcancel').onclick=()=>{const back=editReturn;editReturn=null;go(back||'accueil')};
 function meChip(){$('me').hidden=!P||!P.bd;if($('qChip'))$('qChip').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
@@ -192,6 +199,7 @@ if($('ef'))$('ef').addEventListener('submit',e=>{e.preventDefault();const E=t=>{
  E('');const g=P?null:guessProfile(),old=P,base=P||(g&&g.p)||{bt:'',pl:'',lat:'',lon:'',tz:'',manual:false};
  P={...base,fn,ln,bd,...(sx?{sx}:{})};SS(PKEY,P);spread(P,old);NAT=null;meChip();
  if(MAIL())try{window.MIROIRS_COMPTE.set(fn,mail,$('enews').checked)}catch(err){}
+ if(window.FX)FX.pas($('esave'));
  const back=editReturn;editReturn=null;location.hash=back&&back!=='entree'?back:'accueil';show()});
 
 /* ---------- ton portrait : la jauge et les miroirs qui s'allument ---------- */
@@ -205,7 +213,7 @@ function celebrate(D){const G=portrait(D),seen=LS(LITKEY)||[];
 function nextToast(D){const x=toastQ.shift(),el=$('toast');if(!x||!el){toastT=null;return}
  if(x.many)el.innerHTML=`<b class="t">${x.many.length} miroirs viennent de s’allumer</b><div class="r">${esc(list(x.many.map(id=>lc(TB[id].n))))}. Lis ce qu’ils disent juste en dessous.</div><small>Ton portrait est complet à ${x.G.pct} %.</small>`;
  else{const t=TB[x.id],r=summary(x.id,D);el.innerHTML=`<b class="t">Nouveau miroir allumé : ${esc(t.n)}</b>${r?`<div class="r">${r}</div>`:''}<small>Ton portrait est maintenant complet à ${x.G.pct} %.</small>`}
- el.classList.add('on');toastT=setTimeout(()=>{el.classList.remove('on');toastT=setTimeout(()=>nextToast(D),400)},toastQ.length?3200:5200)}
+ el.classList.add('on');if(window.FX)FX.bravo();toastT=setTimeout(()=>{el.classList.remove('on');toastT=setTimeout(()=>nextToast(D),400)},toastQ.length?3200:5200)}
 if($('toast'))$('toast').onclick=()=>{$('toast').classList.remove('on')};
 
 window.MIROIRS_MODIF=()=>{editReturn=location.hash.slice(1)||'accueil';if(editReturn==='entree')editReturn='accueil';go('entree')};
@@ -244,7 +252,7 @@ function renderHome(){const D=read();{const G=portrait(D),g=$('hGauge');if(g){g.
  $('hTitle').textContent=P?`${first(P.fn)}, qu’est-ce qui te travaille en ce moment ?`:'Qu’est-ce qui te travaille en ce moment ?';
  $('ints').innerHTML=INT.map(i=>{const ch=(SEL[i.k]||i.reco),dn=ch.filter(id=>isDone(id,D)).length;
   return `<button class="int" data-k="${i.k}">${ICON[i.k](i.c)}<b>${esc(i.n)}</b><span>${esc(i.q)}</span>${P&&dn?`<em class="st">${dn}/${ch.length} prêts</em>`:''}</button>`}).join('');
- $('ints').querySelectorAll('.int').forEach(b=>b.onclick=()=>{cur=b.dataset.k;SS(SELKEY,{...(LS(SELKEY)||{}),last:cur,['vu_'+cur]:1});go(P&&P.bd?'parcours':'profil')});
+ $('ints').querySelectorAll('.int').forEach(b=>b.onclick=()=>{if(window.FX)FX.pas(b);cur=b.dataset.k;SS(SELKEY,{...(LS(SELKEY)||{}),last:cur,['vu_'+cur]:1});go(P&&P.bd?'parcours':'profil')});
  const nT=TOOLS.filter(t=>t.kind==='test'&&isDone(t.id,D)).length;
  $('homeFoot').textContent=`Seize outils réunis : six tests de personnalité et dix miroirs symboliques. ${nT?`Tu as déjà passé ${nT} test${nT>1?'s':''} sur 6 ; ils servent pour toutes tes questions.`:'Un test passé une fois sert pour toutes tes questions.'}`}
 
@@ -290,7 +298,7 @@ $('toRep').onclick=()=>go('rapport');
 
 /* ---------- l'outil en plein écran ---------- */
 let lastFocus=null;
-function openTool(id){const t=TB[id];if($('toast'))$('toast').classList.remove('on');if(cur&&IB[cur])SUIVI('ouvert',{q:IB[cur].n,outil:t.n});lastFocus=document.activeElement;$('ovT').textContent=`${t.n} · ${t.sys}`;$('fr').src=`outils/${t.page}.html`;$('ov').hidden=false;document.body.style.overflow='hidden';$('ovBack').focus()}
+function openTool(id){const t=TB[id];$('fr').onload=privFoot;window.__outil=id;try{window.__res=JSON.stringify(read()[id]||null)}catch(err){window.__res='null'}if($('toast'))$('toast').classList.remove('on');if(cur&&IB[cur])SUIVI('ouvert',{q:IB[cur].n,outil:t.n});lastFocus=document.activeElement;$('ovT').textContent=`${t.n} · ${t.sys}`;$('fr').src=`outils/${t.page}.html`;$('ov').hidden=false;document.body.style.overflow='hidden';$('ovBack').focus()}
 function closeTool(){$('ov').hidden=true;document.body.style.overflow='';
  /* si l'outil a recalculé avec les mêmes données, on garde son résultat comme à jour */
  const R=LS(RUNKEY)||{};TOOLS.filter(t=>t.auto).forEach(t=>{const x=LS(t.key);if(x&&x.res&&x.bd===P.bd&&(x.bt||'')===(P.bt||''))R[t.id]=sigOf(P)});SS(RUNKEY,R);
@@ -535,3 +543,4 @@ if($('exportBtn'))$('exportBtn').onclick=async()=>{const out={exporte_le:new Dat
  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}
  $('exportMsg').textContent=ok?'Copié. Colle-le dans la conversation avec Claude.':'Le texte est sélectionné ci-dessous : copie-le (Ctrl+C) et colle-le dans la conversation.'};
 }
+

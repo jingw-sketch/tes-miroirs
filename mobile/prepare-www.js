@@ -11,7 +11,10 @@ function clair(css){let o='',i=0;for(;;){const j=css.indexOf('light-dark(',i);if
  o+=css.slice(i,j);let k=j+11,d=0,c=-1;for(;k<css.length;k++){const ch=css[k];if(ch==='(')d++;else if(ch===')'){if(d===0)break;d--}else if(ch===','&&d===0&&c<0)c=k}
  o+=css.slice(j+11,c).trim();i=k+1}return o.replace(/color-scheme:\s*light dark/g,'color-scheme:light')}
 let n=0;(function walk(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);if(fs.statSync(p).isDirectory()){walk(p);continue}
- if(!f.endsWith('.html'))continue;let s=fs.readFileSync(p,'utf8');if(!s.includes('light-dark('))continue;
+ if(!f.endsWith('.html'))continue;let s=fs.readFileSync(p,'utf8');
+ /* astronomy-engine servi depuis l'app (marche sans réseau) au lieu du CDN */
+ if(path.dirname(p)!==dst)s=s.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/astronomy-engine@[\d.]+\/astronomy\.browser\.min\.js/g,'../astronomy.browser.min.js');
+ if(!s.includes('light-dark(')){fs.writeFileSync(p,s);continue}
  s=s.replace(/<style([^>]*)>([\s\S]*?)<\/style>/g,(m,a,css)=>css.includes('light-dark(')?`<style${a}>${css}\n@supports not (color:light-dark(#000,#fff)){${clair(css).replace(/@import[^;]*;/g,'')}}</style>`:m);
  fs.writeFileSync(p,s);n++}})(dst);
 console.log('www prêt, couleurs de secours ajoutées dans',n,'pages');
