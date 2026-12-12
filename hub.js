@@ -26,7 +26,7 @@ const TOOLS=[
  {id:'lang',n:'Tes langages de l’amour',sys:'5 langages de l’amour',kind:'test',page:'langages-amour',ev:'faib',min:7,blurb:'Comment tu donnes et reçois de l’amour.'},
  {id:'astro',n:'Ton thème astral',sys:'Astrologie occidentale',kind:'sym',page:'astro-occidental',ev:'sym',blurb:'Soleil, Lune, ascendant et planètes à ta naissance.'},
  {id:'wx',n:'Ton conseil du jour',sys:'Wu Xing et BaZi',kind:'sym',page:'conseil-du-jour',ev:'sym',blurb:'Tes quatre piliers chinois et l’énergie de chaque jour.'},
- {id:'zod',n:'Ton signe chinois',sys:'Zodiaque chinois',kind:'sym',page:'profil-croise-general',ev:'sym',blurb:'Ton animal et son élément, et ce que dit l’année en cours.'},
+ {id:'zod',n:'Ton signe chinois',sys:'Zodiaque chinois',kind:'sym',page:'zodiaque-chinois',ev:'sym',blurb:'Ton animal et son élément, et ce que dit l’année en cours.'},
  {id:'num',n:'Ta numérologie',sys:'Numérologie',kind:'sym',page:'numerologie',ev:'sym',blurb:'Ton chemin de vie, ton nom, tes cycles.'},
  {id:'hd',n:'Ton Human Design',sys:'Human Design',kind:'sym',page:'human-design',ev:'sym',auto:'f',key:'human-design-v1',blurb:'Ton type, ta stratégie et ta façon de décider.'},
  {id:'ved',n:'Ton ciel védique',sys:'Astrologie védique',kind:'sym',page:'astro-vedique',ev:'sym',auto:'f',key:'astro-vedique-v1',blurb:'Ta Lune, ton nakshatra et la période que tu traverses.'},
