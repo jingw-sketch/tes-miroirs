@@ -11,4 +11,5 @@ PID=$(adb shell pidof fr.tesmiroirs.app | tr -d '\r'); echo "pid=$PID"
 adb forward tcp:9222 localabstract:webview_devtools_remote_$PID
 node mobile/verifier-webview.js > preuves/parcours.txt 2>&1; cat preuves/parcours.txt
 adb exec-out screencap -p > preuves/3-fin.png
+adb shell input keyevent KEYCODE_BACK; sleep 3; adb exec-out screencap -p > preuves/4-retour.png
 adb logcat -d | grep -iE "Capacitor|chromium|AndroidRuntime" | tail -200 > preuves/journal.txt
