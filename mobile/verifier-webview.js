@@ -28,5 +28,7 @@
  out('après retour 2',await ev(`return 'page #'+location.hash.slice(1)`));
  out('envois au tableau',await ev(`return JSON.stringify(performance.getEntriesByType('resource').filter(e=>/script\\.google/.test(e.name)).map(e=>e.initiatorType+' '+Math.round(e.duration)+'ms'))`));
  out('suivi local',await ev(`return localStorage.getItem('suivi-v1')`));
- ws.close();
+ execSync('adb shell input keyevent 4');await sl(2000);
+ out('après retour 3 (doit quitter)',execSync('adb shell dumpsys activity activities | grep -m1 topResumedActivity || true').toString().trim());
+ try{ws.close()}catch(e){}
 })().catch(e=>{console.log('ERREUR',e.message);process.exit(0)});
