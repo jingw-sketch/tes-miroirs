@@ -61,6 +61,7 @@ input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border
 .t-faib{background:light-dark(#f6ecdf,#3a2a17);color:light-dark(#8a5a1c,#efc58f)}.t-sym{background:light-dark(#ece9f7,#251f3d);color:var(--sym)}
 .state{font-size:13px;font-weight:600;white-space:nowrap}.s-ok{color:var(--ok)}.s-todo{color:var(--warn)}.s-run{color:var(--mut)}
 .s-lock{color:var(--sym)}
+.step{font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;opacity:.85}
 .inst{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .inst img.ic{width:56px;height:56px;border-radius:14px;grid-row:span 2}.inst img.qr{width:150px;height:150px;grid-row:span 3;border-radius:10px}
 .inst b{font:600 18px Literata,serif}.inst p{margin:0;font-size:14.5px;color:var(--mut)}.inst .acts{grid-column:2;margin-top:6px}
@@ -122,12 +123,13 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 <header class="top">
  <button class="brand" id="home" aria-label="Accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="11" fill="#7fd1c8" opacity=".85"/><circle cx="25" cy="20" r="11" fill="#e9603f" opacity=".8"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg>Tes miroirs</button>
  <span class="sp"></span>
+ <button class="chip" id="qChip" hidden>Mes questions</button>
  <button class="chip" id="me" hidden></button>
 </header>
 
 <main>
 <section id="vEntree" hidden>
- <div class="hero" style="padding-bottom:clamp(22px,4vw,40px)"><div class="wrap"><h1>Bienvenue dans Tes miroirs</h1>
+ <div class="hero" style="padding-bottom:clamp(22px,4vw,40px)"><div class="wrap"><p class="step">Étape 1 sur 3 · Toi</p><h1>Bienvenue dans Tes miroirs</h1>
   <p>Quatre informations, et je te montre tout de suite ce que disent tes premiers miroirs. Ensuite, tu choisis jusqu’où tu veux aller, à ton rythme.</p></div></div>
  <div class="band"><div class="nar">
  <form class="form" id="ef" novalidate>
@@ -146,10 +148,10 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 </div></div></section>
 
 <section id="vHome">
- <div class="hero"><div class="wrap"><h1 id="hTitle">Qu’est-ce que tu as envie de comprendre ?</h1>
-  <div class="gauge" id="hGauge" hidden></div>
-  <p id="hSub">Choisis ta question. Je te propose les outils qui l’éclairent le mieux ; tu les passes un par un, à ton rythme, puis je croise tout ce qu’ils disent dans une lettre rien que pour toi.</p></div></div>
+ <div class="hero"><div class="wrap"><p class="step" id="hStep">Étape 2 sur 3 · Ta question</p><h1 id="hTitle">Qu’est-ce qui te travaille en ce moment ?</h1>
+  <p id="hSub">Choisis la question qui te parle le plus. J’allume les miroirs qui l’éclairent, puis je croise tout ce qu’ils disent dans une lettre rien que pour toi.</p></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><div class="ints" id="ints"></div>
+  <div class="gauge" id="hGauge" hidden style="margin-top:22px"></div>
   <div class="inst" id="inst" hidden></div>
   <p class="small muted" style="margin-top:20px" id="homeFoot"></p></div></div>
 </section>
@@ -181,7 +183,8 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 </div></div></section>
 
 <section id="vPath" hidden><div class="band"><div class="nar">
- <button class="linkb" id="back1">← Changer de question</button>
+ <p class="step" style="color:var(--mut)">Étape 3 sur 3 · Tes miroirs</p>
+ <button class="btn sec" id="back1" style="min-height:42px;font-size:15px">← Choisir une autre question</button>
  <div class="phead"><span id="pIcon"></span><div><h2 id="pathT"></h2><p class="muted" id="pathQ" style="margin:0"></p></div></div>
  <div class="gauge" id="pGauge"></div>
  <p id="pathIntro" style="margin-top:14px"></p>

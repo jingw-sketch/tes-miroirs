@@ -135,7 +135,7 @@ $('pf').addEventListener('submit',e=>{e.preventDefault();const v=readForm();
  $('perr').textContent='';const old=P;P=v;SS(PKEY,P);spread(P,old);NAT=null;meChip();
  const back=editReturn;editReturn=null;if(back)go(back);else if(cur)go('parcours');else go('accueil')});
 $('pcancel').onclick=()=>{const back=editReturn;editReturn=null;go(back||'accueil')};
-function meChip(){$('me').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
+function meChip(){$('me').hidden=!P||!P.bd;if($('qChip'))$('qChip').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
 $('me').onclick=()=>{editReturn=location.hash.slice(1)||'accueil';go('profil')};
 
 /* ---------- calcul natal partagé (moteur du profil croisé) ---------- */
@@ -237,10 +237,10 @@ function show(){let v=location.hash.slice(1)||'accueil';if(!VIEWS[v]||!$(VIEWS[v
  if(v==='entree')openEntry();if(v==='accueil')renderHome();if(v==='profil')openProfile();if(v==='parcours')renderPath();if(v==='rapport')renderReport();
  window.scrollTo({top:0,behavior:'auto'})}
 addEventListener('hashchange',show);
-$('home').onclick=()=>go('accueil');$('back1').onclick=()=>go('accueil');
+$('home').onclick=()=>go('accueil');if($('qChip'))$('qChip').onclick=()=>go('accueil');$('back1').onclick=()=>go('accueil');
 
-function renderHome(){const D=read();{const G=celebrate(D),g=$('hGauge');if(g){g.hidden=!P||!G.on.length;g.innerHTML=gaugeHtml(G)}}
- $('hTitle').textContent=P?`${first(P.fn)}, qu’est-ce que tu as envie de comprendre ?`:'Qu’est-ce que tu as envie de comprendre ?';
+function renderHome(){const D=read();{const G=portrait(D),g=$('hGauge');if(g){g.hidden=!P||!G.on.length;g.innerHTML=gaugeHtml(G)}}
+ $('hTitle').textContent=P?`${first(P.fn)}, qu’est-ce qui te travaille en ce moment ?`:'Qu’est-ce qui te travaille en ce moment ?';
  $('ints').innerHTML=INT.map(i=>{const ch=(SEL[i.k]||i.reco),dn=ch.filter(id=>isDone(id,D)).length;
   return `<button class="int" data-k="${i.k}">${ICON[i.k](i.c)}<b>${esc(i.n)}</b><span>${esc(i.q)}</span>${P&&dn?`<em class="st">${dn}/${ch.length} prêts</em>`:''}</button>`}).join('');
  $('ints').querySelectorAll('.int').forEach(b=>b.onclick=()=>{cur=b.dataset.k;SS(SELKEY,{...(LS(SELKEY)||{}),last:cur,['vu_'+cur]:1});go(P&&P.bd?'parcours':'profil')});
