@@ -16,8 +16,9 @@ const ICO=['✦','☾','✧','❋','◈','✺','❂','✶'];
 const COUL=['#e9603f','#7fd1c8','#f2c14e','#6b5aa6','#2f8f62','#d6719a'];
 
 const css=`
-.dc-barre{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 0 14px;
+.dc-barre{position:relative;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 0 14px;
  background:rgba(15,76,74,.96);color:#eef6f4;font:600 14.5px/1.2 Figtree,system-ui,sans-serif;border-radius:0 0 16px 16px;box-shadow:0 6px 18px -10px #0007}
+.dc-barre.dc-colle{position:sticky;top:0;z-index:30}
 .dc-barre .dc-et{display:flex;gap:3px;flex-wrap:wrap;flex:1;font-size:17px;letter-spacing:1px}
 .dc-barre .dc-et i{font-style:normal;color:#ffffff40;transition:color .3s,transform .3s}
 .dc-barre .dc-et i.on{color:#f2c14e;text-shadow:0 0 8px #f2c14e88}
@@ -78,7 +79,7 @@ function suite(blocs,opts){opts=opts||{};blocs=[...blocs].filter(Boolean);if(blo
  const N=blocs.length;let n=Math.max(1,Math.min(N,vu(opts.cle)||1)),carte=null;
  const bar=d.createElement('div');bar.className='dc-barre';bar.setAttribute('role','status');
  (opts.barre||blocs[0]).before(bar);
- const majBar=pop=>{bar.innerHTML=`<span class="dc-et" aria-hidden="true">${blocs.map((_,i)=>`<i class="${i<n?'on':''}${pop&&i===n-1?' pop':''}">✦</i>`).join('')}</span><span class="dc-n">${n<N?`${n} / ${N} découvertes`:'Tout découvert ✓'}</span>${n<N?'<button type="button">Tout afficher</button>':''}`;
+ const majBar=pop=>{bar.classList.toggle('dc-colle',opts.colle!==false&&n<N);bar.innerHTML=`<span class="dc-et" aria-hidden="true">${blocs.map((_,i)=>`<i class="${i<n?'on':''}${pop&&i===n-1?' pop':''}">✦</i>`).join('')}</span><span class="dc-n">${n<N?`${n} / ${N} découvertes`:'Tout découvert ✓'}</span>${n<N?'<button type="button">Tout afficher</button>':''}`;
   const t=bar.querySelector('button');if(t)t.onclick=()=>{while(n<N)ouvrir(true);majBar(false);fin(false)}};
  function poseCarte(){if(carte)carte.remove();carte=null;if(n>=N)return;const b=blocs[n],i=n;
   carte=d.createElement('button');carte.type='button';carte.className='dc-carte';
