@@ -1350,4 +1350,8 @@ $('cclear').onclick=()=>{try{localStorage.removeItem('big-five-naissance-v1')}ca
 
 if(nDone()===NQ)showRes();else intro();
 }
-</script></body></html>
+</script><script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'#vRes',cle:'big5'});
+</script>
+</body></html>

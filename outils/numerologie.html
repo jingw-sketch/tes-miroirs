@@ -384,4 +384,8 @@ $("f").addEventListener("submit",e=>{e.preventDefault();
 $("clear").onclick=()=>{try{localStorage.removeItem("numero-v1")}catch(e){}data={...EXAMPLE};isEx=true;off=0;fill(data);$("err").textContent="";render()};
 }
 </script>
+<script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'main',cle:'num',blocs:z=>[...z.children].filter(s=>!s.querySelector('#fd')&&!s.classList.contains('method'))});
+</script>
 </body></html>

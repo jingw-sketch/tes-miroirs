@@ -390,14 +390,14 @@ details.why ul{margin:4px 0 8px;padding-left:20px;color:var(--mut)}
 </div></header>
 <section class="band rep" id="rep"><div class="in lgrid">
  <article class="letter">
-  <div class="lbl" id="who"></div>
+  <div class="lpart"><div class="lbl" id="who"></div>
   <h2 id="qtitle" class="qt"></h2>
-  <div id="intro"></div>
-  <h3>Ce qui revient le plus</h3><div id="convs"></div>
-  <h3>Ce que chaque tradition raconte</h3><div id="meths"></div>
-  <h3>Là où c’est plus nuancé</h3><div id="tens"></div>
-  <h3>Pour les jours qui viennent</h3><div id="pistes"></div>
-  <div class="jq" id="jq"></div>
+  <div id="intro"></div></div>
+  <div class="lpart"><h3>Ce qui revient le plus</h3><div id="convs"></div></div>
+  <div class="lpart"><h3>Ce que chaque tradition raconte</h3><div id="meths"></div></div>
+  <div class="lpart"><h3>Là où c’est plus nuancé</h3><div id="tens"></div></div>
+  <div class="lpart"><h3>Pour les jours qui viennent</h3><div id="pistes"></div>
+  <div class="jq" id="jq"></div></div>
   <details class="why" id="howd"><summary>Comment j’arrive à ces mots</summary><div class="map" style="margin-top:10px"><div class="legend" id="legend"></div><div id="traits"></div><p class="mapnote" id="mapnote"></p></div><div id="honest" class="small muted" style="margin-top:12px"></div></details>
  </article>
  <aside class="pair" id="pair"></aside>
@@ -1153,4 +1153,8 @@ $('reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}data={...EXAM
 $('prev').onclick=()=>{off--;renderDay()};$('next').onclick=()=>{off++;renderDay()};$('today').onclick=()=>{off=0;renderDay()};
 
 }
-</script></body></html>
+</script><script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'#rep .letter',cle:'pcroise',blocs:z=>[...z.querySelectorAll(':scope > .lpart')]});
+</script>
+</body></html>

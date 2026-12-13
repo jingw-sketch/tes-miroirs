@@ -404,4 +404,8 @@ if(window.Lieu)window.LIEU_PL=Lieu.attach({input:'pl',lat:'lat',lon:'lon',tz:'tz
 $('fd').open=!birth;render();
 }
 
-</script></body></html>
+</script><script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'main',cle:'conseil'});
+</script>
+</body></html>

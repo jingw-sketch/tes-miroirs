@@ -733,4 +733,8 @@ if(window.Lieu)window.LIEU_PL=Lieu.attach({input:'pl',lat:'lat',lon:'lon',tz:'tz
 $('redo').onclick=intro;$('seeRes').onclick=()=>{if(R){showRes()}};
 {if(S.bd){const r=(()=>{try{return compute(S)}catch(e){return {error:1}}})();if(!r.error){R=r;R.now={hy:KI.house(R.p,nowInfo(0).yc)}}}
  if(R&&LS(KEY)&&LS(KEY).res)showRes();else intro()}
-</script></body></html>
+</script><script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'#vRes',cle:'ki'});
+</script>
+</body></html>
