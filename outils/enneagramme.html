@@ -1363,4 +1363,8 @@ $('cclear').onclick=()=>{try{localStorage.removeItem('enneagramme-naissance-v1')
 
 if(nDone()===NQ)showRes();else intro();
 }
-</script></body></html>
+</script><script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'#vRes',cle:'enn'});
+</script>
+</body></html>

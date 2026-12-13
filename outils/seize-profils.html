@@ -1124,4 +1124,8 @@ $('cclear').onclick=()=>{try{localStorage.removeItem(BKEY)}catch(e){}birth=null;
 
 if(nDone()===Q.length){mosaic(code());showRes()}else intro();
 }
-</script></body></html>
+</script><script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'#vRes',cle:'p16'});
+</script>
+</body></html>

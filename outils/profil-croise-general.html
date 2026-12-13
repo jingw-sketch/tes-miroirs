@@ -1074,4 +1074,8 @@ $('prev').onclick=()=>{off--;renderDay()};$('next').onclick=()=>{off++;renderDay
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowLeft'){off--;renderDay()}if(e.key==='ArrowRight'){off++;renderDay()}});
 
 }
-</script></body></html>
+</script><script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'body',cle:'pcg',blocs:z=>[...z.querySelectorAll(':scope > section')]});
+</script>
+</body></html>

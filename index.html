@@ -79,6 +79,12 @@ input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border
 .ovf .fq{font:600 13px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:4px 0 8px}
 .ovf .lead{font:500 18px/1.5 Literata,serif;margin:0 0 14px}
 .fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}.fcard h3{font:600 18px Literata,serif;margin:0 0 6px}.fcard p{margin:0 0 8px;font-size:16px;line-height:1.55}.fcard p:last-child{margin:0}.fcard ul{margin:0;padding-left:20px;line-height:1.6}
+.fin .dc-carte,.fin .dc-fin{width:100%}
+.about{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:18px}.about h2{font-size:24px}
+.about ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}.about li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.about li>span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--deep);color:#f2c14e;font:700 18px Literata,serif}
+.about li b{display:block;font-size:16.5px}.about li small{display:block;color:var(--mut);font-size:14.5px;line-height:1.45}
+.alltools{margin-top:34px}.alltools>summary{cursor:pointer;list-style:none;display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.alltools>summary::-webkit-details-marker{display:none}.alltools>summary h2{margin:0;font-size:22px}.alltools>summary h2::after{content:" ›";color:var(--acc)}.alltools[open]>summary h2::after{content:" ⌄"}.alltools[open]>summary{margin-bottom:12px}.fin .dc-barre{margin:-18px calc(-1*max(4vw,16px)) 14px;border-radius:0 0 16px 16px}
 .fcard ul.dy{list-style:none;padding:0}.fcard ul.dy li{padding:6px 8px;border-radius:10px}.fcard ul.dy li.now{background:light-dark(#fff4e0,#3a2a17)}
 .tg{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:1px 8px;margin-left:6px}.tg.rich{background:light-dark(#fbe9c6,#4a3613);color:light-dark(#7a5208,#f3c978)}.tg.ap{background:light-dark(#e1f2ea,#173a2b);color:light-dark(#1e6b47,#8fe0b6)}
 .ovbar #ovMode{margin-left:auto}
@@ -286,6 +292,16 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
  <div class="hero" style="padding-bottom:clamp(22px,4vw,40px)"><div class="wrap"><p class="step">Étape 1 sur 3 · Toi</p><h1>Bienvenue dans Tes miroirs</h1>
   <p>Quatre informations, et je te montre tout de suite ce que disent tes premiers miroirs. Ensuite, tu choisis jusqu’où tu veux aller, à ton rythme.</p></div></div>
  <div class="band"><div class="nar">
+ <section class="about" aria-labelledby="aboutT">
+  <h2 id="aboutT">À quoi sert Tes miroirs ?</h2>
+  <p>À mieux te connaître, et à y voir plus clair sur ce qui te travaille. L’app réunit <b>16 outils</b> : 6 tests de personnalité issus de la psychologie, et 10 miroirs symboliques (astrologie, BaZi chinois, numérologie, Human Design…).</p>
+  <ol>
+   <li><span aria-hidden="true">1</span><div><b>Tu choisis ta question</b><small>Ton couple, ton travail, ta famille, ton argent, ta journée…</small></div></li>
+   <li><span aria-hidden="true">2</span><div><b>Tes miroirs te répondent</b><small>Carte après carte, à ton rythme : chacun éclaire ta question à sa façon.</small></div></li>
+   <li><span aria-hidden="true">3</span><div><b>Une lettre croise tout</b><small>Ce qui revient d’un outil à l’autre, ce qui se contredit, et des pistes concrètes pour toi.</small></div></li>
+  </ol>
+  <p class="small muted" style="margin:10px 0 0">C’est un outil pour réfléchir sur soi, pas une prédiction ni un diagnostic. C’est gratuit, et ça prend deux minutes pour commencer.</p>
+ </section>
  <form class="form" id="ef" novalidate>
   <div class="secret" id="einfo"><span class="lk" aria-hidden="true">!</span><div><p class="sb">Personne ne voit tes résultats, à part toi.</p>
    <p>Tes réponses aux tests et tes données de naissance restent sur ton téléphone (ou ton ordinateur). Elles ne sont envoyées nulle part.</p>
@@ -369,6 +385,7 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 <script src="config.js"></script>
 <script src="suivi.js"></script>
 <script src="fx.js"></script>
+<script src="decouvre.js"></script>
 <script src="hub.js"></script>
 <script>/* app installable : service worker + carte « Installe Tes miroirs » sur l'accueil */
 (()=>{const $=id=>document.getElementById(id);

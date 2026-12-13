@@ -728,4 +728,8 @@ $('clear').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S={opt:{meth:
   if(f.from){$('from').hidden=false;$('from').textContent=`Date reprise de ${f.from}. Change-la si besoin.`}
   render(false)}else{$('nm').value=findName()}})();
 </script>
+<script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'#res',cle:'tarot',formulaire:'#f'});
+</script>
 </body></html>

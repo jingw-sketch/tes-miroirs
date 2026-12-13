@@ -1,0 +1,6 @@
+{
+  "appId": "fr.tesmiroirs.app",
+  "appName": "Tes miroirs",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0f4c4a" }
+}

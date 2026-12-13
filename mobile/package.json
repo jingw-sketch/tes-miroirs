@@ -1,0 +1,20 @@
+{
+  "name": "tes-miroirs-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tes miroirs emballé en application Android (Capacitor).",
+  "scripts": {
+    "www": "node prepare-www.js",
+    "icons": "capacitor-assets generate --android --iconBackgroundColor '#0f4c4a' --iconBackgroundColorDark '#0f4c4a' --splashBackgroundColor '#0f4c4a' --splashBackgroundColorDark '#0f4c4a'"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/haptics": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.2.0"
+  }
+}

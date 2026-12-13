@@ -113,4 +113,8 @@ if(P&&P.bd){try{
 }catch(er){$('body').innerHTML='<p class="empty">Je n’arrive pas à lire ta date de naissance. Vérifie-la dans « Mes données ».</p>'}}
 }
 </script>
+<script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'#body',cle:'zod'});
+</script>
 </body></html>

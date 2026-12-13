@@ -626,4 +626,8 @@ function run(v,scroll){const r=compute(v);if(r.error){$('err').textContent=r.err
 $('f').addEventListener('submit',e=>{e.preventDefault();const v=readF();run(v,true)});
 run({...readF(),sample:!!st.sample},false);
 }
-</script></body></html>
+</script><script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+if(window.Decouvre)Decouvre.auto({zone:'main',cle:'hd',formulaire:'#f',blocs:z=>[...z.children].slice(1)});
+</script>
+</body></html>
