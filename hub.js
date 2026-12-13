@@ -418,7 +418,7 @@ function showFocus(id){const I=cur&&IB[cur],f=I&&FOCUS[I.k]&&!(NOFOCUS[I.k]||[])
  if(f){try{h=f(id,read())}catch(e){h=null}}
  if(!h){box.hidden=true;$('fr').hidden=false;return false}
  box.innerHTML=`<div class="fin"><p class="fq">Ta question : ${esc(I.n)}</p>${h}<button class="btn sec" id="fAll" type="button">Voir l’analyse complète de l’outil ↓</button></div>`;
- box.hidden=false;$('fr').hidden=true;box.scrollTop=0;$('fAll').onclick=()=>{box.hidden=true;$('fr').hidden=false;$('ovMode').hidden=false};return true}
+ box.hidden=false;$('fr').hidden=true;box.scrollTop=0;if(window.Decouvre)Decouvre.suite(box.querySelectorAll('.fcard'),{cle:'f:'+I.k+':'+id,barre:box.querySelector('.fq'),fin:'<b>Tu as tout découvert ✨</b>L’analyse complète de l’outil t’attend juste en dessous.'});$('fAll').onclick=()=>{box.hidden=true;$('fr').hidden=false;$('ovMode').hidden=false};return true}
 function closeTool(){$('ov').hidden=true;document.body.style.overflow='';
  /* si l'outil a recalculé avec les mêmes données, on garde son résultat comme à jour */
  const R=LS(RUNKEY)||{};TOOLS.filter(t=>t.auto).forEach(t=>{const x=LS(t.key);if(x&&x.res&&x.bd===P.bd&&(x.bt||'')===(P.bt||''))R[t.id]=sigOf(P)});SS(RUNKEY,R);

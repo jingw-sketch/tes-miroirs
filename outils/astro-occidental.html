@@ -571,4 +571,18 @@ $('f').addEventListener('submit',e=>{e.preventDefault();run(true)});
 run(false);
 }
 </script>
+<script src="../decouvre.js"></script>
+<script>/* lecture carte après carte (decouvre.js) */
+(function(){if(!window.Decouvre)return;const $=id=>document.getElementById(id);
+ let st=null;try{st=JSON.parse(localStorage.getItem('theme-occidental-v1'))}catch(e){}
+ /* tes données sont déjà là : le formulaire se range derrière un bouton */
+ if(st&&!st.sample){const fc=document.querySelector('.formcol');if(fc){fc.hidden=true;const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='Modifier mes données de naissance';b.style.marginTop='8px';fc.before(b);b.onclick=()=>{fc.hidden=false;b.remove()}}}
+ const S=[...document.querySelectorAll('body > section.band:not(.top)')];
+ Decouvre.suite(S,{cle:'astro',barre:document.querySelector('section.top'),
+  textes:[,'Chaque planète est une facette de toi. Tu vas les retourner une à une.','Feu, terre, air, eau : de quoi est faite ton énergie ?','Ce que tout ton thème raconte, en quelques lignes.','Ce que le ciel d’aujourd’hui vient toucher dans ton thème.'],
+  fin:'<b>Tu as lu tout ton thème ✨</b>Reviens demain : le ciel du jour aura changé.'});
+ const pc=()=>Decouvre.cartes($('ptab').querySelectorAll('tr'),{cle:'astro-pl',mot:'planètes'});
+ pc();new MutationObserver(()=>{document.querySelectorAll('.dc-compte').forEach(x=>x.remove());pc()}).observe($('ptab'),{childList:true});
+})();
+</script>
 </body></html>
