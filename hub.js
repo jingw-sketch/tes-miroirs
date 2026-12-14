@@ -146,7 +146,7 @@ $('pf').addEventListener('submit',e=>{e.preventDefault();const v=readForm();
  $('perr').textContent='';if(window.FX)FX.pas(e.submitter||$('pf').querySelector('[type=submit],.btn'));const old=P;P=v;SS(PKEY,P);spread(P,old);NAT=null;meChip();
  const back=editReturn;editReturn=null;if(back)go(back);else if(cur)go('parcours');else go('accueil')});
 $('pcancel').onclick=()=>{const back=editReturn;editReturn=null;go(back||'accueil')};
-function meChip(){$('me').hidden=!P||!P.bd;if($('qChip'))$('qChip').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
+function meChip(){$('me').hidden=!P||!P.bd;if($('qChip'))$('qChip').hidden=!P||!P.bd;if($('agChip'))$('agChip').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
 $('me').onclick=()=>{editReturn=location.hash.slice(1)||'accueil';go('profil')};
 
 /* ---------- calcul natal partagé (moteur du profil croisé) ---------- */
@@ -247,12 +247,12 @@ function show(){let v=location.hash.slice(1)||'accueil';if(!VIEWS[v]||!$(VIEWS[v
  if((v==='parcours'||v==='rapport')&&!cur){cur=(LS(SELKEY)||{}).last||null;if(!cur)v='accueil'}
  if((v==='parcours'||v==='rapport')&&!P)v='profil';
  for(const k in VIEWS)if($(VIEWS[k]))$(VIEWS[k]).hidden=VIEWS[k]!==VIEWS[v];
- if(v==='entree')openEntry();if(v==='accueil')renderHome();if(v==='profil')openProfile();if(v==='parcours')renderPath();if(v==='rapport')renderReport();
+ if(v==='entree')openEntry();if(v==='accueil')renderHome();if(v==='profil')openProfile();if(v==='parcours')renderPath();if(v==='rapport')renderReport();if(v==='agenda')renderAgenda();
  window.scrollTo({top:0,behavior:'auto'})}
 addEventListener('hashchange',show);
 $('home').onclick=()=>go('accueil');if($('qChip'))$('qChip').onclick=()=>go('accueil');$('back1').onclick=()=>go('accueil');
 
-function renderHome(){const D=read();{const G=portrait(D),g=$('hGauge');if(g){g.hidden=!P||!G.on.length;g.innerHTML=gaugeHtml(G)}}
+function renderHome(){const D=read();agHome();{const G=portrait(D),g=$('hGauge');if(g){g.hidden=!P||!G.on.length;g.innerHTML=gaugeHtml(G)}}
  $('hTitle').textContent=P?`${first(P.fn)}, qu’est-ce qui te travaille en ce moment ?`:'Qu’est-ce qui te travaille en ce moment ?';
  $('ints').innerHTML=INT.map(i=>{const ch=(SEL[i.k]||i.reco),dn=ch.filter(id=>isDone(id,D)).length;
   return `<button class="int" data-k="${i.k}">${ICON[i.k](i.c)}<b>${esc(i.n)}</b><span>${esc(i.q)}</span>${P&&dn?`<em class="st">${dn}/${ch.length} prêts</em>`:''}</button>`}).join('');
@@ -530,9 +530,9 @@ function reading(id,I,D){const N=natal(),k=I.k;
 
 /* ---------- petits calculs du jour (mêmes formules que les outils) ---------- */
 const jdn=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5)+2440588,mod=(a,n)=>((a%n)+n)%n;
-function mayaToday(){const t=new Date(),n=jdn(t.getFullYear(),t.getMonth()+1,t.getDate())-584283;return {t:mod(n+3,13)+1,s:mod(n+19,20)}}
+function mayaToday(t=new Date()){n=jdn(t.getFullYear(),t.getMonth()+1,t.getDate())-584283;return {t:mod(n+3,13)+1,s:mod(n+19,20)}}
 function kiHouse(p){const ms=Date.now(),gy=new Date(ms+8*36e5).getUTCFullYear(),ly=ms<WX.termTime(315,Date.UTC(gy,1,4))?gy-1:gy;const s9=n=>mod(n-1,9)+1;const c=s9(11-ly);return s9(p-c+5)}
-function bio(){if(!P)return null;const [y,m,d]=P.bd.split('-').map(Number),t=new Date(),n=jdn(t.getFullYear(),t.getMonth()+1,t.getDate())-jdn(y,m,d);
+function bio(t=new Date()){if(!P)return null;const [y,m,d]=P.bd.split('-').map(Number),n=jdn(t.getFullYear(),t.getMonth()+1,t.getDate())-jdn(y,m,d);
  const w=per=>Math.round(100*Math.sin(2*Math.PI*n/per));const Pv=w(23),E=w(28),I=w(33),av=(Pv+E+I)/3;
  return {P:Pv,E,I,av,en:av>45?'pleine':av>12?'claire':av>-12?'mêlée':av>-45?'douce':'au repos'}}
 
@@ -629,16 +629,19 @@ function traitReport(I,D,ch,nm,reads){const C=converge(D,ch,I.tr);
  if(pi.length)h+=`<h2 style="margin-top:26px">Tes pistes concrètes</h2><div class="pistes">${pi.slice(0,3).map(([a,s])=>`<div>${esc(a)}<small>${esc(s)}</small></div>`).join('')}</div>`;
  return h}
 
-function dayReport(D,ch,nm){const N=natal(),now=new Date(),parts=[],votes=[];let h='';
- const B=N.bazi,T=WX.dayInfo(now),A=WX.advise(B,T),U=WX.ELD[A.el],te=WX.stemEl(T.day.s),rel=WX.relation(te,B.st.dm);
- const b=ch.includes('bio')?bio():null,o=N.num&&ch.includes('num')?NUM.cycles(N.num,now):null,X=o?(NUM.DAY[o.jp]||NUM.DAY[NUM.base(o.jp)]):null;
- const mt=ch.includes('maya')?mayaToday():null,at=ch.includes('astro')&&!locked('astro')?ASTRO.today(N.astro,now):null;
+/* calculs d'un jour donné (rapport « jour » et agenda) : mêmes formules que les outils */
+function dayCalc(date,ch){const N=natal(),votes=[];
+ const B=N.bazi,T=WX.dayInfo(date),A=WX.advise(B,T),U=WX.ELD[A.el],te=WX.stemEl(T.day.s),rel=WX.relation(te,B.st.dm);
+ const b=ch.includes('bio')?bio(date):null,o=N.num&&ch.includes('num')?NUM.cycles(N.num,date):null,X=o?(NUM.DAY[o.jp]||NUM.DAY[NUM.base(o.jp)]):null;
+ const mt=ch.includes('maya')?mayaToday(date):null,at=ch.includes('astro')&&!locked('astro')?ASTRO.today(N.astro,date):null;
  if(ch.includes('wx'))votes.push(['Wu Xing',{same:1,mother:1,child:0,wealth:0,power:-1}[rel],{same:'jour de ton élément',mother:'jour qui te nourrit',child:'jour où tu donnes',wealth:'jour où tu as prise',power:'jour qui te met à l’épreuve'}[rel]]);
  if(b)votes.push(['Biorythmes',b.av>12?1:b.av<-12?-1:0,`énergie ${b.en}`]);
  if(X)votes.push(['Numérologie',[1,3,5,8].includes(NUM.base(o.jp))?1:[2,4,6,7,9].includes(NUM.base(o.jp))?-1:0,`jour ${o.jp} : ${lc(X.e)}`]);
  if(mt)votes.push(['Calendrier maya',[1,3,5,8,10,13].includes(mt.t)?1:-1,DATA.TN[mt.t].d]);
  if(at&&at.top)votes.push(['Astrologie',(at.top.a.h>0||(at.top.a.h===0&&!['Saturn','Mars'].includes(at.top.t.key)))?1:-1,'transit du jour']);
  const up=votes.filter(v=>v[1]>0),dn=votes.filter(v=>v[1]<0),tone=up.length>dn.length+0?'avancer':dn.length>up.length?'ralentir':'doser';
+ return {N,T,A,U,te,rel,b,o,X,mt,at,votes,up,dn,tone}}
+function dayReport(D,ch,nm){const {A,U,b,X,mt,at,votes,up,dn,tone}=dayCalc(new Date(),ch);let h='';
  const ttl={avancer:'Un jour pour avancer',ralentir:'Un jour pour ralentir et écouter',doser:'Un jour à doser'}[tone];
  h+=`<div class="letter"><p>${esc(nm)}, ${esc({avancer:'aujourd’hui, plusieurs de tes outils te poussent dans le même sens : ose, lance, montre-toi.',ralentir:'aujourd’hui, tes outils t’invitent plutôt à la douceur : moins forcer, plus écouter ce qui se passe en toi.',doser:'aujourd’hui, tes outils se partagent : un peu d’élan, un peu de repos. Choisis une chose qui compte et laisse le reste.'}[tone])}</p></div>`;
  h+=`<h2 style="margin-top:22px">${ttl}</h2><div class="cv${up.length&&dn.length?' tn':''}"><p>${votes.map(v=>`<b>${esc(v[0])}</b> : ${esc(v[2])} (${v[1]>0?'avancer':v[1]<0?'ralentir':'neutre'})`).join(' · ')}</p>${up.length&&dn.length?`<p>${esc(list(up.map(v=>v[0])))} ${up.length>1?'poussent':'pousse'} à agir ; ${esc(list(dn.map(v=>v[0])))} ${dn.length>1?'invitent':'invite'} à ralentir. Écoute ton corps pour trancher.</p>`:''}</div>`;
@@ -682,6 +685,138 @@ function yearReport(D,ch,nm,reads){const N=natal(),fs=[];
  return h}
 
 /* ---------- démarrage ---------- */
+/* ---------- agenda : un jour → conseil du jour (calculé par les outils), planning, journal du matin et du soir ----------
+   Tout reste sur l'appareil (clé agenda-v1). Le lien avec Google / Apple Agenda passe par un fichier .ics ou un lien « ajouter à Google Agenda » :
+   pas de serveur, pas de connexion à un compte. */
+const AGKEY='agenda-v1',AGCH=['wx','bio','num','maya','astro'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12,0)};
+let agDay=null,agMon=null;
+const AG=()=>LS(AGKEY)||{};
+function agGet(k){return AG()[k]||{plan:[],matin:'',soir:'',insp:'',res:null}}
+function agPut(k,v){const A=AG();const empty=!v.plan.length&&!v.matin&&!v.soir&&!v.insp&&v.res==null;if(empty)delete A[k];else A[k]=v;SS(AGKEY,A)}
+function agAdvice(date){const N=natal();if(!N||N.error||!N.bazi)return null;
+ const ch=AGCH.filter(id=>id==='num'?!!N.num:id==='astro'?!locked('astro'):true);
+ try{return {...dayCalc(date,ch),ch}}catch(e){return null}}
+function agDot(date){try{const N=natal();if(!N||!N.bazi)return null;const T=WX.dayInfo(date),A=WX.advise(N.bazi,T);return WX.ELD[A.el].c}catch(e){return null}}
+function agMonth(){const [y,m]=agMon,first=new Date(y,m,1,12),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),A=AG(),today=todayStr();
+ const cells=[];for(let i=0;i<start;i++)cells.push('<span></span>');
+ for(let d=1;d<=days;d++){const dt=new Date(y,m,d,12),k=ymd(dt),c=agDot(dt),e=A[k];
+  cells.push(`<button type="button" class="agd${k===agDay?' on':''}${k===today?' tdy':''}" data-k="${k}" aria-label="${esc(dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}${e?', avec des notes':''}"><b>${d}</b>${c?`<i style="background:${c}"></i>`:''}${e?'<em aria-hidden="true"></em>':''}</button>`)}
+ return `<div class="agm"><div class="agmh"><button type="button" class="agn" id="agPrev" aria-label="Mois précédent">‹</button><b>${esc(cap(first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})))}</b><button type="button" class="agn" id="agNext" aria-label="Mois suivant">›</button></div>
+ <div class="agw">${['L','M','M','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}</div><div class="agg">${cells.join('')}</div>
+ <p class="small muted" style="margin:8px 0 0">La pastille = la couleur de l’élément à cultiver ce jour-là (ton Wu Xing). Le petit trait = tu as écrit quelque chose.</p></div>`}
+function agConseil(date,isT){const R=agAdvice(date);if(!R)return `<p class="muted">Ajoute ta date de naissance pour voir ton conseil du jour.</p>`;
+ const {A,U,b,X,mt,at,votes,up,dn,tone}=R,sh=U.shades[A.k%3],num=U.nums[A.k%2];
+ const ttl={avancer:'Un jour pour avancer',ralentir:'Un jour pour ralentir et écouter',doser:'Un jour à doser'}[tone];
+ const T=[];
+ T.push(['Ta couleur',esc(cap(sh)),`Pour nourrir ${WX.LE[A.el]}. Ou ${esc(U.shades.filter(x=>x!==sh).join(', '))}.${X?` Ta numérologie du jour dit : ${esc(lc(X.col))}.`:''}`,'Wu Xing']);
+ T.push(['Ton chiffre',esc(num),`Le ${U.nums[0]} et le ${U.nums[1]} sont les nombres ${WX.DU[A.el]} dans le He Tu.`,'Wu Xing']);
+ T.push(['Ton organe à soigner',esc(U.org),`Émotion à accueillir : ${U.emo}.`,'Wu Xing']);
+ if(b)T.push(['Ton énergie',esc(cap(b.en)),`Corps ${b.P>0?'+':''}${b.P}, cœur ${b.E>0?'+':''}${b.E}, esprit ${b.I>0?'+':''}${b.I}.`,'Biorythmes']);
+ if(X)T.push(['Ton intention du jour',`« ${esc(X.i)} »`,`Jour personnel ${R.o.jp} : ${lc(X.e)}.`,'Numérologie']);
+ const G=[[U.act[A.k%U.act.length],'Wu Xing']];if(mt)G.push([DATA.SG[mt.s].da,`Calendrier maya · ${DATA.TN[mt.t].d}`]);if(X&&X.a)G.push([X.a,'Numérologie']);if(at&&at.action)G.push([at.action,'Astrologie']);
+ return `<div class="agtone t-${tone}"><b>${ttl}</b><span>${votes.map(v=>`${esc(v[0])} : ${v[1]>0?'avancer':v[1]<0?'ralentir':'neutre'}`).join(' · ')}</span></div>
+ <div class="day agtl">${T.map(t=>`<div class="rc${t[0]==='Ton intention du jour'?' wide':''}"><div class="sys">${t[0]}</div><b>${t[1]}</b><p>${t[2]}</p><p class="small muted" style="margin-top:4px">d’après ${t[3]}</p></div>`).join('')}</div>
+ <h3 style="margin-top:16px">Tes gestes ${isT?'du jour':'ce jour-là'}</h3><ul class="agges">${G.slice(0,3).map(([a,s])=>`<li>${esc(a)}<small>${esc(s)}</small></li>`).join('')}</ul>
+ <p class="small muted">Repères symboliques, pas des prédictions. Mêmes calculs que tes outils ; la règle « avancer / ralentir » est notre choix (un vote de chaque outil).</p>`}
+const two=n=>String(n).padStart(2,'0');
+function gcalUrl(k,it){const d=k.replace(/-/g,'');let dates;
+ if(it.h){const [h,mi]=it.h.split(':').map(Number),e=new Date(2000,0,1,h+1,mi);const end=e.getDate()>1?'235900':`${two(e.getHours())}${two(e.getMinutes())}00`;dates=`${d}T${two(h)}${two(mi)}00/${d}T${end}`}
+ else{const n=pd(k);n.setDate(n.getDate()+1);dates=`${d}/${ymd(n).replace(/-/g,'')}`}
+ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+ return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(it.t)}&dates=${dates}${tz?`&ctz=${encodeURIComponent(tz)}`:''}`}
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(l){const o=[];let s=l;while(s.length>70){o.push(s.slice(0,70));s=' '+s.slice(70)}o.push(s);return o.join('\r\n')}
+function icsFile(evs){const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tes miroirs//Agenda//FR','CALSCALE:GREGORIAN'];
+ evs.forEach((e,i)=>{const d=e.k.replace(/-/g,'');L.push('BEGIN:VEVENT',`UID:${d}-${i}-${Math.random().toString(36).slice(2,10)}@tes-miroirs`,`DTSTAMP:${st}`);
+  if(e.h){const [h,mi]=e.h.split(':').map(Number),en=Math.min(h*60+mi+60,23*60+59);L.push(`DTSTART:${d}T${two(h)}${two(mi)}00`,`DTEND:${d}T${two(Math.floor(en/60))}${two(en%60)}00`)}
+  else{const n=pd(e.k);n.setDate(n.getDate()+1);L.push(`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${ymd(n).replace(/-/g,'')}`)}
+  L.push(`SUMMARY:${icsEsc(e.t)}`);if(e.d)L.push(`DESCRIPTION:${icsEsc(e.d)}`);L.push('TRANSP:TRANSPARENT','END:VEVENT')});
+ L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')+'\r\n'}
+function icsDownload(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function adviceEvent(k){const R=agAdvice(pd(k));if(!R)return null;const {A,U,X,tone}=R,sh=U.shades[A.k%3];
+ const t=`Tes miroirs : ${sh}, ${U.nums[A.k%2]}, ${({avancer:'avancer',ralentir:'ralentir',doser:'doser'})[tone]}`;
+ const d=[`Couleur : ${sh} (Wu Xing).`,`Chiffre : ${U.nums[A.k%2]} (Wu Xing).`,`Organe à soigner : ${U.org}.`,X?`Intention du jour : « ${X.i} » (numérologie).`:'',`Geste : ${U.act[A.k%U.act.length]}`].filter(Boolean).join('\n');
+ return {k,t,d}}
+function agPlan(k){const v=agGet(k),its=v.plan.slice().sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
+ return `<ul class="agpl">${its.length?its.map(it=>`<li data-id="${it.id}"><label class="agck"><input type="checkbox" ${it.ok?'checked':''} aria-label="Fait"><span class="agh">${esc(it.h||'—')}</span><span class="agt${it.ok?' ok':''}">${esc(it.t)}</span></label>
+  <a class="agg2" href="${esc(gcalUrl(k,it))}" target="_blank" rel="noopener" aria-label="Ajouter à Google Agenda">+ Google</a><button type="button" class="agx" aria-label="Supprimer">✕</button></li>`).join(''):'<li class="muted small" style="border:0">Rien de prévu pour l’instant.</li>'}</ul>
+ <form class="agadd" id="agAdd"><input type="time" id="agH" aria-label="Heure (facultatif)"><input id="agT" maxlength="140" placeholder="Ajouter une chose à faire" aria-label="Ce que tu as à faire"><button class="btn" type="submit">Ajouter</button></form>
+ <div class="acts" style="margin-top:10px"><button type="button" class="btn sec" id="agIcs">Mettre cette journée dans mon agenda (.ics)</button></div>`}
+function agJournal(k){const v=agGet(k);
+ return `<div class="agj"><div class="rc"><div class="sys">☀ Le matin</div><label class="f">Mes objectifs du jour<textarea id="agMat" maxlength="3000" placeholder="Ce que je veux accomplir aujourd’hui…">${esc(v.matin)}</textarea></label></div>
+ <div class="rc"><div class="sys">☾ Le soir</div><label class="f">Ce que j’ai réussi aujourd’hui<textarea id="agSoir" maxlength="3000" placeholder="Même les petites choses comptent…">${esc(v.soir)}</textarea></label>
+ <label class="f">Ce qui m’a inspiré·e<textarea id="agInsp" maxlength="3000">${esc(v.insp)}</textarea></label>
+ <fieldset class="agres"><legend>Mon conseil du jour m’a-t-il ressemblé ?</legend>${[['1','Oui'],['0.5','À moitié'],['0','Pas du tout']].map(([x,l])=>`<button type="button" data-v="${x}" aria-pressed="${String(v.res)===x}">${l}</button>`).join('')}</fieldset></div></div>
+ <p class="small muted" id="agSaved" role="status">Ton journal reste sur cet appareil. Personne d’autre ne le lit.</p>`}
+function renderAgenda(){const box=$('ag');if(!box)return;if(!agDay)agDay=todayStr();if(!agMon){const d=pd(agDay);agMon=[d.getFullYear(),d.getMonth()]}
+ const date=pd(agDay),isT=agDay===todayStr(),nm=P?first(P.fn):'';
+ const lab=cap(date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+ box.innerHTML=`<h1 style="font-size:clamp(28px,5vw,40px)">${nm?esc(nm)+', ton agenda':'Ton agenda'}</h1>
+ <p class="muted">Touche un jour : ton conseil, ton planning et ton journal.</p>
+ ${agMonth()}
+ <div class="agday"><div class="agdh"><button type="button" class="agn" id="agDm" aria-label="Jour précédent">‹</button><h2>${esc(lab)}</h2><button type="button" class="agn" id="agDp" aria-label="Jour suivant">›</button></div>
+  ${isT?'':`<button type="button" class="btn sec" id="agTd" style="margin-bottom:10px">Revenir à aujourd’hui</button>`}
+  <section class="agsec"><h2>${isT?'Ton conseil du jour':'Ton conseil ce jour-là'}</h2>${agConseil(date,isT)}</section>
+  <section class="agsec"><h2>Ton planning</h2>${agPlan(agDay)}</section>
+  <section class="agsec"><h2>Ton journal</h2>${agJournal(agDay)}</section>
+  <section class="agsec"><h2>Tes conseils dans ton agenda</h2><p>Ajoute tes conseils des 30 prochains jours à Google Agenda ou Apple Agenda : une ligne en haut de chaque journée (couleur, chiffre, élan), sans notification.</p>
+   <div class="acts"><button type="button" class="btn sec" id="agIcs30">Télécharger mes 30 prochains conseils (.ics)</button></div>
+   <details class="why"><summary>Comment faire ?</summary><div><p><b>iPhone, Apple Agenda :</b> ouvre le fichier téléchargé, puis « Tout ajouter ».</p><p><b>Google Agenda :</b> sur un ordinateur, ouvre Google Agenda, roue crantée → Paramètres → Importer et exporter → choisis le fichier. Sur un téléphone Android, ouvre le fichier avec l’app Agenda.</p><p>C’est une copie : si tu modifies ton planning ici, refais l’export. Pour une seule tâche, le bouton « + Google » l’ajoute directement.</p></div></details></section>
+ </div>`;
+ bindAgenda()}
+function bindAgenda(){const k=agDay;
+ const pick=nk=>{agDay=nk;const d=pd(nk);agMon=[d.getFullYear(),d.getMonth()];renderAgenda();const t=document.querySelector('.agday');if(t)t.scrollIntoView({behavior:RM,block:'start'})};
+ document.querySelectorAll('.agd').forEach(b=>b.onclick=()=>{if(window.FX)FX.pas(b);pick(b.dataset.k)});
+ $('agPrev').onclick=()=>{agMon=agMon[1]?[agMon[0],agMon[1]-1]:[agMon[0]-1,11];renderAgenda()};
+ $('agNext').onclick=()=>{agMon=agMon[1]<11?[agMon[0],agMon[1]+1]:[agMon[0]+1,0];renderAgenda()};
+ const sh=n=>{const d=pd(k);d.setDate(d.getDate()+n);pick(ymd(d))};$('agDm').onclick=()=>sh(-1);$('agDp').onclick=()=>sh(1);if($('agTd'))$('agTd').onclick=()=>pick(todayStr());
+ $('agAdd').onsubmit=e=>{e.preventDefault();const t=$('agT').value.trim();if(!t){$('agT').focus();return}const v=agGet(k);v.plan.push({id:Date.now().toString(36),h:$('agH').value||'',t,ok:false});agPut(k,v);if(window.FX)FX.pas($('agAdd'));renderAgenda();$('agT').focus()};
+ document.querySelectorAll('.agpl li[data-id]').forEach(li=>{const id=li.dataset.id;
+  li.querySelector('input').onchange=e=>{const v=agGet(k),it=v.plan.find(x=>x.id===id);if(!it)return;it.ok=e.target.checked;agPut(k,v);li.querySelector('.agt').classList.toggle('ok',it.ok);if(it.ok&&window.FX)FX.bravo&&FX.bravo(li)};
+  li.querySelector('.agx').onclick=()=>{const v=agGet(k);v.plan=v.plan.filter(x=>x.id!==id);agPut(k,v);renderAgenda()}});
+ $('agIcs').onclick=()=>{const v=agGet(k);const ev=v.plan.map(it=>({k,h:it.h,t:it.t}));const a=adviceEvent(k);if(a)ev.unshift(a);icsDownload(`tes-miroirs-${k}.ics`,icsFile(ev))};
+ $('agIcs30').onclick=()=>{const ev=[],d=pd(todayStr());for(let i=0;i<30;i++){const a=adviceEvent(ymd(d));if(a)ev.push(a);d.setDate(d.getDate()+1)}icsDownload('tes-miroirs-conseils-30-jours.ics',icsFile(ev))};
+ let tm=null;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=agGet(k);v.matin=$('agMat').value;v.soir=$('agSoir').value;v.insp=$('agInsp').value;agPut(k,v);$('agSaved').textContent='Enregistré sur cet appareil. Personne d’autre ne le lit.'},400)};
+ ['agMat','agSoir','agInsp'].forEach(id=>$(id).oninput=save);
+ document.querySelectorAll('.agres button').forEach(b=>b.onclick=()=>{const v=agGet(k),x=Number(b.dataset.v);v.res=v.res===x?null:x;agPut(k,v);document.querySelectorAll('.agres button').forEach(o=>o.setAttribute('aria-pressed',String(v.res!=null&&Number(o.dataset.v)===v.res)));if(window.FX)FX.pas(b)})}
+VIEWS.agenda='vAg';
+let agTracked=false;
+function openAgenda(){if(!agTracked){agTracked=true;SUIVI('ouvert',{q:'Agenda',outil:'Agenda'})}go('agenda')}
+if($('agChip'))$('agChip').onclick=openAgenda;
+
+/* ---------- liste des outils, sur l'écran d'entrée et en bas de l'accueil : ce qu'on peut attendre de chacun (repris des pages des outils) ---------- */
+const GET={big5:'Tes cinq curseurs de personnalité et leurs dix facettes, puis ce qu’ils disent avec tes autres tests.',
+ att:'Ta carte des liens, tes liens un par un, ce dont tu as besoin, tes forces, et d’où ça vient peut-être.',
+ p16:'Ton profil parmi seize, tes forces et tes pièges.',
+ disc:'Tes quatre scores de 0 à 100 : comment tu communiques, comment tu décides, et ce qui se passe quand la pression monte.',
+ enn:'Tes neuf scores de 0 à 100, ce qui te pousse au fond, ta petite voix, et tes deux chemins (quand tu vas bien, quand la pression dure).',
+ lang:'Ce qui te touche et ce que tu donnes, selon le lien ; et, si tu veux, avec une personne précise : de toi vers elle, d’elle vers toi.',
+ astro:'Tes trois repères (Soleil, Lune, ascendant), les planètes dans tes signes, tes éléments, et le ciel du jour avec ses transits.',
+ wx:'Tes quatre piliers chinois, ton équilibre des cinq éléments, tes cycles de dix ans et ton année ; et chaque jour une couleur, un chiffre, un organe, une émotion et un geste bien-être.',
+ zod:'Ton animal, ton élément, tes affinités, ton année et ton jour.',
+ num:'Tes nombres clés, tes nombres manquants, ton jour personnel, et là où les écoles ne sont pas d’accord.',
+ hd:'Ton type, ta stratégie, ta façon de décider, tes neuf centres, tes canaux et tes portes.',
+ ved:'Ta Lune et ton nakshatra, tes saisons de vie et leurs sous-périodes, et le nakshatra du jour.',
+ tarot:'Tes arcanes de personnalité et d’âme, ta famille d’arcanes, ta carte de l’année, tes forces et tes pièges.',
+ maya:'Ton signe et ton nombre dans le Tzolk’in, ta place dans la vague de treize jours, et l’énergie du jour.',
+ ki:'Tes trois étoiles (principale, du mois, énergétique), tes neuf prochaines années, et l’étoile du jour.',
+ bio:'Tes trois vagues ce jour-là (corps, cœur, esprit), ta courbe du mois, tes jours charnières, et un carnet du soir pour vérifier par toi-même.',
+ q:'Une question précise (ton lien avec ta mère) lue par quatre méthodes, avec ses données à elle si tu les as.'};
+function toolsHtml(){const need=t=>t.kind==='test'?`test · ${t.min} min environ`:NEEDP.includes(t.id)?'calculé · date, heure et lieu de naissance':t.id==='num'?'calculé · date et nom de naissance':t.id==='q'?'questionnaire court':'calculé · date de naissance';
+ const row=t=>`<div class="ti"><b>${esc(t.n)}</b> <span class="small muted">· ${esc(t.sys)}</span><span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span><p>${esc(GET[t.id]||t.blurb)}</p><small>${need(t)}</small></div>`;
+ const g=(h,a)=>`<h3>${h}</h3><div class="tl">${a.map(row).join('')}</div>`;
+ return `<details class="tools"><summary>Les ${TOOLS.filter(t=>t.kind!=='cross').length} outils, et ce que tu peux en attendre</summary>
+ ${g('6 tests de personnalité',TOOLS.filter(t=>t.kind==='test'))}${g('10 miroirs symboliques',TOOLS.filter(t=>t.kind==='sym'))}${g('Et aussi',TOOLS.filter(t=>t.kind==='cross'))}
+ <div class="tl"><div class="ti"><b>Ton agenda</b> <span class="small muted">· chaque jour</span><p>Touche une date : ton conseil du jour (couleur, chiffre, intention, gestes) tiré de tes miroirs, ton planning à cocher, et ton journal du matin et du soir. À mettre dans Google Agenda ou Apple Agenda.</p><small>calculé · date de naissance</small></div></div>
+ <p class="small muted">Les tests de personnalité viennent de la psychologie ; les miroirs symboliques viennent de traditions, sans preuve scientifique : ce sont des invitations à réfléchir.</p></details>`}
+function agHome(){const c=$('agCard');if(!c)return;c.hidden=!P||!P.bd;if(c.hidden)return;const R=agAdvice(pd(todayStr()));
+ let s='Ton conseil, ton planning et ton journal, jour après jour.';
+ if(R){const {A,U,X,tone}=R;s=`Aujourd’hui : couleur ${esc(U.shades[A.k%3])} · chiffre ${U.nums[A.k%2]} · ${({avancer:'un jour pour avancer',ralentir:'un jour pour ralentir',doser:'un jour à doser'})[tone]}`}
+ c.innerHTML=`<b>Ton agenda du jour</b><span>${s}</span><em>Ouvrir →</em>`;c.onclick=()=>{if(window.FX)FX.pas(c);openAgenda()}}
+document.querySelectorAll('[data-tools]').forEach(x=>x.innerHTML=toolsHtml());
 meChip();if(!P){const g=guessProfile();if(g)$('pfrom').textContent=''}
 cur=(LS(SELKEY)||{}).last||null;SEL=LS(SELKEY)||{};
 show();
