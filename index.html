@@ -307,16 +307,38 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 .agj{display:grid;gap:12px}.agj .f{margin-top:8px}.agj textarea{font:inherit;font-size:16px;min-height:90px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;resize:vertical;font-weight:400}
 .agres{border:0;padding:0;margin:12px 0 0;display:flex;gap:6px;flex-wrap:wrap}.agres legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
 .agres button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14.5px Figtree,sans-serif;cursor:pointer}.agres button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.agtl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.agtl .rc{padding:12px 14px}.agtl .rc b{font-size:19px}.agtl .rc p{font-size:14px}.agtl .wide{grid-column:1/-1}.agtl .wide b{font-size:18px;line-height:1.3}
-@media(min-width:700px){.agtl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-top:1px solid var(--line);padding:6px max(4vw,10px) calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px #0006}
-.tabs button{display:grid;justify-items:center;gap:2px;min-height:54px;border:0;background:none;color:var(--mut);font:600 13.5px Figtree,sans-serif;cursor:pointer;border-radius:14px}
-.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.tabs svg .f{fill:currentColor;stroke:none}
-.tabs button[aria-current=page]{color:light-dark(#0f4c4a,#6fd1c8);background:light-dark(#e3efed,#173230)}
-body.hasTabs{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-.agsync{margin-top:12px;background:light-dark(#eef6f4,#132624);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.agsync b{font:600 17px Literata,serif}.agsync p{font-size:14.5px;margin:4px 0 8px}
-.agpl.ro li{padding:10px 12px;gap:10px}.agpl.ro .agt{flex:1}
+.agtl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+@media(min-width:700px){.agtl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.agf{position:relative;display:grid;min-height:150px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left;perspective:900px;-webkit-tap-highlight-color:transparent}
+.agb,.agv{grid-area:1/1;border-radius:18px;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.3,1.1)}
+.agb{display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#2c6f6b 0%,#0f4c4a 60%,#0b3534 100%);box-shadow:0 8px 20px -12px #000a}
+.agb i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:22px;color:#f2c14e;background:#ffffff14;border:1px solid #ffffff30;animation:agBat 2.4s ease-in-out infinite}
+@keyframes agBat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.agb b{font:600 16px Literata,serif}.agb em{font-style:normal;font-size:12.5px;font-weight:700;color:#f2c14e;letter-spacing:.04em}
+.agv{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);transform:rotateY(180deg)}
+.agv .sys{font-size:13px;color:var(--mut);font-weight:600}.agv b{font:600 19px/1.25 Literata,serif;margin:2px 0}.agv .p{font-size:14px;line-height:1.45}.agv .src{font-size:12.5px;color:var(--mut);margin-top:auto;padding-top:4px}
+.agf.on .agb{transform:rotateY(-180deg)}.agf.on .agv{transform:rotateY(0)}
+.agf:not(.tourne).on .agb,.agf:not(.tourne).on .agv{transition:none}
+.agf:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:18px}
+@media (prefers-reduced-motion:reduce){.agb,.agv{transition:none}}
+.agcpt{margin:8px 0 0}.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font:500 14px Figtree,sans-serif;cursor:pointer;min-height:36px;padding:0}
+.agok{font:600 14px Figtree,sans-serif;color:var(--ok);vertical-align:middle;margin-left:6px}
+.agmed{background:light-dark(#f6efe6,#221d17);border:1px solid light-dark(#eadbc8,#3a3027);border-radius:20px;padding:16px}
+.agmedl{padding-left:20px;margin:0 0 8px}.agmedl li{margin-bottom:6px}.agmedl small{display:block;color:var(--mut)}
+.agmo{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 20%,#1d5f5b 0%,#0f4c4a 50%,#082b2a 100%);color:#eef6f4;text-align:center}
+.agmo-in{max-width:520px;width:100%}
+.agrond{width:150px;height:150px;margin:0 auto 6px;display:grid;place-items:center}
+.agrond span{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#f2c14e55 0%,#7fd1c833 55%,transparent 72%);border:2px solid #f2c14e88;animation:agSouffle 10s ease-in-out infinite}
+@keyframes agSouffle{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.agrond span{animation:none;transform:scale(.8)}}
+.agmo-souffle{font-size:14px;color:#9fd8cf;margin:0 0 12px;letter-spacing:.05em}.agmo-n{font-size:13px;color:#9fd8cf;margin:0}
+.agmo-t{color:#fff;font-size:26px;margin:4px 0 10px}.agmo-p{font-size:17px;line-height:1.6}.agmo-s{color:#9fd8cf;font-size:13px}
+.agmo .btn.sec{color:#eef6f4;border-color:#ffffff55}
+.agmo-bar{height:4px;border-radius:4px;background:#ffffff22;margin:18px auto 0;max-width:320px;overflow:hidden}.agmo-bar i{display:block;height:100%;width:0;background:#f2c14e;transition:width .6s}
+.agmo.pause .agrond span{animation-play-state:paused}
+.rit{margin-top:16px;border-radius:18px;padding:16px 18px;background:light-dark(#f6efe6,#221d17);border:1px solid light-dark(#eadbc8,#3a3027)}
+.rit h3{font-size:20px;margin:0 0 6px}.ritl{margin-top:8px}.ritl p{margin:0 0 6px;font-size:15px}
 /* liste des outils */
 .tools{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .tools summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
@@ -346,6 +368,11 @@ body.hasTabs{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
    <li><span aria-hidden="true">3</span><div><b>Une lettre croise tout</b><small>Ce qui revient d’un outil à l’autre, ce qui se contredit, et des pistes concrètes pour toi.</small></div></li>
   </ol>
   <p class="small muted" style="margin:10px 0 0">C’est un outil pour réfléchir sur soi, pas une prédiction ni un diagnostic. C’est gratuit, et ça prend deux minutes pour commencer.</p>
+ <div class="rit"><h3>Et chaque jour, ton rituel</h3><p class="small" style="margin:0">Au-delà de tes miroirs, un petit moment rien qu’à toi, dans l’onglet « Mon rituel » :</p><div class="ritl">
+  <p>✦ tes <b>6 cartes du jour</b> à retourner : ta couleur, ton chiffre, ton étoile, ton intention…</p>
+  <p>✦ une <b>méditation de pleine conscience</b> guidée par ce que disent tes miroirs ce jour-là</p>
+  <p>✦ ta <b>journée en douceur</b>, reliée à ton agenda (Google Agenda, Apple Agenda)</p>
+  <p>✦ ton <b>carnet</b> : tes objectifs le matin, tes petites victoires le soir.</p></div></div>
  <div data-tools></div>
  </section>
  <form class="form" id="ef" novalidate>
@@ -417,7 +444,7 @@ body.hasTabs{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 </main>
 <footer class="priv" id="priv"><span class="pk" aria-hidden="true">!</span><span><b>Personne ne voit tes résultats, à part toi.</b> Ils restent sur ton appareil.</span></footer>
 
-<nav class="tabs" id="tabs" hidden aria-label="Navigation"><button type="button" id="tabJour"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.8" class="f"/></svg><span>Mon jour</span></button><button type="button" id="tabQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r="1" class="f"/></svg><span>Mes questions</span></button></nav>
+<nav class="tabs" id="tabs" hidden aria-label="Navigation"><button type="button" id="tabJour"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.8" class="f"/></svg><span>Mon rituel</span></button><button type="button" id="tabQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r="1" class="f"/></svg><span>Mes questions</span></button></nav>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT">
  <div class="ovbar"><button class="btn" id="ovBack">← Revenir à mon parcours</button><b id="ovT"></b><button class="chip" id="ovMode" type="button" hidden>↑ La réponse à ma question</button></div>
  <div class="ovf" id="ovFocus" hidden></div>
