@@ -310,8 +310,8 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 
 .agtl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
 @media(min-width:700px){.agtl{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.agf{position:relative;display:grid;min-height:150px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left;perspective:900px;-webkit-tap-highlight-color:transparent}
-.agb,.agv{grid-area:1/1;border-radius:18px;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.3,1.1)}
+.agf{position:relative;display:grid;grid-template:1fr/1fr;align-items:stretch;height:100%;min-height:150px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left;perspective:900px;-webkit-tap-highlight-color:transparent}
+.agb,.agv{grid-area:1/1;align-self:stretch;height:100%;box-sizing:border-box;border-radius:18px;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.3,1.1)}
 .agb{display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#2c6f6b 0%,#0f4c4a 60%,#0b3534 100%);box-shadow:0 8px 20px -12px #000a}
 .agb i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:22px;color:#f2c14e;background:#ffffff14;border:1px solid #ffffff30;animation:agBat 2.4s ease-in-out infinite}
 @keyframes agBat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
