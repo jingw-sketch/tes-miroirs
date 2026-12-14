@@ -340,6 +340,8 @@ body.hasTabs{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 body.hasTabs .bar{bottom:calc(84px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:18px;margin:0 max(2vw,8px);box-shadow:0 8px 24px -16px #0006}
 @media(min-width:600px){.ints{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cards>.dc-barre{grid-column:1/-1}
+/* les réponses se lisent carte après carte, une par ligne : jamais de pavé vide à côté d’une carte plus haute */
+.cards{grid-template-columns:minmax(0,1fr)!important}
 @media(max-width:600px){body.hasTabs .bar{flex-wrap:nowrap;padding:8px 10px 8px 14px;gap:10px}body.hasTabs .bar #cnt{font-size:14px}body.hasTabs .bar .prog{width:100%;min-width:90px}body.hasTabs .bar .btn{min-height:42px;padding:0 14px;font-size:14.5px;white-space:nowrap}}
 .agmed{background:light-dark(#f6efe6,#221d17);border:1px solid light-dark(#eadbc8,#3a3027);border-radius:20px;padding:16px}
 .agmedl{padding-left:20px;margin:0 0 8px}.agmedl li{margin-bottom:6px}.agmedl small{display:block;color:var(--mut)}
