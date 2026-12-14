@@ -3,7 +3,7 @@ name: Application Android
 on:
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-gwhirt, claude/project-thread-jqjqjm]
+    branches: [claude/project-thread-gwhirt, claude/project-thread-jqjqjm, claude/project-thread-xm1doq]
 permissions:
   contents: write
 concurrency: { group: android, cancel-in-progress: true }
@@ -42,7 +42,7 @@ jobs:
     # après une construction, ou seul si le commit contient [verif-deux] (essai deux personnes sur l'APK déjà publié)
     if: always() && (needs.apk.result == 'success' || contains(github.event.head_commit.message, '[verif-deux]') || contains(github.event.head_commit.message, '[verif-avis]'))
     env:
-      MODE: "${{ contains(github.event.head_commit.message, '[verif-deux]') && 'deux' || (contains(github.event.head_commit.message, '[verif-avis]') && 'avis' || 'un') }}"
+      MODE: "${{ contains(github.event.head_commit.message, '[verif-agenda]') && 'agenda' || contains(github.event.head_commit.message, '[verif-deux]') && 'deux' || (contains(github.event.head_commit.message, '[verif-avis]') && 'avis' || 'un') }}"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

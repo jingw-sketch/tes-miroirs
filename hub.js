@@ -143,7 +143,7 @@ $('pf').addEventListener('submit',e=>{e.preventDefault();const v=readForm();
  const r=resolvePlace(v);if(r.error){$('perr').textContent=r.error;return}
  if(v.bt&&!r.place){$('perr').textContent='Ajoute aussi ton lieu de naissance : l’heure seule ne suffit pas pour les calculs.';$('pl').focus();return}
  if(r.place&&!v.bt&&!v.noT){$('perr').textContent='Indique ton heure de naissance, ou coche « Je ne connais pas mon heure de naissance ».';$('bt').focus();return}
- $('perr').textContent='';if(window.FX)FX.pas(e.submitter||$('pf').querySelector('[type=submit],.btn'));const old=P;P=v;SS(PKEY,P);spread(P,old);NAT=null;meChip();
+ $('perr').textContent='';if(window.FX)FX.pas(e.submitter||$('pf').querySelector('[type=submit],.btn'));const old=P;P={...v,...(old&&old.sx?{sx:old.sx}:{})};/* garde femme/homme, demandé à l'étape 1 */SS(PKEY,P);spread(P,old);NAT=null;meChip();
  const back=editReturn;editReturn=null;if(back)go(back);else if(cur)go('parcours');else go('accueil')});
 $('pcancel').onclick=()=>{const back=editReturn;editReturn=null;go(back||'accueil')};
 function meChip(){$('me').hidden=!P||!P.bd;if($('qChip'))$('qChip').hidden=!P||!P.bd;if($('agChip'))$('agChip').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
@@ -247,14 +247,14 @@ function show(){let v=location.hash.slice(1)||'accueil';if(!VIEWS[v]||!$(VIEWS[v
  if((v==='parcours'||v==='rapport')&&!cur){cur=(LS(SELKEY)||{}).last||null;if(!cur)v='accueil'}
  if((v==='parcours'||v==='rapport')&&!P)v='profil';
  for(const k in VIEWS)if($(VIEWS[k]))$(VIEWS[k]).hidden=VIEWS[k]!==VIEWS[v];
- if(v==='entree')openEntry();if(v==='accueil')renderHome();if(v==='profil')openProfile();if(v==='parcours')renderPath();if(v==='rapport')renderReport();if(v==='agenda')renderAgenda();
+ if(v==='entree')openEntry();if(v==='accueil')renderHome();if(v==='profil')openProfile();if(v==='parcours')renderPath();if(v==='rapport')renderReport();if(v==='agenda')renderAgenda();tabs(v);
  window.scrollTo({top:0,behavior:'auto'})}
 addEventListener('hashchange',show);
 $('home').onclick=()=>go('accueil');if($('qChip'))$('qChip').onclick=()=>go('accueil');$('back1').onclick=()=>go('accueil');
 
 function renderHome(){const D=read();agHome();{const G=portrait(D),g=$('hGauge');if(g){g.hidden=!P||!G.on.length;g.innerHTML=gaugeHtml(G)}}
  $('hTitle').textContent=P?`${first(P.fn)}, qu’est-ce qui te travaille en ce moment ?`:'Qu’est-ce qui te travaille en ce moment ?';
- $('ints').innerHTML=INT.map(i=>{const ch=(SEL[i.k]||i.reco),dn=ch.filter(id=>isDone(id,D)).length;
+ $('ints').innerHTML=INT.filter(i=>i.k!=='jour').map(i=>{const ch=(SEL[i.k]||i.reco),dn=ch.filter(id=>isDone(id,D)).length;
   return `<button class="int" data-k="${i.k}">${ICON[i.k](i.c)}<b>${esc(i.n)}</b><span>${esc(i.q)}</span>${P&&dn?`<em class="st">${dn}/${ch.length} prêts</em>`:''}</button>`}).join('');
  $('ints').querySelectorAll('.int').forEach(b=>b.onclick=()=>{if(window.FX)FX.pas(b);cur=b.dataset.k;SS(SELKEY,{...(LS(SELKEY)||{}),last:cur,['vu_'+cur]:1});go(P&&P.bd?'parcours':'profil')});
  const nT=TOOLS.filter(t=>t.kind==='test'&&isDone(t.id,D)).length;
@@ -629,6 +629,18 @@ function traitReport(I,D,ch,nm,reads){const C=converge(D,ch,I.tr);
  if(pi.length)h+=`<h2 style="margin-top:26px">Tes pistes concrètes</h2><div class="pistes">${pi.slice(0,3).map(([a,s])=>`<div>${esc(a)}<small>${esc(s)}</small></div>`).join('')}</div>`;
  return h}
 
+/* Ki des 9 étoiles du jour : mêmes formules et mêmes textes que l'outil « Ton Ki des 9 étoiles » (textes extraits de sa page le 14/12) */
+const KID={"HO": [null, {"n": "L’hiver", "mot": "Repos", "int": "Écouter ce qui se passe en moi", "act": "Te coucher trente minutes plus tôt ce soir."}, {"n": "Les semailles", "mot": "Préparer", "int": "Semer une graine pour plus tard", "act": "Avancer de dix minutes sur un projet de fond."}, {"n": "La pousse", "mot": "Élan", "int": "Commencer", "act": "Faire le premier pas d’une chose que tu repousses."}, {"n": "Le vent porteur", "mot": "Relier", "int": "Ouvrir une porte vers quelqu’un", "act": "Envoyer un message à une personne à qui tu penses."}, {"n": "Le centre", "mot": "Centre", "int": "Garder mon axe", "act": "Poser les pieds à plat et respirer deux minutes avant chaque décision."}, {"n": "La récolte", "mot": "Tenir", "int": "Assumer ma place", "act": "Terminer une tâche que tu as promise."}, {"n": "La fête", "mot": "Savourer", "int": "Goûter ce qui est bon", "act": "T’offrir un vrai moment de plaisir, sans culpabilité."}, {"n": "Le seuil", "mot": "Trier", "int": "Laisser partir ce qui est fini", "act": "Ranger un tiroir, ou vider ce qui encombre ton téléphone."}, {"n": "La lumière", "mot": "Briller", "int": "Me montrer comme je suis", "act": "Partager une chose dont tu es fier·ère."}], "ST": [null, {"n": "La source", "trad": "Eau blanche", "el": 4}, {"n": "Le champ", "trad": "Terre noire", "el": 2}, {"n": "Le tonnerre", "trad": "Bois jade", "el": 0}, {"n": "Le vent", "trad": "Bois vert", "el": 0}, {"n": "Le pivot", "trad": "Terre jaune", "el": 2}, {"n": "Le ciel", "trad": "Métal blanc", "el": 3}, {"n": "Le lac", "trad": "Métal rouge", "el": 3}, {"n": "La montagne", "trad": "Terre blanche", "el": 2}, {"n": "La flamme", "trad": "Feu pourpre", "el": 1}], "SCOL": [null, ["blanc", "#f4f4f0"], ["noir", "#1a1a1a"], ["bleu-vert", "#1f8a7a"], ["vert", "#3e8e5c"], ["jaune", "#e0b13d"], ["blanc", "#f4f4f0"], ["rouge", "#c2413a"], ["blanc", "#f4f4f0"], ["violet", "#7a3fa0"]], "EC": ["#3e8e5c", "#d6402f", "#d8a23c", "#c9cfd6", "#1f3b6b"], "ESH": ["vert sauge", "rouge corail", "jaune moutarde", "blanc ou gris perle", "bleu marine"], "RELT": {"same": ["Jour miroir", "L’énergie du jour ressemble à la tienne : avance sur ce qui te tient à cœur, sans t’entêter."], "mother": ["Jour ressource", "L’énergie du jour te nourrit : reçois, apprends, repose-toi."], "child": ["Jour généreux", "Tu donnes beaucoup aujourd’hui : pense à te recharger."], "wealth": ["Jour d’effort", "Tu as prise sur les choses, mais ça demande de l’énergie."], "power": ["Jour exigeant", "Une pression est possible : avance sans forcer."]}};
+const s9=n=>mod(n-1,9)+1;
+function kiNear(lonDeg,guess){const t=WX.termTime(lonDeg,guess),b=new Date(t+8*36e5),n=jdn(b.getUTCFullYear(),b.getUTCMonth()+1,b.getUTCDate()),i=mod(n+49,60);return i>29?n+60-i:n-i}
+function kiDayStar(y,m,d){const n=jdn(y,m,d);
+ const A=kiNear(270,Date.UTC(y-1,11,21)),B=kiNear(90,Date.UTC(y,5,21)),C=kiNear(270,Date.UTC(y,11,21));
+ let off;if(n>=C)off=(n-C)%9;else if(n>=B)off=8-((n-B)%9);else if(n>=A)off=(n-A)%9;else{const B0=kiNear(90,Date.UTC(y-1,5,21));off=8-((n-B0)%9)}
+ return off+1}
+function kiDay(p,date){const dc=kiDayStar(date.getFullYear(),date.getMonth()+1,date.getDate()),hd=s9(p-dc+5),me=KID.ST[p].el,de=KID.ST[dc].el,r=WX.relation(de,me);let col,why;
+ if(r==='power'||r==='child'){const e=WX.mother(me);col=[KID.ESH[e],KID.EC[e]];why=`la couleur ${WX.DU[e]}, qui nourrit ton étoile${r==='power'?' et adoucit la pression du jour':' et te recharge'}`}
+ else{col=KID.SCOL[dc].slice();why=`la couleur de l’étoile du jour, ${dc} ${lc(KID.ST[dc].trad)}`}
+ return {dc,hd,H:KID.HO[hd],r,R:KID.RELT[r],col,why}}
 /* calculs d'un jour donné (rapport « jour » et agenda) : mêmes formules que les outils */
 function dayCalc(date,ch){const N=natal(),votes=[];
  const B=N.bazi,T=WX.dayInfo(date),A=WX.advise(B,T),U=WX.ELD[A.el],te=WX.stemEl(T.day.s),rel=WX.relation(te,B.st.dm);
@@ -697,7 +709,11 @@ function agGet(k){return AG()[k]||{plan:[],matin:'',soir:'',insp:'',res:null}}
 function agPut(k,v){const A=AG();const empty=!v.plan.length&&!v.matin&&!v.soir&&!v.insp&&v.res==null;if(empty)delete A[k];else A[k]=v;SS(AGKEY,A)}
 function agAdvice(date){const N=natal();if(!N||N.error||!N.bazi)return null;
  const ch=AGCH.filter(id=>id==='num'?!!N.num:id==='astro'?!locked('astro'):true);
- try{return {...dayCalc(date,ch),ch}}catch(e){return null}}
+ let R=null;try{R={...dayCalc(date,ch),ch}}catch(e){return null}
+ const kr=(read().ki||null);if(kr&&kr.p)try{R.ki=kiDay(kr.p,date)}catch(e){}else agKiRun();
+ return R}
+let agKiTried=false;/* l'étoile principale vient de l'outil Ki lui-même (calcul en arrière-plan, une fois) */
+function agKiRun(){if(agKiTried||!P||locked('ki'))return;agKiTried=true;runOne(TB.ki).then(()=>{if(location.hash==='#agenda')renderAgenda();else if(location.hash==='#accueil'||!location.hash)renderHome()})}
 function agDot(date){try{const N=natal();if(!N||!N.bazi)return null;const T=WX.dayInfo(date),A=WX.advise(N.bazi,T);return WX.ELD[A.el].c}catch(e){return null}}
 function agMonth(){const [y,m]=agMon,first=new Date(y,m,1,12),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),A=AG(),today=todayStr();
  const cells=[];for(let i=0;i<start;i++)cells.push('<span></span>');
@@ -714,11 +730,13 @@ function agConseil(date,isT){const R=agAdvice(date);if(!R)return `<p class="mute
  T.push(['Ton chiffre',esc(num),`Le ${U.nums[0]} et le ${U.nums[1]} sont les nombres ${WX.DU[A.el]} dans le He Tu.`,'Wu Xing']);
  T.push(['Ton organe à soigner',esc(U.org),`Émotion à accueillir : ${U.emo}.`,'Wu Xing']);
  if(b)T.push(['Ton énergie',esc(cap(b.en)),`Corps ${b.P>0?'+':''}${b.P}, cœur ${b.E>0?'+':''}${b.E}, esprit ${b.I>0?'+':''}${b.I}.`,'Biorythmes']);
+ if(R.ki){const k=R.ki;T.push(['Ton étoile du jour',esc(k.H.n),`${esc(k.H.mot)} · « ${esc(k.H.int)} ». ${esc(k.R[0])}. Sa couleur : ${esc(k.col[0])}.`,'Ki des 9 étoiles'])}
  if(X)T.push(['Ton intention du jour',`« ${esc(X.i)} »`,`Jour personnel ${R.o.jp} : ${lc(X.e)}.`,'Numérologie']);
- const G=[[U.act[A.k%U.act.length],'Wu Xing']];if(mt)G.push([DATA.SG[mt.s].da,`Calendrier maya · ${DATA.TN[mt.t].d}`]);if(X&&X.a)G.push([X.a,'Numérologie']);if(at&&at.action)G.push([at.action,'Astrologie']);
+ const G=[[U.act[A.k%U.act.length],'Wu Xing']];if(mt)G.push([DATA.SG[mt.s].da,`Calendrier maya · ${DATA.TN[mt.t].d}`]);if(X&&X.a)G.push([X.a,'Numérologie']);if(R.ki)G.push([R.ki.H.act,'Ki des 9 étoiles']);if(at&&at.action)G.push([at.action,'Astrologie']);
  return `<div class="agtone t-${tone}"><b>${ttl}</b><span>${votes.map(v=>`${esc(v[0])} : ${v[1]>0?'avancer':v[1]<0?'ralentir':'neutre'}`).join(' · ')}</span></div>
  <div class="day agtl">${T.map(t=>`<div class="rc${t[0]==='Ton intention du jour'?' wide':''}"><div class="sys">${t[0]}</div><b>${t[1]}</b><p>${t[2]}</p><p class="small muted" style="margin-top:4px">d’après ${t[3]}</p></div>`).join('')}</div>
- <h3 style="margin-top:16px">Tes gestes ${isT?'du jour':'ce jour-là'}</h3><ul class="agges">${G.slice(0,3).map(([a,s])=>`<li>${esc(a)}<small>${esc(s)}</small></li>`).join('')}</ul>
+ <h3 style="margin-top:16px">Tes gestes ${isT?'du jour':'ce jour-là'}</h3><ul class="agges">${G.slice(0,4).map(([a,s])=>`<li>${esc(a)}<small>${esc(s)}</small></li>`).join('')}</ul>
+ ${isT?`<div class="acts" style="margin:6px 0 12px"><button type="button" class="btn sec" id="agLettre">Lire la lettre de tous tes miroirs pour aujourd’hui</button></div>`:''}
  <p class="small muted">Repères symboliques, pas des prédictions. Mêmes calculs que tes outils ; la règle « avancer / ralentir » est notre choix (un vote de chaque outil).</p>`}
 const two=n=>String(n).padStart(2,'0');
 function gcalUrl(k,it){const d=k.replace(/-/g,'');let dates;
@@ -742,15 +760,48 @@ function adviceEvent(k){const R=agAdvice(pd(k));if(!R)return null;const {A,U,X,t
  return {k,t,d}}
 function agPlan(k){const v=agGet(k),its=v.plan.slice().sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
  return `<ul class="agpl">${its.length?its.map(it=>`<li data-id="${it.id}"><label class="agck"><input type="checkbox" ${it.ok?'checked':''} aria-label="Fait"><span class="agh">${esc(it.h||'—')}</span><span class="agt${it.ok?' ok':''}">${esc(it.t)}</span></label>
-  <a class="agg2" href="${esc(gcalUrl(k,it))}" target="_blank" rel="noopener" aria-label="Ajouter à Google Agenda">+ Google</a><button type="button" class="agx" aria-label="Supprimer">✕</button></li>`).join(''):'<li class="muted small" style="border:0">Rien de prévu pour l’instant.</li>'}</ul>
+  ${CAL()?(it.ev?'<span class="agg2" title="Aussi dans l’agenda du téléphone">📅</span>':''):`<a class="agg2" href="${esc(gcalUrl(k,it))}" target="_blank" rel="noopener" aria-label="Ajouter à Google Agenda">+ Google</a>`}<button type="button" class="agx" aria-label="Supprimer">✕</button></li>`).join(''):'<li class="muted small" style="border:0">Rien de prévu pour l’instant.</li>'}</ul>
  <form class="agadd" id="agAdd"><input type="time" id="agH" aria-label="Heure (facultatif)"><input id="agT" maxlength="140" placeholder="Ajouter une chose à faire" aria-label="Ce que tu as à faire"><button class="btn" type="submit">Ajouter</button></form>
- <div class="acts" style="margin-top:10px"><button type="button" class="btn sec" id="agIcs">Mettre cette journée dans mon agenda (.ics)</button></div>`}
+ ${CAL()?agSyncHtml():`<div class="acts" style="margin-top:10px"><button type="button" class="btn sec" id="agIcs">Mettre cette journée dans mon agenda (.ics)</button></div>`}`}
 function agJournal(k){const v=agGet(k);
  return `<div class="agj"><div class="rc"><div class="sys">☀ Le matin</div><label class="f">Mes objectifs du jour<textarea id="agMat" maxlength="3000" placeholder="Ce que je veux accomplir aujourd’hui…">${esc(v.matin)}</textarea></label></div>
  <div class="rc"><div class="sys">☾ Le soir</div><label class="f">Ce que j’ai réussi aujourd’hui<textarea id="agSoir" maxlength="3000" placeholder="Même les petites choses comptent…">${esc(v.soir)}</textarea></label>
  <label class="f">Ce qui m’a inspiré·e<textarea id="agInsp" maxlength="3000">${esc(v.insp)}</textarea></label>
  <fieldset class="agres"><legend>Mon conseil du jour m’a-t-il ressemblé ?</legend>${[['1','Oui'],['0.5','À moitié'],['0','Pas du tout']].map(([x,l])=>`<button type="button" data-v="${x}" aria-pressed="${String(v.res)===x}">${l}</button>`).join('')}</fieldset></div></div>
  <p class="small muted" id="agSaved" role="status">Ton journal reste sur cet appareil. Personne d’autre ne le lit.</p>`}
+/* ---------- synchronisation avec l'agenda du téléphone (app Android seulement, module officiel @capacitor/calendar) ----------
+   Une tâche ajoutée ici est aussi créée dans l'agenda principal du téléphone (Google Agenda s'il est configuré) ;
+   les rendez-vous du téléphone pour ce jour s'affichent sous le planning (lecture seule). Rien ne passe par un serveur. */
+const CAL=()=>{try{const C=window.Capacitor;return C&&C.isPluginAvailable&&C.isPluginAvailable('Calendar')&&C.Plugins&&C.Plugins.Calendar||null}catch(e){return null}};
+const SYKEY='agenda-sync-v1',SY=()=>LS(SYKEY)||{on:false,cons:{}};
+function calRange(k,it){const [y,m,d]=k.split('-').map(Number);
+ if(it&&it.h){const [h,mi]=it.h.split(':').map(Number),st=new Date(y,m-1,d,h,mi).getTime();return {startDate:st,endDate:Math.min(st+36e5,new Date(y,m-1,d,23,59).getTime()),isAllDay:false}}
+ return {startDate:Date.UTC(y,m-1,d),endDate:Date.UTC(y,m-1,d+1),isAllDay:true}}
+async function calAdd(k,it){const C=CAL();if(!C||!SY().on)return null;try{const r=await C.createEvent({title:it.t,...calRange(k,it),notes:it.d||'Ajouté depuis Tes miroirs'});return r&&r.id||null}catch(e){agMsg('Je n’ai pas pu l’ajouter à l’agenda du téléphone ('+(e.message||e)+').');return null}}
+async function calDel(id){const C=CAL();if(!C||!id)return;try{await C.deleteEvent({id:String(id)})}catch(e){}}
+function sameDay(k,e){if(e.isAllDay){const u=new Date(e.startDate);return `${u.getUTCFullYear()}-${two(u.getUTCMonth()+1)}-${two(u.getUTCDate())}`===k}return ymd(new Date(e.startDate))===k}
+async function calShow(k){const box=$('agPhone'),C=CAL();if(!box||!C||!SY().on)return;
+ try{const [y,m,d]=k.split('-').map(Number),r=await C.findEvents({startDate:new Date(y,m-1,d,0,0).getTime()-864e5,endDate:new Date(y,m-1,d,23,59,59).getTime()+864e5});
+  const mine=new Set([...agGet(k).plan.map(x=>String(x.ev||'')),...Object.values(SY().cons||{}).map(String)]);
+  const ev=(r.events||[]).filter(e=>sameDay(k,e)&&!mine.has(String(e.id))).sort((a,b)=>(a.isAllDay?0:a.startDate)-(b.isAllDay?0:b.startDate));
+  if(k!==agDay)return;
+  box.innerHTML=`<h3 style="margin:14px 0 6px;font-size:17px">Dans l’agenda de ton téléphone</h3>`+(ev.length?`<ul class="agpl ro">${ev.map(e=>`<li><span class="agh">${e.isAllDay?'journée':new Date(e.startDate).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span><span class="agt">${esc(e.title||'(sans titre)')}</span><span class="small muted">${esc(e.calendarName||'')}</span></li>`).join('')}</ul>`:`<p class="small muted">Rien d’autre ce jour-là.</p>`)}
+ catch(e){box.innerHTML=`<p class="small muted">Je n’arrive pas à lire l’agenda du téléphone (${esc(e.message||e)}).</p>`}}
+function agMsg(t){const m=$('agSyncMsg');if(m)m.textContent=t}
+function agSyncHtml(){if(!CAL())return '';const S=SY();
+ if(!S.on)return `<div class="agsync"><b>Relier à l’agenda de ton téléphone</b><p>Tes tâches iront aussi dans ton agenda (Google Agenda s’il est sur ton téléphone), et tu verras ici tes rendez-vous du jour. Rien ne sort de ton téléphone.</p><div class="acts"><button type="button" class="btn" id="agLink">Relier mon agenda</button></div><p class="small muted" id="agSyncMsg" role="status"></p></div>`;
+ const n=Object.keys(S.cons||{}).length;
+ return `<div id="agPhone"></div><div class="agsync"><b>✓ Relié à l’agenda du téléphone</b><p>Chaque tâche ajoutée ici y est aussi créée. Si tu supprimes une tâche ici, elle est aussi retirée de l’agenda.</p>
+  <div class="acts"><button type="button" class="btn sec" id="agCons">${n?`Prolonger mes conseils (30 jours)`:'Mettre mes 30 prochains conseils dans l’agenda'}</button>${n?`<button type="button" class="btn sec" id="agConsDel">Retirer mes conseils de l’agenda</button>`:''}<button type="button" class="btn sec" id="agUnlink">Ne plus relier</button></div><p class="small muted" id="agSyncMsg" role="status">${n?`${n} conseil${n>1?'s':''} dans ton agenda.`:''}</p></div>`}
+function bindSync(k){const C=CAL();if(!C)return;
+ if($('agLink'))$('agLink').onclick=async()=>{agMsg('Ton téléphone va te demander l’accès à ton agenda…');try{const r=await C.requestPermissions();if(r.readCalendar==='granted'&&r.writeCalendar==='granted'){SS(SYKEY,{...SY(),on:true});
+   const v=agGet(k);for(const it of v.plan)if(!it.ev)it.ev=await calAdd(k,it);agPut(k,v);if(window.FX)FX.bravo&&FX.bravo();renderAgenda()}else agMsg('Accès refusé : tu peux l’autoriser plus tard dans les réglages du téléphone, rubrique Applications > Tes miroirs > Autorisations.')}catch(e){agMsg('Erreur : '+(e.message||e))}};
+ if($('agUnlink'))$('agUnlink').onclick=()=>{SS(SYKEY,{...SY(),on:false});renderAgenda()};
+ if($('agCons'))$('agCons').onclick=async()=>{const b=$('agCons');b.disabled=true;agMsg('Ajout en cours…');const S=SY();S.cons=S.cons||{};let n=0;const d=pd(todayStr());
+  for(let i=0;i<30;i++){const kk=ymd(d);if(!S.cons[kk]){const a=adviceEvent(kk);if(a){try{const r=await C.createEvent({title:a.t,notes:a.d,...calRange(kk,null)});if(r&&r.id){S.cons[kk]=r.id;n++}}catch(e){agMsg('Erreur : '+(e.message||e));break}}}d.setDate(d.getDate()+1)}
+  SS(SYKEY,S);renderAgenda();agMsg(`${n} conseil${n>1?'s':''} ajouté${n>1?'s':''} à ton agenda.`)};
+ if($('agConsDel'))$('agConsDel').onclick=async()=>{const S=SY();for(const id of Object.values(S.cons||{}))await calDel(id);S.cons={};SS(SYKEY,S);renderAgenda();agMsg('Conseils retirés de ton agenda.')};
+ calShow(k)}
 function renderAgenda(){const box=$('ag');if(!box)return;if(!agDay)agDay=todayStr();if(!agMon){const d=pd(agDay);agMon=[d.getFullYear(),d.getMonth()]}
  const date=pd(agDay),isT=agDay===todayStr(),nm=P?first(P.fn):'';
  const lab=cap(date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
@@ -762,9 +813,9 @@ function renderAgenda(){const box=$('ag');if(!box)return;if(!agDay)agDay=todaySt
   <section class="agsec"><h2>${isT?'Ton conseil du jour':'Ton conseil ce jour-là'}</h2>${agConseil(date,isT)}</section>
   <section class="agsec"><h2>Ton planning</h2>${agPlan(agDay)}</section>
   <section class="agsec"><h2>Ton journal</h2>${agJournal(agDay)}</section>
-  <section class="agsec"><h2>Tes conseils dans ton agenda</h2><p>Ajoute tes conseils des 30 prochains jours à Google Agenda ou Apple Agenda : une ligne en haut de chaque journée (couleur, chiffre, élan), sans notification.</p>
+  ${CAL()?'':`<section class="agsec"><h2>Tes conseils dans ton agenda</h2><p>Ajoute tes conseils des 30 prochains jours à Google Agenda ou Apple Agenda : une ligne en haut de chaque journée (couleur, chiffre, élan), sans notification.</p>
    <div class="acts"><button type="button" class="btn sec" id="agIcs30">Télécharger mes 30 prochains conseils (.ics)</button></div>
-   <details class="why"><summary>Comment faire ?</summary><div><p><b>iPhone, Apple Agenda :</b> ouvre le fichier téléchargé, puis « Tout ajouter ».</p><p><b>Google Agenda :</b> sur un ordinateur, ouvre Google Agenda, roue crantée → Paramètres → Importer et exporter → choisis le fichier. Sur un téléphone Android, ouvre le fichier avec l’app Agenda.</p><p>C’est une copie : si tu modifies ton planning ici, refais l’export. Pour une seule tâche, le bouton « + Google » l’ajoute directement.</p></div></details></section>
+   <details class="why"><summary>Comment faire ?</summary><div><p><b>iPhone, Apple Agenda :</b> ouvre le fichier téléchargé, puis « Tout ajouter ».</p><p><b>Google Agenda :</b> sur un ordinateur, ouvre Google Agenda, roue crantée → Paramètres → Importer et exporter → choisis le fichier. Sur un téléphone Android, ouvre le fichier avec l’app Agenda.</p><p>C’est une copie : si tu modifies ton planning ici, refais l’export. Pour une seule tâche, le bouton « + Google » l’ajoute directement.</p></div></details></section>`}
  </div>`;
  bindAgenda()}
 function bindAgenda(){const k=agDay;
@@ -773,12 +824,15 @@ function bindAgenda(){const k=agDay;
  $('agPrev').onclick=()=>{agMon=agMon[1]?[agMon[0],agMon[1]-1]:[agMon[0]-1,11];renderAgenda()};
  $('agNext').onclick=()=>{agMon=agMon[1]<11?[agMon[0],agMon[1]+1]:[agMon[0]+1,0];renderAgenda()};
  const sh=n=>{const d=pd(k);d.setDate(d.getDate()+n);pick(ymd(d))};$('agDm').onclick=()=>sh(-1);$('agDp').onclick=()=>sh(1);if($('agTd'))$('agTd').onclick=()=>pick(todayStr());
- $('agAdd').onsubmit=e=>{e.preventDefault();const t=$('agT').value.trim();if(!t){$('agT').focus();return}const v=agGet(k);v.plan.push({id:Date.now().toString(36),h:$('agH').value||'',t,ok:false});agPut(k,v);if(window.FX)FX.pas($('agAdd'));renderAgenda();$('agT').focus()};
+ $('agAdd').onsubmit=e=>{e.preventDefault();const t=$('agT').value.trim();if(!t){$('agT').focus();return}const v=agGet(k),it={id:Date.now().toString(36),h:$('agH').value||'',t,ok:false};v.plan.push(it);agPut(k,v);if(window.FX)FX.pas($('agAdd'));renderAgenda();$('agT').focus();
+  if(CAL()&&SY().on)calAdd(k,it).then(id=>{if(!id)return;const w=agGet(k),x=w.plan.find(y=>y.id===it.id);if(x){x.ev=id;agPut(k,w);if(agDay===k){const f=document.activeElement===$('agT');renderAgenda();if(f)$('agT').focus()}}})};
  document.querySelectorAll('.agpl li[data-id]').forEach(li=>{const id=li.dataset.id;
   li.querySelector('input').onchange=e=>{const v=agGet(k),it=v.plan.find(x=>x.id===id);if(!it)return;it.ok=e.target.checked;agPut(k,v);li.querySelector('.agt').classList.toggle('ok',it.ok);if(it.ok&&window.FX)FX.bravo&&FX.bravo(li)};
-  li.querySelector('.agx').onclick=()=>{const v=agGet(k);v.plan=v.plan.filter(x=>x.id!==id);agPut(k,v);renderAgenda()}});
- $('agIcs').onclick=()=>{const v=agGet(k);const ev=v.plan.map(it=>({k,h:it.h,t:it.t}));const a=adviceEvent(k);if(a)ev.unshift(a);icsDownload(`tes-miroirs-${k}.ics`,icsFile(ev))};
- $('agIcs30').onclick=()=>{const ev=[],d=pd(todayStr());for(let i=0;i<30;i++){const a=adviceEvent(ymd(d));if(a)ev.push(a);d.setDate(d.getDate()+1)}icsDownload('tes-miroirs-conseils-30-jours.ics',icsFile(ev))};
+  li.querySelector('.agx').onclick=()=>{const v=agGet(k),it=v.plan.find(x=>x.id===id);v.plan=v.plan.filter(x=>x.id!==id);agPut(k,v);if(it&&it.ev)calDel(it.ev);renderAgenda()}});
+ if($('agLettre'))$('agLettre').onclick=()=>{cur='jour';SS(SELKEY,{...(LS(SELKEY)||{}),last:'jour'});go('parcours')};
+ if($('agIcs'))$('agIcs').onclick=()=>{const v=agGet(k);const ev=v.plan.map(it=>({k,h:it.h,t:it.t}));const a=adviceEvent(k);if(a)ev.unshift(a);icsDownload(`tes-miroirs-${k}.ics`,icsFile(ev))};
+ if($('agIcs30'))$('agIcs30').onclick=()=>{const ev=[],d=pd(todayStr());for(let i=0;i<30;i++){const a=adviceEvent(ymd(d));if(a)ev.push(a);d.setDate(d.getDate()+1)}icsDownload('tes-miroirs-conseils-30-jours.ics',icsFile(ev))};
+ bindSync(k);
  let tm=null;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=agGet(k);v.matin=$('agMat').value;v.soir=$('agSoir').value;v.insp=$('agInsp').value;agPut(k,v);$('agSaved').textContent='Enregistré sur cet appareil. Personne d’autre ne le lit.'},400)};
  ['agMat','agSoir','agInsp'].forEach(id=>$(id).oninput=save);
  document.querySelectorAll('.agres button').forEach(b=>b.onclick=()=>{const v=agGet(k),x=Number(b.dataset.v);v.res=v.res===x?null:x;agPut(k,v);document.querySelectorAll('.agres button').forEach(o=>o.setAttribute('aria-pressed',String(v.res!=null&&Number(o.dataset.v)===v.res)));if(window.FX)FX.pas(b)})}
@@ -812,11 +866,13 @@ function toolsHtml(){const need=t=>t.kind==='test'?`test · ${t.min} min environ
  ${g('6 tests de personnalité',TOOLS.filter(t=>t.kind==='test'))}${g('10 miroirs symboliques',TOOLS.filter(t=>t.kind==='sym'))}${g('Et aussi',TOOLS.filter(t=>t.kind==='cross'))}
  <div class="tl"><div class="ti"><b>Ton agenda</b> <span class="small muted">· chaque jour</span><p>Touche une date : ton conseil du jour (couleur, chiffre, intention, gestes) tiré de tes miroirs, ton planning à cocher, et ton journal du matin et du soir. À mettre dans Google Agenda ou Apple Agenda.</p><small>calculé · date de naissance</small></div></div>
  <p class="small muted">Les tests de personnalité viennent de la psychologie ; les miroirs symboliques viennent de traditions, sans preuve scientifique : ce sont des invitations à réfléchir.</p></details>`}
-function agHome(){const c=$('agCard');if(!c)return;c.hidden=!P||!P.bd;if(c.hidden)return;const R=agAdvice(pd(todayStr()));
- let s='Ton conseil, ton planning et ton journal, jour après jour.';
- if(R){const {A,U,X,tone}=R;s=`Aujourd’hui : couleur ${esc(U.shades[A.k%3])} · chiffre ${U.nums[A.k%2]} · ${({avancer:'un jour pour avancer',ralentir:'un jour pour ralentir',doser:'un jour à doser'})[tone]}`}
- c.innerHTML=`<b>Ton agenda du jour</b><span>${s}</span><em>Ouvrir →</em>`;c.onclick=()=>{if(window.FX)FX.pas(c);openAgenda()}}
+function agHome(){const c=$('agCard');if(c)c.hidden=true}
 document.querySelectorAll('[data-tools]').forEach(x=>x.innerHTML=toolsHtml());
+/* barre du bas : « Mon jour » (l'agenda) à part des questions */
+function tabs(v){const t=$('tabs');if(!t)return;const on=!!(P&&P.bd)&&['accueil','agenda','parcours','rapport'].includes(v);t.hidden=!on;document.body.classList.toggle('hasTabs',on);
+ $('tabJour').setAttribute('aria-current',v==='agenda'?'page':'false');$('tabQ').setAttribute('aria-current',v!=='agenda'?'page':'false')}
+if($('tabJour'))$('tabJour').onclick=()=>{if(window.FX)FX.pas($('tabJour'));openAgenda()};
+if($('tabQ'))$('tabQ').onclick=()=>{if(window.FX)FX.pas($('tabQ'));go('accueil')};
 meChip();if(!P){const g=guessProfile();if(g)$('pfrom').textContent=''}
 cur=(LS(SELKEY)||{}).last||null;SEL=LS(SELKEY)||{};
 show();

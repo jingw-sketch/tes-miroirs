@@ -309,6 +309,14 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 .agres button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14.5px Figtree,sans-serif;cursor:pointer}.agres button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
 .agtl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.agtl .rc{padding:12px 14px}.agtl .rc b{font-size:19px}.agtl .rc p{font-size:14px}.agtl .wide{grid-column:1/-1}.agtl .wide b{font-size:18px;line-height:1.3}
 @media(min-width:700px){.agtl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-top:1px solid var(--line);padding:6px max(4vw,10px) calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px #0006}
+.tabs button{display:grid;justify-items:center;gap:2px;min-height:54px;border:0;background:none;color:var(--mut);font:600 13.5px Figtree,sans-serif;cursor:pointer;border-radius:14px}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.tabs svg .f{fill:currentColor;stroke:none}
+.tabs button[aria-current=page]{color:light-dark(#0f4c4a,#6fd1c8);background:light-dark(#e3efed,#173230)}
+body.hasTabs{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.agsync{margin-top:12px;background:light-dark(#eef6f4,#132624);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.agsync b{font:600 17px Literata,serif}.agsync p{font-size:14.5px;margin:4px 0 8px}
+.agpl.ro li{padding:10px 12px;gap:10px}.agpl.ro .agt{flex:1}
 /* liste des outils */
 .tools{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .tools summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
@@ -409,6 +417,7 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 </main>
 <footer class="priv" id="priv"><span class="pk" aria-hidden="true">!</span><span><b>Personne ne voit tes résultats, à part toi.</b> Ils restent sur ton appareil.</span></footer>
 
+<nav class="tabs" id="tabs" hidden aria-label="Navigation"><button type="button" id="tabJour"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.8" class="f"/></svg><span>Mon jour</span></button><button type="button" id="tabQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r="1" class="f"/></svg><span>Mes questions</span></button></nav>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT">
  <div class="ovbar"><button class="btn" id="ovBack">← Revenir à mon parcours</button><b id="ovT"></b><button class="chip" id="ovMode" type="button" hidden>↑ La réponse à ma question</button></div>
  <div class="ovf" id="ovFocus" hidden></div>
