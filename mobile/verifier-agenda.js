@@ -19,6 +19,13 @@
  out('calendriers',await ev(`const C=Capacitor.Plugins.Calendar;let l=(await C.listCalendars()).calendars;if(!l.length){await C.createCalendar({name:'Essai émulateur',color:'#0f4c4a'});l=(await C.listCalendars()).calendars}return JSON.stringify(l)`));
  out('rendez-vous déjà dans le téléphone',await ev(`const d=new Date();d.setHours(10,0,0,0);const r=await Capacitor.Plugins.Calendar.createEvent({title:'Rendez-vous existant',startDate:d.getTime(),endDate:d.getTime()+36e5});return JSON.stringify(r)`));
  out('onglet Mon jour',await ev(`document.getElementById('tabJour').click();await new Promise(r=>setTimeout(r,9000));const t=document.getElementById('ag').innerText;return 'Ki '+/Ton étoile du jour/.test(t)+' | '+t.slice(0,500).replace(/\\n+/g,' / ')`));
+ out('onglet',await ev(`return document.getElementById('tabJour').innerText`));
+ out('cartes',await ev(`const f=[...document.querySelectorAll('.agf')];f[0].click();await new Promise(r=>setTimeout(r,900));return f.length+' cartes, retournées '+document.querySelectorAll('.agf.on').length+' : '+document.getElementById('agCpt').textContent`));
+ await sl(500);out('vue cartes',await ev(`document.querySelector('.agtl').scrollIntoView({block:'start'});return 'ok'`));await sl(600);cap('a0-cartes.png');
+ out('voix (module)',await ev(`return 'TextToSpeech '+Capacitor.isPluginAvailable('TextToSpeech')+' / langues fr : '+JSON.stringify(((await Capacitor.Plugins.TextToSpeech.getSupportedLanguages()).languages||[]).filter(l=>/^fr/i.test(l)).slice(0,5))`));
+ out('méditation',await ev(`window.__medVite=0.05;document.getElementById('agMedGo').click();await new Promise(r=>setTimeout(r,4000));const t=document.querySelector('.agmo-t').textContent+' | '+document.querySelector('.agmo-p').textContent;return t`));
+ cap('a0b-meditation.png');
+ out('méditation (fin)',await ev(`for(let i=0;i<120&&!/J’ai fini/.test(document.getElementById('agmoX').textContent);i++)await new Promise(r=>setTimeout(r,1000));const ok=/J’ai fini/.test(document.getElementById('agmoX').textContent);document.getElementById('agmoX').click();await new Promise(r=>setTimeout(r,800));return 'terminée '+ok+' / « fait » '+/✓ fait/.test(document.querySelector('.agday').innerText)`));
  cap('a1-agenda.png');
  out('tâche + liaison',await ev(`document.getElementById('agH').value='08:00';document.getElementById('agT').value='Tâche essai émulateur';document.getElementById('agAdd').requestSubmit();await new Promise(r=>setTimeout(r,800));
   document.getElementById('agLink').scrollIntoView({block:'center'});document.getElementById('agLink').click();await new Promise(r=>setTimeout(r,3000));
