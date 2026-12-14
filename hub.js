@@ -955,6 +955,14 @@ function toolsHtml(){const need=t=>t.kind==='test'?`test · ${t.min} min environ
  ${g('6 tests de personnalité',TOOLS.filter(t=>t.kind==='test'))}${g('10 miroirs symboliques',TOOLS.filter(t=>t.kind==='sym'))}${g('Et pour « Ma famille »',TOOLS.filter(t=>t.kind==='cross'))}
  <div class="tl"><div class="ti"><b>${RIT.n}</b> <span class="small muted">· chaque jour</span><p>Tes cartes du jour (couleur, chiffre, étoile, intention…), une méditation guidée par tes miroirs, ta journée reliée à ton agenda, et ton carnet du matin et du soir.</p><small>calculé · date de naissance</small></div></div>
  <p class="small muted">Les tests de personnalité viennent de la psychologie ; les miroirs symboliques viennent de traditions, sans preuve scientifique : ce sont des invitations à réfléchir.</p></details>`}
+/* grilles toujours pleines : si la dernière ligne n'est pas complète, la dernière carte s'élargit (pas de case vide) */
+function pairGrids(){document.querySelectorAll('.ints,.cards,.day,.agtl').forEach(g=>{if(g.offsetParent===null)return;
+ const kids=[...g.children].filter(e=>getComputedStyle(e).display!=='none'&&getComputedStyle(e).position!=='absolute');kids.forEach(e=>{if(e.dataset.pair){e.style.gridColumn='';delete e.dataset.pair}});
+ const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length;if(cols<2)return;
+ let n=0,last=null;kids.forEach(e=>{const gc=getComputedStyle(e);if(gc.gridColumnStart==='1'&&gc.gridColumnEnd==='-1'){n=0;return}n++;last=e});
+ const r=n%cols;if(r&&last){last.style.gridColumn=`span ${cols-r+1}`;last.dataset.pair='1'}})}
+let pairT=0;const pairLater=()=>{cancelAnimationFrame(pairT);pairT=requestAnimationFrame(pairGrids)};
+new MutationObserver(pairLater).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});addEventListener('resize',pairLater);
 function agHome(){const c=$('agCard');if(c)c.hidden=true}
 document.querySelectorAll('[data-tools]').forEach(x=>x.innerHTML=toolsHtml());
 /* barre du bas : « Mon jour » (l'agenda) à part des questions */

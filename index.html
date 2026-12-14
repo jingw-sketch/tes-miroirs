@@ -337,6 +337,10 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 #tabJour[aria-current=page] .tic{background:linear-gradient(135deg,#f8dfae,#e8a33d);color:#5a3405}
 #tabQ[aria-current=page] .tic{background:linear-gradient(135deg,#f7c3b3,#e9603f);color:#fff}
 body.hasTabs{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+body.hasTabs .bar{bottom:calc(84px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:18px;margin:0 max(2vw,8px);box-shadow:0 8px 24px -16px #0006}
+@media(min-width:600px){.ints{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards>.dc-barre{grid-column:1/-1}
+@media(max-width:600px){body.hasTabs .bar{flex-wrap:nowrap;padding:8px 10px 8px 14px;gap:10px}body.hasTabs .bar #cnt{font-size:14px}body.hasTabs .bar .prog{width:100%;min-width:90px}body.hasTabs .bar .btn{min-height:42px;padding:0 14px;font-size:14.5px;white-space:nowrap}}
 .agmed{background:light-dark(#f6efe6,#221d17);border:1px solid light-dark(#eadbc8,#3a3027);border-radius:20px;padding:16px}
 .agmedl{padding-left:20px;margin:0 0 8px}.agmedl li{margin-bottom:6px}.agmedl small{display:block;color:var(--mut)}
 .agmo{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 20%,#1d5f5b 0%,#0f4c4a 50%,#082b2a 100%);color:#eef6f4;text-align:center}
