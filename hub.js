@@ -728,8 +728,8 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12,0)};
 let agDay=null,agMon=null;
 const AG=()=>LS(AGKEY)||{};
-function agGet(k){return AG()[k]||{plan:[],matin:'',soir:'',insp:'',res:null}}
-function agPut(k,v){const A=AG();const empty=!v.plan.length&&!v.matin&&!v.soir&&!v.insp&&v.res==null&&!v.med;if(empty)delete A[k];else A[k]=v;SS(AGKEY,A)}
+function agGet(k){const v=AG()[k]||{plan:[],matin:'',soir:'',insp:'',res:null};if(!Array.isArray(v.emo))v.emo=[];return v}
+function agPut(k,v){const A=AG();const empty=!v.plan.length&&!v.matin&&!v.soir&&!v.insp&&v.res==null&&!v.med&&!(v.emo&&v.emo.length);if(empty)delete A[k];else A[k]=v;SS(AGKEY,A)}
 function agAdvice(date){const N=natal();if(!N||N.error||!N.bazi)return null;
  const ch=AGCH.filter(id=>id==='num'?!!N.num:id==='astro'?!locked('astro'):true);
  let R=null;try{R={...dayCalc(date,ch),ch}}catch(e){return null}
@@ -866,10 +866,17 @@ function agPlan(k){const v=agGet(k),its=v.plan.slice().sort((a,b)=>(a.h||'99').l
   ${CAL()?(it.ev?'<span class="agg2" title="Aussi dans l’agenda du téléphone">📅</span>':''):`<a class="agg2" href="${esc(gcalUrl(k,it))}" target="_blank" rel="noopener" aria-label="Ajouter à Google Agenda">+ Google</a>`}<button type="button" class="agx" aria-label="Supprimer">✕</button></li>`).join(''):'<li class="muted small" style="border:0">Rien de prévu pour l’instant : une journée toute légère.</li>'}</ul>
  <form class="agadd" id="agAdd"><input type="time" id="agH" aria-label="Heure (facultatif)"><input id="agT" maxlength="140" placeholder="Une chose à faire…" aria-label="Ce que tu as à faire"><button class="btn" type="submit">Ajouter</button></form>
  ${CAL()?agSyncHtml():`<div class="acts" style="margin-top:10px"><button type="button" class="btn sec" id="agIcs">Mettre cette journée dans mon agenda (.ics)</button></div>`}`}
+/* émotions du soir : toujours un nombre pair (6 agréables, 6 difficiles) ; accordées au féminin ou au masculin selon « Mes données » */
+const EMOS=[['heureux','😊','Heureuse','Heureux','agr'],['serein','😌','Sereine','Serein','agr'],['motive','💪','Motivée','Motivé','agr'],['fier','🌟','Fière','Fier','agr'],['reconnaissant','🙏','Reconnaissante','Reconnaissant','agr'],['aime','🥰','Aimée','Aimé','agr'],
+ ['fatigue','😴','Fatiguée','Fatigué','dif'],['stresse','😣','Stressée','Stressé','dif'],['triste','😢','Triste','Triste','dif'],['colere','😠','En colère','En colère','dif'],['inquiet','😟','Inquiète','Inquiet','dif'],['seul','🌧','Seule','Seul','dif']];
+const emoNom=e=>P&&P.sx==='m'?e[3]:P&&P.sx==='f'?e[2]:(e[2]===e[3]?e[2]:`${e[3]}·${e[2].slice(e[3].length)||'e'}`);
 function agJournal(k){const v=agGet(k);
  return `<div class="agj"><div class="rc"><div class="sys">☀ Le matin, avec ton café</div><label class="f">Mes objectifs du jour<textarea id="agMat" maxlength="3000" placeholder="Ce que j’ai envie d’accomplir aujourd’hui, sans pression…">${esc(v.matin)}</textarea></label></div>
- <div class="rc"><div class="sys">☾ Le soir, avant de fermer les yeux</div><label class="f">Ce que j’ai réussi aujourd’hui<textarea id="agSoir" maxlength="3000" placeholder="Même les toutes petites victoires comptent…">${esc(v.soir)}</textarea></label>
- <label class="f">Ce qui m’a inspiré·e<textarea id="agInsp" maxlength="3000">${esc(v.insp)}</textarea></label>
+ <div class="rc"><div class="sys">☾ Le soir, avant de fermer les yeux</div>
+ <fieldset class="agemo"><legend>Comment je me sens ce soir ?</legend><p class="small muted">Touche tout ce qui est là. Il n’y a pas de bonne ou de mauvaise émotion.</p><div class="agemol">${EMOS.map(e=>`<button type="button" data-e="${e[0]}" class="${e[4]}" aria-pressed="${v.emo.includes(e[0])}"><i aria-hidden="true">${e[1]}</i>${emoNom(e)}</button>`).join('')}</div>
+ <label class="f">Ce que je ressens, en quelques mots<textarea id="agInsp" maxlength="3000" placeholder="Pourquoi je me sens comme ça, ce qui m’a touché·e aujourd’hui…">${esc(v.insp)}</textarea></label>
+ <p class="small muted agemon">Mettre un mot sur ce qu’on ressent aide déjà à l’apaiser : c’est ce qu’ont montré des chercheurs de l’université de Californie (UCLA, 2007).</p></fieldset>
+ <label class="f">Ce que j’ai réussi aujourd’hui<textarea id="agSoir" maxlength="3000" placeholder="Même les toutes petites victoires comptent…">${esc(v.soir)}</textarea></label>
  <fieldset class="agres"><legend>Mon conseil du jour m’a-t-il ressemblé ?</legend>${[['1','Oui'],['0.5','À moitié'],['0','Pas du tout']].map(([x,l])=>`<button type="button" data-v="${x}" aria-pressed="${String(v.res)===x}">${l}</button>`).join('')}</fieldset></div></div>
  <p class="small muted" id="agSaved" role="status">Ton carnet reste bien au chaud sur cet appareil. Personne d’autre ne le lit.</p>`}
 /* ---------- synchronisation avec l'agenda du téléphone (app Android seulement, module officiel @capacitor/calendar) ----------
@@ -945,6 +952,7 @@ function bindAgenda(){const k=agDay;
  bindSync(k);
  let tm=null;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=agGet(k);v.matin=$('agMat').value;v.soir=$('agSoir').value;v.insp=$('agInsp').value;agPut(k,v);$('agSaved').textContent='Gardé au chaud sur cet appareil. Personne d’autre ne le lit.'},400)};
  ['agMat','agSoir','agInsp'].forEach(id=>$(id).oninput=save);
+ document.querySelectorAll('.agemol button').forEach(b=>b.onclick=()=>{const v=agGet(k),e=b.dataset.e,i=v.emo.indexOf(e);if(i<0)v.emo.push(e);else v.emo.splice(i,1);agPut(k,v);b.setAttribute('aria-pressed',String(i<0));if(window.FX)FX.pas(b)});
  document.querySelectorAll('.agres button').forEach(b=>b.onclick=()=>{const v=agGet(k),x=Number(b.dataset.v);v.res=v.res===x?null:x;agPut(k,v);document.querySelectorAll('.agres button').forEach(o=>o.setAttribute('aria-pressed',String(v.res!=null&&Number(o.dataset.v)===v.res)));if(window.FX)FX.pas(b)})}
 VIEWS.agenda='vAg';
 let agTracked=false;
