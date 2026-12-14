@@ -34,7 +34,7 @@ const TOOLS=[
  {id:'maya',n:'Ton jour maya',sys:'Calendrier maya',kind:'sym',page:'calendrier-maya',ev:'sym',auto:'inf',key:'calendrier-maya-v1',blurb:'Ton signe et ton ton dans le Tzolk’in.'},
  {id:'ki',n:'Ton Ki des 9 étoiles',sys:'Ki des 9 étoiles',kind:'sym',page:'ki-9-etoiles',ev:'sym',auto:'f',key:'ki-9-etoiles-v1',blurb:'Ton étoile et la saison de ton cycle de neuf ans.'},
  {id:'bio',n:'Tes biorythmes',sys:'Biorythmes',kind:'sym',page:'biorythmes',ev:'sym',blurb:'Tes trois vagues du jour : corps, cœur, esprit.'},
- {id:'q',n:'Une question, quatre méthodes',sys:'Croisement par question',kind:'cross',page:'profil-croise',ev:'sym',blurb:'Ton lien avec ta mère, lu par quatre méthodes (avec ses données si tu les as).'}];
+ {id:'q',n:'Toi et ta mère',sys:'Quatre méthodes croisées',kind:'cross',page:'profil-croise',ev:'sym',blurb:'Ton lien avec ta mère, lu par quatre méthodes (avec ses données si tu les as).'}];
 const TB=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
 /* le rappel « personne ne voit tes résultats » en pied de chaque outil */
 function privFoot(){try{const d=$('fr').contentDocument;if(!d||!d.body||d.getElementById('privFoot'))return;const f=d.createElement('div');f.id='privFoot';
@@ -746,33 +746,57 @@ function agMedSteps(R){const {A,U,X}=R,sh=U.shades[A.k%3],it=X?X.i:(R.ki?R.ki.H.
  return S}
 function agMedHtml(R,isT){if(!R)return '';const S=agMedSteps(R);
  return `<div class="agmed" id="agMed"><p>Trois minutes pour respirer, guidées par une voix douce et par ce que tes miroirs disent ${isT?'aujourd’hui':'ce jour-là'}. Aucune expérience nécessaire : il n’y a pas de bonne ou de mauvaise façon de faire.</p>
-  <div class="acts"><button type="button" class="btn" id="agMedGo">▶ Commencer · 3 min avec la voix</button><button type="button" class="btn sec" id="agMedMute">Sans la voix</button></div>
+  <div class="acts"><button type="button" class="btn" id="agMedGo">▶ Commencer · 3 min, voix et musique douce</button><button type="button" class="btn sec" id="agMedMute">Sans la voix</button></div>
   <details class="why"><summary>Pourquoi cette méditation ?</summary><div><p>C’est la « respiration en trois minutes », créée par les fondateurs de la thérapie cognitive basée sur la pleine conscience (MBCT) : remarquer ce qui est là, revenir au souffle, puis à tout le corps. Les études montrent que quelques minutes par jour suffisent pour commencer, et que la régularité compte plus que la durée.</p>
   <ol class="agmedl">${S.map(x=>`<li><b>${x.t}</b> ${x.seg.map(g=>esc(g[0])).join(' ')}${x.src?` <small>${x.src}</small>`:''}</li>`).join('')}</ol>
   <p class="small">Le déroulé et les phrases sont notre choix ; l’émotion, la couleur, l’organe et l’intention viennent de tes calculs du jour. La voix est celle de ton téléphone.</p></div></details></div>`}
 /* la voix : module natif dans l'app, sinon synthèse vocale du navigateur */
 const VOIX={tts:()=>{try{const C=window.Capacitor;return C&&C.isPluginAvailable&&C.isPluginAvailable('TextToSpeech')&&C.Plugins.TextToSpeech||null}catch(e){return null}},
  ok(){return !!(VOIX.tts()||window.speechSynthesis)},
- dire(t){const T=VOIX.tts();if(T)return T.speak({text:t,lang:'fr-FR',rate:.85,pitch:1,volume:1,category:'playback'}).catch(()=>{});
-  if(!window.speechSynthesis)return Promise.resolve();return new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=()=>r();speechSynthesis.speak(u);setTimeout(r,Math.max(4000,t.length*110))})},
+ dire(t){const T=VOIX.tts();if(T)return T.speak({text:t,lang:'fr-FR',rate:.8,pitch:.92,volume:1,category:'playback'}).catch(()=>{});
+  if(!window.speechSynthesis)return Promise.resolve();return new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.8;u.pitch=.92;const fr=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)),v=fr.find(v=>/natural|neural|online|premium|enhanced|amélie|audrey/i.test(v.name))||fr.find(v=>/fr-FR/i.test(v.lang))||fr[0];if(v)u.voice=v;u.onend=u.onerror=()=>r();speechSynthesis.speak(u);setTimeout(r,Math.max(4000,t.length*110))})},
  stop(){try{const T=VOIX.tts();if(T)T.stop();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}};
-let medRun=0;
+/* musique douce de fond, créée par le téléphone lui-même (WebAudio) : nappe d'accords lents + bol chantant, aucun fichier, aucun droit d'auteur */
+const MUSKEY='rituel-musique';
+const MUSIQUE={ac:null,m:null,tm:[],on(){return localStorage.getItem(MUSKEY)!=='off'},
+ start(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;const c=this.ac||(this.ac=new A());if(c.state==='suspended')c.resume();this.stop(true);
+  const m=c.createGain();m.gain.setValueAtTime(0,c.currentTime);m.gain.linearRampToValueAtTime(this.vol||.6,c.currentTime+5);
+  /* réverbération douce : réponse impulsionnelle de bruit qui s'éteint en 4 s */
+  const L=c.sampleRate*4,ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}
+  const rv=c.createConvolver();rv.buffer=ir;const wet=c.createGain();wet.gain.value=.55;const dry=c.createGain();dry.gain.value=.5;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=950;lp.Q.value=.3;
+  lp.connect(dry);lp.connect(rv);rv.connect(wet);dry.connect(m);wet.connect(m);m.connect(c.destination);this.m=m;this.lp=lp;
+  /* ré majeur, très doux : Dmaj9, Bm7, Gmaj7, Aadd9 (toujours la même boucle, 13 s par accord) */
+  const hz=n=>440*Math.pow(2,(n-69)/12),CH=[[50,62,66,69,76],[47,59,62,66,69],[43,55,59,62,66],[45,57,61,64,71]],D=13;let k=0;
+  const accord=()=>{if(this.m!==m)return;const t=c.currentTime+.05;CH[k%4].forEach((n,j)=>{[-4,4].forEach(det=>{const o=c.createOscillator(),g=c.createGain();o.type=j===0?'triangle':'sine';o.frequency.value=hz(n);o.detune.value=det;
+    const v=(j===0?.05:.032);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+4.5);g.gain.setValueAtTime(v,t+D-1);g.gain.linearRampToValueAtTime(0,t+D+4);o.connect(g);g.connect(lp);o.start(t);o.stop(t+D+4.2)})});
+   k++;this.tm.push(setTimeout(accord,D*1000))};
+  /* bol chantant de temps en temps, sur la gamme pentatonique */
+  const PENT=[74,76,78,81,83,86],bol=()=>{if(this.m!==m)return;const t=c.currentTime+.05,f=hz(PENT[Math.floor(Math.random()*PENT.length)]);
+   [[1,.05],[2.76,.014],[5.4,.006]].forEach(([r,v])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+7);o.connect(g);g.connect(rv);g.connect(dry);o.start(t);o.stop(t+7.2)});
+   this.tm.push(setTimeout(bol,(14+Math.random()*10)*1000))};
+  accord();this.tm.push(setTimeout(bol,6000));return true}catch(e){return false}},
+ /* la musique se fait plus discrète quand la voix parle */
+ voix(parle){const c=this.ac,m=this.m;if(!c||!m)return;const t=c.currentTime;m.gain.cancelScheduledValues(t);m.gain.setValueAtTime(m.gain.value,t);m.gain.linearRampToValueAtTime((this.vol||.6)*(parle?.55:1),t+.8)},
+ stop(vite){this.tm.forEach(clearTimeout);this.tm=[];const c=this.ac,m=this.m;this.m=null;if(!c||!m)return;const t=c.currentTime;m.gain.cancelScheduledValues(t);m.gain.setValueAtTime(m.gain.value,t);m.gain.linearRampToValueAtTime(0,t+(vite?.2:3));setTimeout(()=>{try{m.disconnect()}catch(e){}},vite?400:3300)}};
+window.MUSIQUE=MUSIQUE;let medRun=0;
 function agMedPlay(R,muet){const S=agMedSteps(R),ov=document.createElement('div');ov.className='agmo';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Méditation du jour');
- let voix=!muet&&VOIX.ok(),pause=false;const run=++medRun;
+ let voix=!muet&&VOIX.ok(),pause=false,mus=MUSIQUE.on();const run=++medRun;if(mus)MUSIQUE.start();
  ov.innerHTML=`<div class="agmo-in"><div class="agrond" aria-hidden="true"><span></span></div><p class="agmo-souffle" aria-hidden="true">Inspire…</p><p class="agmo-n"></p><h2 class="agmo-t"></h2><p class="agmo-p" aria-live="polite"></p><small class="agmo-s"></small>
   <div class="agmo-bar"><i></i></div>
-  <div class="acts" style="justify-content:center;margin-top:14px"><button type="button" class="btn sec" id="agmoV">${voix?'🔊 Voix':'🔇 Sans voix'}</button><button type="button" class="btn sec" id="agmoP">Pause</button><button type="button" class="btn" id="agmoX">Terminer</button></div></div>`;
+  <div class="acts" style="justify-content:center;margin-top:14px"><button type="button" class="btn sec" id="agmoV">${voix?'🔊 Voix':'🔇 Sans voix'}</button><button type="button" class="btn sec" id="agmoM">${mus?'🎵 Musique':'🎵 Sans musique'}</button><button type="button" class="btn sec" id="agmoP">Pause</button><button type="button" class="btn" id="agmoX">Terminer</button></div></div>`;
  document.body.appendChild(ov);document.body.style.overflow='hidden';
  const sb=ov.querySelector('.agmo-souffle');let br=1;const brT=setInterval(()=>{br=1-br;sb.textContent=br?'Inspire…':'Expire…'},5000);
  const tot=S.reduce((a,x)=>a+x.seg.reduce((b,g)=>b+g[1]+g[0].length/13,0),0);let fait=0;const bar=ov.querySelector('.agmo-bar i');
  const dort=ms=>new Promise(r=>{const t0=Date.now();const tk=()=>{if(run!==medRun)return r();if(pause){setTimeout(tk,300);return}if(Date.now()-t0>=ms)return r();setTimeout(tk,200)};tk()});
- const fin=done=>{medRun++;VOIX.stop();clearInterval(brT);ov.remove();document.body.style.overflow='';if(done){if(window.FX&&FX.bravo)FX.bravo();const k=agDay,v=agGet(k);v.med=1;agPut(k,v);renderAgenda()}};
+ const fin=done=>{medRun++;VOIX.stop();MUSIQUE.stop();clearInterval(brT);ov.remove();document.body.style.overflow='';if(done){if(window.FX&&FX.bravo)FX.bravo();const k=agDay,v=agGet(k);v.med=1;agPut(k,v);renderAgenda()}};
  ov.querySelector('#agmoX').onclick=()=>fin(fait>=tot*.8);
  ov.querySelector('#agmoV').onclick=e=>{voix=!voix;if(!voix)VOIX.stop();e.target.textContent=voix?'🔊 Voix':'🔇 Sans voix'};
- ov.querySelector('#agmoP').onclick=e=>{pause=!pause;if(pause)VOIX.stop();e.target.textContent=pause?'Reprendre':'Pause';ov.classList.toggle('pause',pause)};
+ ov.querySelector('#agmoM').onclick=e=>{mus=!mus;localStorage.setItem(MUSKEY,mus?'on':'off');if(mus)MUSIQUE.start();else MUSIQUE.stop();e.target.textContent=mus?'🎵 Musique':'🎵 Sans musique'};
+ ov.querySelector('#agmoP').onclick=e=>{pause=!pause;if(pause)VOIX.stop();if(mus){if(pause)MUSIQUE.stop();else MUSIQUE.start()}e.target.textContent=pause?'Reprendre':'Pause';ov.classList.toggle('pause',pause)};
  ov.querySelector('#agmoX').focus();
  (async()=>{for(let i=0;i<S.length;i++){const x=S[i];if(run!==medRun)return;ov.querySelector('.agmo-n').textContent=`${i+1} / ${S.length}`;ov.querySelector('.agmo-t').textContent=x.t;ov.querySelector('.agmo-s').textContent=x.src;if(window.FX)FX.pas(ov.querySelector('.agmo-t'));
-  for(const [txt,p] of x.seg){if(run!==medRun)return;ov.querySelector('.agmo-p').textContent=txt;const t0=Date.now();if(voix&&!pause)await VOIX.dire(txt);else await dort(txt.length*60*(window.__medVite||1));
+  for(const [txt,p] of x.seg){if(run!==medRun)return;ov.querySelector('.agmo-p').textContent=txt;const t0=Date.now();if(voix&&!pause){MUSIQUE.voix(1);await VOIX.dire(txt);MUSIQUE.voix(0)}else await dort(txt.length*60*(window.__medVite||1));
    fait+=txt.length/13;bar.style.width=Math.min(100,100*fait/tot)+'%';await dort(p*1000*(window.__medVite||1));fait+=p;bar.style.width=Math.min(100,100*fait/tot)+'%'}}
   if(run===medRun){ov.querySelector('.agmo-p').textContent='Merci pour ce moment rien qu’à toi.';ov.querySelector('#agmoX').textContent='J’ai fini';ov.querySelector('#agmoX').onclick=()=>fin(true)}})()}
 function agConseil(date,isT){const R=agAdvice(date);if(!R)return `<p class="muted">Ajoute ta date de naissance pour voir ton conseil du jour.</p>`;
@@ -923,12 +947,12 @@ const GET={big5:'Tes cinq curseurs de personnalité et leurs dix facettes, puis 
  maya:'Ton signe et ton nombre dans le Tzolk’in, ta place dans la vague de treize jours, et l’énergie du jour.',
  ki:'Tes trois étoiles (principale, du mois, énergétique), tes neuf prochaines années, et l’étoile du jour.',
  bio:'Tes trois vagues ce jour-là (corps, cœur, esprit), ta courbe du mois, tes jours charnières, et un carnet du soir pour vérifier par toi-même.',
- q:'Une question précise (ton lien avec ta mère) lue par quatre méthodes, avec ses données à elle si tu les as.'};
+ q:'Dans la question « Ma famille » : ton lien avec ta mère, lu à la fois par l’astrologie (ta Lune), le BaZi, le zodiaque chinois et la numérologie, avec ses données à elle si tu les as.'};
 function toolsHtml(){const need=t=>t.kind==='test'?`test · ${t.min} min environ`:NEEDP.includes(t.id)?'calculé · date, heure et lieu de naissance':t.id==='num'?'calculé · date et nom de naissance':t.id==='q'?'questionnaire court':'calculé · date de naissance';
  const row=t=>`<div class="ti"><b>${esc(t.n)}</b> <span class="small muted">· ${esc(t.sys)}</span><span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span><p>${esc(GET[t.id]||t.blurb)}</p><small>${need(t)}</small></div>`;
  const g=(h,a)=>`<h3>${h}</h3><div class="tl">${a.map(row).join('')}</div>`;
  return `<details class="tools"><summary>Les ${TOOLS.filter(t=>t.kind!=='cross').length} outils, et ce que tu peux en attendre</summary>
- ${g('6 tests de personnalité',TOOLS.filter(t=>t.kind==='test'))}${g('10 miroirs symboliques',TOOLS.filter(t=>t.kind==='sym'))}${g('Et aussi',TOOLS.filter(t=>t.kind==='cross'))}
+ ${g('6 tests de personnalité',TOOLS.filter(t=>t.kind==='test'))}${g('10 miroirs symboliques',TOOLS.filter(t=>t.kind==='sym'))}${g('Et pour « Ma famille »',TOOLS.filter(t=>t.kind==='cross'))}
  <div class="tl"><div class="ti"><b>${RIT.n}</b> <span class="small muted">· chaque jour</span><p>Tes cartes du jour (couleur, chiffre, étoile, intention…), une méditation guidée par tes miroirs, ta journée reliée à ton agenda, et ton carnet du matin et du soir.</p><small>calculé · date de naissance</small></div></div>
  <p class="small muted">Les tests de personnalité viennent de la psychologie ; les miroirs symboliques viennent de traditions, sans preuve scientifique : ce sont des invitations à réfléchir.</p></details>`}
 function agHome(){const c=$('agCard');if(c)c.hidden=true}
@@ -936,7 +960,7 @@ document.querySelectorAll('[data-tools]').forEach(x=>x.innerHTML=toolsHtml());
 /* barre du bas : « Mon jour » (l'agenda) à part des questions */
 function tabs(v){const t=$('tabs');if(!t)return;const on=!!(P&&P.bd)&&['accueil','agenda','parcours','rapport'].includes(v);t.hidden=!on;document.body.classList.toggle('hasTabs',on);
  $('tabJour').setAttribute('aria-current',v==='agenda'?'page':'false');$('tabQ').setAttribute('aria-current',v!=='agenda'?'page':'false')}
-if($('tabJour')){const sp=$('tabJour').querySelector('span');if(sp)sp.textContent=RIT.n}
+if($('tabJour')){const sp=$('tabJour').querySelector('.tlb');if(sp)sp.textContent=RIT.n}
 if($('tabJour'))$('tabJour').onclick=()=>{if(window.FX)FX.pas($('tabJour'));openAgenda()};
 if($('tabQ'))$('tabQ').onclick=()=>{if(window.FX)FX.pas($('tabQ'));go('accueil')};
 meChip();if(!P){const g=guessProfile();if(g)$('pfrom').textContent=''}

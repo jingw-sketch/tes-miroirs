@@ -324,6 +324,19 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 @media (prefers-reduced-motion:reduce){.agb,.agv{transition:none}}
 .agcpt{margin:8px 0 0}.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font:500 14px Figtree,sans-serif;cursor:pointer;min-height:36px;padding:0}
 .agok{font:600 14px Figtree,sans-serif;color:var(--ok);vertical-align:middle;margin-left:6px}
+.agsync{margin-top:12px;background:light-dark(#eef6f4,#132624);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.agsync b{font:600 17px Literata,serif}.agsync p{font-size:14.5px;margin:4px 0 8px}
+.agpl.ro li{padding:10px 12px;gap:10px}.agpl.ro .agt{flex:1}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:26px;background:linear-gradient(135deg,#145a57,#0f4c4a 55%,#0b3b39);box-shadow:0 14px 34px -14px #0b3b39cc,0 2px 6px -2px #0004,inset 0 1px 0 #ffffff1f}
+.tabs[hidden]{display:none}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 10px;border:0;border-radius:20px;background:none;color:#d4e6e2;font:600 15px Figtree,sans-serif;letter-spacing:.01em;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.tabs button:active{transform:scale(.96)}
+.tabs .tic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;transition:background .25s}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs svg .f{fill:currentColor;stroke:none}.tabs svg .s{fill:currentColor;stroke:none;opacity:.35}
+.tabs button[aria-current=page]{background:#fffaf2;color:#0f4c4a;box-shadow:0 4px 14px -6px #0006}
+#tabJour[aria-current=page] .tic{background:linear-gradient(135deg,#f8dfae,#e8a33d);color:#5a3405}
+#tabQ[aria-current=page] .tic{background:linear-gradient(135deg,#f7c3b3,#e9603f);color:#fff}
+body.hasTabs{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .agmed{background:light-dark(#f6efe6,#221d17);border:1px solid light-dark(#eadbc8,#3a3027);border-radius:20px;padding:16px}
 .agmedl{padding-left:20px;margin:0 0 8px}.agmedl li{margin-bottom:6px}.agmedl small{display:block;color:var(--mut)}
 .agmo{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 20%,#1d5f5b 0%,#0f4c4a 50%,#082b2a 100%);color:#eef6f4;text-align:center}
@@ -363,7 +376,7 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
   <h2 id="aboutT">À quoi sert Tes miroirs ?</h2>
   <p>À mieux te connaître, et à y voir plus clair sur ce qui te travaille. L’app réunit <b>16 outils</b> : 6 tests de personnalité issus de la psychologie, et 10 miroirs symboliques (astrologie, BaZi chinois, numérologie, Human Design…).</p>
   <ol>
-   <li><span aria-hidden="true">1</span><div><b>Tu choisis ta question</b><small>Ton couple, ton travail, ta famille, ton argent, ta journée…</small></div></li>
+   <li><span aria-hidden="true">1</span><div><b>Tu choisis ta question</b><small>Ton couple, ton travail, ta famille, ton abondance, ton année…</small></div></li>
    <li><span aria-hidden="true">2</span><div><b>Tes miroirs te répondent</b><small>Carte après carte, à ton rythme : chacun éclaire ta question à sa façon.</small></div></li>
    <li><span aria-hidden="true">3</span><div><b>Une lettre croise tout</b><small>Ce qui revient d’un outil à l’autre, ce qui se contredit, et des pistes concrètes pour toi.</small></div></li>
   </ol>
@@ -444,7 +457,7 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 </main>
 <footer class="priv" id="priv"><span class="pk" aria-hidden="true">!</span><span><b>Personne ne voit tes résultats, à part toi.</b> Ils restent sur ton appareil.</span></footer>
 
-<nav class="tabs" id="tabs" hidden aria-label="Navigation"><button type="button" id="tabJour"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.8" class="f"/></svg><span>Mon rituel</span></button><button type="button" id="tabQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r="1" class="f"/></svg><span>Mes questions</span></button></nav>
+<nav class="tabs" id="tabs" hidden aria-label="Navigation"><button type="button" id="tabJour"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M15.5 4.2A8 8 0 1 0 19.8 16 6.5 6.5 0 0 1 15.5 4.2Z"/><path d="M15.5 4.2A8 8 0 1 0 19.8 16 6.5 6.5 0 0 1 15.5 4.2Z"/><path class="f" d="M18.5 3.2l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55z"/></svg></span><span class="tlb">Mon rituel</span></button><button type="button" id="tabQ"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M4 11.2C4 7.2 7.6 4 12 4s8 3.2 8 7.2-3.6 7.2-8 7.2c-1 0-2-.15-2.9-.45L5.2 20l.9-3.6A6.9 6.9 0 0 1 4 11.2Z"/><path d="M4 11.2C4 7.2 7.6 4 12 4s8 3.2 8 7.2-3.6 7.2-8 7.2c-1 0-2-.15-2.9-.45L5.2 20l.9-3.6A6.9 6.9 0 0 1 4 11.2Z"/><path class="f" d="M12 7.6l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg></span><span class="tlb">Mes questions</span></button></nav>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT">
  <div class="ovbar"><button class="btn" id="ovBack">← Revenir à mon parcours</button><b id="ovT"></b><button class="chip" id="ovMode" type="button" hidden>↑ La réponse à ma question</button></div>
  <div class="ovf" id="ovFocus" hidden></div>

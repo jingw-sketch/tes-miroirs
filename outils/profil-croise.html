@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Une question, quatre méthodes</title>
+<title>Toi et ta mère, quatre méthodes</title>
 <meta name="claude:search" content="Outil de connaissance de soi qui part d’une question précise, comme la relation avec sa mère. On choisit la question, saisit ses données de naissance et, si on veut, celles de l’autre personne ; quatre méthodes symboliques (astrologie occidentale, BaZi, zodiaque chinois, numérologie) disent chacune ce qu’elles voient sur ce lien, puis la page les croise sur six axes avec un indice de concordance, des tensions en questions et des pistes concrètes, avec un conseil du jour et une méditation.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Figtree:wght@400;600;700&family=Noto+Serif+SC:wght@600&family=Noto+Sans+Symbols:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -353,7 +353,7 @@ details.why ul{margin:4px 0 8px;padding-left:20px;color:var(--mut)}
 }</style><script src="lieu.js"></script>
 </head><body>
 <header class="band"><div class="in">
- <div class="head"><div><h1>Une question, quatre méthodes</h1><div class="muted">Dis-moi ce qui te travaille. Quatre traditions te répondent, et je relie ce qu’elles disent.</div></div>
+ <div class="head"><div><h1>Toi et ta mère</h1><div class="muted">Ton lien avec ta mère, lu par quatre traditions. Je relie ce qu’elles disent.</div></div>
  <button class="btn ghost" type="button" id="edit" hidden>Changer ma question</button></div>
  <form id="f" novalidate class="steps">
   <fieldset class="step" id="st1"><legend><span class="sn">1</span>Qu’est-ce qui te travaille en ce moment ?</legend>
@@ -1004,7 +1004,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.bd){data=s;isE
 if(!data)data={...EXAMPLE};
 $('cities').innerHTML=ASTRO.CITIES.map(c=>`<option value="${esc(c[0])}">`).join('');
 try{$('tzs').innerHTML=Intl.supportedValuesOf('timeZone').map(z=>`<option value="${z}">`).join('')}catch(e){}
-$('chips').innerHTML=TOPICS.map(t=>`<button type="button" class="chip" data-k="${t.k}" aria-pressed="${t.k==='mere'}"${t.on?'':' disabled'}>${t.n}${t.on?'':'<small>bientôt</small>'}</button>`).join('');
+$('chips').innerHTML=TOPICS.filter(t=>t.on).map(t=>`<button type="button" class="chip" data-k="${t.k}" aria-pressed="${t.k==='mere'}"${t.on?'':' disabled'}>${t.n}${t.on?'':'<small>bientôt</small>'}</button>`).join('');
 function fill(d){FIELDS.forEach(k=>$(k).value=d[k]??'');$('sol').checked=d.sol!==false;$('manual').classList.toggle('on',!!d.manual);if(window.LIEU_PL)LIEU_PL.refresh();if(window.LIEU_OPL)LIEU_OPL.refresh();}
 function read(){const d={topic:'mere'};FIELDS.forEach(k=>d[k]=$(k).value.trim());d.sol=$('sol').checked;d.manual=$('manual').classList.contains('on');return d}
 const findCity=n=>n?ASTRO.CITIES.find(c=>fold(c[0])===fold(n))||ASTRO.CITIES.find(c=>fold(c[0]).startsWith(fold(n))):null;
