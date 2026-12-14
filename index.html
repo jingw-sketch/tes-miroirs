@@ -278,7 +278,87 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 .empty{padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--mut)}
 @media(max-width:600px){.tool{grid-template-columns:auto minmax(0,1fr)}.tool .go{grid-column:2;justify-self:start}.int{grid-template-columns:52px 1fr;min-height:96px}.int svg{width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-}</style></head><body>
+}
+/* agenda */
+.agc{position:relative;display:grid;gap:2px;width:100%;text-align:left;border:0;border-left:6px solid var(--acc);border-radius:20px;background:var(--card);color:var(--ink);padding:16px 18px;margin:calc(-1 * clamp(64px,8vw,96px) + 8px) 0 14px;cursor:pointer;font:inherit;box-shadow:0 1px 0 var(--line),0 10px 30px -18px #0004}
+.agc:not([hidden])+.ints{margin-top:0}
+.agc b{font:600 20px Literata,serif}.agc span{font-size:15px}.agc em{font-style:normal;color:var(--acc);font-weight:700;font-size:14.5px;margin-top:4px}
+.agm{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:14px 0 18px}
+.agmh,.agdh{display:flex;align-items:center;justify-content:space-between;gap:8px}.agmh b{font:600 19px Literata,serif}.agdh h2{margin:0;text-align:center;font-size:clamp(20px,5vw,26px)}
+.agn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.agw,.agg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.agw{margin-top:10px;font-size:12.5px;color:var(--mut);font-weight:600}
+.agd{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:48px;border-radius:12px;border:1px solid transparent;background:none;color:var(--ink);font:inherit;cursor:pointer;padding:4px 0}
+.agd b{font-weight:600;font-size:15px}.agd i{width:10px;height:10px;border-radius:50%;border:1px solid #0002}.agd em{position:absolute;bottom:3px;width:14px;height:2px;border-radius:2px;background:var(--acc)}
+.agd.tdy{border-color:var(--deep);border-width:2px}.agd.on{background:var(--deep);color:#fff}.agd.on i{border:2px solid #fff}.agd.on em{background:#f2c14e}
+.agday{scroll-margin-top:12px}.agsec{margin-top:22px}.agsec>h2{font-size:22px}
+.agtone{display:grid;gap:2px;border-radius:14px;padding:12px 14px;background:light-dark(#fff4e0,#2d2413);border:1px solid light-dark(#f0d9a8,#4a3c1e)}
+.agtone b{font:600 18px Literata,serif}.agtone span{font-size:13.5px;color:var(--mut)}
+.agtone.t-ralentir{background:light-dark(#e8eef8,#16202e);border-color:light-dark(#c6d3ea,#2a3a52)}.agtone.t-doser{background:light-dark(#eef3ee,#18221a);border-color:light-dark(#cfdccf,#2c3b2e)}
+.agges{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:8px}.agges li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}.agges small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.agpl{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
+.agpl li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 8px 6px 12px}
+.agck{flex:1;display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}.agck input{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+.agh{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;min-width:3em}.agt{font-size:15.5px}.agt.ok{text-decoration:line-through;color:var(--mut)}
+.agg2{font-size:13px;font-weight:600;color:var(--psy);text-decoration:none;white-space:nowrap;padding:8px 4px}
+.agx{width:36px;height:36px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;border-radius:50%}
+.agadd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+.agadd input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media(max-width:420px){.agadd{grid-template-columns:auto minmax(0,1fr)}.agadd .btn{grid-column:1/-1;justify-content:center}}
+.agj{display:grid;gap:12px}.agj .f{margin-top:8px}.agj textarea{font:inherit;font-size:16px;min-height:90px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;resize:vertical;font-weight:400}
+.agres{border:0;padding:0;margin:12px 0 0;display:flex;gap:6px;flex-wrap:wrap}.agres legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.agres button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14.5px Figtree,sans-serif;cursor:pointer}.agres button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+
+.agtl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+@media(min-width:700px){.agtl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.agf{position:relative;display:grid;grid-template:1fr/1fr;align-items:stretch;height:100%;min-height:150px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left;perspective:900px;-webkit-tap-highlight-color:transparent}
+.agb,.agv{grid-area:1/1;align-self:stretch;height:100%;box-sizing:border-box;border-radius:18px;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.3,1.1)}
+.agb{display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#2c6f6b 0%,#0f4c4a 60%,#0b3534 100%);box-shadow:0 8px 20px -12px #000a}
+.agb i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:22px;color:#f2c14e;background:#ffffff14;border:1px solid #ffffff30;animation:agBat 2.4s ease-in-out infinite}
+@keyframes agBat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.agb b{font:600 16px Literata,serif}.agb em{font-style:normal;font-size:12.5px;font-weight:700;color:#f2c14e;letter-spacing:.04em}
+.agv{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);transform:rotateY(180deg)}
+.agv .sys{font-size:13px;color:var(--mut);font-weight:600}.agv b{font:600 19px/1.25 Literata,serif;margin:2px 0}.agv .p{font-size:14px;line-height:1.45}.agv .src{font-size:12.5px;color:var(--mut);margin-top:auto;padding-top:4px}
+.agf.on .agb{transform:rotateY(-180deg)}.agf.on .agv{transform:rotateY(0)}
+.agf:not(.tourne).on .agb,.agf:not(.tourne).on .agv{transition:none}
+.agf:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:18px}
+@media (prefers-reduced-motion:reduce){.agb,.agv{transition:none}}
+.agcpt{margin:8px 0 0}.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font:500 14px Figtree,sans-serif;cursor:pointer;min-height:36px;padding:0}
+.agok{font:600 14px Figtree,sans-serif;color:var(--ok);vertical-align:middle;margin-left:6px}
+.agsync{margin-top:12px;background:light-dark(#eef6f4,#132624);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.agsync b{font:600 17px Literata,serif}.agsync p{font-size:14.5px;margin:4px 0 8px}
+.agpl.ro li{padding:10px 12px;gap:10px}.agpl.ro .agt{flex:1}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:26px;background:linear-gradient(135deg,#145a57,#0f4c4a 55%,#0b3b39);box-shadow:0 14px 34px -14px #0b3b39cc,0 2px 6px -2px #0004,inset 0 1px 0 #ffffff1f}
+.tabs[hidden]{display:none}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 10px;border:0;border-radius:20px;background:none;color:#d4e6e2;font:600 15px Figtree,sans-serif;letter-spacing:.01em;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.tabs button:active{transform:scale(.96)}
+.tabs .tic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;transition:background .25s}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs svg .f{fill:currentColor;stroke:none}.tabs svg .s{fill:currentColor;stroke:none;opacity:.35}
+.tabs button[aria-current=page]{background:#fffaf2;color:#0f4c4a;box-shadow:0 4px 14px -6px #0006}
+#tabJour[aria-current=page] .tic{background:linear-gradient(135deg,#f8dfae,#e8a33d);color:#5a3405}
+#tabQ[aria-current=page] .tic{background:linear-gradient(135deg,#f7c3b3,#e9603f);color:#fff}
+body.hasTabs{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.agmed{background:light-dark(#f6efe6,#221d17);border:1px solid light-dark(#eadbc8,#3a3027);border-radius:20px;padding:16px}
+.agmedl{padding-left:20px;margin:0 0 8px}.agmedl li{margin-bottom:6px}.agmedl small{display:block;color:var(--mut)}
+.agmo{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 20%,#1d5f5b 0%,#0f4c4a 50%,#082b2a 100%);color:#eef6f4;text-align:center}
+.agmo-in{max-width:520px;width:100%}
+.agrond{width:150px;height:150px;margin:0 auto 6px;display:grid;place-items:center}
+.agrond span{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#f2c14e55 0%,#7fd1c833 55%,transparent 72%);border:2px solid #f2c14e88;animation:agSouffle 10s ease-in-out infinite}
+@keyframes agSouffle{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.agrond span{animation:none;transform:scale(.8)}}
+.agmo-souffle{font-size:14px;color:#9fd8cf;margin:0 0 12px;letter-spacing:.05em}.agmo-n{font-size:13px;color:#9fd8cf;margin:0}
+.agmo-t{color:#fff;font-size:26px;margin:4px 0 10px}.agmo-p{font-size:17px;line-height:1.6}.agmo-s{color:#9fd8cf;font-size:13px}
+.agmo .btn.sec{color:#eef6f4;border-color:#ffffff55}
+.agmo-bar{height:4px;border-radius:4px;background:#ffffff22;margin:18px auto 0;max-width:320px;overflow:hidden}.agmo-bar i{display:block;height:100%;width:0;background:#f2c14e;transition:width .6s}
+.agmo.pause .agrond span{animation-play-state:paused}
+.rit{margin-top:16px;border-radius:18px;padding:16px 18px;background:light-dark(#f6efe6,#221d17);border:1px solid light-dark(#eadbc8,#3a3027)}
+.rit h3{font-size:20px;margin:0 0 6px}.ritl{margin-top:8px}.ritl p{margin:0 0 6px;font-size:15px}
+/* liste des outils */
+.tools{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tools summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
+.tools>h3,.tools>p,.tools>.tl{margin-left:16px;margin-right:16px}.tools>h3{font-size:18px;margin-top:10px}
+.tl{list-style:none;padding:0;display:grid;gap:10px;margin-top:8px;margin-bottom:14px}.tl .ti{border-top:1px solid var(--line);padding-top:10px}
+.tl p{margin:4px 0 2px;font-size:15px}.tl small{color:var(--mut);font-size:13px}
+</style></head><body>
 <header class="top">
  <button class="brand" id="home" aria-label="Accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="11" fill="#7fd1c8" opacity=".85"/><circle cx="25" cy="20" r="11" fill="#e9603f" opacity=".8"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg>Tes miroirs</button>
  <span class="sp"></span>
@@ -296,11 +376,17 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
   <h2 id="aboutT">À quoi sert Tes miroirs ?</h2>
   <p>À mieux te connaître, et à y voir plus clair sur ce qui te travaille. L’app réunit <b>16 outils</b> : 6 tests de personnalité issus de la psychologie, et 10 miroirs symboliques (astrologie, BaZi chinois, numérologie, Human Design…).</p>
   <ol>
-   <li><span aria-hidden="true">1</span><div><b>Tu choisis ta question</b><small>Ton couple, ton travail, ta famille, ton argent, ta journée…</small></div></li>
+   <li><span aria-hidden="true">1</span><div><b>Tu choisis ta question</b><small>Ton couple, ton travail, ta famille, ton abondance, ton année…</small></div></li>
    <li><span aria-hidden="true">2</span><div><b>Tes miroirs te répondent</b><small>Carte après carte, à ton rythme : chacun éclaire ta question à sa façon.</small></div></li>
    <li><span aria-hidden="true">3</span><div><b>Une lettre croise tout</b><small>Ce qui revient d’un outil à l’autre, ce qui se contredit, et des pistes concrètes pour toi.</small></div></li>
   </ol>
   <p class="small muted" style="margin:10px 0 0">C’est un outil pour réfléchir sur soi, pas une prédiction ni un diagnostic. C’est gratuit, et ça prend deux minutes pour commencer.</p>
+ <div class="rit"><h3>Et chaque jour, ton rituel</h3><p class="small" style="margin:0">Au-delà de tes miroirs, un petit moment rien qu’à toi, dans l’onglet « Mon rituel » :</p><div class="ritl">
+  <p>✦ tes <b>6 cartes du jour</b> à retourner : ta couleur, ton chiffre, ton étoile, ton intention…</p>
+  <p>✦ une <b>méditation de pleine conscience</b> guidée par ce que disent tes miroirs ce jour-là</p>
+  <p>✦ ta <b>journée en douceur</b>, reliée à ton agenda (Google Agenda, Apple Agenda)</p>
+  <p>✦ ton <b>carnet</b> : tes objectifs le matin, tes petites victoires le soir.</p></div></div>
+ <div data-tools></div>
  </section>
  <form class="form" id="ef" novalidate>
   <div class="secret" id="einfo"><span class="lk" aria-hidden="true">!</span><div><p class="sb">Personne ne voit tes résultats, à part toi.</p>
@@ -322,10 +408,10 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
 <section id="vHome">
  <div class="hero"><div class="wrap"><p class="step" id="hStep">Étape 2 sur 3 · Ta question</p><h1 id="hTitle">Qu’est-ce qui te travaille en ce moment ?</h1>
   <p id="hSub">Choisis la question qui te parle le plus. J’allume les miroirs qui l’éclairent, puis je croise tout ce qu’ils disent dans une lettre rien que pour toi.</p></div></div>
- <div class="band" style="padding-top:0"><div class="wrap"><div class="ints" id="ints"></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><button type="button" class="agc" id="agCard" hidden></button><div class="ints" id="ints"></div>
   <div class="gauge" id="hGauge" hidden style="margin-top:22px"></div>
   <div class="inst" id="inst" hidden></div>
-  <p class="small muted" style="margin-top:20px" id="homeFoot"></p></div></div>
+  <p class="small muted" style="margin-top:20px" id="homeFoot"></p><div data-tools></div></div></div>
 </section>
 
 <section id="vProf" hidden><div class="band"><div class="nar">
@@ -366,10 +452,12 @@ details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:
  <button class="btn" id="toRep">Lire mon rapport croisé</button></div>
 </section>
 
+<section id="vAg" hidden><div class="band"><div class="nar" id="ag"></div></div></section>
 <section id="vRep" hidden><div class="band"><div class="nar rep" id="rep"></div></div></section>
 </main>
 <footer class="priv" id="priv"><span class="pk" aria-hidden="true">!</span><span><b>Personne ne voit tes résultats, à part toi.</b> Ils restent sur ton appareil.</span></footer>
 
+<nav class="tabs" id="tabs" hidden aria-label="Navigation"><button type="button" id="tabJour"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M15.5 4.2A8 8 0 1 0 19.8 16 6.5 6.5 0 0 1 15.5 4.2Z"/><path d="M15.5 4.2A8 8 0 1 0 19.8 16 6.5 6.5 0 0 1 15.5 4.2Z"/><path class="f" d="M18.5 3.2l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55z"/></svg></span><span class="tlb">Mon rituel</span></button><button type="button" id="tabQ"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M4 11.2C4 7.2 7.6 4 12 4s8 3.2 8 7.2-3.6 7.2-8 7.2c-1 0-2-.15-2.9-.45L5.2 20l.9-3.6A6.9 6.9 0 0 1 4 11.2Z"/><path d="M4 11.2C4 7.2 7.6 4 12 4s8 3.2 8 7.2-3.6 7.2-8 7.2c-1 0-2-.15-2.9-.45L5.2 20l.9-3.6A6.9 6.9 0 0 1 4 11.2Z"/><path class="f" d="M12 7.6l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg></span><span class="tlb">Mes questions</span></button></nav>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT">
  <div class="ovbar"><button class="btn" id="ovBack">← Revenir à mon parcours</button><b id="ovT"></b><button class="chip" id="ovMode" type="button" hidden>↑ La réponse à ma question</button></div>
  <div class="ovf" id="ovFocus" hidden></div>

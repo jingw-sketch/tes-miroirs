@@ -34,7 +34,7 @@ const TOOLS=[
  {id:'maya',n:'Ton jour maya',sys:'Calendrier maya',kind:'sym',page:'calendrier-maya',ev:'sym',auto:'inf',key:'calendrier-maya-v1',blurb:'Ton signe et ton ton dans le Tzolk’in.'},
  {id:'ki',n:'Ton Ki des 9 étoiles',sys:'Ki des 9 étoiles',kind:'sym',page:'ki-9-etoiles',ev:'sym',auto:'f',key:'ki-9-etoiles-v1',blurb:'Ton étoile et la saison de ton cycle de neuf ans.'},
  {id:'bio',n:'Tes biorythmes',sys:'Biorythmes',kind:'sym',page:'biorythmes',ev:'sym',blurb:'Tes trois vagues du jour : corps, cœur, esprit.'},
- {id:'q',n:'Une question, quatre méthodes',sys:'Croisement par question',kind:'cross',page:'profil-croise',ev:'sym',blurb:'Ton lien avec ta mère, lu par quatre méthodes (avec ses données si tu les as).'}];
+ {id:'q',n:'Toi et ta mère',sys:'Quatre méthodes croisées',kind:'cross',page:'profil-croise',ev:'sym',blurb:'Ton lien avec ta mère, lu par quatre méthodes (avec ses données si tu les as).'}];
 const TB=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
 /* le rappel « personne ne voit tes résultats » en pied de chaque outil */
 function privFoot(){try{const d=$('fr').contentDocument;if(!d||!d.body||d.getElementById('privFoot'))return;const f=d.createElement('div');f.id='privFoot';
@@ -143,10 +143,10 @@ $('pf').addEventListener('submit',e=>{e.preventDefault();const v=readForm();
  const r=resolvePlace(v);if(r.error){$('perr').textContent=r.error;return}
  if(v.bt&&!r.place){$('perr').textContent='Ajoute aussi ton lieu de naissance : l’heure seule ne suffit pas pour les calculs.';$('pl').focus();return}
  if(r.place&&!v.bt&&!v.noT){$('perr').textContent='Indique ton heure de naissance, ou coche « Je ne connais pas mon heure de naissance ».';$('bt').focus();return}
- $('perr').textContent='';if(window.FX)FX.pas(e.submitter||$('pf').querySelector('[type=submit],.btn'));const old=P;P=v;SS(PKEY,P);spread(P,old);NAT=null;meChip();
+ $('perr').textContent='';if(window.FX)FX.pas(e.submitter||$('pf').querySelector('[type=submit],.btn'));const old=P;P={...v,...(old&&old.sx?{sx:old.sx}:{})};/* garde femme/homme, demandé à l'étape 1 */SS(PKEY,P);spread(P,old);NAT=null;meChip();
  const back=editReturn;editReturn=null;if(back)go(back);else if(cur)go('parcours');else go('accueil')});
 $('pcancel').onclick=()=>{const back=editReturn;editReturn=null;go(back||'accueil')};
-function meChip(){$('me').hidden=!P||!P.bd;if($('qChip'))$('qChip').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
+function meChip(){$('me').hidden=!P||!P.bd;if($('qChip'))$('qChip').hidden=!P||!P.bd;if($('agChip'))$('agChip').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
 $('me').onclick=()=>{editReturn=location.hash.slice(1)||'accueil';go('profil')};
 
 /* ---------- calcul natal partagé (moteur du profil croisé) ---------- */
@@ -247,14 +247,14 @@ function show(){let v=location.hash.slice(1)||'accueil';if(!VIEWS[v]||!$(VIEWS[v
  if((v==='parcours'||v==='rapport')&&!cur){cur=(LS(SELKEY)||{}).last||null;if(!cur)v='accueil'}
  if((v==='parcours'||v==='rapport')&&!P)v='profil';
  for(const k in VIEWS)if($(VIEWS[k]))$(VIEWS[k]).hidden=VIEWS[k]!==VIEWS[v];
- if(v==='entree')openEntry();if(v==='accueil')renderHome();if(v==='profil')openProfile();if(v==='parcours')renderPath();if(v==='rapport')renderReport();
+ if(v==='entree')openEntry();if(v==='accueil')renderHome();if(v==='profil')openProfile();if(v==='parcours')renderPath();if(v==='rapport')renderReport();if(v==='agenda')renderAgenda();tabs(v);
  window.scrollTo({top:0,behavior:'auto'})}
 addEventListener('hashchange',show);
 $('home').onclick=()=>go('accueil');if($('qChip'))$('qChip').onclick=()=>go('accueil');$('back1').onclick=()=>go('accueil');
 
-function renderHome(){const D=read();{const G=portrait(D),g=$('hGauge');if(g){g.hidden=!P||!G.on.length;g.innerHTML=gaugeHtml(G)}}
+function renderHome(){const D=read();agHome();{const G=portrait(D),g=$('hGauge');if(g){g.hidden=!P||!G.on.length;g.innerHTML=gaugeHtml(G)}}
  $('hTitle').textContent=P?`${first(P.fn)}, qu’est-ce qui te travaille en ce moment ?`:'Qu’est-ce qui te travaille en ce moment ?';
- $('ints').innerHTML=INT.map(i=>{const ch=(SEL[i.k]||i.reco),dn=ch.filter(id=>isDone(id,D)).length;
+ $('ints').innerHTML=INT.filter(i=>i.k!=='jour').map(i=>{const ch=(SEL[i.k]||i.reco),dn=ch.filter(id=>isDone(id,D)).length;
   return `<button class="int" data-k="${i.k}">${ICON[i.k](i.c)}<b>${esc(i.n)}</b><span>${esc(i.q)}</span>${P&&dn?`<em class="st">${dn}/${ch.length} prêts</em>`:''}</button>`}).join('');
  $('ints').querySelectorAll('.int').forEach(b=>b.onclick=()=>{if(window.FX)FX.pas(b);cur=b.dataset.k;SS(SELKEY,{...(LS(SELKEY)||{}),last:cur,['vu_'+cur]:1});go(P&&P.bd?'parcours':'profil')});
  const nT=TOOLS.filter(t=>t.kind==='test'&&isDone(t.id,D)).length;
@@ -530,9 +530,9 @@ function reading(id,I,D){const N=natal(),k=I.k;
 
 /* ---------- petits calculs du jour (mêmes formules que les outils) ---------- */
 const jdn=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5)+2440588,mod=(a,n)=>((a%n)+n)%n;
-function mayaToday(){const t=new Date(),n=jdn(t.getFullYear(),t.getMonth()+1,t.getDate())-584283;return {t:mod(n+3,13)+1,s:mod(n+19,20)}}
+function mayaToday(t=new Date()){n=jdn(t.getFullYear(),t.getMonth()+1,t.getDate())-584283;return {t:mod(n+3,13)+1,s:mod(n+19,20)}}
 function kiHouse(p){const ms=Date.now(),gy=new Date(ms+8*36e5).getUTCFullYear(),ly=ms<WX.termTime(315,Date.UTC(gy,1,4))?gy-1:gy;const s9=n=>mod(n-1,9)+1;const c=s9(11-ly);return s9(p-c+5)}
-function bio(){if(!P)return null;const [y,m,d]=P.bd.split('-').map(Number),t=new Date(),n=jdn(t.getFullYear(),t.getMonth()+1,t.getDate())-jdn(y,m,d);
+function bio(t=new Date()){if(!P)return null;const [y,m,d]=P.bd.split('-').map(Number),n=jdn(t.getFullYear(),t.getMonth()+1,t.getDate())-jdn(y,m,d);
  const w=per=>Math.round(100*Math.sin(2*Math.PI*n/per));const Pv=w(23),E=w(28),I=w(33),av=(Pv+E+I)/3;
  return {P:Pv,E,I,av,en:av>45?'pleine':av>12?'claire':av>-12?'mêlée':av>-45?'douce':'au repos'}}
 
@@ -629,16 +629,31 @@ function traitReport(I,D,ch,nm,reads){const C=converge(D,ch,I.tr);
  if(pi.length)h+=`<h2 style="margin-top:26px">Tes pistes concrètes</h2><div class="pistes">${pi.slice(0,3).map(([a,s])=>`<div>${esc(a)}<small>${esc(s)}</small></div>`).join('')}</div>`;
  return h}
 
-function dayReport(D,ch,nm){const N=natal(),now=new Date(),parts=[],votes=[];let h='';
- const B=N.bazi,T=WX.dayInfo(now),A=WX.advise(B,T),U=WX.ELD[A.el],te=WX.stemEl(T.day.s),rel=WX.relation(te,B.st.dm);
- const b=ch.includes('bio')?bio():null,o=N.num&&ch.includes('num')?NUM.cycles(N.num,now):null,X=o?(NUM.DAY[o.jp]||NUM.DAY[NUM.base(o.jp)]):null;
- const mt=ch.includes('maya')?mayaToday():null,at=ch.includes('astro')&&!locked('astro')?ASTRO.today(N.astro,now):null;
+/* Ki des 9 étoiles du jour : mêmes formules et mêmes textes que l'outil « Ton Ki des 9 étoiles » (textes extraits de sa page le 14/12) */
+const KID={"HO": [null, {"n": "L’hiver", "mot": "Repos", "int": "Écouter ce qui se passe en moi", "act": "Te coucher trente minutes plus tôt ce soir."}, {"n": "Les semailles", "mot": "Préparer", "int": "Semer une graine pour plus tard", "act": "Avancer de dix minutes sur un projet de fond."}, {"n": "La pousse", "mot": "Élan", "int": "Commencer", "act": "Faire le premier pas d’une chose que tu repousses."}, {"n": "Le vent porteur", "mot": "Relier", "int": "Ouvrir une porte vers quelqu’un", "act": "Envoyer un message à une personne à qui tu penses."}, {"n": "Le centre", "mot": "Centre", "int": "Garder mon axe", "act": "Poser les pieds à plat et respirer deux minutes avant chaque décision."}, {"n": "La récolte", "mot": "Tenir", "int": "Assumer ma place", "act": "Terminer une tâche que tu as promise."}, {"n": "La fête", "mot": "Savourer", "int": "Goûter ce qui est bon", "act": "T’offrir un vrai moment de plaisir, sans culpabilité."}, {"n": "Le seuil", "mot": "Trier", "int": "Laisser partir ce qui est fini", "act": "Ranger un tiroir, ou vider ce qui encombre ton téléphone."}, {"n": "La lumière", "mot": "Briller", "int": "Me montrer comme je suis", "act": "Partager une chose dont tu es fier·ère."}], "ST": [null, {"n": "La source", "trad": "Eau blanche", "el": 4}, {"n": "Le champ", "trad": "Terre noire", "el": 2}, {"n": "Le tonnerre", "trad": "Bois jade", "el": 0}, {"n": "Le vent", "trad": "Bois vert", "el": 0}, {"n": "Le pivot", "trad": "Terre jaune", "el": 2}, {"n": "Le ciel", "trad": "Métal blanc", "el": 3}, {"n": "Le lac", "trad": "Métal rouge", "el": 3}, {"n": "La montagne", "trad": "Terre blanche", "el": 2}, {"n": "La flamme", "trad": "Feu pourpre", "el": 1}], "SCOL": [null, ["blanc", "#f4f4f0"], ["noir", "#1a1a1a"], ["bleu-vert", "#1f8a7a"], ["vert", "#3e8e5c"], ["jaune", "#e0b13d"], ["blanc", "#f4f4f0"], ["rouge", "#c2413a"], ["blanc", "#f4f4f0"], ["violet", "#7a3fa0"]], "EC": ["#3e8e5c", "#d6402f", "#d8a23c", "#c9cfd6", "#1f3b6b"], "ESH": ["vert sauge", "rouge corail", "jaune moutarde", "blanc ou gris perle", "bleu marine"], "RELT": {"same": ["Jour miroir", "L’énergie du jour ressemble à la tienne : avance sur ce qui te tient à cœur, sans t’entêter."], "mother": ["Jour ressource", "L’énergie du jour te nourrit : reçois, apprends, repose-toi."], "child": ["Jour généreux", "Tu donnes beaucoup aujourd’hui : pense à te recharger."], "wealth": ["Jour d’effort", "Tu as prise sur les choses, mais ça demande de l’énergie."], "power": ["Jour exigeant", "Une pression est possible : avance sans forcer."]}};
+const s9=n=>mod(n-1,9)+1;
+function kiNear(lonDeg,guess){const t=WX.termTime(lonDeg,guess),b=new Date(t+8*36e5),n=jdn(b.getUTCFullYear(),b.getUTCMonth()+1,b.getUTCDate()),i=mod(n+49,60);return i>29?n+60-i:n-i}
+function kiDayStar(y,m,d){const n=jdn(y,m,d);
+ const A=kiNear(270,Date.UTC(y-1,11,21)),B=kiNear(90,Date.UTC(y,5,21)),C=kiNear(270,Date.UTC(y,11,21));
+ let off;if(n>=C)off=(n-C)%9;else if(n>=B)off=8-((n-B)%9);else if(n>=A)off=(n-A)%9;else{const B0=kiNear(90,Date.UTC(y-1,5,21));off=8-((n-B0)%9)}
+ return off+1}
+function kiDay(p,date){const dc=kiDayStar(date.getFullYear(),date.getMonth()+1,date.getDate()),hd=s9(p-dc+5),me=KID.ST[p].el,de=KID.ST[dc].el,r=WX.relation(de,me);let col,why;
+ if(r==='power'||r==='child'){const e=WX.mother(me);col=[KID.ESH[e],KID.EC[e]];why=`la couleur ${WX.DU[e]}, qui nourrit ton étoile${r==='power'?' et adoucit la pression du jour':' et te recharge'}`}
+ else{col=KID.SCOL[dc].slice();why=`la couleur de l’étoile du jour, ${dc} ${lc(KID.ST[dc].trad)}`}
+ return {dc,hd,H:KID.HO[hd],r,R:KID.RELT[r],col,why}}
+/* calculs d'un jour donné (rapport « jour » et agenda) : mêmes formules que les outils */
+function dayCalc(date,ch){const N=natal(),votes=[];
+ const B=N.bazi,T=WX.dayInfo(date),A=WX.advise(B,T),U=WX.ELD[A.el],te=WX.stemEl(T.day.s),rel=WX.relation(te,B.st.dm);
+ const b=ch.includes('bio')?bio(date):null,o=N.num&&ch.includes('num')?NUM.cycles(N.num,date):null,X=o?(NUM.DAY[o.jp]||NUM.DAY[NUM.base(o.jp)]):null;
+ const mt=ch.includes('maya')?mayaToday(date):null,at=ch.includes('astro')&&!locked('astro')?ASTRO.today(N.astro,date):null;
  if(ch.includes('wx'))votes.push(['Wu Xing',{same:1,mother:1,child:0,wealth:0,power:-1}[rel],{same:'jour de ton élément',mother:'jour qui te nourrit',child:'jour où tu donnes',wealth:'jour où tu as prise',power:'jour qui te met à l’épreuve'}[rel]]);
  if(b)votes.push(['Biorythmes',b.av>12?1:b.av<-12?-1:0,`énergie ${b.en}`]);
  if(X)votes.push(['Numérologie',[1,3,5,8].includes(NUM.base(o.jp))?1:[2,4,6,7,9].includes(NUM.base(o.jp))?-1:0,`jour ${o.jp} : ${lc(X.e)}`]);
  if(mt)votes.push(['Calendrier maya',[1,3,5,8,10,13].includes(mt.t)?1:-1,DATA.TN[mt.t].d]);
  if(at&&at.top)votes.push(['Astrologie',(at.top.a.h>0||(at.top.a.h===0&&!['Saturn','Mars'].includes(at.top.t.key)))?1:-1,'transit du jour']);
  const up=votes.filter(v=>v[1]>0),dn=votes.filter(v=>v[1]<0),tone=up.length>dn.length+0?'avancer':dn.length>up.length?'ralentir':'doser';
+ return {N,T,A,U,te,rel,b,o,X,mt,at,votes,up,dn,tone}}
+function dayReport(D,ch,nm){const {A,U,b,X,mt,at,votes,up,dn,tone}=dayCalc(new Date(),ch);let h='';
  const ttl={avancer:'Un jour pour avancer',ralentir:'Un jour pour ralentir et écouter',doser:'Un jour à doser'}[tone];
  h+=`<div class="letter"><p>${esc(nm)}, ${esc({avancer:'aujourd’hui, plusieurs de tes outils te poussent dans le même sens : ose, lance, montre-toi.',ralentir:'aujourd’hui, tes outils t’invitent plutôt à la douceur : moins forcer, plus écouter ce qui se passe en toi.',doser:'aujourd’hui, tes outils se partagent : un peu d’élan, un peu de repos. Choisis une chose qui compte et laisse le reste.'}[tone])}</p></div>`;
  h+=`<h2 style="margin-top:22px">${ttl}</h2><div class="cv${up.length&&dn.length?' tn':''}"><p>${votes.map(v=>`<b>${esc(v[0])}</b> : ${esc(v[2])} (${v[1]>0?'avancer':v[1]<0?'ralentir':'neutre'})`).join(' · ')}</p>${up.length&&dn.length?`<p>${esc(list(up.map(v=>v[0])))} ${up.length>1?'poussent':'pousse'} à agir ; ${esc(list(dn.map(v=>v[0])))} ${dn.length>1?'invitent':'invite'} à ralentir. Écoute ton corps pour trancher.</p>`:''}</div>`;
@@ -682,6 +697,272 @@ function yearReport(D,ch,nm,reads){const N=natal(),fs=[];
  return h}
 
 /* ---------- démarrage ---------- */
+/* ---------- agenda : un jour → conseil du jour (calculé par les outils), planning, journal du matin et du soir ----------
+   Tout reste sur l'appareil (clé agenda-v1). Le lien avec Google / Apple Agenda passe par un fichier .ics ou un lien « ajouter à Google Agenda » :
+   pas de serveur, pas de connexion à un compte. */
+/* nom de l'espace du quotidien (choisi par Jing le 14/12) */
+const RIT={n:'Mon rituel',t:'ton rituel',T:'Ton rituel'};
+const AGKEY='agenda-v1',AGCH=['wx','bio','num','maya','astro'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12,0)};
+let agDay=null,agMon=null;
+const AG=()=>LS(AGKEY)||{};
+function agGet(k){return AG()[k]||{plan:[],matin:'',soir:'',insp:'',res:null}}
+function agPut(k,v){const A=AG();const empty=!v.plan.length&&!v.matin&&!v.soir&&!v.insp&&v.res==null&&!v.med;if(empty)delete A[k];else A[k]=v;SS(AGKEY,A)}
+function agAdvice(date){const N=natal();if(!N||N.error||!N.bazi)return null;
+ const ch=AGCH.filter(id=>id==='num'?!!N.num:id==='astro'?!locked('astro'):true);
+ let R=null;try{R={...dayCalc(date,ch),ch}}catch(e){return null}
+ const kr=(read().ki||null);if(kr&&kr.p)try{R.ki=kiDay(kr.p,date)}catch(e){}else agKiRun();
+ return R}
+let agKiTried=false;/* l'étoile principale vient de l'outil Ki lui-même (calcul en arrière-plan, une fois) */
+function agKiRun(){if(agKiTried||!P||locked('ki'))return;agKiTried=true;runOne(TB.ki).then(()=>{if(location.hash==='#agenda')renderAgenda();else if(location.hash==='#accueil'||!location.hash)renderHome()})}
+function agDot(date){try{const N=natal();if(!N||!N.bazi)return null;const T=WX.dayInfo(date),A=WX.advise(N.bazi,T);return WX.ELD[A.el].c}catch(e){return null}}
+function agMonth(){const [y,m]=agMon,first=new Date(y,m,1,12),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),A=AG(),today=todayStr();
+ const cells=[];for(let i=0;i<start;i++)cells.push('<span></span>');
+ for(let d=1;d<=days;d++){const dt=new Date(y,m,d,12),k=ymd(dt),c=agDot(dt),e=A[k];
+  cells.push(`<button type="button" class="agd${k===agDay?' on':''}${k===today?' tdy':''}" data-k="${k}" aria-label="${esc(dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}${e?', avec des notes':''}"><b>${d}</b>${c?`<i style="background:${c}"></i>`:''}${e?'<em aria-hidden="true"></em>':''}</button>`)}
+ return `<div class="agm"><div class="agmh"><button type="button" class="agn" id="agPrev" aria-label="Mois précédent">‹</button><b>${esc(cap(first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})))}</b><button type="button" class="agn" id="agNext" aria-label="Mois suivant">›</button></div>
+ <div class="agw">${['L','M','M','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}</div><div class="agg">${cells.join('')}</div>
+ <p class="small muted" style="margin:8px 0 0">La pastille = la couleur de l’élément à cultiver ce jour-là (ton Wu Xing). Le petit trait = tu as écrit quelque chose.</p></div>`}
+/* cartes retournées, retenues par jour (sur l'appareil) */
+const VUKEY='agenda-vu-v1';
+function agVu(k){return (LS(VUKEY)||{})[k]||[]}
+function agVuSet(k,a){const o=LS(VUKEY)||{};o[k]=a;const ks=Object.keys(o).sort();while(ks.length>60)delete o[ks.shift()];SS(VUKEY,o)}
+/* méditation de pleine conscience du jour, guidée par la voix.
+   Déroulé : la « respiration en trois minutes » de la thérapie cognitive basée sur la pleine conscience (MBCT : Segal, Williams, Teasdale) :
+   1) remarquer ce qui est là, 2) rassembler l'attention sur le souffle, 3) l'élargir à tout le corps. Textes écrits par nous.
+   Ce qui vient des calculs du jour : l'émotion, la couleur, l'organe et la qualité à cultiver (Wu Xing), l'intention (numérologie, sinon Ki).
+   Voix : celle du téléphone (module @capacitor-community/text-to-speech dans l'app, synthèse vocale du navigateur sur le site). */
+const ORGA={'Foie':['ton foie','lui'],'Cœur':['ton cœur','lui'],'Rate-pancréas':['ta rate et ton pancréas','leur'],'Poumons':['tes poumons','leur'],'Reins':['tes reins','leur']};
+const noDot=t=>String(t||'').replace(/[.\s]+$/,'');
+function agMedSteps(R){const {A,U,X}=R,sh=U.shades[A.k%3],it=X?X.i:(R.ki?R.ki.H.int:null),[org,lui]=ORGA[U.org]||[lc(U.org),'lui'];
+ const S=[
+  {t:'Bienvenue',src:'',seg:[['Bienvenue dans ton moment de calme. Trois minutes, rien qu’à toi.',2],['Installe-toi confortablement, le dos droit sans raideur. Tu peux fermer les yeux, ou poser ton regard doucement vers le sol.',5]]},
+  {t:'1 · Ce qui est là',src:`Émotion du jour · Wu Xing`,seg:[['Première étape. Remarque simplement ce qui est là, en ce moment : les pensées qui passent, les émotions, les sensations dans ton corps. Tu n’as rien à changer.',14],[`Aujourd’hui, ton Wu Xing parle de ${U.emo}. Si cette émotion est là, accueille-la avec douceur, sans la juger.`,16]]},
+  {t:'2 · Ton souffle',src:`Couleur du jour · Wu Xing`,seg:[['Deuxième étape. Rassemble doucement ton attention sur ta respiration. Sens l’air qui entre, et l’air qui sort.',10],[`Si tu le veux, imagine qu’à chaque inspiration, une douce lumière couleur ${sh} t’enveloppe.`,18],['Si ton esprit s’échappe, c’est normal. Reviens simplement au souffle, sans te juger.',14]]},
+  {t:'3 · Tout ton corps',src:`Organe du jour · Wu Xing`,seg:[['Troisième étape. Élargis ton attention à tout ton corps, des pieds jusqu’au sommet de la tête.',10],[`Pose maintenant ton attention sur ${org}, que ton Wu Xing t’invite à choyer aujourd’hui. Envoie-${lui} ton souffle, comme une caresse.`,16],[`Et laisse grandir en toi ${U.vert}.`,8]]}];
+ if(it)S.push({t:'Ton intention',src:X?'Intention du jour · Numérologie':'Intention du jour · Ki des 9 étoiles',seg:[[`Avant de revenir, répète intérieurement ton intention du jour : ${noDot(it)}.`,8]]});
+ S.push({t:'Reviens doucement',src:'',seg:[['Bouge doucement les doigts, les épaules. Quand tu le sens, ouvre les yeux.',3],['Merci pour ce moment rien qu’à toi. Garde ce calme avec toi pour la journée.',1]]});
+ return S}
+function agMedHtml(R,isT){if(!R)return '';const S=agMedSteps(R);
+ return `<div class="agmed" id="agMed"><p>Trois minutes pour respirer, guidées par une voix douce et par ce que tes miroirs disent ${isT?'aujourd’hui':'ce jour-là'}. Aucune expérience nécessaire : il n’y a pas de bonne ou de mauvaise façon de faire.</p>
+  <div class="acts"><button type="button" class="btn" id="agMedGo">▶ Commencer · 3 min, voix et musique douce</button><button type="button" class="btn sec" id="agMedMute">Sans la voix</button></div>
+  <details class="why"><summary>Pourquoi cette méditation ?</summary><div><p>C’est la « respiration en trois minutes », créée par les fondateurs de la thérapie cognitive basée sur la pleine conscience (MBCT) : remarquer ce qui est là, revenir au souffle, puis à tout le corps. Les études montrent que quelques minutes par jour suffisent pour commencer, et que la régularité compte plus que la durée.</p>
+  <ol class="agmedl">${S.map(x=>`<li><b>${x.t}</b> ${x.seg.map(g=>esc(g[0])).join(' ')}${x.src?` <small>${x.src}</small>`:''}</li>`).join('')}</ol>
+  <p class="small">Le déroulé et les phrases sont notre choix ; l’émotion, la couleur, l’organe et l’intention viennent de tes calculs du jour. La voix est celle de ton téléphone.</p></div></details></div>`}
+/* la voix : module natif dans l'app, sinon synthèse vocale du navigateur */
+const VOIX={tts:()=>{try{const C=window.Capacitor;return C&&C.isPluginAvailable&&C.isPluginAvailable('TextToSpeech')&&C.Plugins.TextToSpeech||null}catch(e){return null}},
+ ok(){return !!(VOIX.tts()||window.speechSynthesis)},
+ dire(t){const T=VOIX.tts();if(T)return T.speak({text:t,lang:'fr-FR',rate:.8,pitch:.92,volume:1,category:'playback'}).catch(()=>{});
+  if(!window.speechSynthesis)return Promise.resolve();return new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.8;u.pitch=.92;const fr=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)),v=fr.find(v=>/natural|neural|online|premium|enhanced|amélie|audrey/i.test(v.name))||fr.find(v=>/fr-FR/i.test(v.lang))||fr[0];if(v)u.voice=v;u.onend=u.onerror=()=>r();speechSynthesis.speak(u);setTimeout(r,Math.max(4000,t.length*110))})},
+ stop(){try{const T=VOIX.tts();if(T)T.stop();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}};
+/* musique douce de fond, créée par le téléphone lui-même (WebAudio) : nappe d'accords lents + bol chantant, aucun fichier, aucun droit d'auteur */
+const MUSKEY='rituel-musique';
+const MUSIQUE={ac:null,m:null,tm:[],on(){return localStorage.getItem(MUSKEY)!=='off'},
+ start(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;const c=this.ac||(this.ac=new A());if(c.state==='suspended')c.resume();this.stop(true);
+  const m=c.createGain();m.gain.setValueAtTime(0,c.currentTime);m.gain.linearRampToValueAtTime(this.vol||.6,c.currentTime+5);
+  /* réverbération douce : réponse impulsionnelle de bruit qui s'éteint en 4 s */
+  const L=c.sampleRate*4,ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}
+  const rv=c.createConvolver();rv.buffer=ir;const wet=c.createGain();wet.gain.value=.55;const dry=c.createGain();dry.gain.value=.5;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=950;lp.Q.value=.3;
+  lp.connect(dry);lp.connect(rv);rv.connect(wet);dry.connect(m);wet.connect(m);m.connect(c.destination);this.m=m;this.lp=lp;
+  /* ré majeur, très doux : Dmaj9, Bm7, Gmaj7, Aadd9 (toujours la même boucle, 13 s par accord) */
+  const hz=n=>440*Math.pow(2,(n-69)/12),CH=[[50,62,66,69,76],[47,59,62,66,69],[43,55,59,62,66],[45,57,61,64,71]],D=13;let k=0;
+  const accord=()=>{if(this.m!==m)return;const t=c.currentTime+.05;CH[k%4].forEach((n,j)=>{[-4,4].forEach(det=>{const o=c.createOscillator(),g=c.createGain();o.type=j===0?'triangle':'sine';o.frequency.value=hz(n);o.detune.value=det;
+    const v=(j===0?.05:.032);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+4.5);g.gain.setValueAtTime(v,t+D-1);g.gain.linearRampToValueAtTime(0,t+D+4);o.connect(g);g.connect(lp);o.start(t);o.stop(t+D+4.2)})});
+   k++;this.tm.push(setTimeout(accord,D*1000))};
+  /* bol chantant de temps en temps, sur la gamme pentatonique */
+  const PENT=[74,76,78,81,83,86],bol=()=>{if(this.m!==m)return;const t=c.currentTime+.05,f=hz(PENT[Math.floor(Math.random()*PENT.length)]);
+   [[1,.05],[2.76,.014],[5.4,.006]].forEach(([r,v])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+7);o.connect(g);g.connect(rv);g.connect(dry);o.start(t);o.stop(t+7.2)});
+   this.tm.push(setTimeout(bol,(14+Math.random()*10)*1000))};
+  accord();this.tm.push(setTimeout(bol,6000));return true}catch(e){return false}},
+ /* la musique se fait plus discrète quand la voix parle */
+ voix(parle){const c=this.ac,m=this.m;if(!c||!m)return;const t=c.currentTime;m.gain.cancelScheduledValues(t);m.gain.setValueAtTime(m.gain.value,t);m.gain.linearRampToValueAtTime((this.vol||.6)*(parle?.55:1),t+.8)},
+ stop(vite){this.tm.forEach(clearTimeout);this.tm=[];const c=this.ac,m=this.m;this.m=null;if(!c||!m)return;const t=c.currentTime;m.gain.cancelScheduledValues(t);m.gain.setValueAtTime(m.gain.value,t);m.gain.linearRampToValueAtTime(0,t+(vite?.2:3));setTimeout(()=>{try{m.disconnect()}catch(e){}},vite?400:3300)}};
+window.MUSIQUE=MUSIQUE;let medRun=0;
+function agMedPlay(R,muet){const S=agMedSteps(R),ov=document.createElement('div');ov.className='agmo';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Méditation du jour');
+ let voix=!muet&&VOIX.ok(),pause=false,mus=MUSIQUE.on();const run=++medRun;if(mus)MUSIQUE.start();
+ ov.innerHTML=`<div class="agmo-in"><div class="agrond" aria-hidden="true"><span></span></div><p class="agmo-souffle" aria-hidden="true">Inspire…</p><p class="agmo-n"></p><h2 class="agmo-t"></h2><p class="agmo-p" aria-live="polite"></p><small class="agmo-s"></small>
+  <div class="agmo-bar"><i></i></div>
+  <div class="acts" style="justify-content:center;margin-top:14px"><button type="button" class="btn sec" id="agmoV">${voix?'🔊 Voix':'🔇 Sans voix'}</button><button type="button" class="btn sec" id="agmoM">${mus?'🎵 Musique':'🎵 Sans musique'}</button><button type="button" class="btn sec" id="agmoP">Pause</button><button type="button" class="btn" id="agmoX">Terminer</button></div></div>`;
+ document.body.appendChild(ov);document.body.style.overflow='hidden';
+ const sb=ov.querySelector('.agmo-souffle');let br=1;const brT=setInterval(()=>{br=1-br;sb.textContent=br?'Inspire…':'Expire…'},5000);
+ const tot=S.reduce((a,x)=>a+x.seg.reduce((b,g)=>b+g[1]+g[0].length/13,0),0);let fait=0;const bar=ov.querySelector('.agmo-bar i');
+ const dort=ms=>new Promise(r=>{const t0=Date.now();const tk=()=>{if(run!==medRun)return r();if(pause){setTimeout(tk,300);return}if(Date.now()-t0>=ms)return r();setTimeout(tk,200)};tk()});
+ const fin=done=>{medRun++;VOIX.stop();MUSIQUE.stop();clearInterval(brT);ov.remove();document.body.style.overflow='';if(done){if(window.FX&&FX.bravo)FX.bravo();const k=agDay,v=agGet(k);v.med=1;agPut(k,v);renderAgenda()}};
+ ov.querySelector('#agmoX').onclick=()=>fin(fait>=tot*.8);
+ ov.querySelector('#agmoV').onclick=e=>{voix=!voix;if(!voix)VOIX.stop();e.target.textContent=voix?'🔊 Voix':'🔇 Sans voix'};
+ ov.querySelector('#agmoM').onclick=e=>{mus=!mus;localStorage.setItem(MUSKEY,mus?'on':'off');if(mus)MUSIQUE.start();else MUSIQUE.stop();e.target.textContent=mus?'🎵 Musique':'🎵 Sans musique'};
+ ov.querySelector('#agmoP').onclick=e=>{pause=!pause;if(pause)VOIX.stop();if(mus){if(pause)MUSIQUE.stop();else MUSIQUE.start()}e.target.textContent=pause?'Reprendre':'Pause';ov.classList.toggle('pause',pause)};
+ ov.querySelector('#agmoX').focus();
+ (async()=>{for(let i=0;i<S.length;i++){const x=S[i];if(run!==medRun)return;ov.querySelector('.agmo-n').textContent=`${i+1} / ${S.length}`;ov.querySelector('.agmo-t').textContent=x.t;ov.querySelector('.agmo-s').textContent=x.src;if(window.FX)FX.pas(ov.querySelector('.agmo-t'));
+  for(const [txt,p] of x.seg){if(run!==medRun)return;ov.querySelector('.agmo-p').textContent=txt;const t0=Date.now();if(voix&&!pause){MUSIQUE.voix(1);await VOIX.dire(txt);MUSIQUE.voix(0)}else await dort(txt.length*60*(window.__medVite||1));
+   fait+=txt.length/13;bar.style.width=Math.min(100,100*fait/tot)+'%';await dort(p*1000*(window.__medVite||1));fait+=p;bar.style.width=Math.min(100,100*fait/tot)+'%'}}
+  if(run===medRun){ov.querySelector('.agmo-p').textContent='Merci pour ce moment rien qu’à toi.';ov.querySelector('#agmoX').textContent='J’ai fini';ov.querySelector('#agmoX').onclick=()=>fin(true)}})()}
+function agConseil(date,isT){const R=agAdvice(date);if(!R)return `<p class="muted">Ajoute ta date de naissance pour voir ton conseil du jour.</p>`;
+ const {A,U,b,X,mt,at,votes,up,dn,tone}=R,sh=U.shades[A.k%3],num=U.nums[A.k%2];
+ const ttl={avancer:'Un jour pour avancer',ralentir:'Un jour pour ralentir et écouter',doser:'Un jour à doser'}[tone];
+ const T=[];
+ T.push(['✦','Ta couleur',esc(cap(sh)),`Pour nourrir ${WX.LE[A.el]}. Ou ${esc(U.shades.filter(x=>x!==sh).join(', '))}.${X?` Ta numérologie du jour dit : ${esc(lc(X.col))}.`:''}`,'Wu Xing']);
+ T.push(['◈','Ton chiffre',esc(num),`Le ${U.nums[0]} et le ${U.nums[1]} sont les nombres ${WX.DU[A.el]} dans le He Tu.`,'Wu Xing']);
+ T.push(['❋','Ton organe à choyer',esc(U.org),`Émotion à accueillir : ${U.emo}.`,'Wu Xing']);
+ if(b)T.push(['☾','Ton énergie',esc(cap(b.en)),`Corps ${b.P>0?'+':''}${b.P}, cœur ${b.E>0?'+':''}${b.E}, esprit ${b.I>0?'+':''}${b.I}.`,'Biorythmes']);
+ if(R.ki){const k=R.ki;T.push(['✧','Ton étoile du jour',esc(k.H.n),`${esc(k.H.mot)} · « ${esc(k.H.int)} ». ${esc(k.R[0])}. Sa couleur : ${esc(k.col[0])}.`,'Ki des 9 étoiles'])}
+ if(X)T.push(['✺','Ton intention',`« ${esc(X.i)} »`,`Jour personnel ${R.o.jp} : ${lc(X.e)}.`,'Numérologie']);
+ /* toujours un nombre pair de cartes (6, sinon 4) : on complète avec d'autres repères calculés par le Wu Xing */
+ T.push(['◷','Ton heure douce',esc(U.hrs),`L’heure forte de ${esc(lc(U.org))} ; ${esc(U.hrs2)} pour ${esc(lc(U.fu))}.`,'Wu Xing']);
+ T.push(['❂','Ta saveur',esc(cap(U.sav)),`À glisser dans ton assiette : ${esc(U.food)}.`,'Wu Xing']);
+ const T6=T.slice(0,T.length>=6?6:4),vu=agVu(agDay);
+ const G=[[U.act[A.k%U.act.length],'Wu Xing']];if(mt)G.push([DATA.SG[mt.s].da,`Calendrier maya · ${DATA.TN[mt.t].d}`]);if(X&&X.a)G.push([X.a,'Numérologie']);if(R.ki)G.push([R.ki.H.act,'Ki des 9 étoiles']);if(at&&at.action)G.push([at.action,'Astrologie']);
+ return `<div class="agtone t-${tone}"><b>${ttl}</b><span>${votes.map(v=>`${esc(v[0])} : ${v[1]>0?'avancer':v[1]<0?'ralentir':'neutre'}`).join(' · ')}</span></div>
+ <p class="small muted agcpt" id="agCpt"></p><div class="agtl">${T6.map((t,i)=>`<button type="button" class="agf${vu.includes(i)?' on':''}" data-i="${i}" aria-label="${esc(t[1])}${vu.includes(i)?'':', carte à retourner'}"><span class="agb"><i aria-hidden="true">${t[0]}</i><b>${t[1]}</b><em>Retourner</em></span><span class="agv"><span class="sys">${t[1]}</span><b>${t[2]}</b><span class="p">${t[3]}</span><span class="src">d’après ${t[4]}</span></span></button>`).join('')}</div>
+ <div class="acts" style="margin-top:6px"><button type="button" class="lnk" id="agAll">Tout retourner</button></div>
+ <h3 style="margin-top:16px">${isT?'Tes petits gestes du jour':'Tes petits gestes ce jour-là'}</h3><ul class="agges">${G.slice(0,4).map(([a,s])=>`<li>${esc(a)}<small>${esc(s)}</small></li>`).join('')}</ul>
+ ${isT?`<div class="acts" style="margin:6px 0 12px"><button type="button" class="btn sec" id="agLettre">Lire la lettre de tous tes miroirs pour aujourd’hui</button></div>`:''}
+ <p class="small muted">Repères symboliques, pas des prédictions. Mêmes calculs que tes outils ; la règle « avancer / ralentir » est notre choix (un vote de chaque outil).</p>`}
+const two=n=>String(n).padStart(2,'0');
+function gcalUrl(k,it){const d=k.replace(/-/g,'');let dates;
+ if(it.h){const [h,mi]=it.h.split(':').map(Number),e=new Date(2000,0,1,h+1,mi);const end=e.getDate()>1?'235900':`${two(e.getHours())}${two(e.getMinutes())}00`;dates=`${d}T${two(h)}${two(mi)}00/${d}T${end}`}
+ else{const n=pd(k);n.setDate(n.getDate()+1);dates=`${d}/${ymd(n).replace(/-/g,'')}`}
+ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+ return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(it.t)}&dates=${dates}${tz?`&ctz=${encodeURIComponent(tz)}`:''}`}
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(l){const o=[];let s=l;while(s.length>70){o.push(s.slice(0,70));s=' '+s.slice(70)}o.push(s);return o.join('\r\n')}
+function icsFile(evs){const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tes miroirs//Agenda//FR','CALSCALE:GREGORIAN'];
+ evs.forEach((e,i)=>{const d=e.k.replace(/-/g,'');L.push('BEGIN:VEVENT',`UID:${d}-${i}-${Math.random().toString(36).slice(2,10)}@tes-miroirs`,`DTSTAMP:${st}`);
+  if(e.h){const [h,mi]=e.h.split(':').map(Number),en=Math.min(h*60+mi+60,23*60+59);L.push(`DTSTART:${d}T${two(h)}${two(mi)}00`,`DTEND:${d}T${two(Math.floor(en/60))}${two(en%60)}00`)}
+  else{const n=pd(e.k);n.setDate(n.getDate()+1);L.push(`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${ymd(n).replace(/-/g,'')}`)}
+  L.push(`SUMMARY:${icsEsc(e.t)}`);if(e.d)L.push(`DESCRIPTION:${icsEsc(e.d)}`);L.push('TRANSP:TRANSPARENT','END:VEVENT')});
+ L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')+'\r\n'}
+function icsDownload(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function adviceEvent(k){const R=agAdvice(pd(k));if(!R)return null;const {A,U,X,tone}=R,sh=U.shades[A.k%3];
+ const t=`Tes miroirs : ${sh}, ${U.nums[A.k%2]}, ${({avancer:'avancer',ralentir:'ralentir',doser:'doser'})[tone]}`;
+ const d=[`Couleur : ${sh} (Wu Xing).`,`Chiffre : ${U.nums[A.k%2]} (Wu Xing).`,`Organe à soigner : ${U.org}.`,X?`Intention du jour : « ${X.i} » (numérologie).`:'',`Geste : ${U.act[A.k%U.act.length]}`].filter(Boolean).join('\n');
+ return {k,t,d}}
+function agPlan(k){const v=agGet(k),its=v.plan.slice().sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
+ return `<ul class="agpl">${its.length?its.map(it=>`<li data-id="${it.id}"><label class="agck"><input type="checkbox" ${it.ok?'checked':''} aria-label="Fait"><span class="agh">${esc(it.h||'—')}</span><span class="agt${it.ok?' ok':''}">${esc(it.t)}</span></label>
+  ${CAL()?(it.ev?'<span class="agg2" title="Aussi dans l’agenda du téléphone">📅</span>':''):`<a class="agg2" href="${esc(gcalUrl(k,it))}" target="_blank" rel="noopener" aria-label="Ajouter à Google Agenda">+ Google</a>`}<button type="button" class="agx" aria-label="Supprimer">✕</button></li>`).join(''):'<li class="muted small" style="border:0">Rien de prévu pour l’instant : une journée toute légère.</li>'}</ul>
+ <form class="agadd" id="agAdd"><input type="time" id="agH" aria-label="Heure (facultatif)"><input id="agT" maxlength="140" placeholder="Une chose à faire…" aria-label="Ce que tu as à faire"><button class="btn" type="submit">Ajouter</button></form>
+ ${CAL()?agSyncHtml():`<div class="acts" style="margin-top:10px"><button type="button" class="btn sec" id="agIcs">Mettre cette journée dans mon agenda (.ics)</button></div>`}`}
+function agJournal(k){const v=agGet(k);
+ return `<div class="agj"><div class="rc"><div class="sys">☀ Le matin, avec ton café</div><label class="f">Mes objectifs du jour<textarea id="agMat" maxlength="3000" placeholder="Ce que j’ai envie d’accomplir aujourd’hui, sans pression…">${esc(v.matin)}</textarea></label></div>
+ <div class="rc"><div class="sys">☾ Le soir, avant de fermer les yeux</div><label class="f">Ce que j’ai réussi aujourd’hui<textarea id="agSoir" maxlength="3000" placeholder="Même les toutes petites victoires comptent…">${esc(v.soir)}</textarea></label>
+ <label class="f">Ce qui m’a inspiré·e<textarea id="agInsp" maxlength="3000">${esc(v.insp)}</textarea></label>
+ <fieldset class="agres"><legend>Mon conseil du jour m’a-t-il ressemblé ?</legend>${[['1','Oui'],['0.5','À moitié'],['0','Pas du tout']].map(([x,l])=>`<button type="button" data-v="${x}" aria-pressed="${String(v.res)===x}">${l}</button>`).join('')}</fieldset></div></div>
+ <p class="small muted" id="agSaved" role="status">Ton carnet reste bien au chaud sur cet appareil. Personne d’autre ne le lit.</p>`}
+/* ---------- synchronisation avec l'agenda du téléphone (app Android seulement, module officiel @capacitor/calendar) ----------
+   Une tâche ajoutée ici est aussi créée dans l'agenda principal du téléphone (Google Agenda s'il est configuré) ;
+   les rendez-vous du téléphone pour ce jour s'affichent sous le planning (lecture seule). Rien ne passe par un serveur. */
+const CAL=()=>{try{const C=window.Capacitor;return C&&C.isPluginAvailable&&C.isPluginAvailable('Calendar')&&C.Plugins&&C.Plugins.Calendar||null}catch(e){return null}};
+const SYKEY='agenda-sync-v1',SY=()=>LS(SYKEY)||{on:false,cons:{}};
+function calRange(k,it){const [y,m,d]=k.split('-').map(Number);
+ if(it&&it.h){const [h,mi]=it.h.split(':').map(Number),st=new Date(y,m-1,d,h,mi).getTime();return {startDate:st,endDate:Math.min(st+36e5,new Date(y,m-1,d,23,59).getTime()),isAllDay:false}}
+ return {startDate:Date.UTC(y,m-1,d),endDate:Date.UTC(y,m-1,d+1),isAllDay:true}}
+async function calAdd(k,it){const C=CAL();if(!C||!SY().on)return null;try{const r=await C.createEvent({title:it.t,...calRange(k,it),notes:it.d||'Ajouté depuis Tes miroirs'});return r&&r.id||null}catch(e){agMsg('Je n’ai pas pu l’ajouter à l’agenda du téléphone ('+(e.message||e)+').');return null}}
+async function calDel(id){const C=CAL();if(!C||!id)return;try{await C.deleteEvent({id:String(id)})}catch(e){}}
+function sameDay(k,e){if(e.isAllDay){const u=new Date(e.startDate);return `${u.getUTCFullYear()}-${two(u.getUTCMonth()+1)}-${two(u.getUTCDate())}`===k}return ymd(new Date(e.startDate))===k}
+async function calShow(k){const box=$('agPhone'),C=CAL();if(!box||!C||!SY().on)return;
+ try{const [y,m,d]=k.split('-').map(Number),r=await C.findEvents({startDate:new Date(y,m-1,d,0,0).getTime()-864e5,endDate:new Date(y,m-1,d,23,59,59).getTime()+864e5});
+  const mine=new Set([...agGet(k).plan.map(x=>String(x.ev||'')),...Object.values(SY().cons||{}).map(String)]);
+  const ev=(r.events||[]).filter(e=>sameDay(k,e)&&!mine.has(String(e.id))).sort((a,b)=>(a.isAllDay?0:a.startDate)-(b.isAllDay?0:b.startDate));
+  if(k!==agDay)return;
+  box.innerHTML=`<h3 style="margin:14px 0 6px;font-size:17px">Dans l’agenda de ton téléphone</h3>`+(ev.length?`<ul class="agpl ro">${ev.map(e=>`<li><span class="agh">${e.isAllDay?'journée':new Date(e.startDate).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span><span class="agt">${esc(e.title||'(sans titre)')}</span><span class="small muted">${esc(e.calendarName||'')}</span></li>`).join('')}</ul>`:`<p class="small muted">Rien d’autre ce jour-là.</p>`)}
+ catch(e){box.innerHTML=`<p class="small muted">Je n’arrive pas à lire l’agenda du téléphone (${esc(e.message||e)}).</p>`}}
+function agMsg(t){const m=$('agSyncMsg');if(m)m.textContent=t}
+function agSyncHtml(){if(!CAL())return '';const S=SY();
+ if(!S.on)return `<div class="agsync"><b>Relier à l’agenda de ton téléphone</b><p>Tes tâches iront aussi dans ton agenda (Google Agenda s’il est sur ton téléphone), et tu verras ici tes rendez-vous du jour. Rien ne sort de ton téléphone.</p><div class="acts"><button type="button" class="btn" id="agLink">Relier mon agenda</button></div><p class="small muted" id="agSyncMsg" role="status"></p></div>`;
+ const n=Object.keys(S.cons||{}).length;
+ return `<div id="agPhone"></div><div class="agsync"><b>✓ Relié à l’agenda du téléphone</b><p>Chaque tâche ajoutée ici y est aussi créée. Si tu supprimes une tâche ici, elle est aussi retirée de l’agenda.</p>
+  <div class="acts"><button type="button" class="btn sec" id="agCons">${n?`Prolonger mes conseils (30 jours)`:'Mettre mes 30 prochains conseils dans l’agenda'}</button>${n?`<button type="button" class="btn sec" id="agConsDel">Retirer mes conseils de l’agenda</button>`:''}<button type="button" class="btn sec" id="agUnlink">Ne plus relier</button></div><p class="small muted" id="agSyncMsg" role="status">${n?`${n} conseil${n>1?'s':''} dans ton agenda.`:''}</p></div>`}
+function bindSync(k){const C=CAL();if(!C)return;
+ if($('agLink'))$('agLink').onclick=async()=>{agMsg('Ton téléphone va te demander l’accès à ton agenda…');try{const r=await C.requestPermissions();if(r.readCalendar==='granted'&&r.writeCalendar==='granted'){SS(SYKEY,{...SY(),on:true});
+   const v=agGet(k);for(const it of v.plan)if(!it.ev)it.ev=await calAdd(k,it);agPut(k,v);if(window.FX)FX.bravo&&FX.bravo();renderAgenda()}else agMsg('Accès refusé : tu peux l’autoriser plus tard dans les réglages du téléphone, rubrique Applications > Tes miroirs > Autorisations.')}catch(e){agMsg('Erreur : '+(e.message||e))}};
+ if($('agUnlink'))$('agUnlink').onclick=()=>{SS(SYKEY,{...SY(),on:false});renderAgenda()};
+ if($('agCons'))$('agCons').onclick=async()=>{const b=$('agCons');b.disabled=true;agMsg('Ajout en cours…');const S=SY();S.cons=S.cons||{};let n=0;const d=pd(todayStr());
+  for(let i=0;i<30;i++){const kk=ymd(d);if(!S.cons[kk]){const a=adviceEvent(kk);if(a){try{const r=await C.createEvent({title:a.t,notes:a.d,...calRange(kk,null)});if(r&&r.id){S.cons[kk]=r.id;n++}}catch(e){agMsg('Erreur : '+(e.message||e));break}}}d.setDate(d.getDate()+1)}
+  SS(SYKEY,S);renderAgenda();agMsg(`${n} conseil${n>1?'s':''} ajouté${n>1?'s':''} à ton agenda.`)};
+ if($('agConsDel'))$('agConsDel').onclick=async()=>{const S=SY();for(const id of Object.values(S.cons||{}))await calDel(id);S.cons={};SS(SYKEY,S);renderAgenda();agMsg('Conseils retirés de ton agenda.')};
+ calShow(k)}
+function renderAgenda(){const box=$('ag');if(!box)return;if(!agDay)agDay=todayStr();if(!agMon){const d=pd(agDay);agMon=[d.getFullYear(),d.getMonth()]}
+ const date=pd(agDay),isT=agDay===todayStr(),nm=P?first(P.fn):'';
+ const lab=cap(date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+ const R0=agAdvice(date),med=agGet(agDay).med;
+ box.innerHTML=`<h1 style="font-size:clamp(28px,5vw,40px)">${nm?esc(nm)+', '+RIT.t:RIT.T}</h1>
+ <p class="muted">Un petit moment rien qu’à toi, chaque jour. Retourne tes cartes, respire, pose ta journée, et note ce qui compte.</p>
+ ${agMonth()}
+ <div class="agday"><div class="agdh"><button type="button" class="agn" id="agDm" aria-label="Jour précédent">‹</button><h2>${esc(lab)}</h2><button type="button" class="agn" id="agDp" aria-label="Jour suivant">›</button></div>
+  ${isT?'':`<button type="button" class="btn sec" id="agTd" style="margin-bottom:10px">Revenir à aujourd’hui</button>`}
+  <section class="agsec"><h2>${isT?'Ce que tes miroirs te soufflent aujourd’hui':'Ce que tes miroirs te soufflaient ce jour-là'}</h2>${agConseil(date,isT)}</section>
+  <section class="agsec"><h2>Ton moment de calme${med?' <span class="agok">✓ fait</span>':''}</h2>${agMedHtml(R0,isT)}</section>
+  <section class="agsec"><h2>Ta journée, en douceur</h2>${agPlan(agDay)}</section>
+  <section class="agsec"><h2>Ton carnet</h2>${agJournal(agDay)}</section>
+  ${CAL()?'':`<section class="agsec"><h2>Tes conseils dans ton agenda</h2><p>Ajoute tes conseils des 30 prochains jours à Google Agenda ou Apple Agenda : une ligne en haut de chaque journée (couleur, chiffre, élan), sans notification.</p>
+   <div class="acts"><button type="button" class="btn sec" id="agIcs30">Télécharger mes 30 prochains conseils (.ics)</button></div>
+   <details class="why"><summary>Comment faire ?</summary><div><p><b>iPhone, Apple Agenda :</b> ouvre le fichier téléchargé, puis « Tout ajouter ».</p><p><b>Google Agenda :</b> sur un ordinateur, ouvre Google Agenda, roue crantée → Paramètres → Importer et exporter → choisis le fichier. Sur un téléphone Android, ouvre le fichier avec l’app Agenda.</p><p>C’est une copie : si tu modifies ton planning ici, refais l’export. Pour une seule tâche, le bouton « + Google » l’ajoute directement.</p></div></details></section>`}
+ </div>`;
+ bindAgenda()}
+function bindAgenda(){const k=agDay;
+ const pick=nk=>{agDay=nk;const d=pd(nk);agMon=[d.getFullYear(),d.getMonth()];renderAgenda();const t=document.querySelector('.agday');if(t)t.scrollIntoView({behavior:RM,block:'start'})};
+ document.querySelectorAll('.agd').forEach(b=>b.onclick=()=>{if(window.FX)FX.pas(b);pick(b.dataset.k)});
+ $('agPrev').onclick=()=>{agMon=agMon[1]?[agMon[0],agMon[1]-1]:[agMon[0]-1,11];renderAgenda()};
+ $('agNext').onclick=()=>{agMon=agMon[1]<11?[agMon[0],agMon[1]+1]:[agMon[0]+1,0];renderAgenda()};
+ const sh=n=>{const d=pd(k);d.setDate(d.getDate()+n);pick(ymd(d))};$('agDm').onclick=()=>sh(-1);$('agDp').onclick=()=>sh(1);if($('agTd'))$('agTd').onclick=()=>pick(todayStr());
+ $('agAdd').onsubmit=e=>{e.preventDefault();const t=$('agT').value.trim();if(!t){$('agT').focus();return}const v=agGet(k),it={id:Date.now().toString(36),h:$('agH').value||'',t,ok:false};v.plan.push(it);agPut(k,v);if(window.FX)FX.pas($('agAdd'));renderAgenda();$('agT').focus();
+  if(CAL()&&SY().on)calAdd(k,it).then(id=>{if(!id)return;const w=agGet(k),x=w.plan.find(y=>y.id===it.id);if(x){x.ev=id;agPut(k,w);if(agDay===k){const f=document.activeElement===$('agT');renderAgenda();if(f)$('agT').focus()}}})};
+ document.querySelectorAll('.agpl li[data-id]').forEach(li=>{const id=li.dataset.id;
+  li.querySelector('input').onchange=e=>{const v=agGet(k),it=v.plan.find(x=>x.id===id);if(!it)return;it.ok=e.target.checked;agPut(k,v);li.querySelector('.agt').classList.toggle('ok',it.ok);if(it.ok&&window.FX)FX.bravo&&FX.bravo(li)};
+  li.querySelector('.agx').onclick=()=>{const v=agGet(k),it=v.plan.find(x=>x.id===id);v.plan=v.plan.filter(x=>x.id!==id);agPut(k,v);if(it&&it.ev)calDel(it.ev);renderAgenda()}});
+ {const fl=[...document.querySelectorAll('.agf')],cpt=$('agCpt');const maj=()=>{const n=fl.filter(x=>x.classList.contains('on')).length;if(cpt)cpt.textContent=n<fl.length?`${n} / ${fl.length} cartes retournées · touche-les une à une`:'Toutes tes cartes du jour sont retournées ✓';if($('agAll'))$('agAll').hidden=n===fl.length};
+  const flip=(c,quiet)=>{if(c.classList.contains('on'))return;c.classList.add('on','tourne');c.setAttribute('aria-label',c.querySelector('.agb b').textContent);const a=agVu(k);a.push(+c.dataset.i);agVuSet(k,[...new Set(a)]);
+   if(!quiet){if(window.Decouvre&&Decouvre.pluie)try{Decouvre.pluie(c,10)}catch(e){}const n=fl.filter(x=>x.classList.contains('on')).length;if(window.FX){if(n===fl.length&&FX.bravo)FX.bravo(c);else FX.pas(c)}}maj()};
+  fl.forEach(c=>c.onclick=()=>flip(c));if($('agAll'))$('agAll').onclick=()=>{fl.forEach(c=>flip(c,true));if(window.FX&&FX.bravo)FX.bravo()};maj()}
+ if($('agMedGo'))$('agMedGo').onclick=()=>{const R=agAdvice(pd(k));if(R)agMedPlay(R,false)};if($('agMedMute'))$('agMedMute').onclick=()=>{const R=agAdvice(pd(k));if(R)agMedPlay(R,true)};
+ if($('agLettre'))$('agLettre').onclick=()=>{cur='jour';SS(SELKEY,{...(LS(SELKEY)||{}),last:'jour'});go('parcours')};
+ if($('agIcs'))$('agIcs').onclick=()=>{const v=agGet(k);const ev=v.plan.map(it=>({k,h:it.h,t:it.t}));const a=adviceEvent(k);if(a)ev.unshift(a);icsDownload(`tes-miroirs-${k}.ics`,icsFile(ev))};
+ if($('agIcs30'))$('agIcs30').onclick=()=>{const ev=[],d=pd(todayStr());for(let i=0;i<30;i++){const a=adviceEvent(ymd(d));if(a)ev.push(a);d.setDate(d.getDate()+1)}icsDownload('tes-miroirs-conseils-30-jours.ics',icsFile(ev))};
+ bindSync(k);
+ let tm=null;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=agGet(k);v.matin=$('agMat').value;v.soir=$('agSoir').value;v.insp=$('agInsp').value;agPut(k,v);$('agSaved').textContent='Gardé au chaud sur cet appareil. Personne d’autre ne le lit.'},400)};
+ ['agMat','agSoir','agInsp'].forEach(id=>$(id).oninput=save);
+ document.querySelectorAll('.agres button').forEach(b=>b.onclick=()=>{const v=agGet(k),x=Number(b.dataset.v);v.res=v.res===x?null:x;agPut(k,v);document.querySelectorAll('.agres button').forEach(o=>o.setAttribute('aria-pressed',String(v.res!=null&&Number(o.dataset.v)===v.res)));if(window.FX)FX.pas(b)})}
+VIEWS.agenda='vAg';
+let agTracked=false;
+function openAgenda(){if(!agTracked){agTracked=true;SUIVI('ouvert',{q:RIT.n,outil:RIT.n})}go('agenda')}
+if($('agChip'))$('agChip').onclick=openAgenda;
+
+/* ---------- liste des outils, sur l'écran d'entrée et en bas de l'accueil : ce qu'on peut attendre de chacun (repris des pages des outils) ---------- */
+const GET={big5:'Tes cinq curseurs de personnalité et leurs dix facettes, puis ce qu’ils disent avec tes autres tests.',
+ att:'Ta carte des liens, tes liens un par un, ce dont tu as besoin, tes forces, et d’où ça vient peut-être.',
+ p16:'Ton profil parmi seize, tes forces et tes pièges.',
+ disc:'Tes quatre scores de 0 à 100 : comment tu communiques, comment tu décides, et ce qui se passe quand la pression monte.',
+ enn:'Tes neuf scores de 0 à 100, ce qui te pousse au fond, ta petite voix, et tes deux chemins (quand tu vas bien, quand la pression dure).',
+ lang:'Ce qui te touche et ce que tu donnes, selon le lien ; et, si tu veux, avec une personne précise : de toi vers elle, d’elle vers toi.',
+ astro:'Tes trois repères (Soleil, Lune, ascendant), les planètes dans tes signes, tes éléments, et le ciel du jour avec ses transits.',
+ wx:'Tes quatre piliers chinois, ton équilibre des cinq éléments, tes cycles de dix ans et ton année ; et chaque jour une couleur, un chiffre, un organe, une émotion et un geste bien-être.',
+ zod:'Ton animal, ton élément, tes affinités, ton année et ton jour.',
+ num:'Tes nombres clés, tes nombres manquants, ton jour personnel, et là où les écoles ne sont pas d’accord.',
+ hd:'Ton type, ta stratégie, ta façon de décider, tes neuf centres, tes canaux et tes portes.',
+ ved:'Ta Lune et ton nakshatra, tes saisons de vie et leurs sous-périodes, et le nakshatra du jour.',
+ tarot:'Tes arcanes de personnalité et d’âme, ta famille d’arcanes, ta carte de l’année, tes forces et tes pièges.',
+ maya:'Ton signe et ton nombre dans le Tzolk’in, ta place dans la vague de treize jours, et l’énergie du jour.',
+ ki:'Tes trois étoiles (principale, du mois, énergétique), tes neuf prochaines années, et l’étoile du jour.',
+ bio:'Tes trois vagues ce jour-là (corps, cœur, esprit), ta courbe du mois, tes jours charnières, et un carnet du soir pour vérifier par toi-même.',
+ q:'Dans la question « Ma famille » : ton lien avec ta mère, lu à la fois par l’astrologie (ta Lune), le BaZi, le zodiaque chinois et la numérologie, avec ses données à elle si tu les as.'};
+function toolsHtml(){const need=t=>t.kind==='test'?`test · ${t.min} min environ`:NEEDP.includes(t.id)?'calculé · date, heure et lieu de naissance':t.id==='num'?'calculé · date et nom de naissance':t.id==='q'?'questionnaire court':'calculé · date de naissance';
+ const row=t=>`<div class="ti"><b>${esc(t.n)}</b> <span class="small muted">· ${esc(t.sys)}</span><span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span><p>${esc(GET[t.id]||t.blurb)}</p><small>${need(t)}</small></div>`;
+ const g=(h,a)=>`<h3>${h}</h3><div class="tl">${a.map(row).join('')}</div>`;
+ return `<details class="tools"><summary>Les ${TOOLS.filter(t=>t.kind!=='cross').length} outils, et ce que tu peux en attendre</summary>
+ ${g('6 tests de personnalité',TOOLS.filter(t=>t.kind==='test'))}${g('10 miroirs symboliques',TOOLS.filter(t=>t.kind==='sym'))}${g('Et pour « Ma famille »',TOOLS.filter(t=>t.kind==='cross'))}
+ <div class="tl"><div class="ti"><b>${RIT.n}</b> <span class="small muted">· chaque jour</span><p>Tes cartes du jour (couleur, chiffre, étoile, intention…), une méditation guidée par tes miroirs, ta journée reliée à ton agenda, et ton carnet du matin et du soir.</p><small>calculé · date de naissance</small></div></div>
+ <p class="small muted">Les tests de personnalité viennent de la psychologie ; les miroirs symboliques viennent de traditions, sans preuve scientifique : ce sont des invitations à réfléchir.</p></details>`}
+function agHome(){const c=$('agCard');if(c)c.hidden=true}
+document.querySelectorAll('[data-tools]').forEach(x=>x.innerHTML=toolsHtml());
+/* barre du bas : « Mon jour » (l'agenda) à part des questions */
+function tabs(v){const t=$('tabs');if(!t)return;const on=!!(P&&P.bd)&&['accueil','agenda','parcours','rapport'].includes(v);t.hidden=!on;document.body.classList.toggle('hasTabs',on);
+ $('tabJour').setAttribute('aria-current',v==='agenda'?'page':'false');$('tabQ').setAttribute('aria-current',v!=='agenda'?'page':'false')}
+if($('tabJour')){const sp=$('tabJour').querySelector('.tlb');if(sp)sp.textContent=RIT.n}
+if($('tabJour'))$('tabJour').onclick=()=>{if(window.FX)FX.pas($('tabJour'));openAgenda()};
+if($('tabQ'))$('tabQ').onclick=()=>{if(window.FX)FX.pas($('tabQ'));go('accueil')};
 meChip();if(!P){const g=guessProfile();if(g)$('pfrom').textContent=''}
 cur=(LS(SELKEY)||{}).last||null;SEL=LS(SELKEY)||{};
 show();
