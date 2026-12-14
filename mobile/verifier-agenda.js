@@ -25,8 +25,12 @@
  out('voix (module)',await ev(`return 'TextToSpeech '+Capacitor.isPluginAvailable('TextToSpeech')+' / langues fr : '+JSON.stringify(((await Capacitor.Plugins.TextToSpeech.getSupportedLanguages()).languages||[]).filter(l=>/^fr/i.test(l)).slice(0,5))`));
  out('méditation',await ev(`window.__medVite=0.05;document.getElementById('agMedGo').click();await new Promise(r=>setTimeout(r,4000));const t=document.querySelector('.agmo-t').textContent+' | '+document.querySelector('.agmo-p').textContent;return t`));
  cap('a0b-meditation.png');
+ out('musique douce',await ev(`return 'jouée '+!!(window.MUSIQUE&&MUSIQUE.m)+' / état '+(MUSIQUE.ac&&MUSIQUE.ac.state)`));
  out('méditation (fin)',await ev(`for(let i=0;i<120&&!/J’ai fini/.test(document.getElementById('agmoX').textContent);i++)await new Promise(r=>setTimeout(r,1000));const ok=/J’ai fini/.test(document.getElementById('agmoX').textContent);document.getElementById('agmoX').click();await new Promise(r=>setTimeout(r,800));return 'terminée '+ok+' / « fait » '+/✓ fait/.test(document.querySelector('.agday').innerText)`));
  cap('a1-agenda.png');
+ out('émotions du soir',await ev(`const b=[...document.querySelectorAll('.agemol button')];b[0].click();b[6].click();await new Promise(r=>setTimeout(r,500));document.querySelector('.agemo').scrollIntoView({block:'start'});return b.length+' émotions : '+b.map(x=>x.textContent.trim()).join(' ')+' | choisies '+document.querySelectorAll('.agemol button[aria-pressed=true]').length`));
+ await sl(600);cap('a1b-emotions.png');
+ out('barre du bas',await ev(`const t=getComputedStyle(document.getElementById('tabs'));return t.position+' '+t.backgroundImage.slice(0,40)`));
  out('tâche + liaison',await ev(`document.getElementById('agH').value='08:00';document.getElementById('agT').value='Tâche essai émulateur';document.getElementById('agAdd').requestSubmit();await new Promise(r=>setTimeout(r,800));
   document.getElementById('agLink').scrollIntoView({block:'center'});document.getElementById('agLink').click();await new Promise(r=>setTimeout(r,3000));
   return 'relié : '+((document.querySelector('.agsync b')||{}).textContent||'NON')+' | téléphone : '+(document.getElementById('agPhone')||{}).innerText`));
@@ -38,6 +42,8 @@
  out('suppression tâche',await ev(`const li=[...document.querySelectorAll('.agpl li[data-id]')][0];li.querySelector('.agx').click();await new Promise(r=>setTimeout(r,1500));const r=await Capacitor.Plugins.Calendar.findEvents({title:'Tâche essai'});return 'restantes '+r.events.length`));
  out('retrait conseils',await ev(`document.getElementById('agConsDel').click();await new Promise(r=>setTimeout(r,6000));const r=await Capacitor.Plugins.Calendar.findEvents({title:'Tes miroirs'});return 'restants '+r.events.length`));
  out('nettoyage',await ev(`await Capacitor.Plugins.Calendar.deleteEvent({title:'Rendez-vous existant'});return 'ok'`));
+ out('questions',await ev(`document.getElementById('tabQ').click();await new Promise(r=>setTimeout(r,1500));return document.querySelectorAll('#ints .int').length+' : '+[...document.querySelectorAll('#ints .int b')].map(x=>x.textContent).join(', ')`));
+ await sl(500);cap('a4-questions.png');
  out('envois au tableau',await ev(`return JSON.stringify(performance.getEntriesByType('resource').filter(e=>/script\\.google/.test(e.name)).map(e=>e.name.slice(0,60)))`));
  try{ws.close()}catch(e){}
 })().catch(e=>{console.log('ERREUR',e.message);process.exit(0)});
