@@ -1,5 +1,5 @@
 /* Suivi des visites de « Tes miroirs » (version hébergée hors Claude).
-   Avec l'accord de la personne seulement, envoie au tableau Google Sheets de Jing :
+   Avec l'accord de la personne seulement, envoie au tableau Google Sheets de l'équipe :
    un identifiant au hasard, le prénom choisi, l'email facultatif (avec accord séparé), la question,
    les outils choisis / ouverts / terminés, et les dates. JAMAIS les réponses, résultats ni données de naissance. */
 {
@@ -33,17 +33,17 @@ window.MIROIRS_COMPTE={get:()=>S&&S.ok?{nom:S.nom,email:S.email,nouvelles:!!S.no
   if(!Object.keys(S.q).length)S.q['(accueil)']={choisis:[],ouverts:[],faits:[]};
   sendAll();foot()}};
 
-/* ---- l'avis pour Jing : au bas de chaque rapport croisé, et depuis l'accueil ---- */
+/* ---- l'avis pour l'équipe : au bas de chaque rapport croisé, et depuis l'accueil ---- */
 const NOTES=['1','2','3','4','5'];
-function avisHtml(){return `<h2>Ton avis pour Jing</h2>
-<p class="small muted">Jing améliore l’app grâce à vos retours. Tout est facultatif, et ton avis ne contient aucun de tes résultats.</p>
+function avisHtml(){return `<h2>Ton avis pour l’équipe</h2>
+<p class="small muted">L’équipe améliore l’app grâce à vos retours. Tout est facultatif, et ton avis ne contient aucun de tes résultats.</p>
 <fieldset class="notes"><legend>Ton expérience, de 1 (bof) à 5 (génial)</legend>${NOTES.map(n=>`<label><input type="radio" name="aNote" value="${n}"><span>${n}</span></label>`).join('')}</fieldset>
 <label class="f">Ce qui t’a plu<textarea id="aPlu" maxlength="1500"></textarea></label>
 <label class="f">Ce qui t’a gêné ou semblé confus<textarea id="aGene" maxlength="1500"></textarea></label>
 <label class="f">Ce que tu voudrais de plus<textarea id="aPlus" maxlength="1500"></textarea></label>
 <label class="f">Ton prénom <small>facultatif</small><input id="aNom" maxlength="60"></label>
 <label class="ck" style="align-items:flex-start;margin-top:10px"><input type="checkbox" id="aPub" style="margin-top:3px;flex:none"><span class="small">J’accepte que mon avis soit publié avec mon prénom, pour aider d’autres personnes à découvrir l’app (facultatif).</span></label>
-<div class="acts"><button type="button" class="btn" id="aSend">Envoyer mon avis à Jing</button><span class="small muted" id="aSt" role="status"></span></div>`}
+<div class="acts"><button type="button" class="btn" id="aSend">Envoyer mon avis à l’équipe</button><span class="small muted" id="aSt" role="status"></span></div>`}
 const st2=document.createElement('style');st2.textContent=`.avis{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
 .avis h2{margin:0 0 6px}.avis .f{margin-top:12px}.avis textarea{font:inherit;font-size:16px;min-height:76px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;resize:vertical}
 .avis .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
@@ -60,15 +60,15 @@ function avisBox(q,where){const host=where||$('rep');if(!host||!URL_SUIVI)return
   const body={type:'avis',id:S&&S.ok?S.id:'',prenom:v('aNom'),question:q||'',note:n,plu:v('aPlu'),gene:v('aGene'),plus:v('aPlus'),publi:a.querySelector('#aPub')&&a.querySelector('#aPub').checked?'oui':'non'};
   a.querySelector('#aSend').disabled=true;st.textContent='Envoi…';
   fetch(URL_SUIVI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true})
-   .then(()=>{a.innerHTML='<h2>Merci !</h2><p>Ton avis est bien parti chez Jing.</p>'})
+   .then(()=>{a.innerHTML='<h2>Merci !</h2><p>Ton avis est bien parti chez l’équipe.</p>'})
    .catch(()=>{st.textContent='L’envoi n’a pas marché. Vérifie ta connexion et réessaie.';a.querySelector('#aSend').disabled=false})}}
 
 /* rappel en bas de l'accueil, avec un lien pour changer d'avis */
 function foot(){if(!S||!S.ok)return;let f=$('cFoot');if(!f){f=document.createElement('p');f.id='cFoot';f.className='small muted';const h=$('homeFoot');if(!h)return;h.after(f)}
  f.innerHTML='';const t=document.createElement('span');
- t.textContent=`Jing voit que ${S.nom}${S.email?` (${S.email})`:''} utilise l’app, avec ses questions et ses outils (jamais tes résultats). `;
+ t.textContent=`L’équipe voit que ${S.nom}${S.email?` (${S.email})`:''} utilise l’app, avec ses questions et ses outils (jamais tes résultats). `;
  const b=document.createElement('button');b.className='linkb';b.type='button';b.textContent='Modifier mon prénom';b.onclick=()=>{if(window.MIROIRS_MODIF)window.MIROIRS_MODIF()};f.append(t,b);
- if(URL_SUIVI){const g=document.createElement('button');g.className='linkb';g.type='button';g.style.marginLeft='18px';g.textContent='Donner mon avis à Jing';
+ if(URL_SUIVI){const g=document.createElement('button');g.className='linkb';g.type='button';g.style.marginLeft='18px';g.textContent='Donner mon avis à l’équipe';
   g.onclick=()=>{let w=$('avisHome');if(!w){w=document.createElement('div');w.id='avisHome';f.after(w)}avisBox('(accueil)',w);w.scrollIntoView({behavior:'smooth'})};f.append(g)}}
 
 function start(){if(S&&S.ok&&S.email){foot();sendAll()}}

@@ -642,9 +642,9 @@ function bindShare(){const b=$('shareBtn');if(!b)return;b.onclick=async()=>{cons
 /* ---------- rester en lien : email facultatif, à la fin du rapport ---------- */
 function contactHtml(){if(!window.MIROIRS_COMPTE)return '';const a=ACCT();if(a&&a.email)return '';
  return `<section class="avis" id="repContact" style="margin-top:22px"><h2>Rester en lien ?</h2>
- <p class="small muted">Ton portrait reste sur cet appareil. Laisse ton email seulement si tu veux que Jing te prévienne des nouveautés de Tes miroirs. C’est facultatif.</p>
+ <p class="small muted">Ton portrait reste sur cet appareil. Laisse ton email seulement si tu veux que l’équipe te prévienne des nouveautés de Tes miroirs. C’est facultatif.</p>
  <label class="f">Ton email <small>facultatif, pour les nouvelles de l’app</small><input id="rcMail" type="email" autocomplete="email" maxlength="120"></label>
- <label class="ck" style="align-items:flex-start;margin-top:10px"><input type="checkbox" id="rcNews" style="margin-top:3px;flex:none"><span class="small">J’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
+ <label class="ck" style="align-items:flex-start;margin-top:10px"><input type="checkbox" id="rcNews" style="margin-top:3px;flex:none"><span class="small">J’accepte que l’équipe m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
  <div class="acts" style="margin-top:10px"><button type="button" class="btn" id="rcSend">Envoyer</button><button type="button" class="btn sec" id="rcNo">Non merci</button><span class="small muted" id="rcSt" role="status"></span></div></section>`}
 function bindContact(){const box=$('repContact');if(!box)return;box.querySelector('#rcNo').onclick=()=>box.remove();box.querySelector('#rcSend').onclick=()=>{const m=box.querySelector('#rcMail').value.trim(),st=box.querySelector('#rcSt');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){st.textContent='Cet email ne semble pas complet.';return}try{window.MIROIRS_COMPTE.set(first(P.fn),m,box.querySelector('#rcNews').checked)}catch(e){}box.innerHTML='<h2>Merci !</h2><p>Ton email est bien noté. Tes résultats restent sur cet appareil.</p>'}}
 
@@ -773,7 +773,7 @@ function yearReport(D,ch,nm,reads){const N=natal(),fs=[];
 /* ---------- agenda : un jour → conseil du jour (calculé par les outils), planning, journal du matin et du soir ----------
    Tout reste sur l'appareil (clé agenda-v1). Le lien avec Google / Apple Agenda passe par un fichier .ics ou un lien « ajouter à Google Agenda » :
    pas de serveur, pas de connexion à un compte. */
-/* nom de l'espace du quotidien (choisi par Jing le 14/12) */
+/* nom de l'espace du quotidien (choisi par l'équipe le 14/12) */
 const RIT={n:'Mon rituel',t:'ton rituel',T:'Ton rituel'};
 const AGKEY='agenda-v1',AGCH=['wx','bio','num','maya','astro'];
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
