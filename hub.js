@@ -97,7 +97,7 @@ const locked=id=>NEEDP.includes(id)&&!fullBirth();
 const ACCT=()=>{try{return window.MIROIRS_COMPTE?window.MIROIRS_COMPTE.get():null}catch(e){return null}};
 const MAIL=()=>!!(window.MIROIRS_COMPTE&&$('email'));
 /* le tunnel d'entrée ne demande que le prénom et la date de naissance : le reste se complète plus tard */
-const needsEntry=()=>!!$('vEntree')&&(!P||!P.bd||!P.fn);
+const needsEntry=()=>!!$('vEntree')&&(!P||!P.bd||!P.fn||(MAIL()&&!(ACCT()&&ACCT().email)));
 try{$('tzs').innerHTML=Intl.supportedValuesOf('timeZone').map(z=>`<option value="${z}">`).join('')}catch(e){}
 function guessProfile(){/* reprend des données déjà saisies dans un outil */
  for(const [k,f] of [['profil-croise-v1','ton profil croisé'],['theme-occidental-v1','ton thème astral'],['big-five-naissance-v1','tes 5 grands traits'],['attachement-naissance-v1','ton test d’attachement'],['seize-profils-naissance-v1','tes 16 profils'],['disc-elans-naissance-v1','tes 4 élans'],['enneagramme-naissance-v1','tes 9 visages'],['langages-amour-naissance-v1','tes langages de l’amour']]){
@@ -193,19 +193,19 @@ function runOne(t){return new Promise(res=>{const f=document.createElement('ifra
  f.onload=()=>setTimeout(()=>{try{const fm=f.contentDocument.getElementById(t.auto);if(fm)fm.requestSubmit()}catch(e){}setTimeout(end,900)},500);
  setTimeout(end,15000);f.src=`outils/${t.page}.html`;$('runner').appendChild(f)})}
 
-/* ---------- l'entrée : prénom et date de naissance, le reste se complète plus tard ---------- */
+/* ---------- l'entrée : prénom, date de naissance et email, le reste se complète plus tard ---------- */
 function openEntry(){const g=P?null:guessProfile(),p=P||(g&&g.p)||{},a=ACCT()||{};
  $('efn').value=p.fn||a.nom||'';$('ebd').value=p.bd||'';$('eerr').textContent='';
  if($('eln')&&!$('eln').value)$('eln').value=p.ln||'';
  if($('email'))$('email').value=a.email||'';if($('enews'))$('enews').checked=!!a.nouvelles}
 if($('ef'))$('ef').addEventListener('submit',e=>{e.preventDefault();const E=t=>{$('eerr').textContent=t};
- const fn=$('efn').value.trim(),bd=$('ebd').value.trim();
+ const fn=$('efn').value.trim(),bd=$('ebd').value.trim(),mail=MAIL()?$('email').value.trim():'';
  if(!fn){E('Écris ton prénom pour commencer.');$('efn').focus();return}
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bd);if(!m||+m[1]<1900||+m[1]>2100){E('Indique ta date de naissance complète.');$('ebd').focus();return}
+ if(MAIL()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){E(mail?'Cet email ne semble pas complet.':'Écris ton email pour commencer.');$('email').focus();return}
  E('');const g=P?null:guessProfile(),old=P,base=P||(g&&g.p)||{ln:'',sx:'',bt:'',pl:'',lat:'',lon:'',tz:'',manual:false};
  P={...base,fn,bd};SS(PKEY,P);spread(P,old);NAT=null;meChip();
- /* le suivi continue de compter les visites et les outils, sans email (jamais demandé ici) */
- try{if(window.MIROIRS_COMPTE&&!(ACCT()&&ACCT().email))window.MIROIRS_COMPTE.set(fn,'',false)}catch(err){}
+ if(MAIL())try{window.MIROIRS_COMPTE.set(fn,mail,!!($('enews')&&$('enews').checked))}catch(err){}
  if(window.FX)FX.pas($('esave'));
  const back=editReturn;editReturn=null;location.hash=back&&back!=='entree'?back:'accueil';show()});
 

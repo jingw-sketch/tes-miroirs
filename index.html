@@ -401,22 +401,22 @@ body.hasTabs .bar{bottom:calc(84px + env(safe-area-inset-bottom));border:1px sol
  <form class="form" id="ef" novalidate>
   <div class="secret" id="einfo"><span class="lk" aria-hidden="true">!</span><div><p class="sb">Personne ne voit tes résultats, à part toi.</p>
    <p>Tes réponses aux tests et tes données de naissance restent sur ton téléphone (ou ton ordinateur). Elles ne sont envoyées nulle part.</p>
-   <p style="margin-top:8px">Pour commencer, ton prénom et ta date de naissance suffisent. Tu peux tout essayer sans donner ton email.</p></div></div>
+   <p style="margin-top:8px">Jing voit seulement ton prénom, ton email et les outils que tu utilises (jamais tes réponses ni tes résultats).</p></div></div>
   <div class="grid2">
    <label class="f">Prénom<input id="efn" autocomplete="given-name" maxlength="60"></label>
    <label class="f">Date de naissance<small>pour tes cycles, ton thème et ta numérologie</small><input id="ebd" type="date" min="1900-01-01" max="2100-12-31"></label>
+   <label class="f">Email<small>pour garder ton accès</small><input id="email" type="email" autocomplete="email" maxlength="120"></label>
   </div>
-  <p class="small muted" style="margin:12px 0 0">C’est tout pour commencer. Ton nom de naissance, ton heure et ton lieu de naissance s’ajoutent plus tard, seulement si tu veux débloquer les autres miroirs.</p>
+  <label class="ck" id="enewsL" style="align-items:flex-start;margin-top:12px"><input type="checkbox" id="enews" style="margin-top:3px;flex:none"> <span>Facultatif : j’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
+  <p class="small muted" style="margin:12px 0 0">Ton nom de naissance, ton heure et ton lieu de naissance s’ajoutent plus tard, seulement si tu veux débloquer les autres miroirs.</p>
   <div id="emore" hidden>
    <div class="grid2">
     <label class="f">Nom de naissance<small>il sert à ta numérologie</small><input id="eln" autocomplete="family-name" maxlength="80"></label>
     <fieldset class="f sxf" id="esx"><legend>Tu es… <small>(pour tes cycles chinois de 10 ans)</small></legend><div class="sxr"><label><input type="radio" name="esx" value="f"> <span>une femme</span></label><label><input type="radio" name="esx" value="m"> <span>un homme</span></label></div></fieldset>
-    <label class="f" id="emailL">Email<small>facultatif, pour rester en lien</small><input id="email" type="email" autocomplete="email" maxlength="120"></label>
    </div>
-   <label class="ck" id="enewsL" style="align-items:flex-start;margin-top:12px"><input type="checkbox" id="enews" style="margin-top:3px;flex:none"> <span>Facultatif : j’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
   </div>
   <p class="err" id="eerr"></p>
-  <div class="acts"><button class="btn" id="esave">Voir mon portrait</button><span class="small muted">Gratuit · sans compte · 30 secondes</span></div>
+  <div class="acts"><button class="btn" id="esave">Voir mon portrait</button><span class="small muted">Gratuit · 2 minutes</span></div>
  </form>
  <section class="about" aria-labelledby="aboutT">
   <h2 id="aboutT">À quoi sert Tes miroirs ?</h2>
