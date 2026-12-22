@@ -42,6 +42,7 @@ function avisHtml(){return `<h2>Ton avis pour Jing</h2>
 <label class="f">Ce qui t’a gêné ou semblé confus<textarea id="aGene" maxlength="1500"></textarea></label>
 <label class="f">Ce que tu voudrais de plus<textarea id="aPlus" maxlength="1500"></textarea></label>
 <label class="f">Ton prénom <small>facultatif</small><input id="aNom" maxlength="60"></label>
+<label class="ck" style="align-items:flex-start;margin-top:10px"><input type="checkbox" id="aPub" style="margin-top:3px;flex:none"><span class="small">J’accepte que mon avis soit publié avec mon prénom, pour aider d’autres personnes à découvrir l’app (facultatif).</span></label>
 <div class="acts"><button type="button" class="btn" id="aSend">Envoyer mon avis à Jing</button><span class="small muted" id="aSt" role="status"></span></div>`}
 const st2=document.createElement('style');st2.textContent=`.avis{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
 .avis h2{margin:0 0 6px}.avis .f{margin-top:12px}.avis textarea{font:inherit;font-size:16px;min-height:76px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;resize:vertical}
@@ -56,7 +57,7 @@ function avisBox(q,where){const host=where||$('rep');if(!host||!URL_SUIVI)return
  a.querySelector('#aNom').value=S&&S.ok&&S.nom||'';
  a.querySelector('#aSend').onclick=()=>{const v=id=>a.querySelector('#'+id).value.trim(),n=(a.querySelector('input[name=aNote]:checked')||{}).value||'';
   const st=a.querySelector('#aSt');if(!n&&!v('aPlu')&&!v('aGene')&&!v('aPlus')){st.textContent='Écris au moins un mot ou choisis une note.';return}
-  const body={type:'avis',id:S&&S.ok?S.id:'',prenom:v('aNom'),question:q||'',note:n,plu:v('aPlu'),gene:v('aGene'),plus:v('aPlus')};
+  const body={type:'avis',id:S&&S.ok?S.id:'',prenom:v('aNom'),question:q||'',note:n,plu:v('aPlu'),gene:v('aGene'),plus:v('aPlus'),publi:a.querySelector('#aPub')&&a.querySelector('#aPub').checked?'oui':'non'};
   a.querySelector('#aSend').disabled=true;st.textContent='Envoi…';
   fetch(URL_SUIVI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true})
    .then(()=>{a.innerHTML='<h2>Merci !</h2><p>Ton avis est bien parti chez Jing.</p>'})
@@ -65,8 +66,8 @@ function avisBox(q,where){const host=where||$('rep');if(!host||!URL_SUIVI)return
 /* rappel en bas de l'accueil, avec un lien pour changer d'avis */
 function foot(){if(!S||!S.ok)return;let f=$('cFoot');if(!f){f=document.createElement('p');f.id='cFoot';f.className='small muted';const h=$('homeFoot');if(!h)return;h.after(f)}
  f.innerHTML='';const t=document.createElement('span');
- t.textContent=`Jing voit que ${S.nom} (${S.email}) utilise l’app, avec ses questions et ses outils (jamais tes résultats). `;
- const b=document.createElement('button');b.className='linkb';b.type='button';b.textContent='Modifier mon prénom ou mon email';b.onclick=()=>{if(window.MIROIRS_MODIF)window.MIROIRS_MODIF()};f.append(t,b);
+ t.textContent=`Jing voit que ${S.nom}${S.email?` (${S.email})`:''} utilise l’app, avec ses questions et ses outils (jamais tes résultats). `;
+ const b=document.createElement('button');b.className='linkb';b.type='button';b.textContent='Modifier mon prénom';b.onclick=()=>{if(window.MIROIRS_MODIF)window.MIROIRS_MODIF()};f.append(t,b);
  if(URL_SUIVI){const g=document.createElement('button');g.className='linkb';g.type='button';g.style.marginLeft='18px';g.textContent='Donner mon avis à Jing';
   g.onclick=()=>{let w=$('avisHome');if(!w){w=document.createElement('div');w.id='avisHome';f.after(w)}avisBox('(accueil)',w);w.scrollIntoView({behavior:'smooth'})};f.append(g)}}
 
