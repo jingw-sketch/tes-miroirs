@@ -1,8 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tes miroirs, réunis</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tes miroirs · 16 miroirs croisés sur ta question</title>
+<meta name="description" content="Qu’est-ce qui te travaille en ce moment ? Tes miroirs réunit 16 outils de connaissance de soi (Big Five, attachement, 16 profils, DISC, ennéagramme, langages de l’amour, astrologie, BaZi, numérologie, Human Design, tarot, calendrier maya, Ki, biorythmes) pour croiser ta question et éclairer ta situation. Gratuit, sans compte, résultats sur ton appareil.">
+<link rel="canonical" href="https://jingw-sketch.github.io/tes-miroirs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tes miroirs">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://jingw-sketch.github.io/tes-miroirs/">
+<meta property="og:title" content="Tes miroirs · 16 miroirs croisés sur ta question">
+<meta property="og:description" content="Qu’est-ce qui te travaille en ce moment ? 2 minutes pour découvrir tes premiers miroirs. Gratuit, sans compte.">
+<meta property="og:image" content="https://jingw-sketch.github.io/tes-miroirs/icones/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tes miroirs · 16 miroirs croisés sur ta question">
+<meta name="twitter:description" content="Qu’est-ce qui te travaille en ce moment ? 2 minutes pour découvrir tes premiers miroirs.">
+<meta name="twitter:image" content="https://jingw-sketch.github.io/tes-miroirs/icones/og-image.png">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f4c4a">
 <link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tes miroirs"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -382,9 +395,29 @@ body.hasTabs .bar{bottom:calc(84px + env(safe-area-inset-bottom));border:1px sol
 
 <main>
 <section id="vEntree" hidden>
- <div class="hero" style="padding-bottom:clamp(22px,4vw,40px)"><div class="wrap"><p class="step">Étape 1 sur 3 · Toi</p><h1>Bienvenue dans Tes miroirs</h1>
-  <p>Quatre informations, et je te montre tout de suite ce que disent tes premiers miroirs. Ensuite, tu choisis jusqu’où tu veux aller, à ton rythme.</p></div></div>
+ <div class="hero" style="padding-bottom:clamp(22px,4vw,40px)"><div class="wrap"><p class="step">Étape 1 sur 3 · Toi</p><h1>Qu’est-ce qui te travaille en ce moment ?</h1>
+  <p>16 miroirs croisés sur ta question : 6 tests de personnalité et 10 miroirs symboliques. Ton portrait et ta lettre en 2 minutes, gratuit, sans compte.</p></div></div>
  <div class="band"><div class="nar">
+ <form class="form" id="ef" novalidate>
+  <div class="secret" id="einfo"><span class="lk" aria-hidden="true">!</span><div><p class="sb">Personne ne voit tes résultats, à part toi.</p>
+   <p>Tes réponses aux tests et tes données de naissance restent sur ton téléphone (ou ton ordinateur). Elles ne sont envoyées nulle part.</p>
+   <p style="margin-top:8px">Pour commencer, ton prénom et ta date de naissance suffisent. Tu peux tout essayer sans donner ton email.</p></div></div>
+  <div class="grid2">
+   <label class="f">Prénom<input id="efn" autocomplete="given-name" maxlength="60"></label>
+   <label class="f">Date de naissance<small>pour tes cycles, ton thème et ta numérologie</small><input id="ebd" type="date" min="1900-01-01" max="2100-12-31"></label>
+  </div>
+  <p class="small muted" style="margin:12px 0 0">C’est tout pour commencer. Ton nom de naissance, ton heure et ton lieu de naissance s’ajoutent plus tard, seulement si tu veux débloquer les autres miroirs.</p>
+  <div id="emore" hidden>
+   <div class="grid2">
+    <label class="f">Nom de naissance<small>il sert à ta numérologie</small><input id="eln" autocomplete="family-name" maxlength="80"></label>
+    <fieldset class="f sxf" id="esx"><legend>Tu es… <small>(pour tes cycles chinois de 10 ans)</small></legend><div class="sxr"><label><input type="radio" name="esx" value="f"> <span>une femme</span></label><label><input type="radio" name="esx" value="m"> <span>un homme</span></label></div></fieldset>
+    <label class="f" id="emailL">Email<small>facultatif, pour rester en lien</small><input id="email" type="email" autocomplete="email" maxlength="120"></label>
+   </div>
+   <label class="ck" id="enewsL" style="align-items:flex-start;margin-top:12px"><input type="checkbox" id="enews" style="margin-top:3px;flex:none"> <span>Facultatif : j’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
+  </div>
+  <p class="err" id="eerr"></p>
+  <div class="acts"><button class="btn" id="esave">Voir mon portrait</button><span class="small muted">Gratuit · sans compte · 30 secondes</span></div>
+ </form>
  <section class="about" aria-labelledby="aboutT">
   <h2 id="aboutT">À quoi sert Tes miroirs ?</h2>
   <p>À mieux te connaître, et à y voir plus clair sur ce qui te travaille. L’app réunit <b>16 outils</b> : 6 tests de personnalité issus de la psychologie, et 10 miroirs symboliques (astrologie, BaZi chinois, numérologie, Human Design…).</p>
@@ -401,21 +434,6 @@ body.hasTabs .bar{bottom:calc(84px + env(safe-area-inset-bottom));border:1px sol
   <p>✦ ton <b>carnet</b> : tes objectifs le matin, tes petites victoires le soir.</p></div></div>
  <div data-tools></div>
  </section>
- <form class="form" id="ef" novalidate>
-  <div class="secret" id="einfo"><span class="lk" aria-hidden="true">!</span><div><p class="sb">Personne ne voit tes résultats, à part toi.</p>
-   <p>Tes réponses aux tests et tes données de naissance restent sur ton téléphone (ou ton ordinateur). Elles ne sont envoyées nulle part.</p>
-   <p style="margin-top:8px">Jing voit seulement ton prénom, ton email et les outils que tu utilises.</p></div></div>
-  <div class="grid2">
-   <label class="f">Prénom<input id="efn" autocomplete="given-name" maxlength="60"></label>
-   <label class="f">Nom de naissance<small>il sert à ta numérologie</small><input id="eln" autocomplete="family-name" maxlength="80"></label>
-   <label class="f">Date de naissance<input id="ebd" type="date" min="1900-01-01" max="2100-12-31"></label>
-   <fieldset class="f sxf" id="esx"><legend>Tu es… <small>(pour tes cycles chinois de 10 ans)</small></legend><div class="sxr"><label><input type="radio" name="esx" value="f"> <span>une femme</span></label><label><input type="radio" name="esx" value="m"> <span>un homme</span></label></div></fieldset>
-   <label class="f" id="emailL">Email<small>pour garder ton accès</small><input id="email" type="email" autocomplete="email" maxlength="120"></label>
-  </div>
-  <label class="ck" id="enewsL" style="align-items:flex-start;margin-top:12px"><input type="checkbox" id="enews" style="margin-top:3px;flex:none"> <span>Facultatif : j’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
-  <p class="err" id="eerr"></p>
-  <div class="acts"><button class="btn" id="esave">C’est parti</button></div>
- </form>
 </div></div></section>
 
 <section id="vHome">
@@ -423,6 +441,7 @@ body.hasTabs .bar{bottom:calc(84px + env(safe-area-inset-bottom));border:1px sol
   <p id="hSub">Choisis la question qui te parle le plus. J’allume les miroirs qui l’éclairent, puis je croise tout ce qu’ils disent dans une lettre rien que pour toi.</p></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><button type="button" class="agc" id="agCard" hidden></button><div class="ints" id="ints"></div>
   <div class="gauge" id="hGauge" hidden style="margin-top:22px"></div>
+  <div class="inst" id="hComplete" hidden></div>
   <div class="inst" id="inst" hidden></div>
   <p class="small muted" style="margin-top:20px" id="homeFoot"></p><div data-tools></div></div></div>
 </section>
@@ -436,6 +455,7 @@ body.hasTabs .bar{bottom:calc(84px + env(safe-area-inset-bottom));border:1px sol
    <label class="f">Nom de naissance<small>pour la numérologie</small><input id="ln"></label>
    <label class="f">Date de naissance<input id="bd" type="date" min="1900-01-01" max="2100-12-31"></label>
    <label class="f">Heure de naissance<small>l’ascendant et le Human Design en dépendent</small><input id="bt" type="time"></label>
+   <fieldset class="f sxf" id="psx"><legend>Tu es… <small>pour tes cycles chinois de 10 ans</small></legend><div class="sxr"><label><input type="radio" name="psx" value="f"> <span>une femme</span></label><label><input type="radio" name="psx" value="m"> <span>un homme</span></label><label><input type="radio" name="psx" value="n"> <span>Je préfère ne pas répondre</span></label></div></fieldset>
   </div>
   <label class="ck"><input type="checkbox" id="noT"> <span>Je ne connais pas mon heure de naissance</span></label>
   <div style="margin-top:14px" id="placeBox">
@@ -451,6 +471,11 @@ body.hasTabs .bar{bottom:calc(84px + env(safe-area-inset-bottom));border:1px sol
   <div class="acts"><button class="btn" id="psave">Enregistrer et continuer</button><button type="button" class="btn sec" id="pcancel">Annuler</button></div>
   <p class="small muted" id="pfrom" style="margin-top:10px"></p>
  </form>
+ <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line)">
+  <p class="small muted" style="margin:0 0 8px">Tes résultats restent dans ce navigateur. Pour les retrouver sur un autre appareil ou après un changement de téléphone, sauvegarde-les dans un fichier.</p>
+  <div class="acts"><button type="button" class="btn sec" id="bkExport">Sauvegarder mes données</button><button type="button" class="btn sec" id="bkImport">Restaurer un fichier</button><input type="file" id="bkFile" accept="application/json,.json" hidden></div>
+  <p class="small muted" id="bkMsg" role="status" style="margin:8px 0 0"></p>
+ </div>
 </div></div></section>
 
 <section id="vPath" hidden><div class="band"><div class="nar">

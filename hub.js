@@ -96,7 +96,8 @@ const fullBirth=()=>!!(P&&(P.bt||P.noT)&&(P.pl||P.lat)&&!resolvePlace(P).error&&
 const locked=id=>NEEDP.includes(id)&&!fullBirth();
 const ACCT=()=>{try{return window.MIROIRS_COMPTE?window.MIROIRS_COMPTE.get():null}catch(e){return null}};
 const MAIL=()=>!!(window.MIROIRS_COMPTE&&$('email'));
-const needsEntry=()=>!!$('vEntree')&&(!P||!P.bd||!P.ln||($('esx')&&!P.sx)||(MAIL()&&!(ACCT()&&ACCT().email)));
+/* le tunnel d'entrée ne demande que le prénom et la date de naissance : le reste se complète plus tard */
+const needsEntry=()=>!!$('vEntree')&&(!P||!P.bd||!P.fn);
 try{$('tzs').innerHTML=Intl.supportedValuesOf('timeZone').map(z=>`<option value="${z}">`).join('')}catch(e){}
 function guessProfile(){/* reprend des données déjà saisies dans un outil */
  for(const [k,f] of [['profil-croise-v1','ton profil croisé'],['theme-occidental-v1','ton thème astral'],['big-five-naissance-v1','tes 5 grands traits'],['attachement-naissance-v1','ton test d’attachement'],['seize-profils-naissance-v1','tes 16 profils'],['disc-elans-naissance-v1','tes 4 élans'],['enneagramme-naissance-v1','tes 9 visages'],['langages-amour-naissance-v1','tes langages de l’amour']]){
@@ -112,8 +113,8 @@ function resolvePlace(v){/* même logique que les outils : liste de villes ou co
   if(c)return {place:{name:c[0],lat:c[1],lon:c[2],tz:c[3]}};
   return {error:`Choisis « ${v.pl} » dans la liste qui s’ouvre quand tu tapes, ou saisis ses coordonnées.`}}
  return {place:null}}
-function fillForm(p){['fn','ln','bd','bt','pl','lat','lon','tz'].forEach(k=>$(k).value=p&&p[k]||'');if($('noT'))$('noT').checked=!!(p&&p.noT);$('manual').classList.toggle('on',!!(p&&p.manual));if(LIEU)try{LIEU.refresh()}catch(e){}}
-function readForm(){const v={};['fn','ln','bd','bt','pl','lat','lon','tz'].forEach(k=>v[k]=$(k).value.trim());v.manual=$('manual').classList.contains('on');v.noT=!!($('noT')&&$('noT').checked&&!v.bt);return v}
+function fillForm(p){['fn','ln','bd','bt','pl','lat','lon','tz'].forEach(k=>$(k).value=p&&p[k]||'');if($('noT'))$('noT').checked=!!(p&&p.noT);document.querySelectorAll('input[name=psx]').forEach(r=>r.checked=!!(p&&p.sx&&r.value===p.sx));$('manual').classList.toggle('on',!!(p&&p.manual));if(LIEU)try{LIEU.refresh()}catch(e){}}
+function readForm(){const v={};['fn','ln','bd','bt','pl','lat','lon','tz'].forEach(k=>v[k]=$(k).value.trim());v.manual=$('manual').classList.contains('on');v.noT=!!($('noT')&&$('noT').checked&&!v.bt);const sxr=document.querySelector('input[name=psx]:checked');v.sx=sxr&&sxr.value!=='n'?sxr.value:'';return v}
 $('other').onclick=()=>{$('manual').classList.toggle('on');if($('manual').classList.contains('on'))$('lat').focus()};
 let LIEU=null;try{if(window.Lieu)LIEU=Lieu.attach({input:'pl',lat:'lat',lon:'lon',tz:'tz',manual:'manual',date:'bd',time:'bt'})}catch(e){}
 
@@ -142,12 +143,11 @@ function spread(p,old){
 }
 $('pf').addEventListener('submit',e=>{e.preventDefault();const v=readForm();
  if(!v.fn){$('perr').textContent='Indique au moins ton prénom.';$('fn').focus();return}
- if($('vEntree')&&!v.ln){$('perr').textContent='Indique ton nom de naissance.';$('ln').focus();return}
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v.bd);if(!m||+m[1]<1900||+m[1]>2100){$('perr').textContent='Indique ta date de naissance complète (entre 1900 et 2100).';$('bd').focus();return}
  const r=resolvePlace(v);if(r.error){$('perr').textContent=r.error;return}
  if(v.bt&&!r.place){$('perr').textContent='Ajoute aussi ton lieu de naissance : l’heure seule ne suffit pas pour les calculs.';$('pl').focus();return}
  if(r.place&&!v.bt&&!v.noT){$('perr').textContent='Indique ton heure de naissance, ou coche « Je ne connais pas mon heure de naissance ».';$('bt').focus();return}
- $('perr').textContent='';if(window.FX)FX.pas(e.submitter||$('pf').querySelector('[type=submit],.btn'));const old=P;P={...v,...(old&&old.sx?{sx:old.sx}:{})};/* garde femme/homme, demandé à l'étape 1 */SS(PKEY,P);spread(P,old);NAT=null;meChip();
+ $('perr').textContent='';if(window.FX)FX.pas(e.submitter||$('pf').querySelector('[type=submit],.btn'));const old=P;P={...v};SS(PKEY,P);spread(P,old);NAT=null;meChip();
  const back=editReturn;editReturn=null;if(back)go(back);else if(cur)go('parcours');else go('accueil')});
 $('pcancel').onclick=()=>{const back=editReturn;editReturn=null;go(back||'accueil')};
 function meChip(){$('me').hidden=!P||!P.bd;if($('qChip'))$('qChip').hidden=!P||!P.bd;if($('agChip'))$('agChip').hidden=!P||!P.bd;if(P){const [y,m,d]=P.bd.split('-');$('me').textContent=`${first(P.fn)} · ${+d}/${+m}/${y} · Mes données`}}
@@ -193,20 +193,19 @@ function runOne(t){return new Promise(res=>{const f=document.createElement('ifra
  f.onload=()=>setTimeout(()=>{try{const fm=f.contentDocument.getElementById(t.auto);if(fm)fm.requestSubmit()}catch(e){}setTimeout(end,900)},500);
  setTimeout(end,15000);f.src=`outils/${t.page}.html`;$('runner').appendChild(f)})}
 
-/* ---------- l'entrée : prénom, nom, date de naissance, email ---------- */
+/* ---------- l'entrée : prénom et date de naissance, le reste se complète plus tard ---------- */
 function openEntry(){const g=P?null:guessProfile(),p=P||(g&&g.p)||{},a=ACCT()||{};
- $('efn').value=p.fn||a.nom||'';$('eln').value=p.ln||'';$('ebd').value=p.bd||'';document.querySelectorAll('input[name=esx]').forEach(r=>r.checked=r.value===p.sx);$('eerr').textContent='';
- const m=MAIL();['emailL','enewsL','einfo'].forEach(id=>{if($(id))$(id).hidden=!m});if(m){$('email').value=a.email||'';$('enews').checked=!!a.nouvelles}}
+ $('efn').value=p.fn||a.nom||'';$('ebd').value=p.bd||'';$('eerr').textContent='';
+ if($('eln')&&!$('eln').value)$('eln').value=p.ln||'';
+ if($('email'))$('email').value=a.email||'';if($('enews'))$('enews').checked=!!a.nouvelles}
 if($('ef'))$('ef').addEventListener('submit',e=>{e.preventDefault();const E=t=>{$('eerr').textContent=t};
- const fn=$('efn').value.trim(),ln=$('eln').value.trim(),bd=$('ebd').value.trim(),mail=MAIL()?$('email').value.trim():'';
+ const fn=$('efn').value.trim(),bd=$('ebd').value.trim();
  if(!fn){E('Écris ton prénom pour commencer.');$('efn').focus();return}
- if(!ln){E('Écris ton nom de naissance : il sert à ta numérologie.');$('eln').focus();return}
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bd);if(!m||+m[1]<1900||+m[1]>2100){E('Indique ta date de naissance complète.');$('ebd').focus();return}
- const sxI=document.querySelector('input[name=esx]:checked'),sx=sxI?sxI.value:'';if($('esx')&&!sx){E('Indique si tu es une femme ou un homme.');return}
- if(MAIL()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){E(mail?'Cet email ne semble pas complet.':'Écris ton email pour commencer.');$('email').focus();return}
- E('');const g=P?null:guessProfile(),old=P,base=P||(g&&g.p)||{bt:'',pl:'',lat:'',lon:'',tz:'',manual:false};
- P={...base,fn,ln,bd,...(sx?{sx}:{})};SS(PKEY,P);spread(P,old);NAT=null;meChip();
- if(MAIL())try{window.MIROIRS_COMPTE.set(fn,mail,$('enews').checked)}catch(err){}
+ E('');const g=P?null:guessProfile(),old=P,base=P||(g&&g.p)||{ln:'',sx:'',bt:'',pl:'',lat:'',lon:'',tz:'',manual:false};
+ P={...base,fn,bd};SS(PKEY,P);spread(P,old);NAT=null;meChip();
+ /* le suivi continue de compter les visites et les outils, sans email (jamais demandé ici) */
+ try{if(window.MIROIRS_COMPTE&&!(ACCT()&&ACCT().email))window.MIROIRS_COMPTE.set(fn,'',false)}catch(err){}
  if(window.FX)FX.pas($('esave'));
  const back=editReturn;editReturn=null;location.hash=back&&back!=='entree'?back:'accueil';show()});
 
@@ -256,7 +255,9 @@ function show(){let v=location.hash.slice(1)||'accueil';if(!VIEWS[v]||!$(VIEWS[v
 addEventListener('hashchange',show);
 $('home').onclick=()=>go('accueil');if($('qChip'))$('qChip').onclick=()=>go('accueil');$('back1').onclick=()=>go('accueil');
 
+function moreMissing(){if(!P)return [];const m=[];if(!P.ln)m.push({t:'ton nom de naissance',what:'ta numérologie'});if(!P.sx)m.push({t:'femme ou homme',what:'tes cycles chinois de 10 ans'});const noBt=!P.bt&&!P.noT,noPl=!P.pl&&!P.lat;if(noBt||noPl)m.push({t:noBt&&noPl?'ton heure et ton lieu de naissance':noBt?'ton heure de naissance':'ton lieu de naissance',what:'ton thème astral complet, ton Human Design et ton ciel védique'});return m}
 function renderHome(){const D=read();agHome();{const G=portrait(D),g=$('hGauge');if(g){g.hidden=!P||!G.on.length;g.innerHTML=gaugeHtml(G)}}
+ {const hc=$('hComplete');if(hc){const mm=moreMissing();if(P&&mm.length){hc.hidden=false;hc.innerHTML=`<img class="ic" src="icones/icone-192.png" alt=""><b>Ton portrait peut aller plus loin</b><p>Ajoute ${esc(list(mm.map(x=>x.t)))} pour débloquer ${esc(list(mm.map(x=>x.what)))}.</p><div class="acts"><button type="button" class="btn" id="hcGo">Compléter mon portrait</button></div>`;hc.querySelector('#hcGo').onclick=()=>{editReturn='accueil';go('profil')}}else hc.hidden=true}}
  $('hTitle').textContent=P?`${first(P.fn)}, qu’est-ce qui te travaille en ce moment ?`:'Qu’est-ce qui te travaille en ce moment ?';
  $('ints').innerHTML=INT.filter(i=>i.k!=='jour').map(i=>{const ch=(SEL[i.k]||i.reco),dn=ch.filter(id=>isDone(id,D)).length;
   return `<button class="int" data-k="${i.k}">${ICON[i.k](i.c)}<b>${esc(i.n)}</b><span>${esc(i.q)}</span>${P&&dn?`<em class="st">${dn}/${ch.length} prêts</em>`:''}</button>`}).join('');
@@ -265,8 +266,8 @@ function renderHome(){const D=read();agHome();{const G=portrait(D),g=$('hGauge')
  $('homeFoot').textContent=`Seize outils réunis : six tests de personnalité et dix miroirs symboliques. ${nT?`Tu as déjà passé ${nT} test${nT>1?'s':''} sur 6 ; ils servent pour toutes tes questions.`:'Un test passé une fois sert pour toutes tes questions.'}`}
 
 function openProfile(){const g=P?null:guessProfile();fillForm(P||(g&&g.p));$('pfrom').textContent=g?`J’ai repris ce que tu avais saisi dans ${g.from}. Vérifie et complète.`:'';
- $('pTitle').textContent=!P?'D’abord, dis-moi qui tu es':fullBirth()?'Tes données de naissance':'Ajoute ton heure et ton lieu de naissance';
- if($('pSub'))$('pSub').textContent=P&&!fullBirth()?'Avec ces deux informations, tu débloques ton thème astral complet (ascendant, maisons), ton Human Design et ton ciel védique. Elles restent dans ce navigateur.':'Une seule fois. Tous les outils réutilisent ces données, tu n’auras pas à les retaper. Elles restent dans ce navigateur.';$('pcancel').hidden=!P;$('perr').textContent=''}
+ $('pTitle').textContent=!P?'D’abord, dis-moi qui tu es':moreMissing().length?'Complète ton portrait':'Tes données de naissance';
+ if($('pSub'))$('pSub').textContent=!P?'Une seule fois. Tous les outils réutilisent ces données, tu n’auras pas à les retaper. Elles restent dans ce navigateur.':'Chaque information ajoutée allume de nouveaux miroirs : ton nom de naissance pour la numérologie, femme ou homme pour tes cycles chinois, ton heure et ton lieu de naissance pour ton thème astral complet, ton Human Design et ton ciel védique. Tout est facultatif, et tout reste dans ce navigateur.';$('pcancel').hidden=!P;$('perr').textContent=''}
 
 /* ---------- parcours ---------- */
 function chosen(){const I=IB[cur];return SEL[cur]||I.reco.slice()}
@@ -597,13 +598,64 @@ function renderReport(){const I=IB[cur],D=read(),ch=chosen(),nm=first(P.fn);
  if(I.k==='jour')body=dayReport(D,ch,nm);else if(I.k==='annee')body=yearReport(D,ch,nm,reads);else if(I.k==='abond')body=abondReport(D,ch,nm)+traitReport(I,D,ch,nm,reads);else if(I.k==='qui')body=traitReport(I,D,ch,nm,reads);else body=answerSection(I,D,ch)+traitReport(I,D,ch,nm,reads);
  const cards=`<h2 style="margin-top:30px">Ce que dit chaque outil</h2><div class="cards">${reads.map(r=>{const t=TB[r.id];return `<div class="rc"><div class="sys">${esc(t.sys)} <span class="tag ${EV[t.ev][1]}">${EV[t.ev][0]}</span></div><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p><button class="linkb open" data-open="${r.id}">Lire la lettre complète →</button></div>`}).join('')}</div>`;
  const missH=miss.length?`<p class="small muted" style="margin-top:14px">Pas encore dans ce rapport : ${esc(list(miss.map(id=>TB[id].n)))}. <button class="linkb" id="backP2">Les compléter</button></p>`:'';
- $('rep').innerHTML=h+body+cards+missH+plusHtml(I,D,ch,'rep')+`<div class="ask">${esc(I.ask)}</div>`+whyHtml(I);bindRep();bindPlus($('rep'));SUIVI('rapport',{q:I.n})}
+ $('rep').innerHTML=h+body+cards+missH+plusHtml(I,D,ch,'rep')+`<div class="ask">${esc(I.ask)}</div>`+shareHtml()+whyHtml(I)+contactHtml();bindRep();bindPlus($('rep'));bindShare();bindContact();SUIVI('rapport',{q:I.n})}
 function bindRep(){const b=$('backP');if(b)b.onclick=()=>go('parcours');const b2=$('backP2');if(b2)b2.onclick=()=>go('parcours');
  $('rep').querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>openTool(x.dataset.open))}
 function whyHtml(I){return `<details class="why"><summary>Pourquoi ce rapport ? Comment les outils sont croisés</summary><div>
  <p>Chaque outil est traduit sur les douze traits du profil croisé (énergie sociale, initiative, sensibilité, sécurité affective, autonomie, coopération, affirmation, curiosité, style de décision, organisation, persévérance, moteur). Les tests psychologiques servent d’ancre : Big Five et attachement pèsent 1,0, les 16 profils 0,5, le DISC et l’ennéagramme 0,4. Les miroirs symboliques pèsent moins : astrologie 0,25, BaZi et zodiaque chinois 0,15, numérologie, Ki et calendrier maya 0,1. Chaque source compte aussi selon sa netteté.</p>
  <p>Une <b>convergence</b>, c’est quand tes tests et tes symboles penchent du même côté (ou au moins deux tests entre eux). Une <b>tension</b>, c’est quand ils se contredisent : ce n’est pas une erreur, c’est une question à te poser. Sur la ligne, le rond montre tes tests, le losange tes symboles.</p>
  <p>Ce qui est <b>notre choix</b> : les poids des 16 profils, du DISC, de l’ennéagramme, du Ki et du maya ; les tables qui traduisent un signe, un élément, un nombre, un type ou une étoile en traits ; ${I.k==='jour'?'le classement de chaque outil du jour en « avancer » ou « ralentir » ; ':''}${I.k==='annee'?'le rangement de chaque cycle de l’année en cinq grands mouvements ; ':''}le choix des outils proposés pour chaque question. Le Big Five et l’attachement s’appuient sur la recherche ; les systèmes symboliques sont des miroirs, pas des preuves.</p></div></details>`}
+
+/* ---------- partager son portrait (image 9:16) ---------- */
+function stripHtml(s){const d=document.createElement('div');d.innerHTML=s||'';return (d.textContent||'').trim()}
+function wrapTxt(ctx,t,maxW){const words=String(t).split(/\s+/),lines=[];let l='';for(const w of words){const n=l?l+' '+w:w;if(ctx.measureText(n).width>maxW&&l){lines.push(l);l=w}else l=n}if(l)lines.push(l);return lines}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+async function makeShareCard(I,D){
+ try{await Promise.race([(document.fonts&&document.fonts.ready)||Promise.resolve(),new Promise(r=>setTimeout(r,1200))])}catch(e){}
+ const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#145a57');g.addColorStop(.55,'#0f4c4a');g.addColorStop(1,'#0b3534');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.globalAlpha=.1;x.fillStyle='#7fd1c8';x.beginPath();x.arc(920,230,300,0,7);x.fill();x.fillStyle='#e9603f';x.beginPath();x.arc(130,1700,320,0,7);x.fill();x.globalAlpha=1;
+ x.fillStyle='#7fd1c8';x.globalAlpha=.85;x.beginPath();x.arc(122,132,40,0,7);x.fill();x.fillStyle='#e9603f';x.globalAlpha=.8;x.beginPath();x.arc(162,132,40,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(142,132,14,0,7);x.fill();x.globalAlpha=1;
+ x.fillStyle='#eef6f4';x.font='600 46px Literata, Georgia, serif';x.textBaseline='alphabetic';x.fillText('Tes miroirs',218,147);
+ x.fillStyle='#f2c14e';x.font='700 30px Figtree, Arial, sans-serif';x.fillText('PORTRAIT CROISÉ',90,300);
+ x.fillStyle='#eef6f4';x.font='600 78px Literata, Georgia, serif';
+ let y=410;wrapTxt(x,`Le portrait de ${first(P.fn)}`,900).forEach(l=>{x.fillText(l,90,y);y+=92});
+ x.fillStyle='#cfe3df';x.font='500 44px Literata, Georgia, serif';x.fillText(`« ${I.n} »`,90,y+10);y+=100;
+ const pts=[...new Set([...chosen(),...PT.map(t=>t.id)])],items=[];
+ for(const id of pts){if(!isDone(id,D))continue;const s=stripHtml(summary(id,D));if(!s||/Ajoute ton nom/.test(s))continue;items.push([TB[id].n,s]);if(items.length>=4)break}
+ const cardX=90,cardY=Math.max(y+20,660),cardW=W-180,cardH=Math.min(980,H-cardY-290);
+ x.fillStyle='#fff';roundRect(x,cardX,cardY,cardW,cardH,52);x.fill();
+ x.fillStyle='#0f4c4a';x.font='600 46px Literata, Georgia, serif';x.fillText('Ce que mes miroirs disent',cardX+56,cardY+96);
+ let yy=cardY+190;const maxY=cardY+cardH-50;
+ for(const [name,val] of items){if(yy>maxY-70)break;
+  x.fillStyle='#5b6b68';x.font='700 26px Figtree, Arial, sans-serif';x.fillText(name.toUpperCase(),cardX+56,yy);yy+=52;
+  x.fillStyle='#15211f';x.font='600 42px Literata, Georgia, serif';
+  for(const l of wrapTxt(x,val,cardW-112).slice(0,2)){x.fillText(l,cardX+56,yy);yy+=54}
+  yy+=34}
+ x.fillStyle='#eef6f4';x.font='600 44px Literata, Georgia, serif';x.fillText('16 miroirs croisés sur ta question',90,H-200);
+ x.fillStyle='#9fd8cf';x.font='500 34px Figtree, Arial, sans-serif';x.fillText('jingw-sketch.github.io/tes-miroirs',90,H-140);
+ x.fillStyle='#f2c14e';x.font='700 34px Figtree, Arial, sans-serif';x.fillText('Fais ton portrait · gratuit, sans compte',90,H-86);
+ return c}
+function shareHtml(){return `<div class="acts" style="margin-top:14px"><button type="button" class="btn sec" id="shareBtn">Partager mon portrait</button><span class="small muted" id="shareSt" role="status"></span></div>`}
+function bindShare(){const b=$('shareBtn');if(!b)return;b.onclick=async()=>{const st=$('shareSt');b.disabled=true;st.textContent='Ton image se prépare…';try{const I=IB[cur],D=read(),c=await makeShareCard(I,D),fname=`tes-miroirs-${(first(P.fn)||'portrait').toLowerCase()}.png`;const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw new Error('blob');const file=new File([blob],fname,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){st.textContent='Choisis où partager ton image…';await navigator.share({files:[file],title:'Tes miroirs',text:`Mon portrait croisé · ${I.n}`});st.textContent='Merci de partager !'}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);st.textContent='Ton image est prête dans tes téléchargements.'}}catch(e){if(!(e&&e.name==='AbortError'))st.textContent='La création de l’image n’a pas marché sur ce navigateur.';else st.textContent=''}b.disabled=false}}
+
+/* ---------- rester en lien : email facultatif, à la fin du rapport ---------- */
+function contactHtml(){if(!window.MIROIRS_COMPTE)return '';const a=ACCT();if(a&&a.email)return '';
+ return `<section class="avis" id="repContact" style="margin-top:22px"><h2>Rester en lien ?</h2>
+ <p class="small muted">Ton portrait reste sur cet appareil. Laisse ton email seulement si tu veux que Jing te prévienne des nouveautés de Tes miroirs. C’est facultatif.</p>
+ <label class="f">Ton email <small>facultatif, pour les nouvelles de l’app</small><input id="rcMail" type="email" autocomplete="email" maxlength="120"></label>
+ <label class="ck" style="align-items:flex-start;margin-top:10px"><input type="checkbox" id="rcNews" style="margin-top:3px;flex:none"><span class="small">J’accepte que Jing m’écrive pour me donner des nouvelles de l’app et de ses projets. Je peux lui demander d’effacer mon email quand je veux.</span></label>
+ <div class="acts" style="margin-top:10px"><button type="button" class="btn" id="rcSend">Envoyer</button><button type="button" class="btn sec" id="rcNo">Non merci</button><span class="small muted" id="rcSt" role="status"></span></div></section>`}
+function bindContact(){const box=$('repContact');if(!box)return;box.querySelector('#rcNo').onclick=()=>box.remove();box.querySelector('#rcSend').onclick=()=>{const m=box.querySelector('#rcMail').value.trim(),st=box.querySelector('#rcSt');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){st.textContent='Cet email ne semble pas complet.';return}try{window.MIROIRS_COMPTE.set(first(P.fn),m,box.querySelector('#rcNews').checked)}catch(e){}box.innerHTML='<h2>Merci !</h2><p>Ton email est bien noté. Tes résultats restent sur cet appareil.</p>'}}
+
+/* ---------- sauvegarde et restauration des données (fichier local) ---------- */
+function bindBackup(){const ex=$('bkExport'),im=$('bkImport'),fi=$('bkFile'),msg=$('bkMsg');if(!ex||!im||!fi)return;
+ const keep=k=>/^(app-|agenda-|rituel|suivi-v1|decouvre-v1)/.test(k)||/-v1$/.test(k);
+ ex.onclick=()=>{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&keep(k))data[k]=localStorage.getItem(k)}
+  const blob=new Blob([JSON.stringify({app:'tes-miroirs',v:1,date:new Date().toISOString(),data},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`tes-miroirs-${((P&&first(P.fn))||'portrait').toLowerCase()}-${todayStr()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);msg.textContent='Fichier créé. Garde-le précieusement.'};
+ im.onclick=()=>fi.click();
+ fi.onchange=()=>{const f=fi.files&&fi.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(!j||j.app!=='tes-miroirs'||!j.data)throw 0;Object.keys(j.data).forEach(k=>localStorage.setItem(k,j.data[k]));msg.textContent='C’est restauré. La page se recharge…';setTimeout(()=>location.reload(),800)}catch(e){msg.textContent='Ce fichier n’est pas une sauvegarde de Tes miroirs.'}};rd.readAsText(f)}}
+bindBackup();
 
 function abondReport(D,ch,nm){const N=natal();if(!N||N.error)return '';const S=[];
  const B=N.bazi,dm=B.st.dm,w=WX.ctl(dm),now=Date.now(),y0=new Date().getFullYear();
